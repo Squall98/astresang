@@ -41,7 +41,7 @@ namespace Astresang.Tests.Quests
             Assert.True(Astresang.Server.Managers.Quests.PhraseAUneOffre(new[] { offerte }, new[] { offerte, autre }, modele, null, 7597));
             // Sans offre du PNJ à cette phrase : le repli s'applique (la règle d'avant).
             Assert.False(Astresang.Server.Managers.Quests.PhraseAUneOffre(System.Array.Empty<Quest>(), new[] { autre }, modele, null, 7597));
-            // Une quête sans donneur dont la première étape est l'ouverture du modèle est une offre (repli de Codex).
+            // Une quête sans donneur dont la première étape est l'ouverture du modèle est une offre (repli).
             var sansDonneur = Quete(77, 7597);
             Assert.True(Astresang.Server.Managers.Quests.PhraseAUneOffre(System.Array.Empty<Quest>(), new[] { sansDonneur }, modele, null, 7597));
         }

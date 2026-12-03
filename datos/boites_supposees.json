@@ -1,5 +1,5 @@
 {
- "_lisez_moi": "Étape D1b-303 : contenu SUPPOSÉ des boîtes (effet 222) dont le groupe manque aux tables RandomDropGroups du client 3.6.10.11. Lu après datos/objets_usage.json, seulement pour les groupes absents. Lot = [objet, poids, min, max] ; poids -1 : toujours donné ; les autres : un seul tiré selon les poids. « actif » à false (global ou par famille) : la boîte redevient « sans contenu ». Sources : « supposée (web) » = recherche web (jamais DofusDB ni Fandom) ; « supposé (famille) » = règle de la même famille de boîtes. Refait par developpement/D1b-303-boites-et-donnees-objets/essais/fabriquer_boites.py.",
+ "_lisez_moi": "Étape D1b-303 : contenu SUPPOSÉ des boîtes (effet 222) dont le groupe manque aux tables RandomDropGroups du client 3.6.10.11. Lu après datos/objets_usage.json, seulement pour les groupes absents. Lot = [objet, poids, min, max] ; poids -1 : toujours donné ; les autres : un seul tiré selon les poids. « actif » à false (global ou par famille) : la boîte redevient « sans contenu ». Sources : « supposée (web) » = recherche web (jamais un site au contenu protégé) ; « supposé (famille) » = règle de la même famille de boîtes. Refait par developpement/D1b-303-boites-et-donnees-objets/essais/fabriquer_boites.py.",
  "actif": true,
  "familles": {
   "Barres Rabmarac": {

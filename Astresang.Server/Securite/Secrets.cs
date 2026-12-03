@@ -112,7 +112,7 @@ namespace Astresang.Server.Securite
         /// </summary>
         /// <remarks>
         /// Le serveur de développement crée lui-même son poivre : personne n'a à le taper, et donc
-        /// personne ne le voit, Claude compris. En production il doit déjà être là : un poivre
+        /// personne ne le voit. En production il doit déjà être là : un poivre
         /// neuf rendrait tous les mots de passe faux, c'est une erreur, pas une réparation.
         /// </remarks>
         public static string LireOuCreer(string nom, bool peutCreer, out bool cree, Func<string>? fabriquer = null)
@@ -144,7 +144,7 @@ namespace Astresang.Server.Securite
     /// </summary>
     /// <remarks>
     /// Chaque secret est un identifiant générique « astresang/&lt;nom&gt; », gardé par Windows pour
-    /// le compte qui lance le serveur : un autre compte (celui du bac à sable de Codex) ne le lit
+    /// le compte qui lance le serveur : un autre compte (celui d'un bac à sable) ne le lit
     /// pas, et le disque copié ailleurs non plus [RF.18, S9.42]. On le voit et on le recopie dans
     /// le Gestionnaire d'identifiants de Windows, rien de maison [S9.17].
     /// </remarks>

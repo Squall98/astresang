@@ -7,7 +7,7 @@ namespace Astresang.Server.Managers
     /// <summary>
     /// Étape D1b-216 (DV.166) : les niveaux Oméga, au-delà du niveau 200, comme sur l'officiel Dofus 3.
     ///
-    /// Ce que l'officiel donne (billet « Niveaux Oméga » d'Ankama, recoupé par Perplexity le 25/11/2026) :
+    /// Ce que l'officiel donne (billet « Niveaux Oméga » d'Ankama, recoupé par recherche web le 25/11/2026) :
     /// des niveaux sans fin, le premier à 50 000 000 d'XP au-delà du 200, chacun 1 % plus cher que le
     /// précédent (c'est exactement la table du client : 5 605 424 000 au 201, 5 655 924 000 au 202) ; par
     /// niveau Oméga, <b>+5 pods, +1 place à l'HDV, +1 place en mode marchand</b>, et des ornements et

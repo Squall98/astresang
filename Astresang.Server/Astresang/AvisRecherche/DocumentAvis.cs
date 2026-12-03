@@ -18,7 +18,7 @@ namespace Astresang.Server.Ajouts.AvisRecherche
     /// comme avant (liaison « Starts » de D1b-104).
     /// </summary>
     /// <remarks>
-    /// Relevé avec le vrai jeu le 23/11/2026 (bureau caché) : le document s'ouvre par <c>kkt { f2: document }</c>
+    /// Relevé avec le vrai jeu le 23/11/2026 (bureau séparé) : le document s'ouvre par <c>kkt { f2: document }</c>
     /// (le même que les pancartes, <c>Readables</c>) et son bouton envoie <c>ido { f1: quête }</c>, que rien ne
     /// traitait. Le bouton ne donne l'avis que si ce joueur vient d'ouvrir ce document-là, sur la carte de
     /// l'affiche : un <c>ido</c> forgé ailleurs ne prend rien. La condition de la quête (niveau, alignement)

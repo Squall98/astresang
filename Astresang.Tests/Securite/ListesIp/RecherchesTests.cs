@@ -212,7 +212,7 @@ public sealed class RecherchesTests(ITestOutputHelper sortie)
     [Fact]
     public void ReglageHorsLimitesGardeLesDefautsSansPlanter()
     {
-        // Ajouté par Claude à l'intégration : InvalidDataException n'est pas une IOException,
+        // Ajouté à l'intégration : InvalidDataException n'est pas une IOException,
         // un intervalle à 0 faisait échouer Charger tout entier.
         using var d = new DossierEssai(); d.Reglages(new { JoursEntreMisesAJour = 0 }); d.Texte("vpn-ipv4.txt","8.8.8.8");
         using var listes = Module.Charger(d.Chemin);
@@ -224,7 +224,7 @@ public sealed class RecherchesTests(ITestOutputHelper sortie)
     [Fact]
     public void CopieOrphelineRetireeAuChargement()
     {
-        // Ajouté par Claude à l'intégration : copie laissée par un arrêt brutal.
+        // Ajouté à l'intégration : copie laissée par un arrêt brutal.
         using var d = new DossierEssai(); Directory.CreateDirectory(d.Fichier("lecteurs"));
         string orpheline = Path.Combine(d.Fichier("lecteurs"),"ancienne.mmdb"); File.WriteAllText(orpheline,"x");
         using var listes = Module.Charger(d.Chemin);

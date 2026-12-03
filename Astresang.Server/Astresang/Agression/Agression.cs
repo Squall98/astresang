@@ -15,7 +15,7 @@ namespace Astresang.Server.Ajouts.Agression
     /// </summary>
     /// <remarks>
     /// <para>La règle officielle (devblog « Changes to the monster attack system », Dofus 2.45, par
-    /// Perplexity le 08/11/2026), avec les valeurs que le client porte pour chaque monstre
+    /// recherche web le 08/11/2026), avec les valeurs que le client porte pour chaque monstre
     /// (<c>MonsterTemplates</c>) :</para>
     /// <list type="bullet">
     /// <item><c>aggressiveZoneSize</c> : le champ de vision, en cases (3 pour 4 225 monstres, 0 pour 882 qui

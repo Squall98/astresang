@@ -59142,7 +59142,7 @@
    "kind": "talk",
    "npc": 5561,
    "map": 207619072,
-   "why": "D1b-235 (lot-Y-cartes). supposée (web) — « Faire face à vos manifestations du Wukin et du Wukang intérieures » : dojo [20,-31] puis Surivitna [20,-27] résolu par world.db et le client (D1b-235 lot 4). Source : web : réponse Perplexity, citations douteuses."
+   "why": "D1b-235 (lot-Y-cartes). supposée (web) — « Faire face à vos manifestations du Wukin et du Wukang intérieures » : dojo [20,-31] puis Surivitna [20,-27] résolu par world.db et le client (D1b-235 lot 4). Source : web : réponse de recherche web, citations douteuses."
   },
   {
    "objective": 18283,
@@ -59150,7 +59150,7 @@
    "kind": "talk",
    "npc": 726,
    "map": 192937988,
-   "why": "D1b-235 (lot-Y-cartes). supposée (web) — « Parler au premier Huppermage » : Astrub [3,-21] Mage Ax (atelier des alchimistes) résolu par world.db et le client (D1b-235 lot 4). Source : web : réponse Perplexity, citations douteuses."
+   "why": "D1b-235 (lot-Y-cartes). supposée (web) — « Parler au premier Huppermage » : Astrub [3,-21] Mage Ax (atelier des alchimistes) résolu par world.db et le client (D1b-235 lot 4). Source : web : réponse de recherche web, citations douteuses."
   },
   {
    "objective": 10356,
@@ -59957,7 +59957,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "teckium quete 1485, dofuserie (via Perplexity)",
+   "source": "teckium quete 1485, dofuserie (recherche web)",
    "why": "supposée (web) — « Passer le portail vers Enutrosor » : portail « Enutrosor » de la salle des portails, Tour des Voyageurs Dimensionnels [-22,-24] (seul élément de ce type) (D1b-235 lot 6)."
   },
   {
@@ -59971,7 +59971,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs xeacutelorium, next-stage.fr (via Perplexity)",
+   "source": "dofuspourlesnoobs xeacutelorium, next-stage.fr (recherche web)",
    "why": "supposée (web) — « Se rendre dans la dimension du Xélorium » : portail « Xélorium » de la salle des portails, Tour des Voyageurs Dimensionnels [-22,-24] (le portail aléatoire du guide n'existe pas ici ; seul élément de ce type) (D1b-235 lot 6)."
   },
   {
@@ -59985,7 +59985,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs xeacutelorium, next-stage.fr (via Perplexity)",
+   "source": "dofuspourlesnoobs xeacutelorium, next-stage.fr (recherche web)",
    "why": "supposée (web) — « Se rendre dans la dimension du Xélorium » : portail « Xélorium » de la salle des portails, Tour des Voyageurs Dimensionnels [-22,-24] (le portail aléatoire du guide n'existe pas ici ; seul élément de ce type) (D1b-235 lot 6)."
   },
   {
@@ -59999,7 +59999,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs xeacutelorium, next-stage.fr (via Perplexity)",
+   "source": "dofuspourlesnoobs xeacutelorium, next-stage.fr (recherche web)",
    "why": "supposée (web) — « Se rendre dans la dimension du Xélorium » : portail « Xélorium » de la salle des portails, Tour des Voyageurs Dimensionnels [-22,-24] (le portail aléatoire du guide n'existe pas ici ; seul élément de ce type) (D1b-235 lot 6)."
   },
   {
@@ -60013,7 +60013,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (via Perplexity)",
+   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (recherche web)",
    "why": "supposée (web) — « Récolter des morceaux de Champignons » : un morceau de champignon par carte, Domaine des Fungus [-10,29] : le seul élément au dessin de champignon (58375/58376) de la carte ; une carte par objectif dans l'ordre du guide (les 6 objectifs sont de la même étape) (D1b-235 lot 6)."
   },
   {
@@ -60027,7 +60027,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (via Perplexity)",
+   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (recherche web)",
    "why": "supposée (web) — « Récolter des morceaux de Champignons » : un morceau de champignon par carte, Domaine des Fungus [-10,31] : le seul élément au dessin de champignon (58375/58376) de la carte ; une carte par objectif dans l'ordre du guide (les 6 objectifs sont de la même étape) (D1b-235 lot 6)."
   },
   {
@@ -60041,7 +60041,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (via Perplexity)",
+   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (recherche web)",
    "why": "supposée (web) — « Récolter des morceaux de Champignons » : un morceau de champignon par carte, Domaine des Fungus [-10,33] : le seul élément au dessin de champignon (58375/58376) de la carte ; une carte par objectif dans l'ordre du guide (les 6 objectifs sont de la même étape) (D1b-235 lot 6)."
   },
   {
@@ -60055,7 +60055,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (via Perplexity)",
+   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (recherche web)",
    "why": "supposée (web) — « Récolter des morceaux de Champignons » : un morceau de champignon par carte, Domaine des Fungus [-12,34] : le seul élément au dessin de champignon (58375/58376) de la carte ; une carte par objectif dans l'ordre du guide (les 6 objectifs sont de la même étape) (D1b-235 lot 6)."
   },
   {
@@ -60069,7 +60069,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (via Perplexity)",
+   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (recherche web)",
    "why": "supposée (web) — « Récolter des morceaux de Champignons » : un morceau de champignon par carte, Domaine des Fungus [-13,32] : le seul élément au dessin de champignon (58375/58376) de la carte ; une carte par objectif dans l'ordre du guide (les 6 objectifs sont de la même étape) (D1b-235 lot 6)."
   },
   {
@@ -60083,7 +60083,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (via Perplexity)",
+   "source": "dofuspourlesnoobs les-spores-c-est-la-sante, jeuxonline 14608 (recherche web)",
    "why": "supposée (web) — « Récolter des morceaux de Champignons » : un morceau de champignon par carte, Domaine des Fungus [-14,30] : le seul élément au dessin de champignon (58375/58376) de la carte ; une carte par objectif dans l'ordre du guide (les 6 objectifs sont de la même étape) (D1b-235 lot 6)."
   },
   {
@@ -60093,7 +60093,7 @@
    "item": 14508,
    "map": 103547392,
    "statut": "supposée (web)",
-   "source": "teckium.fr quete 1426, millenium.org 420199 (via Perplexity)",
+   "source": "teckium.fr quete 1426, millenium.org 420199 (recherche web)",
    "why": "supposée (web) — « Utiliser la cire pour faire briller la petite commode » : Cire de Gligli (14508) utilisée dans la boutique de Kerubim [3,-17], carte de l'objectif (D1b-235 lot 6)."
   },
   {
@@ -60107,7 +60107,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "guidedofus.com/v2/dimensions-absurdes (via Perplexity)",
+   "source": "guidedofus.com/v2/dimensions-absurdes (recherche web)",
    "why": "supposée (web) — « Trouver une part de tarte dans le temple de Kerubim » : Tarte Sacrée, Temple de Kerubim [-12,-20] : seul élément hors ressources de la carte (D1b-235 lot 6)."
   },
   {
@@ -60121,7 +60121,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "jeuxonline 14282, dofuspourlesnoobs sous-le-soleil-de-saharach (via Perplexity)",
+   "source": "jeuxonline 14282, dofuspourlesnoobs sous-le-soleil-de-saharach (recherche web)",
    "why": "supposée (web) — « Fouiller les plantes pour trouver des graines de plantes de Saharach » : tas de plantes de la serre [6,-71], carte de l'objectif : son seul élément (D1b-235 lot 6)."
   },
   {
@@ -60135,7 +60135,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs un-chemin-tout-trace (via Perplexity)",
+   "source": "dofuspourlesnoobs un-chemin-tout-trace (recherche web)",
    "why": "supposée (web) — « Chercher des traces du passage d'Helster Dienicht » : vase ; la carte de l'objectif (client, 179178250) n'a qu'un élément ; le guide dit crypte [-14,35] : le client prime (D1b-235 lot 6)."
   },
   {
@@ -60149,7 +60149,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofusdb, dofuserie incarnam (via Perplexity)",
+   "source": "dofuserie incarnam (recherche web)",
    "why": "supposée (web) — « Récolter du blé » : blé de la salle des métiers d'Incarnam (carte de Maître Hoboulo, un seul élément de chaque ressource) (D1b-235 lot 6)."
   },
   {
@@ -60163,7 +60163,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofusdb, dofuserie incarnam (via Perplexity)",
+   "source": "dofuserie incarnam (recherche web)",
    "why": "supposée (web) — « Cueillir de l'ortie » : ortie de la salle des métiers d'Incarnam (carte de Maître Hoboulo) (D1b-235 lot 6)."
   },
   {
@@ -60177,7 +60177,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofusdb, dofuserie incarnam (via Perplexity)",
+   "source": "dofuserie incarnam (recherche web)",
    "why": "supposée (web) — « Couper du frêne » : frêne de la salle des métiers d'Incarnam (carte de Maître Hoboulo) (D1b-235 lot 6)."
   },
   {
@@ -60191,7 +60191,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofusdb, dofuserie incarnam (via Perplexity)",
+   "source": "dofuserie incarnam (recherche web)",
    "why": "supposée (web) — « Extraire du fer » : fer de la salle des métiers d'Incarnam (carte de Maître Hoboulo) (D1b-235 lot 6)."
   },
   {
@@ -60205,7 +60205,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofusdb, dofuserie incarnam (via Perplexity)",
+   "source": "dofuserie incarnam (recherche web)",
    "why": "supposée (web) — « Pêcher un goujon » : goujon de la salle des métiers d'Incarnam (carte de Maître Hoboulo) (D1b-235 lot 6)."
   },
   {
@@ -60224,7 +60224,7 @@
    ],
    "distinct": 2,
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs au-clair-de-la-dune (via Perplexity)",
+   "source": "dofuspourlesnoobs au-clair-de-la-dune (recherche web)",
    "why": "supposée (web) — « Convaincre des bandits » : Tex Agère puis Billy L'onglet, Territoire Cacterre [18,-63] : les 2 différents (D1b-235 lot 6)."
   },
   {
@@ -60234,7 +60234,7 @@
    "npc": 4698,
    "map": 195298312,
    "statut": "supposée (web)",
-   "source": "teckium quete 2051 (via Perplexity)",
+   "source": "teckium quete 2051 (recherche web)",
    "why": "supposée (web) — « Vaincre ou convaincre le chasseur d'étoiles » : Chef des chasseurs d'étoiles (4698), seul posé à ce nom (D1b-235 lot 6)."
   },
   {
@@ -60244,7 +60244,7 @@
    "npc": 7755,
    "map": 235536897,
    "statut": "supposée (web)",
-   "source": "dofuswiki Rhoarim_Village (via Perplexity)",
+   "source": "dofuswiki Rhoarim_Village (recherche web)",
    "why": "supposée (web) — « Découvrir les mystères de l'ostéomancie » : Vieille ostéomancienne (7755, posée nulle part) au village Rhoarim [10,5] : seule carte du village à ces coordonnées, elle y apparaît (D1b-235 lot 6)."
   },
   {
@@ -60254,7 +60254,7 @@
    "npc": 7516,
    "map": 139724293,
    "statut": "supposée (web)",
-   "source": "forum dofus.com poupees-malefiques, jeuxonline 14725 (via Perplexity)",
+   "source": "forum dofus.com poupees-malefiques, jeuxonline 14725 (recherche web)",
    "why": "supposée (web) — « Trouver le disciple de Krûnsh » : Hinss Hairt : sources contradictoires [-11,-37] (récente) / [-11,-39] (ancienne) : la récente, confirmée par la carte de l'objectif 15714 (139724293) ; PNJ 7516 (le récent des deux homonymes), il y apparaît (D1b-235 lot 6)."
   },
   {
@@ -60280,7 +60280,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "jeuxonline 14237 quetes-saharach (via Perplexity)",
+   "source": "jeuxonline 14237 quetes-saharach (recherche web)",
    "why": "supposée (web) — « Interroger les habitués du Sabloon » : habitués du Sabloon [15,-57] / [15,-56] (Ovée Hasch, Buck Ster, Jean-Kévin, Bashar Daukar) : un parmi les 4 (D1b-235 lot 6)."
   },
   {
@@ -60303,7 +60303,7 @@
    ],
    "distinct": 3,
    "statut": "supposée (web)",
-   "source": "dofusdb, dofuspourlesnoobs nordalie (via Perplexity)",
+   "source": "dofuspourlesnoobs nordalie (recherche web)",
    "why": "supposée (web) — « Parler aux Nordes dans le sanctuaire du Destin du Monde » : les trois Nordes (Clothurde, Lachandi, Atroskulda) du sanctuaire, Crevasse Perge [-76,-80] : les 3 différents (D1b-235 lot 6)."
   },
   {
@@ -60321,7 +60321,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "dofuswiki Research_on_the_Horn / The_Anvil (via Perplexity)",
+   "source": "dofuswiki Research_on_the_Horn / The_Anvil (recherche web)",
    "why": "supposée (web) — « Interroger les clients de la Taverne Atolmond » : clients de la Taverne Atolmond (carte de l'objectif) : Relik le Nécromancien (posé) ou Louc Starkillah (seul nom sûr du guide, il y apparaît), un parmi 2 (D1b-235 lot 6)."
   },
   {
@@ -60330,7 +60330,7 @@
    "kind": "enter",
    "map": 149947396,
    "statut": "supposée (web)",
-   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (via Perplexity)",
+   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (recherche web)",
    "why": "supposée (web) — « Échapper aux Araknes » : combat « atteindre la case bleue » : la carte de l'objectif (client), Bois des Arak-haï [-5,-15] (D1b-235 lot 6)."
   },
   {
@@ -60339,7 +60339,7 @@
    "kind": "enter",
    "map": 149947396,
    "statut": "supposée (web)",
-   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (via Perplexity)",
+   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (recherche web)",
    "why": "supposée (web) — « Échapper aux Araknes » : combat « atteindre la case bleue » : la carte de l'objectif (client), Bois des Arak-haï [-5,-15] (D1b-235 lot 6)."
   },
   {
@@ -60348,7 +60348,7 @@
    "kind": "enter",
    "map": 149948420,
    "statut": "supposée (web)",
-   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (via Perplexity)",
+   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (recherche web)",
    "why": "supposée (web) — « Échapper aux hommes de Leng » : combat « atteindre la case bleue » : la carte de l'objectif (client), Bois des Arak-haï [-5,-15] (D1b-235 lot 6)."
   },
   {
@@ -60357,7 +60357,7 @@
    "kind": "enter",
    "map": 149948420,
    "statut": "supposée (web)",
-   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (via Perplexity)",
+   "source": "dofuserie le-plateau-de-leng, dofuspourlesnoobs larakne-de-leng (recherche web)",
    "why": "supposée (web) — « Échapper aux hommes de Leng » : combat « atteindre la case bleue » : la carte de l'objectif (client), Bois des Arak-haï [-5,-15] (D1b-235 lot 6)."
   },
   {
@@ -60366,7 +60366,7 @@
    "kind": "enter",
    "map": 158597120,
    "statut": "supposée (web)",
-   "source": "dofuspourlesnoobs a-la-recherche-de-crocoburio (via Perplexity)",
+   "source": "dofuspourlesnoobs a-la-recherche-de-crocoburio (recherche web)",
    "why": "supposée (web) — « Trouver l'endroit où a déménagé la famille de bûcherons » : Atelier des Bûcherons [-13,-51] : la seule carte intérieure (liste des artisans) (D1b-235 lot 6)."
   },
   {
@@ -60375,7 +60375,7 @@
    "kind": "enter",
    "map": 183762946,
    "statut": "supposée (web)",
-   "source": "overgame, dofuspourlesnoobs la-mere-des-dragoeufs (via Perplexity)",
+   "source": "overgame, dofuspourlesnoobs la-mere-des-dragoeufs (recherche web)",
    "why": "supposée (web) — « Survivre à l'embuscade des dragoeufs » : embuscade : la carte de l'objectif (client) ; le web ne la donne pas (D1b-235 lot 6)."
   },
   {
@@ -60384,7 +60384,7 @@
    "kind": "enter",
    "map": 161742848,
    "statut": "supposée (web)",
-   "source": "jeuxonline donjons, quetes-ecaflipus 13281, tofus.fr (via Perplexity)",
+   "source": "jeuxonline donjons, quetes-ecaflipus 13281, tofus.fr (recherche web)",
    "why": "supposée (web) — « Trouver l'entrée du miausolée abandonné » : miausolée abandonné [3,-9] = entrée du donjon Miausolée du Pounicheur (1re salle, table Dungeons) (D1b-235 lot 6)."
   },
   {
@@ -61643,7 +61643,7 @@
    ],
    "distinct": 5,
    "statut": "supposée (web)",
-   "source": "guide plantes-contre-trepamorts.md + web (Perplexity) + client",
+   "source": "guide plantes-contre-trepamorts.md + web + client",
    "why": "« Récupérer des objets de rebut » : 5 parmi les objets de rebut des Marches magmatiques (série 511938-511950, dessins 56083/56529/56530/56569/61935/61936, aux cartes données par le web) (D1b-235 lot 10, décision Q6 de p/176)."
   },
   {
@@ -61761,7 +61761,7 @@
    ],
    "distinct": 5,
    "statut": "supposée (web)",
-   "source": "guide regrets-deacuteternailes.md + web (Perplexity) + client",
+   "source": "guide regrets-deacuteternailes.md + web + client",
    "why": "« Utiliser l'Attrape-poussière pour obtenir 5 Poudres » : île du Minotoror [-41,-17], [-43,-17], [-41,-16], [-40,-18], [-43,-19] = éléments 485527-485533 (série unique de l'île) (D1b-235 lot 10, décision Q6 de p/176)."
   },
   {
@@ -61771,7 +61771,7 @@
    "npc": 2424,
    "map": 129763328,
    "statut": "supposée (web)",
-   "source": "web (Perplexity : teckium, dofuserie) + client",
+   "source": "web (teckium, dofuserie) + client",
    "why": "« Rencontrer le chef de la confrérie des coffrets précieux » : Pépénible en [-8,-5] Enutrosor, posé sur 129763328 (D1b-235 lot 10, décision Q7 de p/176)."
   },
   {
@@ -61784,7 +61784,7 @@
    ],
    "map": 0,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Vaincre les gardiens de l'anomalie » : Grozilla et Grasmera de l'anomalie (5892, 5893, à côté des Dragoeufs 5869-5872 et du Chef du village 5868) (D1b-235 lot 10, décision Q14 de p/176)."
   },
   {
@@ -61799,7 +61799,7 @@
    ],
    "map": 0,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Vaincre les assaillants dragoeufs » : Dragoeufs ténébreux, échaudé, lacustre, forestier (5869-5872) (D1b-235 lot 10, décision Q14 de p/176)."
   },
   {
@@ -61809,7 +61809,7 @@
    "map": 88212481,
    "after": 14983,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Équiper le Dofus et quitter l'anomalie » : on ressort sur la carte d'entrée de l'anomalie 88212481 (celle de 14980) après le chef du village (14983) ; l'équipement n'est pas vérifiable par une liaison (D1b-235 lot 10, décision Q14 de p/176)."
   },
   {
@@ -61835,7 +61835,7 @@
    "npc": 7516,
    "map": 139724293,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Donner une collection de douze poupées à Hinss Hairt » : Foire du Trool [-11,-37], carte de l'objectif 139724293 ; PNJ 7516 (version Foire du Trool) posé nulle part (D1b-235 lot 10, décision Q10 de p/176)."
   },
   {
@@ -61862,7 +61862,7 @@
    "npc": 1327,
    "map": 54169431,
    "statut": "supposée (web)",
-   "source": "web (Perplexity : jeuxonline) + client",
+   "source": "web (jeuxonline) + client",
    "why": "« Chercher Dan Lavy dans les larmes d'Ouronigride » : Ogivol Victor en [-71,-87] renseigne sur lui (D1b-235 lot 10, décision Q12 de p/176)."
   },
   {
@@ -61888,7 +61888,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "web (Perplexity, sources divergentes) + client",
+   "source": "web (recherche web, sources divergentes) + client",
    "why": "« Fouiller l'hypogée à la recherche des restes de Dan Lavy » : 4e salle d'après deux guides sur trois ; les seuls éléments de la série 4579xx du donjon sont en 4e et 5e salles (57152769, 57154305) (D1b-235 lot 10, décision Q12 de p/176)."
   },
   {
@@ -61912,7 +61912,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "web (Perplexity : forum officiel) + client",
+   "source": "web (forum officiel) + client",
    "why": "« Récupérer une Plante soufrière après l'Obsidiantre » : dans la salle du boss, avant de sortir (dernière salle 57155841 de la table Dungeons) ; deux éléments, donc les deux ; donne la plante (11847) comme 4180/4181 (D1b-235 lot 10, décision Q12 de p/176)."
   },
   {
@@ -61930,7 +61930,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "web (Perplexity : dofuspourlesnoobs) + client",
+   "source": "web (dofuspourlesnoobs) + client",
    "why": "« Tremper l'épée dans la fournaise de Feudala » : grotte de Feudala [15,-31] (206046725, porte depuis 206046727), cliquer la lave ; deux éléments non-porte sur la carte, donc les deux (D1b-235 lot 10, décision Q13 de p/176)."
   },
   {
@@ -61939,7 +61939,7 @@
    "kind": "enter",
    "map": 158597120,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Trouver l'endroit où Crocoburio s'est réincarné » : atelier des Bûcherons [-13,-51] = 158597120 (porte 500389 depuis 155976712) (D1b-235 lot 10, décision Q13 de p/176)."
   },
   {
@@ -61949,7 +61949,7 @@
    "npc": 4671,
    "map": 155976198,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Découvrir des informations sur la famille » : Chasseur bontarien en [-14,-53] (155976198), PNJ 4671 posé nulle part (D1b-235 lot 10, décision Q13 de p/176)."
   },
   {
@@ -61959,7 +61959,7 @@
    "npc": 4673,
    "map": 54170415,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Découvrir de nouvelles informations sur la famille » : Kolas en [-73,-47] (54170415, seule carte) apprend la mort du couple ; PNJ 4673 posé nulle part (D1b-235 lot 10, décision Q13 de p/176)."
   },
   {
@@ -61969,7 +61969,7 @@
    "npc": 4674,
    "map": 54161724,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Parler à l'aîné des orphelins » : Ligotar en [-56,-60] (54161724, seule carte), PNJ 4674 posé nulle part (D1b-235 lot 10, décision Q13 de p/176)."
   },
   {
@@ -61978,7 +61978,7 @@
    "kind": "enter",
    "map": 161220620,
    "statut": "supposée (web)",
-   "source": "web (Perplexity : jeuxonline, guidedofus, tofus) + client",
+   "source": "web (jeuxonline, guidedofus, tofus) + client",
    "why": "« vue sur le miausolée d'Atcham [1,-2] (Pierres de l'élévation) » (D1b-235 lot 10, décision Q17 de p/176)."
   },
   {
@@ -61987,7 +61987,7 @@
    "kind": "enter",
    "map": 160958464,
    "statut": "supposée (web)",
-   "source": "web (Perplexity : jeuxonline, guidedofus, tofus) + client",
+   "source": "web (jeuxonline, guidedofus, tofus) + client",
    "why": "« entrée du miausolée d'Ush [4,0] (Lande Poilue) » (D1b-235 lot 10, décision Q17 de p/176)."
   },
   {
@@ -61996,7 +61996,7 @@
    "kind": "enter",
    "map": 160956929,
    "statut": "supposée (web)",
-   "source": "web (Perplexity : jeuxonline, guidedofus, tofus) + client",
+   "source": "web (jeuxonline, guidedofus, tofus) + client",
    "why": "« entrée du miausolée du fils inconnu [1,1] (Lande Poilue, carte qui mène à 163315714) » (D1b-235 lot 10, décision Q17 de p/176)."
   },
   {
@@ -62011,7 +62011,7 @@
    ],
    "map": 0,
    "statut": "supposée (web)",
-   "source": "web (Perplexity : dofuspourlesnoobs) + client",
+   "source": "web (dofuspourlesnoobs) + client",
    "why": "« Vaincre les Kabombz en sortant de la sonde » : Kabombz déviants (Protectoeuf 8200, Nectouvrier 8201, Analyste 8202, Récolteur 8209) (D1b-235 lot 10, décision Q19 de p/176)."
   },
   {
@@ -62085,7 +62085,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Prier devant l'autel » (offrande à Bryss) : autel de la salle de la saison au Bibliotemple [-4,-24] ; la saison de Bryss n'est pas connue : un des seize autels (case 384 des salles des quatre saisons) (D1b-235 lot 10, décision Q21 de p/176)."
   },
   {
@@ -62107,7 +62107,7 @@
     }
    ],
    "statut": "supposée (web)",
-   "source": "web (Perplexity : dofuspourlesnoobs, jeuxonline) + client",
+   "source": "web (dofuspourlesnoobs, jeuxonline) + client",
    "why": "« Se concentrer sur les quatre lumières émises par la statue » : on clique la statue de dragon une fois placé sur le Dofus au sol (207619080, carte de l'objectif) ; trois éléments, aucun nommé : les trois (D1b-235 lot 10, décision Q21 de p/176)."
   },
   {
@@ -62130,7 +62130,7 @@
    ],
    "distinct": 3,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Demander aux Nordes ce qu'elles attendent de vous » : parler aux trois Nordes (Clothurde 4641, Lachandi 4642, Atroskulda 4643, versions posées nulle part) dans le sanctuaire, carte de l'objectif 195300360 (D1b-235 lot 10, décision Q22 de p/176)."
   },
   {
@@ -62144,7 +62144,7 @@
    ],
    "map": 0,
    "statut": "supposée (web)",
-   "source": "web (Perplexity) + client",
+   "source": "web + client",
    "why": "« Mater les mutins mansots » : combat des Mutins mansots (5456, 5457, 5459) dans la prison de Galaethiel (D1b-235 lot 10, décision Q22 de p/176)."
   },
   {

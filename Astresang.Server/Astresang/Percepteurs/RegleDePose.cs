@@ -54,7 +54,7 @@ namespace Astresang.Server.Ajouts.Percepteurs
         /// <summary>
         /// Les potions de percepteur du client (type 165, effet « Invoque un percepteur ») et le niveau
         /// de sous-zone maximum de chacune. Le client dit « SL&gt;20&amp;SL&lt;41 » (une tranche) ;
-        /// choix fait : une potion sert aussi plus bas que sa tranche (source Perplexity : « une potion
+        /// choix fait : une potion sert aussi plus bas que sa tranche (source recherche web : « une potion
         /// de niveau supérieur peut convenir »), jamais plus haut.
         /// </summary>
         public static readonly IReadOnlyDictionary<int, int> Potions = new Dictionary<int, int>

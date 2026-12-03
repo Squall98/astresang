@@ -24,8 +24,8 @@ namespace Astresang.Server.Ajouts.CombatsGroupe
     /// multipliée par le coefficient de la taille du groupe (1 ; 1,1 ; 1,5 ; 2,3 ; 3,1 ; 3,6 ; 4,2 ;
     /// 4,7), puis partagée au prorata du niveau de chacun. Seuls comptent pour le coefficient les
     /// joueurs d'au moins le tiers du niveau du plus haut. Seul, le facteur vaut exactement 1 :
-    /// rien ne change pour le jeu en solo. Source : dofuswiki.fandom.com/wiki/Experience (via
-    /// Perplexity, 04/11/2026). Le butin et les kamas restent un tirage par joueur (comme
+    /// rien ne change pour le jeu en solo. Source : wiki communautaire (page « Experience ») (via
+    /// recherche web, 04/11/2026). Le butin et les kamas restent un tirage par joueur (comme
     /// l'officiel : chacun son jet, sa prospection).
     /// </remarks>
     public static class CombatsGroupe

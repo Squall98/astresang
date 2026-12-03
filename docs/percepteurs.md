@@ -10,10 +10,10 @@ Attaques et défense : étape D1b-19, plus bas (`AttaquesPercepteurs.cs`, horair
 | `percepteurs.actif` | oui | — |
 | `percepteurs.max_par_guilde` | 10 | fiche de l'étape |
 | `percepteurs.un_par_sous_zone` | oui (toutes guildes ; non = un par carte) | fiche de l'étape |
-| `percepteurs.part_kamas_pourcent` | 1 | Altérya (S4.21) |
-| `percepteurs.part_xp_pourcent` | 0 | Altérya (S4.21) |
-| `percepteurs.pods` | 3 000 | Altérya (S4.21) |
-| `percepteurs.prospection` | 300 | Altérya (S4.21) |
+| `percepteurs.part_kamas_pourcent` | 1 | émulateur d'origine (S4.21) |
+| `percepteurs.part_xp_pourcent` | 0 | émulateur d'origine (S4.21) |
+| `percepteurs.pods` | 3 000 | émulateur d'origine (S4.21) |
+| `percepteurs.prospection` | 300 | émulateur d'origine (S4.21) |
 | `percepteurs.rangs_pose` | `1,2` (meneur, bras droit) | choix de l'étape |
 | `percepteurs.rangs_recolte` | `1,2` ; celui qui l'a posé récolte toujours le sien | choix de l'étape |
 | `percepteurs.potion_obligatoire` | oui | officiel |
@@ -71,7 +71,7 @@ len  f2 emblème { 1 symbole, 2 couleur, 3 fond, 5 couleur du symbole }, f3 nom,
 ## Pas encore fait
 
 - La liste des percepteurs dans la fenêtre de guilde (le client la met dans l'onglet de l'alliance).
-- L'XP pour la guilde (réglage à 0, comme Altérya ; elle est notée sur le percepteur si on l'allume).
+- L'XP pour la guilde (réglage à 0, comme l'émulateur d'origine ; elle est notée sur le percepteur si on l'allume).
 - Le genre de fenêtre propre au percepteur (voir plus haut).
 
 ## Attaques et défense (étape D1b-19)
@@ -189,8 +189,8 @@ Ceci remplace, pour l'XP, le nombre, les pods et la prospection, les valeurs du 
   puis « Combat #… : 1 attaquant(s) contre le percepteur et 1 défenseur(s) ».
 - Bouton de la guilde dans le jeu 3.6 : `BannerMenu/ctr_moreBtn/gd_additionalBtns/btn_guild` (après
   `btn_bannerBtnsPlus`).
-- **Pourquoi aucun `kci` n'ouvre la fenêtre du percepteur** (REA, nuit du 1/12 ; notes et outils
-  `E:\espaces\claude\D1b-221b\essais\rea-recolte\`) : le `kci` est lu par `emr.ztb`/`emr.nnd`, qui ne regardent que
+- **Pourquoi aucun `kci` n'ouvre la fenêtre du percepteur** (REA, nuit du 1/12 ; notes de travail
+  non fournies) : le `kci` est lu par `emr.ztb`/`emr.nnd`, qui ne regardent que
   le champ 3 (`gjp.bkme` → genre du jeu) ; l'abonné `fwy.bivq` n'ouvre une fenêtre que pour les genres du jeu 4, 20,
   21, 22, 23 et 28, et `fwy.bdnt` n'ouvre que des variantes de `BankUi` (fenêtres 0x19 à 0x1C ; la banque prend le
   comportement 15, le coffre de guilde 21). Le comportement « percepteur » (`TaxCollectorBehavior` = 3,

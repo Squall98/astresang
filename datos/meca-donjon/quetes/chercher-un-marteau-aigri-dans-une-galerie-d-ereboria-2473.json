@@ -364,7 +364,7 @@
     },
     {
       "quoi": "Objectif choisi",
-      "donnees": "18831 Essayer de rattraper Malva avant qu’elle ne s’enfuie retenu après 18739 Aller voir Malva ; association à confirmer par Claude",
+      "donnees": "18831 Essayer de rattraper Malva avant qu’elle ne s’enfuie retenu après 18739 Aller voir Malva ; association à confirmer",
       "accord": true
     },
     {
@@ -382,7 +382,7 @@
       "quoi": "Avance si vague vidée et placements non donnés. Sorts renvoyés au guide du donjon."
     },
     {
-      "quoi": "Effets du sort 24069 indisponibles dans SpellLevels ; référence du template conservée pour examen par Claude, aucune absence attribuée arbitrairement à la version 3.7."
+      "quoi": "Effets du sort 24069 indisponibles dans SpellLevels ; référence du template conservée pour examen, aucune absence attribuée arbitrairement à la version 3.7."
     }
   ]
 }

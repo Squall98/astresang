@@ -5,7 +5,7 @@ namespace AstresangFix.Astresang
 {
     /// <summary>
     /// Astresang (étape D1a-79) : le titre de la fenêtre d'une copie du jeu lancée par le bot testeur porte le nom de
-    /// cette copie (« Astresang · D1a-79 », « Astresang · D1a-79-b »…) : plusieurs jeux ouverts dans le bureau caché se
+    /// cette copie (« Astresang · D1a-79 », « Astresang · D1a-79-b »…) : plusieurs jeux ouverts dans le bureau séparé se
     /// distinguent par leur titre (avant, tous s'appelaient « Astresang »).
     /// </summary>
     /// <remarks>

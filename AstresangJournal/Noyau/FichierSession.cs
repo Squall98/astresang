@@ -8,7 +8,7 @@ namespace AstresangJournal.Noyau
     /// <summary>
     /// Le fichier d'une session, plafonné (cahier 11.3) : 5 Mo au plus ; au-delà, on garde le début
     /// (3 Mo) et les 2 derniers Mo, avec une ligne qui dit combien de lignes ont sauté entre les deux.
-    /// Ouvert en partage de lecture : Claude et le launcher le lisent pendant que le jeu tourne.
+    /// Ouvert en partage de lecture : les outils de lecture et le launcher le lisent pendant que le jeu tourne.
     /// </summary>
     /// <remarks>
     /// Tant que le plafond n'est pas atteint, on écrit à la suite. Ensuite, les nouvelles lignes vont

@@ -62,7 +62,7 @@ Tests : `Astresang.Tests/Hdv/HdvVentesTests.cs`.
 | S→C | `kgv` | `f1` gid, `f2` type, `f4` uid | une ligne retirée, et l'objet de la catégorie s'il n'en reste plus (`emz.hfj`) ; pas utilisé |
 | C→S / S→C | `lar` / `las` | `las { f1 [laq], f2 [int], f3 [laq] }`, `laq` à 7 champs | historique des ventes : fait par D1b-66 (ci-dessous) |
 
-Règles (officiel, source Perplexity, tutoriel Dofus Touch « acheter-vendre » et forum) :
+Règles (officiel, tutoriel Dofus Touch « acheter-vendre » et forum) :
 - la **taxe** (`hdv.taxe_pourcent`, 2 %, arrondie au kama supérieur) se paie à la mise en vente, jamais rendue ;
   changer un prix coûte `hdv.taxe_modification_pourcent` (1 %) du nouveau prix ;
 - les **kamas d'une vente vont à la banque du compte vendeur**, même déconnecté ; s'il est en jeu, une ligne le prévient ;

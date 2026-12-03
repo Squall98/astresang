@@ -1391,7 +1391,7 @@ Menu d'un compagnon : OnKick.
 Fiche prête : `datos/v1-systemes/cas-bot-messages-v1.json` (mode `sans-jeu`, une demande par système). Attendu côté serveur :
 la ligne « PAQUET CLIENT NON GÉRÉ DÉTECTÉ » avec le code (le serveur ne les gère pas encore). Contrôle hors ligne des trames
 (encodées par `proto.py` du bot, relues champ par champ) : `datos/v1-systemes/essai-trames.json` (6/6 conformes au client).
-**Pas encore jouée contre le serveur** : l'étape tournait sur le compte B, sans le MCP `bureau-cache` (seul moyen permis de lancer
+**Pas encore jouée contre le serveur** : l'étape tournait sans bureau séparé (seul moyen permis de lancer
 le serveur) ; à jouer depuis l'atelier (décalage de ports 5100) : `lancer-bot.cmd <atelier> --sans-client`, puis `campagne <fiche>`.
 
 ## Le .proto du dépôt se trompe sur 9 % des messages

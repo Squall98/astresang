@@ -18,7 +18,7 @@ public sealed class ForceMotDePasse
     public ResultatForce Evaluer(string motDePasse, params string[] infosPersonnelles)
     {
         motDePasse ??= "";
-        // Garde-fou avant tout calcul (relecture Claude) : 256 éléments de texte tiennent largement dans 4 096 caractères.
+        // Garde-fou avant tout calcul (relecture) : 256 éléments de texte tiennent largement dans 4 096 caractères.
         if (motDePasse.Length > 4096) return new(false, NiveauForce.TresFaible, 0, new[] { "Limite ton mot de passe à 256 caractères." });
         int longueur = new StringInfo(motDePasse).LengthInTextElements;
         bool acceptable = longueur is >= 6 and <= 256;

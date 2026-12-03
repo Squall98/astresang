@@ -48,7 +48,7 @@ public sealed class NormalisationEmail
     {
         string texte = (saisie ?? "").Trim();
         if (texte.Length > 254) return new(false, "Domaine ou longueur invalide.");
-        // Forme Unicode unique (relecture Claude) : « é » composé et « e » + accent séparé donnent la même adresse,
+        // Forme Unicode unique (relecture) : « é » composé et « e » + accent séparé donnent la même adresse,
         // sinon deux comptes pourraient prendre la même adresse visible.
         if (!texte.IsNormalized(NormalizationForm.FormC)) texte = texte.Normalize(NormalizationForm.FormC);
         int arobase = texte.IndexOf('@');
@@ -78,7 +78,7 @@ public sealed class NormalisationEmail
 
     /// <summary>Caractères « atext » de la RFC 5322 et le point, plus les lettres et chiffres non ASCII (adresses
     /// internationales). Refuse les séparateurs d'en-tête (<c>, ; &lt; &gt; ( ) :</c>) qui pourraient ajouter un
-    /// destinataire dans un email envoyé par le site (relecture Claude).</summary>
+    /// destinataire dans un email envoyé par le site (relecture).</summary>
     private static bool CaractereLocalPermis(char c) =>
         c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '.' or '!' or '#' or '$' or '%' or '&' or '\''
             or '*' or '+' or '-' or '/' or '=' or '?' or '^' or '_' or '`' or '{' or '|' or '}' or '~'

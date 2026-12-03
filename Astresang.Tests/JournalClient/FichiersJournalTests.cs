@@ -17,7 +17,7 @@ namespace Astresang.Tests.JournalClient
         public void Dispose() { try { Directory.Delete(Chemin, true); } catch { } }
 
         /// <summary>
-        /// Lu comme le ferait Claude ou le launcher pendant que le jeu écrit. Le résumé est remplacé d'un
+        /// Lu comme le ferait un outil de lecture ou le launcher pendant que le jeu écrit. Le résumé est remplacé d'un
         /// coup par le fil d'écriture : l'instant du remplacement refuse l'ouverture, on la redemande
         /// (étape D1b-123, « being used by another process » quand le PC est chargé).
         /// </summary>

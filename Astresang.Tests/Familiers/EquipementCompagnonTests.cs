@@ -152,7 +152,7 @@ namespace Astresang.Tests.Familiers
             return liste;
         }
 
-        // ─── Audit Codex, cassé n° 1 : l'uid inconnu ────────────────────────────────────────────
+        // ─── Audit, cassé n° 1 : l'uid inconnu ────────────────────────────────────────────
 
         [Fact]
         public async Task Un_uid_inconnu_ne_retire_pas_le_compagnon_porte()
@@ -225,7 +225,7 @@ namespace Astresang.Tests.Familiers
             }
         }
 
-        // ─── Audit Codex, cassé n° 2 : l'éviction ───────────────────────────────────────────────
+        // ─── Audit, cassé n° 2 : l'éviction ───────────────────────────────────────────────
 
         [Fact]
         public async Task L_objet_evince_part_au_sac_dans_la_base_le_cache_et_le_sac_de_session()
@@ -245,7 +245,7 @@ namespace Astresang.Tests.Familiers
             Assert.Equal(Equipment.Bag, Base().Single(l => l.Uid == A).Place);
         }
 
-        // ─── Audit Codex, cassé n° 3 : la pile ──────────────────────────────────────────────────
+        // ─── Audit, cassé n° 3 : la pile ──────────────────────────────────────────────────
 
         [Theory]
         [InlineData(FamilierSimple, 8, 3)]

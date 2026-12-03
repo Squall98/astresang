@@ -14,7 +14,7 @@ namespace AstresangFix.Astresang
     /// Astresang (étape D1a-81) : le mod joue dans le jeu, sur demande du bot testeur, les gestes d'un joueur sur
     /// l'interface : ouvrir une fenêtre, cliquer (simple, double, droit), survoler, cocher, taper un texte, glisser un objet
     /// d'une case à une autre, fermer ; puis il répond par un relevé (<see cref="EtatFenetres"/>).
-    /// <para>Pourquoi : dans le bureau caché, le jeu ne voit ni les touches ni les clics postés (D1a-80), et la vraie souris
+    /// <para>Pourquoi : dans le bureau séparé, le jeu ne voit ni les touches ni les clics postés (D1a-80), et la vraie souris
     /// ne sert qu'à un jeu à la fois. Ici, le mod fabrique les événements de pointeur d'UI Toolkit (PointerMove, PointerDown,
     /// PointerUp) à la place de l'élément visé et les envoie au panneau du jeu : ce sont les vrais gestionnaires de
     /// l'interface du jeu qui réagissent (boutons, onglets, glisser-déposer, infobulles), comme pour un clic du joueur.

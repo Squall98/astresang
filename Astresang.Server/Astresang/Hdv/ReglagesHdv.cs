@@ -5,7 +5,7 @@ namespace Astresang.Server.Ajouts.Hdv
 {
     /// <summary>
     /// Les réglages de l'HDV (étape D1b-12). Valeurs de départ = l'officiel (Dofus 3, taxes de la
-    /// mise à jour 3.1 ; source Perplexity : dofuswiki « Market », forum officiel) : 2 % à la mise
+    /// mise à jour 3.1 ; source recherche web : dofuswiki « Market », forum officiel) : 2 % à la mise
     /// en vente, 1 % pour changer un prix, 2 places par niveau et par HDV (partagées par le
     /// compte), 672 h (28 jours) avant le retour des invendus, objets jusqu'au niveau 200.
     /// Le serveur les envoie au jeu dans le descripteur de l'HDV ; D1b-13 s'en sert pour vendre.

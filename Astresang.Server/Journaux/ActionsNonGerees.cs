@@ -18,7 +18,7 @@ namespace Astresang.Server.Journaux
     /// la lista dice qué falta y qué falta MÁS, que es lo que sirve para decidir qué arreglar.
     ///
     /// La lee outils/lire_actions.py; el panel (DP-09) hará la pantalla con filtros, vista
-    /// agrupada, «Copiar para Claude» y la pastilla del menú, que es lo que tenía Altérya.
+    /// agrupada, «Copiar» y la pastilla del menú, que es lo que tenía Altérya.
     ///
     /// Nunca lanza: va colgado de los manejadores y un fallo aquí se pierde una anotación, no una
     /// partida.

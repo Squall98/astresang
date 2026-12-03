@@ -3,7 +3,7 @@
     "Les éléments cliquables qui donnent le parchemin d'un sort commun (étape D1b-244, comme l'officiel).",
     "carte, element, case, gfx : ceux du client (datos/interactive_elements.json) ; parchemin : l'objet donné (effet 604) ;",
     "sort : la base de la paire, qui doit être dans sorts_communs_a_gagner.json. Un clic ne donne rien à qui a déjà le sort",
-    "ou son parchemin. Sources : guide « Sorts communs » (DofusPourLesNoobs, base de référence) et Perplexity (28/11/2026)."
+    "ou son parchemin. Sources : guide « Sorts communs » (DofusPourLesNoobs, base de référence) et recherche web (28/11/2026)."
   ],
   "elements": [
     { "carte": 174331392, "element": 528874, "case": 146, "gfx": 54655, "parchemin": 27415, "sort": 24011,

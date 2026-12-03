@@ -6,7 +6,7 @@ namespace Astresang.Server.Ajouts.Boites
     /// <summary>
     /// Les réglages des boîtes de rangement (onglets d'inventaire créés par le joueur, étape D1b-27).
     /// Valeurs de départ = l'officiel : 8 boîtes par personnage (devblog « customization » d'Ankama,
-    /// source Perplexity), nom de 25 caractères au plus (limite écrite dans le client 3.6.10.11,
+    /// source recherche web), nom de 25 caractères au plus (limite écrite dans le client 3.6.10.11,
     /// TagEditorUi.HardcodedMaxLength).
     /// </summary>
     internal sealed class ReglagesBoites : IDeclareReglages

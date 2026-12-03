@@ -19,7 +19,7 @@ namespace Astresang.Server.Ajouts.Hdv
     ///   à Brâkmar cinq familles partagent le même. Hors de cette table, le type d'interactif (313 à
     ///   320 et 381) mesuré par dessin dans les captures (<see cref="Interactives.TypeOfGfx"/>) sert de repli ;
     /// - ses deux compétences sont 97 « Acheter » et 98 « Vendre » (<c>SkillsDataRoot</c> ; même
-    ///   numéros que Dofus 2, source : Perplexity, RoleplayContextFrame.as).
+    ///   numéros que Dofus 2, source : recherche web, RoleplayContextFrame.as).
     ///
     /// Les types d'objets de chaque HDV (le champ 9 du descripteur, qui fait les catégories de
     /// l'onglet Acheter) sont dans <c>HotelsDeVente.Types.cs</c>, fabriqué depuis le client (étape D1b-136) :

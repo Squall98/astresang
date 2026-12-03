@@ -35,7 +35,7 @@ public sealed class SuiviEchecs
         this.reglages = reglages ?? new();
         this.horloge = horloge ?? TimeProvider.System;
         if (this.reglages.SeuilCaptcha < 1 || this.reglages.MaxEntrees < 1 || this.reglages.Fenetre <= TimeSpan.Zero ||
-            // Une attente plus longue que la fenêtre serait oubliée avant sa fin (relecture Claude).
+            // Une attente plus longue que la fenêtre serait oubliée avant sa fin (relecture).
             this.reglages.Paliers.Any(p => p.Seuil < 1 || p.Attente < TimeSpan.Zero || p.Attente > this.reglages.Fenetre)) throw new ArgumentException("Réglages d'échecs invalides.");
         paliers = this.reglages.Paliers.OrderBy(p => p.Seuil).ToArray();
     }

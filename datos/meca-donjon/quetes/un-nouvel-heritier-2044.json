@@ -286,7 +286,7 @@
       "guide": "Tant que son invocation vit ; tuer au moins une suffit.",
       "world_db": "Passif 11775 : état 56 sous condition C ; la sémantique exacte de C n'a pas été reconstituée.",
       "accord": false,
-      "note": "Faire vérifier par Claude la disparition de l'état s'il reste une autre invocation."
+      "note": "Faire vérifier la disparition de l'état s'il reste une autre invocation."
     }
   ],
   "non_dit": [

@@ -8,7 +8,7 @@ Tests : `Astresang.Tests/Astresang/EtoilesGroupesTests.cs`.
 - Un groupe que personne ne bat gagne **+2 % d'XP et de butin par heure entière** depuis qu'il est apparu.
 - **Une étoile tous les 20 %**, **10 étoiles = +200 %** au plus, atteintes en 100 h.
 - Ankama a retiré cette règle en 2.51 (avril 2019) ; Astresang la garde. Sources : forum officiel
-  « Étoiles groupes » (dofus.com, 1068216), notes de 2.51 « Eliocalypse : Résonance » (via Perplexity, 08/11/2026).
+  « Étoiles groupes » (dofus.com, 1068216), notes de 2.51 « Eliocalypse : Résonance » (recherche web, 08/11/2026).
 - Un groupe battu disparaît ; celui qui réapparaît est neuf (zéro étoile). Un combat **perdu** ne retire rien au groupe.
 - Pas d'étoiles dans les salles de donjon (réglable), ni au kanojedo, ni contre un percepteur, ni en défi.
 - Au démarrage du serveur, chaque groupe reçoit un âge au hasard entre 0 et 100 h (réglable), sinon tout le

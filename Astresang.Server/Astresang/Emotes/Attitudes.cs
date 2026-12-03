@@ -17,7 +17,7 @@ namespace Astresang.Server.Ajouts.Emotes
     /// À l'officiel (Dofus 2 et 3), un personnage neuf ne connaît que « S'asseoir » (1) ; les autres se
     /// gagnent : succès, objets (effet 10 « Attitude »), donjons (Jongler, salle secrète du Théâtre de
     /// Dramak), ancienneté, boutique (nokazu.com/encyclopedie/dofus2/attitudes et dofuspourlesnoobs.com,
-    /// relus par Perplexity le 08/11/2026). Le réglage <c>attitudes.depart</c> donne la liste de départ,
+    /// relus par recherche web le 08/11/2026). Le réglage <c>attitudes.depart</c> donne la liste de départ,
     /// <c>attitudes.toutes_d_office</c> les donne toutes par-dessus, sans rien effacer de ce qui est retenu.
     /// </summary>
     public static class Attitudes

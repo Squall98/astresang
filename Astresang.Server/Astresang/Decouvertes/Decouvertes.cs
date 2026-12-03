@@ -25,7 +25,7 @@ namespace Astresang.Server.Ajouts.Decouvertes
     ///
     /// Zaaps : à l'officiel (Dofus 2 et 3), un zaap est découvert dès qu'on entre sur sa carte, sans
     /// avoir à cliquer dessus ; un personnage neuf n'en connaît aucun (source : guides Dofus, tutoriel
-    /// « zaaps » de dofus-touch.com et dofuswiki, relus par Perplexity le 04/11/2026). La carte qui
+    /// « zaaps » de dofus-touch.com et dofuswiki, relus par recherche web le 04/11/2026). La carte qui
     /// se charge passe donc par <see cref="SurCarte"/>.
     ///
     /// Les trois réglages « d'office » (<c>zaaps.tous_decouverts</c>, <c>titres.tous_d_office</c>,

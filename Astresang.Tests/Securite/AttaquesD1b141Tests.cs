@@ -165,7 +165,7 @@ namespace Astresang.Tests.Securite
             Assert.Equal(500L, Convert.ToInt64(Valeur("SELECT Kamas FROM Characters WHERE Id = 201")));
         }
 
-        // ─── Durcissement D1b-141 (relecture Codex) : pas de débordement de solde ───────────
+        // ─── Durcissement D1b-141 (relecture) : pas de débordement de solde ───────────
 
         [Fact]
         public void Banque_un_depot_qui_ferait_deborder_la_banque_est_refuse()
