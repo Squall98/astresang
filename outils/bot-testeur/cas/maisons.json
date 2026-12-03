@@ -1,0 +1,173 @@
+{
+ "schema": 1,
+ "categorie": "maisons",
+ "section": "jeu-de-base.vie-sociale.maisons",
+ "titre": "Maisons : la fenêtre d'achat s'ouvre, achat, code, coffre (reprise du défaut vu en jeu le 20/11)",
+ "fabrique": {
+  "par": "à la main (reprise D1b-37, 21/11)",
+  "le": "2026-11-21",
+  "source": "datos/casas_mundo_3.6.10.10.json (carte 154132, porte 435505, modèle 388 ; carte 54173993, porte 456812, modèle 317)",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "maisons-0001",
+   "titre": "Clic « Acheter » sur la porte 435505 (carte 154132) : la fenêtre d'achat s'ouvre et le client demande la plaque",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154132,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "cliquer la porte de maison element=435505 (carte 154132, case 203) avec la compétence 97 « Acheter » : le serveur envoie la liste du compte (jaa) puis la fenêtre de maison (khr), pas un atelier (kgq)"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "regarde l'achat de la maison"
+    },
+    {
+     "type": "journal",
+     "contient": "[Maisons] Plaque de la maison"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM Maisons WHERE Carte = 154132 AND Element = 435505",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "MaisonsTests.Le_jss_porte_les_maisons_de_la_carte_et_khr_designe_l_une_d_elles ; journal [Maisons] Plaque (izv n'arrive que si frx.bicn a trouvé la maison)",
+   "source": "BILAN D1b-37, preuve en jeu du 20/11 : NullReference eqx.bbob -> frx.bicn",
+   "graine": null,
+   "etiquettes": [
+    "maisons",
+    "achat",
+    "fenetre"
+   ],
+   "note": "D1a-77 (21/11/2026) : le geste « utiliser » attend un atelier (kgq) et notait KO ; une porte de maison ouvre sa fenêtre (khr, Maisons.CompetencePorteAsync). Phrase libre (🤖) tant que le bot n'a pas de geste « cliquer … attendre khr » (demandé à l'étape D1a-76). La plaque (izv, journal « Plaque ») n'arrive que si le vrai jeu la demande : avec le jeu. | Avant : À voir aussi dans UserData\\Journal\\unity-*.log de la copie du client : plus aucune NullReferenceException sur eqx.bbob / frx.bicn ; capture de la fenêtre HouseUI (nom de la maison, prix 1 000 000)."
+  },
+  {
+   "id": "maisons-0002",
+   "titre": "Bouton « Acheter » de la fenêtre : la maison est achetée et le client ne plante plus sur khx",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154132,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=.kamas 2000000",
+    "utiliser element=435505 competence=97",
+    "attendre s=3",
+    "cliquer « Acheter » dans la fenêtre de la maison (bureau séparé) puis confirmer"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "achète la maison"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Compte FROM Maisons WHERE Carte = 154132 AND Element = 435505",
+     "attendu": ":compte"
+    },
+    {
+     "type": "message",
+     "contient": "Vous avez acheté"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "MaisonsTests.Acheter_une_maison_libre_au_prix_des_donnees ; MaisonsTests.La_liste_du_compte_jaa_contient_la_maison_que_khx_designe ; journal [Maisons] ... achète la maison",
+   "source": "BILAN D1b-37, preuve en jeu du 20/11 : NullReference eqx.bbnz sur khx",
+   "graine": null,
+   "etiquettes": [
+    "maisons",
+    "achat"
+   ],
+   "note": "Le clic dans la fenêtre du jeu n'est pas un geste du bot : à faire au bureau séparé (clic), ou à défaut le bot envoie jal { f1: prix } comme le 20/11. Vérifier ensuite unity-*.log : aucune NullReferenceException sur eqx.bbnz / eqx.bbog."
+  },
+  {
+   "id": "maisons-0003",
+   "titre": "À l'entrée dans le monde, le serveur envoie la liste des maisons du compte (jaa)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154132,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "deconnexion s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Maisons] Liste des maisons du compte"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "MaisonsTests.La_liste_du_compte_jaa_contient_la_maison_que_khx_designe ; journal [Maisons] Liste des maisons du compte",
+   "source": "REA eqx.bboa (jaa remplit la liste que lit eqx.bbnz)",
+   "graine": null,
+   "etiquettes": [
+    "maisons",
+    "jaa"
+   ],
+   "note": "Avec le jeu : se reconnecter (retour à la liste des personnages puis rentrer). La fenêtre « Mes maisons » du jeu n'est pas encore vérifiée."
+  },
+  {
+   "id": "maisons-0004",
+   "titre": "Code posé, entrée par la porte, objet rangé au coffre et retrouvé après redémarrage du serveur (déjà vu le 20/11, à rejouer avec la fenêtre)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154132,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 289,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=435505 competence=100",
+    "taper le code 2468 dans la fenêtre du code",
+    "porte element=435505 habilite=84 case=203",
+    "utiliser element=<coffre de l'intérieur> competence=104",
+    "ranger le blé (double-clic)",
+    "redémarrer le serveur de la copie",
+    "porte element=435505 habilite=84 case=203",
+    "utiliser element=<coffre> competence=104"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "code de la maison"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM MaisonCoffreObjets o JOIN Maisons m ON m.Instance = o.Instance WHERE m.Carte = 154132 AND m.Element = 435505 AND o.Gid = 289",
+     "attendu": 1
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "MaisonsTests.Le_code_change_par_le_proprietaire_puis_ferme_la_porte_aux_autres ; MaisonsTests.Le_coffre_garde_l_objet_identique_et_partage_une_pile",
+   "source": "ETAPE D1b-37 « La preuve attendue » ; preuve partielle du 20/11 (captures maisons-0*.png)",
+   "graine": null,
+   "etiquettes": [
+    "maisons",
+    "code",
+    "coffre",
+    "redemarrage"
+   ]
+  }
+ ],
+ "corrections": [
+  "D1a-77 (21/11/2026) : maisons-0001 : clic de porte décrit (fenêtre de maison khr), geste à venir"
+ ]
+}

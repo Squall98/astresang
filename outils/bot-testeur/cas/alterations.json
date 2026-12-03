@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "categorie": "alterations",
+  "section": "jeu-de-base.systemes",
+  "titre": "Altérations : donner, enregistrer, lister, effets, fin ; bonbons, élixirs, oracles, butin (D1b-286, D1b-287)",
+  "fabrique": {
+    "par": "à la main (étape D1b-286)",
+    "le": "2026-11-30",
+    "source": "client 3.6.10.11 AlterationsDataRoot (816 Bénédiction de Milivar : XP x200 % 60 min ; 72 : 1 victoire ; 427 perlequin : 60 min, +50 force)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "alterations-0001",
+      "titre": ".alteration donner 816 : ligne en base, journal de la pose (lzs envoyé)",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration retirer 816\"",
+        "chat texte=\".alteration donner 816\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Altération 816 donnée"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 816 AND Sorte = 2",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "contient": "altération 816 posée"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.AlterationsTests.Donner_ecrit_en_base_et_envoie_lzs_avec_l_heure_de_fin",
+      "source": "D1b-286",
+      "note": "D1b-287 : 816 n'a pas d'effet de durée ; sa durée est celle de son bonus d'XP (60 min, sorte 2), plus une icône permanente."
+    },
+    {
+      "id": "alterations-0002",
+      "titre": "Après une reconnexion, la liste lzp porte l'altération 816",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration donner 816\"",
+        "deconnexion s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Entrée du personnage \\d+ : [1-9]\\d* altération\\(s\\) envoyée\\(s\\) \\(lzp\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 816",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.AlterationsTests.Le_magasin_garde_les_alterations_hors_ligne_et_les_relit",
+      "source": "D1b-286"
+    },
+    {
+      "id": "alterations-0003",
+      "titre": "Témoin : un bouftou sans altération (XP de base)",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration retirer 816\"",
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "alors": [
+        {
+          "type": "xp",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 816",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Characters.Experience",
+      "source": "D1b-286"
+    },
+    {
+      "id": "alterations-0004",
+      "titre": "Le même bouftou avec 816 (XP x200 %, plafond personnel) : plus d'XP, .taux montre la couche personnelle",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration donner 816\"",
+        "chat texte=\".taux\"",
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "alors": [
+        {
+          "type": "xp",
+          "hausse": true
+        },
+        {
+          "type": "message",
+          "contient": "%"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 816",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.AlterationsTests.La_source_des_taux_est_dans_la_couche_personnelle",
+      "source": "D1b-286",
+      "note": "Comparer l'XP gagnée avec alterations-0003 (même bouftou) : le bonus 816 est plafonné par taux.plafond_personnel.xp (50 %)."
+    },
+    {
+      "id": "alterations-0005",
+      "titre": "Altération 72 pour 1 victoire : retirée (lzo) après un combat gagné",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration retirer 816\"",
+        "chat texte=\".alteration donner 72 1 victoires\"",
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "altération 72 finie (Victoires)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 72",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.AlterationsTests.Les_combats_victoires_et_defaites_se_decomptent",
+      "source": "D1b-286"
+    },
+    {
+      "id": "alterations-0006",
+      "titre": "Perlequin 427 pour 1 minute : retiré (lzo) par la tournée à l'heure passée",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration donner 427 1 minutes\"",
+        "attendre s=80"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "altération 427 finie (Heure)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 427",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.AlterationsTests.L_heure_passee_retire_l_alteration_avec_lzo",
+      "source": "D1b-286"
+    },
+    {
+      "id": "alterations-0007",
+      "titre": "Plafond de la catégorie 40 : le perlequin 428 fait partir le 427",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration donner 427\"",
+        "chat texte=\".alteration donner 428\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Altération 427 retirée (plafond"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration IN (427, 428)",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "contient": "427 retirée (plafond de la catégorie 40)"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.AlterationsTests.Le_plafond_de_la_categorie_fait_partir_la_plus_ancienne",
+      "source": "D1b-286"
+    },
+    {
+      "id": "alterations-0008",
+      "titre": "Bonbon 31883 utilisé : altération 798 posée (base, lzs), +75 sagesse et prospection sur la fiche ; un second refusé (HA!798)",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 31883,
+            "quantite": 2
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration retirer 798\"",
+        "utiliser-objet objet=31883",
+        "attendre s=1",
+        "utiliser-objet objet=31883"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 798 AND Source = 'objet' AND Sorte = 2",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "contient": "altération 798 posée"
+        },
+        {
+          "type": "journal",
+          "contient": "Objet 31883 utilisé par",
+          "nombre": 1
+        },
+        {
+          "type": "journal",
+          "contient": "l'objet 31883 refusé"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.SourcesAlterationsTests.Un_bonbon_ne_se_reprend_pas_pendant_qu_il_agit",
+      "source": "D1b-287 (objet 31883 : 2892 (798), HA!798 ; altération 798 : 2833 60, 124 +75, 176 +75)"
+    },
+    {
+      "id": "alterations-0009",
+      "titre": "Élixir uchronique 20962 : pose 50 et retire 51 (2893)",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 20962,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration retirer 50\"",
+        "chat texte=\".alteration donner 51\"",
+        "utiliser-objet objet=20962"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 50 AND Source = 'objet'",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 51",
+          "attendu": 0
+        },
+        {
+          "type": "journal",
+          "contient": "altération 51 retirée"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.SourcesAlterationsTests.L_elixir_pose_son_alteration_et_retire_les_deux_autres",
+      "source": "D1b-287 (objet 20962 : 2892 (50), 2893 (51), 2893 (52))"
+    },
+    {
+      "id": "alterations-0010",
+      "titre": "Oracle de savoir : guilde, contribution, achat (jkw), activation (jky) : altération 859 (source oracle), activation notée, bonus d'XP +50 % dans .taux",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration retirer 816\"",
+        "chat texte=\".alteration retirer 129\"",
+        "chat texte=\".alteration retirer 859\"",
+        "chat texte=\".guilde créer Essais287\"",
+        "chat texte=\".kamas 30000\"",
+        "envoyer op=jlb attendre=jle",
+        "envoyer op=jlb attendre=jle",
+        "envoyer op=jkw f1=1 attendre=jkj",
+        "envoyer op=jky f1=1 attendre=jkx",
+        "chat texte=\".taux\""
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 859 AND Source = 'oracle' AND Sorte = 2",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM GuildOracleActivations WHERE Personnage = :perso AND Oracle = 1",
+          "hausse": true
+        },
+        {
+          "type": "journal",
+          "contient": "activé par"
+        },
+        {
+          "type": "journal",
+          "contient": "altération 859 posée"
+        },
+        {
+          "type": "message",
+          "contient": "bonus personnels +50 %"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.SourcesAlterationsTests.Un_oracle_s_active_une_fois_par_membre_avec_son_bonus",
+      "source": "D1b-287 (GuildOracles 1 = 859 : 2867 120 min x150 %, 2833 120)",
+      "note": "La contribution est limitée à 5 par semaine : 2 passages de ce cas par semaine sur la même copie. Les autres bonus d'XP (816, 129) sont retirés d'abord : le +50 % de .taux est celui de l'oracle."
+    },
+    {
+      "id": "alterations-0011",
+      "titre": "Butin d'altération : Exécrabe 8332 gagné, altération 889 reçue (globalDrops objet -1, 100 %, HA!889)",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".alteration retirer 889\"",
+        "renforcer vitalite=400000",
+        "combat monstre=8332 nombre=1 grade=1 jouer=non",
+        "chat texte=\".gagner\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 889 AND Source = 'butin'",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "contient": "Butin du monstre 8332 : altération 889"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Alterations.SourcesAlterationsTests.Une_ligne_d_alteration_qui_tombe_la_pose_une_fois",
+      "source": "D1b-287 (MonsterTemplates 8332 globalDrops : alterationId 889, objectId -1, 100 %, HA!889)",
+      "note": "Exécrabe (niveau 1400) tue d'un coup un personnage normal : vitalité renforcée avant le combat, puis .gagner."
+    }
+  ]
+}

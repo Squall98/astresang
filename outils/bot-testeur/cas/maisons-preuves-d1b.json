@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "categorie": "maisons-preuves-d1b",
+ "section": "jeu-de-base.monde-vivant",
+ "titre": "Maisons : clic « Acheter » sur une porte de maison (preuves D1b)",
+ "fabrique": {
+  "par": "à la main (étape D1b-38)",
+  "le": "2026-11-19",
+  "source": "datos/casas_mundo_3.6.10.10.json (porte 435473, carte 154644)",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "maisons-preuves-0001",
+   "titre": "Clic « Acheter » sur la porte de maison 435473 (carte 154644, village côtier d'Otomai) : la fenêtre d'achat s'ouvre",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154644,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "cliquer la porte de maison element=435473 (carte 154644, case 490) avec la compétence 97 « Acheter » : le serveur envoie la fenêtre de maison (khr), pas un atelier (kgq)"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "regarde l'achat de la maison"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "MaisonsTests (Le_jss_porte_les_maisons_de_la_carte_et_khr_designe_l_une_d_elles) ; journal [Maisons] … regarde l'achat",
+   "source": "datos/casas_mundo_3.6.10.10.json (porte 435473, carte 154644, intérieur 212341774, sous-zone 466)",
+   "graine": null,
+   "etiquettes": [
+    "maisons",
+    "achat",
+    "fenetre"
+   ],
+   "note": "D1a-77 (21/11/2026) : l'ancien cas visait l'élément 522484 avec la compétence 104 (= coffre) sur la carte 213125128 (un intérieur commun à beaucoup de maisons), avec la preuve et la source des avis de recherche recopiées par erreur ; refait sur la vraie porte 435473. Phrase libre (🤖) tant que le bot n'a pas le geste de porte de maison (D1a-76)."
+  }
+ ],
+ "corrections": [
+  "D1a-77 (21/11/2026) : titre et source de la fiche (recopiés des avis de recherche) et cas refait sur la porte 435473"
+ ]
+}

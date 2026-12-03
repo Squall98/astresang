@@ -1,0 +1,12 @@
+{
+  "reglages": {
+    "base": "reglages.db",
+    "qui": "bot-testeur",
+    "motif": "geste reglage-base (bot)",
+    "motif_redemarrage": "reglage-base",
+    "textes_libres": ["accueil.message", "identite.officiel.nom"],
+    "attente_verrou_s": 10,
+    "retour_second_s": 270
+  },
+  "textes": {}
+}

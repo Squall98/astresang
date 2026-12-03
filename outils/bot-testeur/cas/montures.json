@@ -1,0 +1,916 @@
+{
+  "schema": 1,
+  "categorie": "montures",
+  "section": "systemes-v1.montures",
+  "titre": "Montures : certificat converti à l'étable, retrait en objet, monter et descendre, XP de monture en combat, bonus selon le niveau ; fenêtre d'élevage (étable : ouvrir, déposer, déplacer, reprendre, renommer) ; enclos (accès, jauges, mangeoire et XP, refus baffeur + caresseur, .enclos)",
+  "fabrique": {
+    "script": "à la main (étape D1b-291)",
+    "date": "2026-11-30",
+    "source": "datos/montures.json (client 3.6.10.11)",
+    "fige": false
+  },
+  "cas": [
+    {
+      "id": "montures-0001",
+      "titre": "Un certificat de l'ancien élevage (7807) déposé à l'étable devient une ligne Rides, sénile, niveau 1",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 7807,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".etable deposer 7807\"",
+        "chat texte=\".etable\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Monture déposée à l'étable"
+        },
+        {
+          "type": "journal",
+          "contient": "certificat:7807"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Personnage = :perso AND Origine = 'certificat:7807' AND Senile = 1 AND Objet = 33001",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.MonturesTests.Un_certificat_devient_une_monture_senile_de_l_etable ; table Rides",
+      "source": "étape D1b-291 ; certificat 7807 → monture 33001 (datos/montures.json)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "certificat",
+        "commande"
+      ]
+    },
+    {
+      "id": "montures-0002",
+      "titre": "La monture déposée revient de l'étable en objet 33001 au niveau 1 (GetRidesAsItem)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 7807,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".etable deposer 7807\"",
+        "chat texte=\".etable retirer 33001\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "retirée de l'étable"
+        },
+        {
+          "type": "journal",
+          "motif": "retire la monture n° \\d+ → objet 33001 \\(objet \\d+\\), niveau 1"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Personnage = :perso AND Lieu = 'objet' AND ObjetUid IN (SELECT Uid FROM CharacterItems WHERE CharacterId = :perso AND Gid = 33001)",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "MonturesTests.Une_monture_va_a_l_etable_et_revient_avec_son_niveau_et_ses_capacites ; table Rides (Lieu, ObjetUid)",
+      "source": "étape D1b-291",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "commande"
+      ]
+    },
+    {
+      "id": "montures-0003",
+      "titre": "Une monture neuve (33001) arrive au niveau 1 ; équipée, on en descend puis on remonte (.monture)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 33001,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "equiper objet=33001 position=8 recent=1",
+        "chat texte=\".monture monter\"",
+        "chat texte=\".monture descendre\"",
+        "chat texte=\".monture monter\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "descend de sa monture"
+        },
+        {
+          "type": "journal",
+          "contient": "monte sur sa monture"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT APied FROM RidesPersonnage WHERE Personnage = :perso",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Mounts.Ridden / RiddenBy lisent RidesPersonnage.APied ; journal [Montures]",
+      "source": "étape D1b-291",
+      "graine": null,
+      "journal_depuis": "preparation",
+      "etiquettes": [
+        "monter",
+        "commande"
+      ]
+    },
+    {
+      "id": "montures-0004",
+      "titre": "Le Sifflet (7799, effet 949 à 0) fait descendre de la monture portée et reste dans le sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 33001,
+            "quantite": 1
+          },
+          {
+            "objet": 7799,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "equiper objet=33001 position=8 recent=1",
+        "chat texte=\".monture monter\"",
+        "utiliser-objet objet=7799"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Objet 7799 (949)"
+        },
+        {
+          "type": "journal",
+          "contient": "descend de sa monture"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT APied FROM RidesPersonnage WHERE Personnage = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity), 0) > 0 FROM CharacterItems WHERE CharacterId = :perso AND Gid = 7799",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "MonturesTests.L_effet_949_a_0_fait_monter_ou_descendre_et_l_objet_reste",
+      "source": "étape D1b-291 ; objet 7799 (949 à 0)",
+      "graine": null,
+      "etiquettes": [
+        "monter",
+        "949",
+        "objet"
+      ]
+    },
+    {
+      "id": "montures-0005",
+      "titre": "Après un combat gagné, la monture portée reçoit la part choisie (.xpmonture 50) ; réglage montures.xp_combat allumé le temps du cas (non par défaut depuis D1b-293)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [
+          463
+        ],
+        "objets": [
+          {
+            "objet": 33001,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=montures.xp_combat valeur=true",
+        "equiper objet=33001 position=8 recent=1",
+        "chat texte=\".monture monter\"",
+        "chat texte=\".xpmonture 50\"",
+        "combat monstre=463 nombre=1 jouer=fin",
+        "reglage-base cle=montures.xp_combat valeur=false redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(50 % de \\d+\\) à sa monture 33001"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT XpPourcent FROM RidesPersonnage WHERE Personnage = :perso",
+          "attendu": 50
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "MonturesTests.La_part_de_combat_fait_monter_la_monture ; FightEvents.AlRepartir",
+      "source": "étape D1b-291",
+      "graine": null,
+      "etiquettes": [
+        "xp",
+        "combat"
+      ]
+    },
+    {
+      "id": "montures-0006",
+      "titre": "Les bonus suivent le niveau : niveau 100 = 1 500 initiative et 300 vitalité, niveau 200 = 1 700 et 400 (le maximum de l'objet)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 33001,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "equiper objet=33001 position=8 recent=1",
+        "chat texte=\".monturemj 100\"",
+        "chat texte=\".monturemj 200\"",
+        "chat texte=\".monture\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "mise au niveau 100 : .*174=1500.*125=300"
+        },
+        {
+          "type": "journal",
+          "motif": "mise au niveau 200 : .*174=1700.*125=400"
+        },
+        {
+          "type": "message",
+          "contient": "au niveau 200 (maximum)"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "MonturesTests.Les_bonus_suivent_le_niveau_jusqu_au_maximum_de_l_objet",
+      "source": "étape D1b-291 ; progressions 303 et 304 du client (EvolutiveEffectsDataRoot)",
+      "graine": null,
+      "etiquettes": [
+        "bonus",
+        "commande"
+      ]
+    },
+    {
+      "id": "etable-0001",
+      "titre": "Ouvrir la fenêtre d'élevage (hqx) : le serveur liste l'étable (huz)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Niveau, Xp, Lieu, Cree) VALUES (990001, :perso, 20, 33001, NULL, 1, 0, 'etable', :maintenant)\"",
+        "envoyer op=hqx f1=1",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Ride hqx f1=1 : étable ouverte par le personnage \\d+, [1-9]\\d* monture"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) > 0 FROM Rides WHERE Personnage = :perso AND Lieu = 'etable'",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EtableTests ; Handlers/RideHandler.cs ; table Rides",
+      "source": "étape D1b-292 ; messages Ride lus par D1b-271 (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "ride",
+        "ouvrir"
+      ]
+    },
+    {
+      "id": "etable-0002",
+      "titre": "Déposer un certificat du sac à l'étable par la fenêtre (hse) : une ligne Rides de plus",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 7807,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=hse f1=uid:7807 f3=1",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Ride hse f1=\\d+ f3=1 : 1 objet\\(s\\) vers etable"
+        },
+        {
+          "type": "journal",
+          "contient": "certificat:7807, etable"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Personnage = :perso AND Origine = 'certificat:7807' AND Lieu = 'etable'",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EtableTests ; Handlers/RideHandler.cs ; table Rides",
+      "source": "étape D1b-292 ; messages Ride lus par D1b-271 (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "ride",
+        "deposer",
+        "sac"
+      ]
+    },
+    {
+      "id": "etable-0003",
+      "titre": "Déplacer une monture de l'étable à l'enclos (huh) : son lieu change en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Niveau, Xp, Lieu, Cree) VALUES (990002, :perso, 20, 33001, NULL, 1, 0, 'etable', :maintenant)\"",
+        "envoyer op=huh f1=\"n990002\" f2=0",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "déplace la monture n° 990002 : etable → enclos"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Lieu FROM Rides WHERE Id = 990002 AND Personnage = :perso",
+          "attendu": "enclos"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EtableTests ; Handlers/RideHandler.cs ; table Rides",
+      "source": "étape D1b-292 ; messages Ride lus par D1b-271 (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "ride",
+        "deplacer",
+        "enclos"
+      ]
+    },
+    {
+      "id": "etable-0004",
+      "titre": "Ramener une monture de l'enclos à l'étable (huh)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Niveau, Xp, Lieu, Cree) VALUES (990003, :perso, 20, 33001, NULL, 1, 0, 'enclos', :maintenant)\"",
+        "envoyer op=huh f1=\"n990003\" f2=1",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "déplace la monture n° 990003 : enclos → etable"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Lieu FROM Rides WHERE Id = 990003 AND Personnage = :perso",
+          "attendu": "etable"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EtableTests ; Handlers/RideHandler.cs ; table Rides",
+      "source": "étape D1b-292 ; messages Ride lus par D1b-271 (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "ride",
+        "deplacer",
+        "enclos"
+      ]
+    },
+    {
+      "id": "etable-0005",
+      "titre": "Reprendre une monture de l'étable dans le sac (hsn) : objet 33001 créé, lieu « objet »",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Niveau, Xp, Lieu, Cree) VALUES (990004, :perso, 20, 33001, NULL, 1, 0, 'etable', :maintenant)\"",
+        "envoyer op=hsn f1=1 f2=\"n990004\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "retire la monture n° 990004 → objet 33001 \\(objet \\d+\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides r JOIN CharacterItems i ON i.Uid = r.ObjetUid WHERE r.Id = 990004 AND r.Lieu = 'objet' AND i.CharacterId = :perso AND i.Gid = 33001",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EtableTests ; Handlers/RideHandler.cs ; table Rides",
+      "source": "étape D1b-292 ; messages Ride lus par D1b-271 (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "ride",
+        "retirer",
+        "sac"
+      ]
+    },
+    {
+      "id": "etable-0006",
+      "titre": "Renommer une monture de l'étable (hut) : le nom est gardé en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Niveau, Xp, Lieu, Cree) VALUES (990005, :perso, 20, 33001, NULL, 1, 0, 'etable', :maintenant)\"",
+        "envoyer op=hut f1=\"n990005\" f2=1 f3=\"Tornade\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "renomme la monture n° 990005 en « Tornade »"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Nom FROM Rides WHERE Id = 990005 AND Personnage = :perso",
+          "attendu": "Tornade"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EtableTests ; Handlers/RideHandler.cs ; table Rides",
+      "source": "étape D1b-292 ; messages Ride lus par D1b-271 (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "ride",
+        "renommer"
+      ]
+    },
+    {
+      "id": "etable-0007",
+      "titre": "Un nom refusé (chiffres) ne change rien (hut)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Niveau, Xp, Lieu, Cree) VALUES (990006, :perso, 20, 33001, 'Bot', 1, 0, 'etable', :maintenant)\"",
+        "envoyer op=hut f1=\"n990006\" f2=1 f3=\"X1\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Ride hut f1=\"n990006\" f2=1 f3=\"X1\""
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Nom FROM Rides WHERE Id = 990006 AND Personnage = :perso",
+          "attendu": "Bot"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EtableTests ; Handlers/RideHandler.cs ; table Rides",
+      "source": "étape D1b-292 ; messages Ride lus par D1b-271 (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "etiquettes": [
+        "etable",
+        "ride",
+        "renommer",
+        "refus"
+      ]
+    },
+    {
+      "id": "enclos-0001",
+      "titre": "Demander l'accès aux enclos (hue) : l'enclos 1 est ouvert à tous",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=hue",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Paddock hue .*: enclos du personnage \\d+ : 1=ouvert"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EnclosTests ; Astresang/Montures/EnclosHandler.cs, ServiceEnclos.cs ; tables Enclos et Rides",
+      "source": "étape D1b-293 ; messages Paddock relevés avec le vrai jeu (30/11)",
+      "graine": null,
+      "etiquettes": [
+        "enclos",
+        "paddock",
+        "acces"
+      ]
+    },
+    {
+      "id": "enclos-0002",
+      "titre": "Mangeoire : ouvrir l'enclos 1 (hrl), activer la jauge 6 (hun f1=5), verser 3 extraits 33314 (hub) ; aux ticks, la jauge baisse et la monture de l'enclos gagne de l'XP",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 33314,
+            "quantite": 3
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Enclos (Personnage, Numero, Jauges, Actives, DernierTick) VALUES (:perso, 1, '0,0,0,0,0,0', '', 0)\"",
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Niveau, Xp, Lieu, Enclos, Cree) VALUES (990010, :perso, 20, 33001, NULL, 1, 0, 'enclos', 1, :maintenant)\"",
+        "envoyer op=hrl f2=1",
+        "attendre s=1",
+        "envoyer op=hun f1=5",
+        "attendre s=1",
+        "envoyer op=hub f1.1=uid:33314 f1.2=3",
+        "attendre s=25",
+        "base-ecrire base=world lignes=1 sql=\"UPDATE Enclos SET Actives = '' WHERE Personnage = :perso AND Numero = 1\"",
+        "envoyer op=hqq"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Paddock hun .*: enclos 1, jauge 6\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Paddock hub .*: enclos 1, 3 objet\\(s\\) pris → jauges"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Enclos 1 du personnage \\d+ : \\d+ tick\\(s\\), jauge 6 −\\d+"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Id = 990010 AND Personnage = :perso AND Xp > 0",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EnclosTests ; Astresang/Montures/EnclosHandler.cs, ServiceEnclos.cs ; tables Enclos et Rides",
+      "source": "étape D1b-293 ; messages Paddock relevés avec le vrai jeu (30/11)",
+      "graine": null,
+      "etiquettes": [
+        "enclos",
+        "paddock",
+        "mangeoire",
+        "jauges",
+        "xp"
+      ]
+    },
+    {
+      "id": "enclos-0003",
+      "titre": "Baffeur et caresseur jamais actifs ensemble : la 2e activation est refusée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Enclos (Personnage, Numero, Jauges, Actives, DernierTick) VALUES (:perso, 1, '0,0,0,0,0,0', '', 0)\"",
+        "envoyer op=hrl f2=1",
+        "attendre s=1",
+        "envoyer op=hun f1=0",
+        "attendre s=1",
+        "envoyer op=hun f1=1",
+        "attendre s=2",
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Enclos (Personnage, Numero, Jauges, Actives, DernierTick) VALUES (:perso, 1, '0,0,0,0,0,0', '', 0)\"",
+        "envoyer op=hqq"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Paddock hun .*: enclos 1, jauge 2 refusée \\(Opposees\\)"
+        },
+        {
+          "type": "message",
+          "contient": "Le baffeur et le caresseur ne peuvent pas être actifs ensemble"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EnclosTests ; Astresang/Montures/EnclosHandler.cs, ServiceEnclos.cs ; tables Enclos et Rides",
+      "source": "étape D1b-293 ; messages Paddock relevés avec le vrai jeu (30/11)",
+      "graine": null,
+      "etiquettes": [
+        "enclos",
+        "paddock",
+        "jauges",
+        "refus"
+      ]
+    },
+    {
+      "id": "enclos-0004",
+      "titre": "Commande .enclos : l'état de l'enclos 1 (montures, jauges)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".enclos 1\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Enclos 1 :"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.EnclosTests ; Astresang/Montures/EnclosHandler.cs, ServiceEnclos.cs ; tables Enclos et Rides",
+      "source": "étape D1b-293 ; messages Paddock relevés avec le vrai jeu (30/11)",
+      "graine": null,
+      "etiquettes": [
+        "enclos",
+        "paddock",
+        "commande"
+      ]
+    },
+    {
+      "id": "reproduction-0001",
+      "titre": "Deux montures fécondes (mâle 33, femelle 46) accouplées par la fenêtre (htu) : naissance au journal, nouvelle ligne Rides avec ses parents",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999980, :perso, 33, 33002, NULL, 0, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999981, :perso, 46, 33018, NULL, 1, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "envoyer op=htu f1=\"#999980\" f2=0 f3=\"#999981\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Naissance : monture n° \\d+ \\(modèle (33|46|3), .*de n° 999980 \\(père, modèle 33\\) × n° 999981 \\(mère, modèle 46\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Personnage = :perso AND Pere = 999980 AND Mere = 999981 AND PereModele = 33 AND MereModele = 46 AND Origine = 'naissance' AND Lieu = 'etable' AND Niveau = 1",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Id IN (999980, 999981) AND Fertile = 0 AND Reproductions >= 1",
+          "attendu": 2
+        }
+      ],
+      "etiquettes": [
+        "reproduction",
+        "naissance",
+        "breedride",
+        "htu"
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.ReproductionTests ; Astresang/Montures/ServiceReproduction.cs, ReproductionHandler.cs ; tables Rides et RidesCompteurs",
+      "source": "étape D1b-294 ; conditions du client 3.6.10.11 (textes 1171172, 1178286, 1171597), croisements de RidesDataRoot (33 × 46 → 3)",
+      "graine": null
+    },
+    {
+      "id": "reproduction-0002",
+      "titre": "Commande .accoupler : une mère Reproductrice (3824) donne deux petits, comptés dans les compteurs des succès",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999982, :perso, 33, 33002, NULL, 0, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999983, :perso, 46, 33018, NULL, 1, 100, 0, 20000, 20000, 20000, '3824', 1, 0, 0, 'etable', :maintenant)\"",
+        "chat texte=\".accoupler 999982 999983\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Naissance ! 2 petit(s)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Personnage = :perso AND Pere = 999982 AND Mere = 999983 AND Origine = 'naissance'",
+          "difference": 2
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Valeur), 0) FROM RidesCompteurs WHERE Personnage = :perso AND Cle = 'naissances'",
+          "hausse": true
+        }
+      ],
+      "etiquettes": [
+        "reproduction",
+        "naissance",
+        "reproductrice",
+        "compteurs",
+        "commande"
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.ReproductionTests ; Astresang/Montures/ServiceReproduction.cs, ReproductionHandler.cs ; tables Rides et RidesCompteurs",
+      "source": "étape D1b-294 ; conditions du client 3.6.10.11 (textes 1171172, 1178286, 1171597), croisements de RidesDataRoot (33 × 46 → 3)",
+      "graine": null
+    },
+    {
+      "id": "reproduction-0003",
+      "titre": "Deux mâles : l'accouplement est refusé (il faut un mâle et une femelle)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999984, :perso, 33, 33002, NULL, 0, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999985, :perso, 46, 33018, NULL, 0, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "chat texte=\".accoupler 999984 999985\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Il faut un mâle et une femelle."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Accouplement refusé \\(MemeSexe\\) : n° 999984 × n° 999985"
+        }
+      ],
+      "etiquettes": [
+        "reproduction",
+        "refus"
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.ReproductionTests ; Astresang/Montures/ServiceReproduction.cs, ReproductionHandler.cs ; tables Rides et RidesCompteurs",
+      "source": "étape D1b-294 ; conditions du client 3.6.10.11 (textes 1171172, 1178286, 1171597), croisements de RidesDataRoot (33 × 46 → 3)",
+      "graine": null
+    },
+    {
+      "id": "reproduction-0004",
+      "titre": "Une monture pas féconde (amour pas plein) ne s'accouple pas",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999986, :perso, 33, 33002, NULL, 0, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999987, :perso, 46, 33018, NULL, 1, 100, 0, 100, 20000, 20000, '', 0, 0, 0, 'etable', :maintenant)\"",
+        "chat texte=\".accoupler 999986 999987\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Les deux montures doivent être fécondes"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Accouplement refusé \\(PasFeconde\\) : n° 999986 × n° 999987"
+        }
+      ],
+      "etiquettes": [
+        "reproduction",
+        "refus",
+        "fertilite"
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.ReproductionTests ; Astresang/Montures/ServiceReproduction.cs, ReproductionHandler.cs ; tables Rides et RidesCompteurs",
+      "source": "étape D1b-294 ; conditions du client 3.6.10.11 (textes 1171172, 1178286, 1171597), croisements de RidesDataRoot (33 × 46 → 3)",
+      "graine": null
+    },
+    {
+      "id": "reproduction-0005",
+      "titre": "Simulation (hsa) : ce que peut donner le couple 33 × 46, sans rien écrire ; .accoupler simuler donne les chances (génération visée 3 à 50 %)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999988, :perso, 33, 33002, NULL, 0, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999989, :perso, 46, 33018, NULL, 1, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+        "envoyer op=hsa f1=\"#999988\" f2=\"#999989\" f3=3",
+        "attendre s=1",
+        "chat texte=\".accoupler simuler 999988 999989 g3\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Montures\\] Breed hsa f1=\"#999988\" f2=\"#999989\" f3=3"
+        },
+        {
+          "type": "message",
+          "contient": "Accouplement possible (1 petit(s))"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Rides WHERE Id IN (999988, 999989) AND Fertile = 1 AND Reproductions = 0",
+          "attendu": 2
+        }
+      ],
+      "etiquettes": [
+        "reproduction",
+        "simulation",
+        "hsa"
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Montures.ReproductionTests ; Astresang/Montures/ServiceReproduction.cs, ReproductionHandler.cs ; tables Rides et RidesCompteurs",
+      "source": "étape D1b-294 ; conditions du client 3.6.10.11 (textes 1171172, 1178286, 1171597), croisements de RidesDataRoot (33 × 46 → 3)",
+      "graine": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Trajet d'essai, écrit à la main (format des bots à scripts : carte -> action -> sortie).
+# Actions : porte <élément>, sol <case>, bord haut|bas|gauche|droite, zaapi <carte>,
+#           combat (sortie « = » : on reste), teleport (aller sur la sortie).
+# Pré d'Incarnam : deux bords, une porte, un combat, la porte du retour, puis deux bords.
+153879300 -> bord haut -> 153879301
+153879301 -> bord bas -> 153879300
+153879300 -> porte 489333 -> 153355272
+153355272 -> teleport -> 153355264
+153355264 -> porte 504676 -> 153879812
+153879812 -> combat -> =
+153879812 -> bord gauche -> 153879300

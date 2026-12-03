@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "categorie": "agression",
+  "section": "monde.monstres-agressifs",
+  "titre": "Monstres agressifs : alerte, attaque, Touflage, veille",
+  "fabrique": {
+    "par": "à la main (étape D1b-55)",
+    "le": "2026-11-17",
+    "source": "Astresang/Agression (D1b-34, D1b-55), carte 5 utilisée par D1b-34 (groupe naturel de niveau 25 à 73, vu à 2 cases depuis la case 300)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "agression-0001",
+      "titre": "Un personnage de niveau 10 arrêté à 2 cases du groupe reçoit l'alerte, puis le groupe l'attaque au bout de son délai (10 s)",
+      "etant_donne": {
+        "personnage": "admin:iop:10",
+        "carte": 5,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".vider\"",
+        "marche case=327",
+        "chat texte=\".monstre 263 1 3\"",
+        "marche case=300",
+        "attendre s=14"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Agression] Alerte du groupe"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Agression\\] Le groupe -?\\d+ attaque Essai-iop \\(niveau 10\\) sur la carte 5"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AgressionTests.Veille_une_menace_nouvelle_met_l_alerte_et_lance_le_delai + Veille_la_meme_menace_attaque_a_l_heure ; journal [Agression] (essai en jeu D1b-34 : essais\\serveur-essai1.log)",
+      "source": "bilan D1b-34 (essai en jeu, carte 5, case 300) ; D1b-55 (alerte)",
+      "graine": null,
+      "etiquettes": [
+        "agression",
+        "groupe-pose"
+      ],
+      "note": "D1a-77 (21/11/2026) : groupe posé par la fiche (.vider puis .monstre 263 1 3 sur la case 327, à 2 cases de la case 300) au lieu du groupe naturel de la carte 5 (battu par le cas 0001, il ne revenait qu'après 180 min ; .repeupler pose au hasard)"
+    },
+    {
+      "id": "agression-0002",
+      "titre": "Avec le Touflage dans le sac, le personnage qui marche le perd et le groupe l'attaque",
+      "etant_donne": {
+        "personnage": "admin:iop:10",
+        "carte": 5,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 9910,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".vider\"",
+        "marche case=327",
+        "chat texte=\".monstre 263 1 3\"",
+        "marche case=300",
+        "attendre s=14"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "l'objet 9910 s'en va (effet 760)"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Agression\\] Le groupe -?\\d+ attaque Essai-iop"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AgressionTests.Le_Touflage_retire_en_marchant_ne_protege_plus ; journal [Objets] (D1b-49) puis [Agression]",
+      "source": "bilan D1b-34 « Ce qui reste » (Touflage) ; bilan D1b-49 (effet 760)",
+      "graine": null,
+      "etiquettes": [
+        "agression",
+        "touflage",
+        "groupe-pose"
+      ],
+      "note": "D1a-77 (21/11/2026) : groupe posé par la fiche (.vider puis .monstre 263 1 3 sur la case 327, à 2 cases de la case 300) au lieu du groupe naturel de la carte 5 (battu par le cas 0001, il ne revenait qu'après 180 min ; .repeupler pose au hasard)"
+    },
+    {
+      "id": "agression-0003",
+      "titre": "Le Touflage reçu sur place pendant l'alerte protège : la veille retire l'alerte et le groupe n'attaque pas",
+      "etant_donne": {
+        "personnage": "admin:iop:10",
+        "carte": 5,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".vider\"",
+        "marche case=327",
+        "chat texte=\".monstre 263 1 3\"",
+        "marche case=300",
+        "attendre s=2",
+        "chat texte=\".item 9910\"",
+        "attendre s=14"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Agression] Alerte du groupe"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "attaque Essai-iop"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AgressionTests.Veille_s_arrete_sans_groupe_capable_ou_sans_reglage (menace disparue : alerte retirée) + Immunite_critere_rempli_inconnu_ou_faux",
+      "source": "D1b-55 (veille du personnage arrêté)",
+      "graine": null,
+      "etiquettes": [
+        "agression",
+        "touflage",
+        "veille",
+        "groupe-pose"
+      ],
+      "note": "D1a-77 (21/11/2026) : groupe posé par la fiche (.vider puis .monstre 263 1 3 sur la case 327, à 2 cases de la case 300) au lieu du groupe naturel de la carte 5 (battu par le cas 0001, il ne revenait qu'après 180 min ; .repeupler pose au hasard)"
+    },
+    {
+      "id": "agression-0004",
+      "titre": "Un personnage de niveau 200 n'est ni alerté ni attaqué par un groupe agressif de niveau 69",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 5,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".vider\"",
+        "marche case=327",
+        "chat texte=\".monstre 263 1 3\"",
+        "marche case=300",
+        "attendre s=14"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "[Agression] Alerte du groupe",
+            "attaque Essai"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AgressionTests.Personnage_trop_fort_epargne + Peut_menacer_selon_le_niveau_seulement",
+      "source": "bilan D1b-34 (niveau 200 à 1 case : rien)",
+      "graine": null,
+      "etiquettes": [
+        "agression",
+        "groupe-pose"
+      ],
+      "note": "D1a-77 (21/11/2026) : groupe posé par la fiche (.vider puis .monstre 263 1 3 sur la case 327, à 2 cases de la case 300) au lieu du groupe naturel de la carte 5 (battu par le cas 0001, il ne revenait qu'après 180 min ; .repeupler pose au hasard)"
+    },
+    {
+      "id": "agression-0005",
+      "titre": "Sortir d'un dialogue de PNJ sans bouger : le groupe qui le voit met son alerte et attaque 10 s plus tard",
+      "etant_donne": {
+        "personnage": "admin:iop:10",
+        "carte": 5,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"chat texte=.level 200\"",
+        "chat texte=\".vider\"",
+        "chat texte=\".monstre 263 1 3\"",
+        "chat texte=\".teleport 5\"",
+        "attendre s=1",
+        "echange",
+        "attendre s=15",
+        "fermer",
+        "attendre s=14"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Agression] Alerte du groupe"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Agression\\] Le groupe -?\\d+ attaque Essai-iop"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AgressionTests.Veille_occupe_l_alerte_s_en_va_et_on_regarde_encore",
+      "source": "bilan D1b-34 « Ce qui reste » (joueur qui sort d'un dialogue sans bouger) ; D1b-55",
+      "graine": null,
+      "etiquettes": [
+        "agression",
+        "veille",
+        "groupe-pose"
+      ],
+      "note": "D1a-77 (21/11/2026) : groupe posé par .monstre 263 1 3 (le geste « parler » manque encore au bot : 🤖 attendu) | Avant : Geste « parler » pas encore dans le bot : phrase libre, 🤖 attendu jusque-là. Carte 5 sans PNJ connu : choisir une carte avec PNJ et groupe agressif si besoin. Tour 2 : l'alerte peut aussi partir une fois avant l'échange (journal « Alerte du groupe » non compté) ; la preuve du cas est l'attaque dans les 14 s qui suivent la fermeture.",
+      "quand_origine": [
+        "chat texte=\".vider\"",
+        "chat texte=\".monstre 263 1 3\"",
+        "parler à un PNJ à 3 cases au plus du groupe posé (ou ouvrir un échange)",
+        "rester 15 s dans le dialogue",
+        "fermer le dialogue sans bouger",
+        "attendre s=14"
+      ],
+      "tour2": "Dialogue de PNJ remplacé par un échange avec le second (occupé = échange) ; groupe posé pendant l'échange, fermé par kla sans bouger.",
+      "tour2_b": "Groupe posé AVANT l'échange puis « .teleport 5 » (même carte) pour relancer le guet : la veille s'arrêtait sur la carte vidée et rien ne la relançait.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\agression.json"
+    },
+    {
+      "id": "agression-0006",
+      "titre": "L'icône d'alerte s'affiche au-dessus du groupe pendant le délai et disparaît quand le personnage s'éloigne",
+      "etant_donne": {
+        "personnage": "admin:iop:10",
+        "carte": 5,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".vider\"",
+        "marche case=327",
+        "chat texte=\".monstre 263 1 3\"",
+        "marche case=300",
+        "attendre s=3",
+        "regarder au-dessus du groupe",
+        "marche case=100",
+        "regarder au-dessus du groupe"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Agression] Alerte du groupe"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "attaque Essai-iop"
+          ],
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Astresang.AgressionTests.Alerte_dans_la_forme_du_client (hpk/hpl, lus par REA : developpement\\D1b-55-reprise-monstres-agressifs-d1b-34\\essais\\rea)",
+      "source": "bilan D1b-34 « Ce qui reste » (icône d'alerte) ; D1b-55",
+      "graine": null,
+      "etiquettes": [
+        "agression",
+        "alerte",
+        "groupe-pose"
+      ],
+      "note": "D1a-77 (21/11/2026) : groupe posé par la fiche (.vider puis .monstre 263 1 3 sur la case 327, à 2 cases de la case 300) au lieu du groupe naturel de la carte 5 (battu par le cas 0001, il ne revenait qu'après 180 min ; .repeupler pose au hasard) | Avant : Seul un œil juge l'icône (la case 100 est supposée hors de vue : à ajuster sur place)."
+    }
+  ],
+  "corrections": [
+    "D1a-77 (21/11/2026) : les cas posent leur groupe agressif (.vider, .monstre 263 1 3) : le groupe naturel battu ne revenait pas à temps (recette D1b-28)"
+  ]
+}

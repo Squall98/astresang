@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "categorie": "combat-spectateur",
+  "section": "base-combat.staff",
+  "titre": "Le staff observe un combat (.observer) : apparence des monstres et cœur de vie du spectateur",
+  "fabrique": {
+    "par": "étape D1a-74 (à la main)",
+    "le": "2026-11-20",
+    "source": "FightStaff.cs, FightHandler.ResumeForOneAsync, client 3.6.10.11 (REA : CharacterInformation.GetPlayerId)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "combat-spectateur-0001",
+      "titre": "Un second personnage observe le combat d'un joueur jusqu'au bout : monstres avec leur apparence, cœur qui suit le combattant dont c'est le tour",
+      "etant_donne": {
+        "personnage": "admin (observateur, rôle modérateur ou plus) + un 2e personnage sur un autre compte (combattant, ex. Essaizero, 2e jeu lancé par lancer_b.py de D1a-15)",
+        "carte": 191105024,
+        "monstres": [
+          972,
+          971,
+          973,
+          984
+        ],
+        "objets": [],
+        "quete": null,
+        "reglage_du_jeu": "compte de l'observateur : option « mode créature en combat » DÉSACTIVÉE (bouton créature du bandeau de carte, ou Options) ; sinon les monstres sont des jetons, c'est voulu par le jeu"
+      },
+      "quand": [
+        "le combattant attaque un groupe de Bouftons et le combat démarre (placement fini)",
+        "observateur : chat texte=\".observer <nom du combattant>\"",
+        "capture des deux jeux pendant un tour de monstre puis pendant le tour du combattant",
+        "le combattant finit le combat (gagné ou perdu), sans .gagner",
+        "capture de l'observateur après la fin"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Observation du combat"
+        },
+        {
+          "type": "journal",
+          "contient": "regarde le combat #"
+        },
+        {
+          "type": "journal",
+          "contient": "arrête de regarder (fin)"
+        },
+        {
+          "type": "message",
+          "contient": "Observation terminée (fin du combat)"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests FightStaffTests.Le_spectateur_recoit_les_debuts_de_tour_et_les_fiches_que_suit_son_coeur ; FightStaffTests.Le_spectateur_recoit_le_combat_du_joueur_sauf_ce_qui_n_est_qu_a_lui ; journal [Staff]",
+      "source": "ETAPE D1a-74 (preuve attendue) ; bilan D1a-15 « Ce qui reste » ; cause lue dans le client (essais\\rea\\charinfo.c, tour.c) et dans les réglages du jeu (Accounts\\1\\dofus.json : creatureModeFight = true)",
+      "graine": null,
+      "note": "D1a-77 (21/11/2026) : les attendus « ecran » (inconnus du bot, 4 erreurs de verifier.py) passent dans « a_juger » (à voir par un humain, deux jeux) et le cas en mode humain : le bot ne le joue pas, il le compte à part | Avant : Pas jouable par le bot seul (deux jeux, captures à juger). Le cœur qui suit le combattant DU TOUR (et non le joueur regardé en permanence) est le comportement du jeu en spectateur (option spectatorAutoShowCurrentFighterInfo, vraie par défaut).",
+      "joue": {
+        "le": "2026-11-21",
+        "verdict": "ok",
+        "atelier": "D1a-74 (astresang 24ec3e03, V214 + D1a-48)",
+        "preuves": "developpement\\D1a-74-…\\essais\\jeu\\ (01 à 06, vidéos 02 et 04, serveur-essai-en-jeu.log)",
+        "note": "journal en français depuis D1a-48 : « [Staff] <nom> regarde le combat #<n> depuis <joueur> », « arrête de regarder (fin) »"
+      },
+      "a_juger": [
+        "chez l'observateur, les monstres ont la même apparence que chez le combattant (pas de boules) si le mode créature est désactivé",
+        "le cœur de l'observateur montre la vie du combattant dont c'est le tour (le joueur regardé pendant son tour, le monstre pendant le sien) et baisse avec ses dégâts",
+        "après la fin, l'observateur est sur sa carte avec sa propre vie"
+      ]
+    },
+    {
+      "id": "combat-spectateur-0002",
+      "titre": "Avec le mode créature activé sur le compte de l'observateur, les monstres sont des jetons : c'est le réglage du jeu, pas le serveur",
+      "etant_donne": {
+        "personnage": "admin (observateur) + combattant sur un autre compte",
+        "carte": 191105024,
+        "monstres": [
+          972
+        ],
+        "objets": [],
+        "quete": null,
+        "reglage_du_jeu": "compte de l'observateur : « mode créature en combat » ACTIVÉ"
+      },
+      "quand": [
+        "observateur : chat texte=\".observer <nom du combattant>\" pendant un combat commencé",
+        "capture de l'observateur",
+        "observateur : bouton créature du bandeau de carte (désactiver)",
+        "capture de l'observateur"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "regarde le combat #"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [Staff] ; même jxg que chez le combattant (FightHandler.ResumeForOneAsync et SendPreparationAsync construisent les monstres avec MonsterLook)",
+      "source": "capture D1a-15 essais\\01-observation-deplacement.png ; réglages du jeu du compte 1",
+      "graine": null,
+      "a_juger": [
+        "jetons avec le mode créature, vraies apparences sans lui, sans rien relancer côté serveur"
+      ],
+      "note": "D1a-77 (21/11/2026) : les attendus « ecran » (inconnus du bot, 4 erreurs de verifier.py) passent dans « a_juger » (à voir par un humain, deux jeux) et le cas en mode humain : le bot ne le joue pas, il le compte à part"
+    }
+  ],
+  "corrections": [
+    "D1a-77 (21/11/2026) : attendus « ecran » déplacés dans « a_juger », cas en mode humain"
+  ]
+}

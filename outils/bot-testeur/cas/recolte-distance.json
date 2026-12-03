@@ -1,0 +1,299 @@
+{
+ "categorie": "recolte-distance",
+ "section": "monde.metiers",
+ "etape": "D1b-81",
+ "note": "Contrôle de distance de récolte (ControleRecolte). Les 6 cas sans-jeu rejouent les ressources sans case marchable à côté : aucune ne doit être refusée (pas de faux refus). Les refus eux-mêmes (récolte de loin, s'éloigner pendant le geste) demandent un client modifié : prouvés par les tests xUnit, le bot ne sait pas cliquer de loin.",
+ "cas": [
+  {
+   "id": "recolte-distance-0001",
+   "titre": "La ressource 490233 (carte 153879813, case 279), dont la case marchable la plus proche est à 6 cases, se récolte depuis cette case sans ligne [Triche]",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879813,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "recolter element=490233 de_loin=ok"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 421,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 26: \\d+ de 421, \\+\\d+ exp.*mapa 153879813\\.)|(?:\\[Métiers\\] Métier 26 : \\d+ de 421, \\+\\d+ XP.*carte 153879813\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Triche] Récolte"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Securite.Controles.DistanceRecolteTests.Les_six_ressources_du_bot_restent_recoltables + journal [Oficios]",
+   "source": "bilan D1b-52 (récoltée à 6 cases) ; essais\\mesure-seuils.txt (plus proche 6, seuil 7)",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-26",
+    "anti-triche"
+   ]
+  },
+  {
+   "id": "recolte-distance-0002",
+   "titre": "La ressource 489196 (carte 153879301, case 266), case marchable la plus proche à 5 cases, se récolte sans ligne [Triche]",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879301,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "recolter element=489196 de_loin=ok"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 289,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 28: \\d+ de 289, \\+\\d+ exp.*mapa 153879301\\.)|(?:\\[Métiers\\] Métier 28 : \\d+ de 289, \\+\\d+ XP.*carte 153879301\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Triche] Récolte"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit DistanceRecolteTests.Les_six_ressources_du_bot_restent_recoltables + journal [Oficios]",
+   "source": "bilan D1b-52 ; essais\\mesure-seuils.txt",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-28",
+    "anti-triche"
+   ]
+  },
+  {
+   "id": "recolte-distance-0003",
+   "titre": "La ressource 489198 (carte 153879301, case 294), case marchable la plus proche à 4 cases, se récolte sans ligne [Triche]",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879301,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "recolter element=489198 de_loin=ok"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 289,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 28: \\d+ de 289, \\+\\d+ exp.*mapa 153879301\\.)|(?:\\[Métiers\\] Métier 28 : \\d+ de 289, \\+\\d+ XP.*carte 153879301\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Triche] Récolte"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit DistanceRecolteTests.Les_six_ressources_du_bot_restent_recoltables + journal [Oficios]",
+   "source": "bilan D1b-52 ; essais\\mesure-seuils.txt",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-28",
+    "anti-triche"
+   ]
+  },
+  {
+   "id": "recolte-distance-0004",
+   "titre": "La ressource 537818 (carte 153879812, case 405), case marchable la plus proche à 3 cases, se récolte sans ligne [Triche]",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879812,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "recolter element=537818 de_loin=ok"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 421,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 26: \\d+ de 421, \\+\\d+ exp.*mapa 153879812\\.)|(?:\\[Métiers\\] Métier 26 : \\d+ de 421, \\+\\d+ XP.*carte 153879812\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Triche] Récolte"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit DistanceRecolteTests.Les_six_ressources_du_bot_restent_recoltables + journal [Oficios]",
+   "source": "bilan D1b-52 ; essais\\mesure-seuils.txt",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-26",
+    "anti-triche"
+   ]
+  },
+  {
+   "id": "recolte-distance-0005",
+   "titre": "La ressource 489677 (carte 153880325, case 559), case marchable la plus proche à 3 cases, se récolte sans ligne [Triche]",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153880325,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "recolter element=489677 de_loin=ok"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 421,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 26: \\d+ de 421, \\+\\d+ exp.*mapa 153880325\\.)|(?:\\[Métiers\\] Métier 26 : \\d+ de 421, \\+\\d+ XP.*carte 153880325\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Triche] Récolte"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit DistanceRecolteTests.Les_six_ressources_du_bot_restent_recoltables + journal [Oficios]",
+   "source": "bilan D1b-52 ; essais\\mesure-seuils.txt",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-26",
+    "anti-triche"
+   ]
+  },
+  {
+   "id": "recolte-distance-0006",
+   "titre": "La ressource 489677 (carte 153880836, case 84), case marchable la plus proche à 4 cases, se récolte sans ligne [Triche]",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153880836,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "recolter element=489677 de_loin=ok"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 421,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 26: \\d+ de 421, \\+\\d+ exp.*mapa 153880836\\.)|(?:\\[Métiers\\] Métier 26 : \\d+ de 421, \\+\\d+ XP.*carte 153880836\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Triche] Récolte"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit DistanceRecolteTests.Les_six_ressources_du_bot_restent_recoltables + journal [Oficios]",
+   "source": "bilan D1b-52 ; essais\\mesure-seuils.txt",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-26",
+    "anti-triche"
+   ]
+  },
+  {
+   "id": "recolte-distance-0007",
+   "titre": "Cliquer le sol pendant les 3 s d'une récolte (s'éloigner hors de portée) l'annule : rien n'est récolté, la ressource redevient cliquable",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879301,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "cliquer une ressource voisine",
+    "pendant le geste, cliquer une case à plus de 2 cases de la ressource",
+    "attendre 3 s",
+    "recliquer la ressource"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:recolección\\ cancelada|récolte\\ annulée)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Triche] Récolte"
+     ]
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "test xUnit DistanceRecolteTests.S_eloigner_pendant_le_geste_annule_la_recolte ; journal « [Oficios] El jugador se alejó del recurso »",
+   "source": "D1b-81, essais\\manques.md point 3 (jeu officiel : cliquer le sol annule la récolte)",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "anti-triche"
+   ]
+  }
+ ]
+}

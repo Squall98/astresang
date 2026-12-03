@@ -1,0 +1,448 @@
+{
+ "schema": 1,
+ "categorie": "vs7",
+ "section": "combat",
+ "titre": "VS7 : restes des étapes validées serveur",
+ "cas": [
+  {
+   "id": "vs7-0001",
+   "titre": "Un coup non mortel sur la Déchireuse est partagé avant de tomber (deux Déchireuses, effet 1061)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [
+     8037
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "combat monstre=8037 nombre=2 grade=1 jouer=non soins=0",
+    "frapper cible=ennemi:8037 fois=3 tours=3",
+    "chat texte=\".annuler\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combat\\] Le coup de \\d+ sur -?\\d+ est partagé avant de tomber entre \\d+ \\(effet 1061\\))"
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "boss-0022 (combat-boss-d1a69.json)",
+   "note": "VS1 : le bot mourait au 1er tour (mode essai pas pris) ; ici bot renforcé, dégâts normaux d'un niveau 200 (≈ 1 000 contre 13 000 PV).",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas boss-0022 (combat-boss-d1a69.json)",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  },
+  {
+   "id": "vs7-0002",
+   "titre": "Un tacle total retire tous les PM, le personnage ne bouge pas et le combat continue",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [
+     8350
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "desequiper tout=1",
+    "chat texte=.carac agilite 0",
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "combat monstre=8350 nombre=1 grade=1 jouer=non soins=0",
+    "deplacer vers=ennemi:8350 distance=1",
+    "fin-de-tour tours=1",
+    "deplacer pas=2",
+    "fin-de-tour tours=1",
+    "deplacer pas=1",
+    "chat texte=\".annuler\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "est taclé par .*il lui reste \\d+ et 0\\."
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Combat\\] .*(tour|Tour)",
+     "_": "le combat continue après le tacle"
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "boss-0011 (combat-boss-d1a68.json)",
+   "note": "8350 : agilité 2000 (tacle ≈ 200) ; 1094 (Gardien du Pont de la Mort) tue au départ ; 457 (agilité 280) ne taclait que 2 PM sur 3 au 1er essai ; personnage sans équipement, agilité 0 (fuite 0) : tacle total dès PM × 2 − 2 ≤ tacle.",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas boss-0011 (combat-boss-d1a68.json)",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  },
+  {
+   "id": "vs7-0003",
+   "titre": "Défi « El tiempo pasa » : sans retirer de PA au boss, le défi est réussi (en groupe de 3, bots renforcés)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "carte": 22808576,
+    "monstres": [
+     1071
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=defis.imposes valeur=true redemarrer=non",
+    "reglage-base cle=defis.imposes_hors_donjon valeur=true redemarrer=non",
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "chat texte=.carac force 10000",
+    "chat texte=.carac intelligence 10000",
+    "chat texte=.carac chance 10000",
+    "chat texte=.carac agilite 10000",
+    "second geste=\"personnage valeur=admin:eniripsa\"",
+    "second geste=\"chat texte=.level 200\"",
+    "second geste=\"reglage-base cle=defis.imposes valeur=true redemarrer=non\"",
+    "second geste=\"reglage-base cle=defis.imposes_hors_donjon valeur=true redemarrer=non\"",
+    "second geste=\"chat texte=.carac vitalite 200000\"",
+    "second geste=\"chat texte=.carac resistance 90\"",
+    "second geste=\"chat texte=.soigner\"",
+    "second geste=\"chat texte=.carac force 10000\"",
+    "second geste=\"chat texte=.carac intelligence 10000\"",
+    "second geste=\"chat texte=.carac chance 10000\"",
+    "second geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"personnage valeur=admin:iop\"",
+    "allie qui=d geste=\"chat texte=.level 200\"",
+    "allie qui=d geste=\"reglage-base cle=defis.imposes valeur=true redemarrer=non\"",
+    "allie qui=d geste=\"reglage-base cle=defis.imposes_hors_donjon valeur=true redemarrer=non\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 200000\"",
+    "allie qui=d geste=\"chat texte=.carac resistance 90\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "groupe",
+    "groupe-allies qui=d",
+    "second-combat joueur=tactique role=soin tours_stricts=1",
+    "allie-combat qui=d joueur=tactique role=degats rapprocher=1 tours_stricts=1",
+    "combat monstre=1071 nombre=1 jouer=fin joueur=tactique role=tank tours_stricts=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Retos\\]\\ «El\\ tiempo\\ pasa»\\ CUMPLIDO|\\[Défis\\]\\ «\\ Temps\\ qui\\ court\\ »\\ RÉUSSI)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "combat-moteur-suites-0005",
+   "en_groupe": 3,
+   "maj_groupe": "1/12 après-midi : groupe de 3 bots (moi tank ; b eniripsa role=soin, d iop role=degats rapprocher=1), tours_stricts=1 ; essais\\fiche_groupe_durs.py",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas combat-moteur-suites-0005",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  },
+  {
+   "id": "vs7-0004",
+   "titre": "À trois bots : appel du groupe accepté par deux, salle 1 gagnée, défaite ensemble en salle 2, chacun reprend sans clef",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153881600,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 8545,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=donjon.appel_groupe_minutes valeur=0 redemarrer=non",
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "second geste=\"chat texte=.carac vitalite 200000\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 200000\"",
+    "second geste=\"chat texte=.carac resistance 90\"",
+    "allie qui=d geste=\"chat texte=.carac resistance 90\"",
+    "second geste=\"chat texte=.soigner\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "second geste=\"chat texte=.teleport 154010371\"",
+    "allie qui=d geste=\"chat texte=.teleport 154010371\"",
+    "groupe ici=0",
+    "groupe-allies qui=d ici=0",
+    "second geste=\"chat texte=.item 8545\"",
+    "allie qui=d geste=\"chat texte=.item 8545\"",
+    "parler pnj=2907 reponse=24980",
+    "attendre s=2",
+    "second geste=\"chat texte=.venir oui\"",
+    "allie qui=d geste=\"chat texte=.venir oui\"",
+    "attendre s=3",
+    "second geste=\"parler pnj=2907 reponse=24970\"",
+    "allie qui=d geste=\"parler pnj=2907 reponse=24970\"",
+    "parler pnj=2907 reponse=24970",
+    "attendre s=3",
+    "second-combat joueur=tactique role=soin tours_stricts=1",
+    "allie-combat qui=d joueur=tactique role=degats rapprocher=1 tours_stricts=1",
+    "combat groupe=grand joueur=tactique role=tank tours_stricts=1",
+    "attendre s=5",
+    "second-combat abandon=tour",
+    "allie-combat qui=d abandon=tour",
+    "combat groupe=grand jouer=non",
+    "abandon",
+    "attendre s=5",
+    "second geste=\"parler pnj=2907 reponse=24967\"",
+    "allie qui=d geste=\"parler pnj=2907 reponse=24967\"",
+    "parler pnj=2907 reponse=24967"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "propose de faire venir 2 membre\\(s\\) du groupe"
+    },
+    {
+     "type": "journal",
+     "nombre": 2,
+     "motif": "accepte et arrive à l'entrée"
+    },
+    {
+     "type": "journal",
+     "nombre": 3,
+     "motif": " : reprise à la salle 2 sur 5, sans clef\\."
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "donjons-acces-0014 (donjons-acces.json)",
+   "note": "Réponses du gardien 2907 lues dans world.db : 24980 appel du groupe, 24970 clef, 24967 reprise.",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas donjons-acces-0014 (donjons-acces.json)",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  },
+  {
+   "id": "vs7-0005",
+   "titre": "À deux contre Chadalid, « Solo » imposé par la salle rate à la fin du combat",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 152834048,
+    "monstres": [
+     4051
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=defis.imposes valeur=true redemarrer=non",
+    "reglage-base cle=defis.imposes_hors_donjon valeur=true redemarrer=non",
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "chat texte=.carac force 10000",
+    "chat texte=.carac intelligence 10000",
+    "chat texte=.carac chance 10000",
+    "chat texte=.carac agilite 10000",
+    "second geste=\"chat texte=.carac vitalite 200000\"",
+    "second geste=\"chat texte=.carac resistance 90\"",
+    "second geste=\"chat texte=.soigner\"",
+    "second geste=\"chat texte=.carac force 10000\"",
+    "second geste=\"chat texte=.carac intelligence 10000\"",
+    "second geste=\"chat texte=.carac chance 10000\"",
+    "second geste=\"chat texte=.carac agilite 10000\"",
+    "second geste=\"chat texte=.teleport 152834048\"",
+    "groupe",
+    "second-combat joueur=tactique role=soin tours_stricts=1",
+    "combat monstre=4051 nombre=1 joueur=tactique role=tank tours_stricts=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] « Solo » ÉCHOUÉ : 2 personnages, il en fallait 1 au plus"
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "combat-defis-boss-0002 (combat-defis-boss.json)",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas combat-defis-boss-0002 (combat-defis-boss.json)",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  },
+  {
+   "id": "vs7-0006",
+   "titre": "Tal Kasha : un ennemi ressuscité une 3e fois fait rater « Système pyramidal »",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 176164864,
+    "monstres": [
+     4744
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=defis.imposes valeur=true redemarrer=non",
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "chat texte=.carac force 10000",
+    "chat texte=.carac intelligence 10000",
+    "chat texte=.carac chance 10000",
+    "chat texte=.carac agilite 10000",
+    "salle boss=4744 joueur=tactique role=tank tours_stricts=1 epargner=4744"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] « Système pyramidal » ÉCHOUÉ : .* ressuscite pour la 3e fois"
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "combat-defis-boss-0021 (combat-defis-boss-d1b59.json)",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas combat-defis-boss-0021 (combat-defis-boss-d1b59.json)",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  },
+  {
+   "id": "vs7-0007",
+   "titre": "À deux dans la salle de Tal Kasha : « Solo » imposé rate (2 personnages)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 176164864,
+    "monstres": [
+     4744
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "chat texte=.carac force 10000",
+    "chat texte=.carac intelligence 10000",
+    "chat texte=.carac chance 10000",
+    "chat texte=.carac agilite 10000",
+    "second geste=\"chat texte=.carac vitalite 200000\"",
+    "second geste=\"chat texte=.carac resistance 90\"",
+    "second geste=\"chat texte=.soigner\"",
+    "second geste=\"chat texte=.carac force 10000\"",
+    "second geste=\"chat texte=.carac intelligence 10000\"",
+    "second geste=\"chat texte=.carac chance 10000\"",
+    "second geste=\"chat texte=.carac agilite 10000\"",
+    "second geste=\"chat texte=.teleport 176164864\"",
+    "groupe",
+    "second-combat joueur=tactique role=degats tours_stricts=1",
+    "salle boss=4744 joueur=tactique role=tank tours_stricts=1 epargner=4744"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] « Solo » ÉCHOUÉ : 2 personnages, il en fallait 1 au plus"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] « Système pyramidal » ÉCHOUÉ : .* ressuscite pour la 3e fois",
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "combat-defis-boss-0002 et -0021",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas combat-defis-boss-0002 et -0021",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  },
+  {
+   "id": "vs7-0008",
+   "titre": "Silf dans sa salle, à trois bots renforcés : « Temps qui court » imposé et réussi",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "carte": 22809602,
+    "monstres": [
+     1071
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=defis.imposes valeur=true redemarrer=non",
+    "chat texte=.carac vitalite 200000",
+    "chat texte=.carac resistance 90",
+    "chat texte=.soigner",
+    "chat texte=.carac force 10000",
+    "chat texte=.carac intelligence 10000",
+    "chat texte=.carac chance 10000",
+    "chat texte=.carac agilite 10000",
+    "second geste=\"chat texte=.carac vitalite 200000\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 200000\"",
+    "second geste=\"chat texte=.carac resistance 90\"",
+    "allie qui=d geste=\"chat texte=.carac resistance 90\"",
+    "second geste=\"chat texte=.soigner\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "second geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "second geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "second geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "second geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "second geste=\"chat texte=.teleport 22809602\"",
+    "allie qui=d geste=\"chat texte=.teleport 22809602\"",
+    "attendre s=2",
+    "groupe",
+    "groupe-allies qui=d",
+    "second-combat joueur=tactique role=soin tours_stricts=1",
+    "allie-combat qui=d joueur=tactique role=degats rapprocher=1 tours_stricts=1",
+    "salle boss=1071 joueur=tactique role=tank tours_stricts=1 jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] .*Temps qui court"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Défis\\] « Temps qui court » RÉUSSI|\\[Retos\\] «El tiempo pasa» CUMPLIDO)"
+    }
+   ],
+   "mode": "sans-jeu",
+   "reprend": "combat-moteur-suites-0005",
+   "preuve_serveur": "journal du serveur de la copie VS7",
+   "source": "cas combat-moteur-suites-0005",
+   "graine": null,
+   "etiquettes": [
+    "vs7"
+   ]
+  }
+ ],
+ "note": "fabriquée par etudes\u000bs7\fiche_vs7.py (3/12)"
+}

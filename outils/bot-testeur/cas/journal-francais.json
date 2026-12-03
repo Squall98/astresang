@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "categorie": "journal-francais",
+ "section": "socle.console",
+ "titre": "La console du serveur parle français (étape D1a-48)",
+ "fabrique": {
+  "par": "à la main (D1a-48)",
+  "le": "2026-11-20",
+  "source": "essais/inventaire-apres.jsonl, essais/simulation-console-D1a-71.md",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "journal-fr-0001",
+   "titre": "Une porte : la ligne [Téléportation] est en français, plus de « [Teleport] Elemento »",
+   "etant_donne": {"personnage": "admin", "carte": 83886090, "monstres": [], "objets": [], "quete": null},
+   "quand": ["porte element=509759 habilite=114 case=465"],
+   "alors": [
+    {"type": "carte", "egal": 188745223},
+    {"type": "journal", "contient": "[Téléportation] Élément 509759 : 83886090 -> 188745223"},
+    {"type": "journal", "absent": ["[Teleport]", "Elemento", "casilla", "Esperando el jrh", "[Game Node]", "[Comandos]", "] Error"]}
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Handlers/TeleportHandler.cs (lignes [Téléportation]) ; inventaire-apres.jsonl",
+   "source": "D1a-48, exemple-0001 de outils/bot-testeur/cas/exemple.json",
+   "graine": null
+  },
+  {
+   "id": "journal-fr-0002",
+   "titre": "Une récolte : la ligne [Métiers] est en français, plus de « [Oficios] Oficio »",
+   "etant_donne": {"personnage": "admin", "carte": 153879300, "metiers": 200, "objets": [], "quete": null},
+   "quand": [{"geste": "recolter", "element": 489704}],
+   "alors": [
+    {"type": "journal", "motif": "\\[Métiers\\] Métier 26 : \\d+ de 421, \\+\\d+ XP.*carte 153879300\\."},
+    {"type": "journal", "absent": ["[Oficios]", "Oficio ", "mapa ", "recolección", "] Error"]}
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Handlers/GatheringHandler.cs (lignes [Métiers])",
+   "source": "D1a-48, exemple-0002 de outils/bot-testeur/cas/exemple.json",
+   "graine": null
+  },
+  {
+   "id": "journal-fr-0003",
+   "titre": "Un combat contre un groupe : les lignes [Combat], [IA] et [Défis] sont en français",
+   "etant_donne": {"personnage": "admin", "carte": 153879300, "monstres": [31], "objets": [], "quete": null},
+   "quand": ["attaquer le groupe", "gagner le combat"],
+   "alors": [
+    {"type": "journal", "motif": "\\[Combat\\] Fin du combat #\\d+ : (victoire|défaite)\\."},
+    {"type": "journal", "absent": ["[Combate]", "[Retos]", "[Grupo]", "hechizo", "efecto", "¡CRÍTICO!", "CUMPLIDO", "ROTO:", "] Error"]}
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Handlers/FightRewards.cs (Fin du combat), Handlers/ChallengeWatcher.cs (RÉUSSI / ÉCHOUÉ)",
+   "source": "D1a-48",
+   "graine": null
+  }
+ ]
+}

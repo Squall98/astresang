@@ -1,0 +1,168 @@
+{
+ "schema": 1,
+ "categorie": "guilde",
+ "section": "base-social.guilde",
+ "titre": "Pods : maximum renvoyé à l'entrée / sortie de guilde, pods de l'équipement comptés",
+ "fabrique": {
+  "par": "à la main (D1b-91)",
+  "le": "2026-11-19",
+  "source": "Managers/PodsPersonnage (EnvoyerAsync, Equipement), Handlers/GuildHandler ; tests Astresang.Tests.Pods.PodsGuildeEtEquipementTests",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "guilde-0211",
+   "titre": "Fonder une guilde qui donne des pods : le nouveau maximum part tout de suite, sans geste d'inventaire",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1575,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".guilde quitter\"",
+    "reglage-base cle=guilde_xp.pods valeur=1:1000",
+    "chat texte=\".guilde créer EssaisPodsDeux\""
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildMembers m JOIN Guilds g ON g.Id = m.GuildId WHERE m.CharacterId = :perso AND g.Name = 'EssaisPodsDeux'",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "contient": "[Pods] Personnage"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsGuildeEtEquipementTests.Chaque_entree_ou_sortie_de_guilde_envoie_les_pods et Envoyer_les_pods_donne_iun_puis_isf_avec_le_meme_maximum",
+   "source": "bilan D1b-91",
+   "graine": null,
+   "note": "D1a-77 (21/11/2026) : « .guilde quitter » d'abord (personnage d'essai encore dans une guilde d'un cas précédent) | Avant : La jauge du sac (+1 000) se juge à l'écran (ESSAIS-BETA D1b-91). Remettre ensuite .reglage guilde_xp.pods 5:1000,12:2000,19:3000"
+  },
+  {
+   "id": "guilde-0212",
+   "titre": "Quitter sa guilde (seul membre : elle est dissoute) : le maximum redescend tout de suite, sans le bonus",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".guilde quitter\""
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildMembers WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "contient": "[Pods] Personnage"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsGuildeEtEquipementTests.Quitter_sa_guilde_renvoie_tout_de_suite_le_maximum_sans_le_bonus et Dissoudre_sa_guilde_en_partant_seul_renvoie_le_maximum_sans_le_bonus",
+   "source": "bilan D1b-91 (suite de guilde-0211)",
+   "graine": null
+  },
+  {
+   "id": "guilde-0213",
+   "titre": "Entrer dans une guilde par invitation : le nouveau maximum (bonus compris) part tout de suite",
+   "etant_donne": {
+    "personnage": "deux joueurs : un chef de guilde de niveau 12 et un joueur sans guilde",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "le chef : chat texte=\".guilde inviter <nom de l'autre>\"",
+    "l'autre accepte l'invitation"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Pods] Personnage"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsGuildeEtEquipementTests.Entrer_par_invitation_renvoie_tout_de_suite_le_maximum_avec_le_bonus",
+   "source": "bilan D1b-91",
+   "graine": null
+  },
+  {
+   "id": "guilde-0214",
+   "titre": "Être exclu de sa guilde : l'exclu reçoit tout de suite son maximum sans le bonus",
+   "etant_donne": {
+    "personnage": "deux joueurs de la même guilde (niveau 5 ou plus), le chef et un membre",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "le chef : chat texte=\".guilde exclure <nom du membre>\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Pods] Personnage"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsGuildeEtEquipementTests.Un_exclu_recoit_le_meme_envoi_que_celui_qui_part",
+   "source": "bilan D1b-91",
+   "graine": null
+  },
+  {
+   "id": "guilde-0215",
+   "titre": "Équiper une cape qui donne des pods (modèle 1697) : le maximum monte de ses pods (le retirer le fait redescendre)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1697,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "equiper objet=1697 position=7"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1697 AND Position = 7",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsGuildeEtEquipementTests.Equiper_puis_desequiper_renvoie_le_maximum_avec_puis_sans_les_pods_de_l_objet et Un_objet_porte_qui_donne_des_pods_s_ajoute_au_maximum_pas_dans_le_sac",
+   "source": "bilan D1b-91 (effet 158 « +pods » des données du jeu)",
+   "graine": null,
+   "note": "La jauge du sac et la ligne « Pods » de la fiche (base + équipement) se jugent à l'écran (ESSAIS-BETA D1b-91)",
+   "quand_humain": [
+    "équiper l'objet 1697 (emplacement cape)"
+   ],
+   "humain_reste": "la jauge de pods",
+   "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+  }
+ ],
+ "corrections": [
+  "D1a-77 (21/11/2026) : guilde-0211 sort d'abord de la guilde d'un cas précédent"
+ ]
+}

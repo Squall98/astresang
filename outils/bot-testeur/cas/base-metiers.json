@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "categorie": "base-metiers",
+  "section": "base-metiers.metiers",
+  "titre": "Métiers : récolte à portée, établis de quête, recettes (étape D1b-65)",
+  "fabrique": {
+    "par": "à la main (étape D1b-65)",
+    "le": "2026-11-18",
+    "source": "essais/mesure-marche.json, datos/etablis_quete.json, bilan D1a-34",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-metiers-0001",
+      "titre": "On pêche depuis la rive à 8 cases du poisson (portée officielle de la pêche : 10) sans refus de triche",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 134667,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "marche case=110",
+        "recolter element=499201 de_loin=ok"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Oficios\\]\\ Oficio\\ 36|\\[Métiers\\]\\ Métier\\ 36)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Triche] Élément 499201"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisQueteTests.La_peche_se_juge_a_la_portee_de_sa_competence + journal [Oficios]",
+      "source": "essais/mesure-marche.json : élément 499201 (case 321) à 6 cases de toute case marchable ; la case 110 est à 8 cases",
+      "graine": null,
+      "note": "Avec le jeu, le client marche d'abord au plus près : ce cas se joue sans jeu (iwo envoyé depuis la case 110).",
+      "quand_origine": [
+        "marche case=110",
+        "recolter element=499201"
+      ],
+      "tour2": "de_loin=ok : la ressource n'a aucune case marchable à côté (récoltée à 6 cases, serveur d'accord, plus de 👀) ; les 8 cases du titre demanderaient un clic sans marche d'approche (geste « recolter … sur_place=1 », non existant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-metiers.json"
+    },
+    {
+      "id": "base-metiers-0002",
+      "titre": "Au démarrage, toutes les compétences de recettes sans établi sont connues du catalogue (aucune oubliée)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Ateliers\\] (\\d+) compétences de recette sans atelier \\(\\d+ recettes\\), \\1 listées dans etablis_quete\\.json\\."
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "NON listées",
+            "NOT listed"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisQueteTests.Le_catalogue_du_jeu_ne_liste_que_des_competences_sans_atelier",
+      "source": "datos/etablis_quete.json (étape D1b-65), bilan D1a-34 « 387 recettes sans atelier »",
+      "graine": null,
+      "journal_depuis": "demarrage",
+      "quand_origine": [
+        "lire le journal de démarrage du serveur"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:72\\ recipe\\ skills\\ have\\ no\\ station\\ \\(387\\ recipes\\),\\ 72\\ listed\\ in\\ etablis_quete\\.json\\.|72\\ compétences\\ de\\ recette\\ sans\\ atelier\\ \\(387\\ recettes\\),\\ 72\\ listées\\ dans\\ etablis_quete\\.json\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "NOT listed"
+          ]
+        }
+      ],
+      "tour2": "journal lu depuis le démarrage ; V247 dit « 24 compétences … (30 recettes), 24 listées » : le motif exige le même nombre des deux côtés au lieu de 72/387 périmés",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-metiers.json"
+    },
+    {
+      "id": "base-metiers-0003",
+      "titre": "Le four d'Incarnam ouvre toujours ses recettes et fabrique le Pain d'Incarnam",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54531091,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 4
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=317",
+        "envoyer op=iwo f1=499621 f2=489621 apres_s=1.5",
+        "ecran fenetre=Craft attendre=5",
+        "ecran-taper fenetre=Craft element=inp_recipeName saisie=\"Incarnam\" apres_ms=800",
+        "ecran-verifier fenetre=Craft element=lbl_name contient=\"Pain d'Incarnam\" si_echec=a-voir",
+        "envoyer op=kew f2=468",
+        "envoyer op=kep f1=1 f2=1 attendre=kdr"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:opened\\ with\\ skill|ouvert\\ avec\\ la\\ compétence)"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:Crafted|Fabriqué) 1 x 468\\b"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 468",
+          "hausse": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Workshop] (essai D1a-34 : « Crafted 2 x 468 … +40 xp »)",
+      "source": "bilan D1a-34, essai au four",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "marche case=317",
+        "envoyer op=iwo f1=499621 f2=489621 apres_s=1.5",
+        "ecran fenetre=Craft attendre=5",
+        "ecran-verifier fenetre=Craft element=lbl_name contient=\"Pain d'Incarnam\" si_echec=a-voir",
+        "envoyer op=kew f2=468",
+        "envoyer op=kep f1=1 f2=1 attendre=kdr"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_avant_tour2": [
+        "fermer",
+        "marche case=317",
+        "envoyer op=iwo f1=499621 f2=489621 apres_s=1.5",
+        "ecran fenetre=Craft attendre=5",
+        "ecran-verifier fenetre=Craft element=lbl_name contient=\"Pain d'Incarnam\" si_echec=a-voir",
+        "envoyer op=kew f2=468",
+        "envoyer op=kep f1=1 f2=1 attendre=kdr"
+      ],
+      "tour2": "liste des recettes virtuelle (~30 lignes visibles sur 70) : le champ de recherche de la fenêtre Craft (inp_recipeName, relevé ecran-base-metiers-0003-1.json) filtre « Incarnam » avant ecran-verifier",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "(?:opened\\ with\\ skill|ouvert\\ avec\\ la\\ compétence)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "contient": "Crafted"
+        },
+        {
+          "type": "objet",
+          "objet": 468,
+          "min": 1
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:18 : le serveur a fabriqué (« [Atelier] Fabriqué 1 x 468 (recette niveau 1, métier 28 niveau 200) ») ; « Crafted » est l'ancienne ligne anglaise et le résultat n'arrive pas par itn (LISEZ-MOI, D1b-76) : motif français/anglais et la pile en base",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-metiers.json"
+    },
+    {
+      "id": "base-metiers-0004",
+      "titre": "La fenêtre d'artisanat d'un personnage monté normalement montre ses recettes à son niveau (filtre de niveau)",
+      "etant_donne": {
+        "personnage": "neuf",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "monter Paysan au niveau 20 en récoltant du blé",
+        "ouvrir le four",
+        "regarder le filtre de niveau de la liste"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "recettes jusqu'au niveau du métier visibles"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:opened\\ with\\ skill|ouvert\\ avec\\ la\\ compétence)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [Workshop] ; le filtre ne se juge qu'à l'écran",
+      "source": "bilan D1a-34, « Non vérifié » (.oficios et filtre de niveau)",
+      "graine": null
+    }
+  ]
+}

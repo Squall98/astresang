@@ -1,0 +1,143 @@
+{
+ "schema": 1,
+ "categorie": "compagnons",
+ "section": "systemes.compagnons",
+ "titre": "Compagnons : entrée en combat, tour joué par le maître, sorts, gains et interdits (D1b-289, D1b-290)",
+ "fabrique": {
+  "par": "à la main (étape D1b-289)",
+  "le": "2026-11-30",
+  "source": "Astresang/Compagnons/Compagnons.cs ; tables companions, companioncharacteristics, companionspells du client 3.6.10.11",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "compagnons-0001",
+   "titre": "Arpagone (objet 14961, compagnon 1) équipé en emplacement 28 : il entre dans le combat contre un monstre, du côté de son maître, et joue son tour",
+   "etant_donne": {
+    "personnage": "admin:iop:150",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 14961,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "equiper objet=14961 position=28",
+    "combat monstre=2336 nombre=1 grade=1 jouer=fin",
+    "finir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Compagnons\\] Compagnon 1 \\(-\\d+\\) rejoint le combat #\\d+ avec .+ : niveau 150"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Compagnons\\] Compagnon 1 \\(-\\d+\\) joue son tour"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Compagnons] + Astresang.Tests.Compagnons.CompagnonsTests",
+   "source": "étape D1b-289 (Compagnons.cs ; bloc combattant compagnon ljr en f8, lu par REA : gii.bkix)",
+   "graine": null,
+   "etiquettes": [
+    "compagnons",
+    "combat"
+   ],
+   "note": "Le joueur de combat du bot reçoit aussi le « à toi » du tour du compagnon (jyj) et le joue comme le sien : ses sorts de classe sont refusés au compagnon (sorts portés), il marche et passe. La preuve avec le vrai jeu est une capture (dossier de l'étape)."
+  },
+  {
+   "id": "compagnons-0002",
+   "titre": "Le maître reste passif : son compagnon (Arpagone) s'approche, lance un sort de dommages, le combat est gagné et l'XP va au maître seul",
+   "etant_donne": {
+    "personnage": "admin:iop:150",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 14961,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "equiper objet=14961 position=28",
+    "combat monstre=2336 nombre=1 grade=1 jouer=fin passif=1",
+    "finir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Compagnons\\] Compagnon 1 \\(-\\d+\\) rejoint le combat #\\d+"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Compagnons\\] Compagnon 1 \\(-\\d+\\) inflige [1-9]\\d* dommages"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Compagnons\\] Fin du combat #\\d+ : [1-9]\\d* XP et \\d+ kamas pour \\d+ seul ; son compagnon 1"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Compagnons] ; Astresang.Tests.Compagnons.CompagnonsReglesTests",
+   "source": "étape D1b-290 (Compagnons.cs, ModuleCompagnons.cs ; combat.py jouer_compagnon)",
+   "graine": null,
+   "etiquettes": [
+    "compagnons",
+    "combat",
+    "sorts"
+   ],
+   "note": "passif=1 (D1b-290) : le joueur ne frappe pas ; seul le compagnon blesse le monstre (niveau 16, 180 PV). Le bot joue le tour du compagnon avec la barre jyy reçue pour lui."
+  },
+  {
+   "id": "compagnons-0003",
+   "titre": "Kolizéum 1 contre 1 entre deux bots, A porte un compagnon : le compagnon est refusé et reste hors du combat",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 14961,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "joueurs": 2,
+    "note": "deux bots sans jeu sur le même atelier (Testeur, puis Testeur2 avec --second) ; A porte l'objet 14961 en emplacement 28"
+   },
+   "quand": [
+    "A : equiper objet=14961 position=28",
+    "A : brut lsm - ; B : brut lsm -",
+    "A et B : brut luy 1001",
+    "A : jouer-combat ; B : jouer-combat passif=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Kolizéum] Tous acceptent : partie de 1 contre 1."
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Compagnons\\] Compagnon 1 de .+ refusé dans le combat #\\d+ : Kolizéum ; il reste hors du combat\\."
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Compagnons.CompagnonsReglesTests.Au_Kolizeum_le_compagnon_est_refuse_et_note",
+   "source": "étape D1b-290",
+   "graine": null,
+   "etiquettes": [
+    "duo",
+    "kolizeum",
+    "ordres",
+    "compagnons"
+   ]
+  }
+ ]
+}

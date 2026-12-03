@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "categorie": "donjons-jeu",
+  "section": "base-donjons.jeu",
+  "titre": "Donjons à vagues en jeu : calendrier, annonce, protection d'arrivée, boss à mécanique",
+  "fabrique": {
+    "par": "essais\\fabriquer_fiche.py, étape D1b-57",
+    "le": "2026-11-17",
+    "source": "bilans D1a-31, D1a-33 ; banc D1b-57 (essais\\banc-donjons-*.txt) ; Vagues.cs, FightWaves.cs",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "donjons-jeu-0001",
+      "titre": "Au Breuil, le combat de la salle devient le combat à vagues : 5 vagues aux rondes 1, 6, 11, 16, 21",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 236454912,
+        "monstres": [
+          8047
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=non",
+        {
+          "geste": "chat",
+          "texte": ".gagner"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Breuil du Vénérable, 5 vagues aux rondes 1, 6, 11, 16, 21 (calendrier : saisies.json)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "VaguesTests.Le_Breuil_suit_sa_fiche ; journal [Vagues] Combat #… (Vagues.Commencer)",
+      "source": "bilan D1a-31 ; datos/meca-donjon/saisies.json",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "breuil"
+      ],
+      "note_tour2": "tour 2 : « abandon » à la fin (le combat restait ouvert : « pas de fin de combat » rendait le cas 🤖 alors que l'attendu était là)",
+      "quand_t2": [
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=non",
+        "abandon"
+      ],
+      "note_tour3": "tour 3 : « abandon » remplacé par .gagner (V248 : finit le combat à vagues) ; au 2e tour le tour du joueur ne venait pas pour abandonner",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-tour3.json"
+    },
+    {
+      "id": "donjons-jeu-0002",
+      "titre": "Au Breuil, la vague 2 arrive à la ronde 6, à 75 % de PV, et s'annonce dans le chat",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 236454912,
+        "monstres": [
+          8047
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=non",
+        "fin-de-tour tours=5",
+        {
+          "geste": "chat",
+          "texte": ".gagner"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Breuil du Vénérable, combat #\\d+ : vague 2/5 à la ronde 6, \\d+ monstre\\(s\\) à 75 % de PV"
+        },
+        {
+          "type": "message",
+          "contient": "Vague 2 sur 5 !"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "VaguesTests (arrivée à la ronde) ; banc --autotest-donjons --donjon 164",
+      "source": "bilans D1a-31, D1a-33 (annonce validée)",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "breuil"
+      ],
+      "note": "Le joueur ne frappe pas (jouer=non) : sinon la vague 2 arrive en avance quand tout est mort. S'il meurt avant la ronde 6 : limite du bot (personnage trop faible).",
+      "note_tour2": "tour 2 : « abandon » à la fin (le combat restait ouvert : « pas de fin de combat » rendait le cas 🤖 alors que l'attendu était là)",
+      "quand_t2": [
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=non",
+        "fin-de-tour tours=5",
+        "abandon"
+      ],
+      "note_tour3": "tour 3 : fin par .gagner (V248) au lieu d'abandon",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-tour3.json"
+    },
+    {
+      "id": "donjons-jeu-0003",
+      "titre": "Le Breuil se gagne : tuer la Monture du Vénérable le réveille, il devient tuable, le combat finit après la 5e vague",
+      "etant_donne": {
+        "personnage": "admin:cra:1889",
+        "carte": 236454912,
+        "monstres": [
+          8047,
+          8120
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "capital agilite=398 force=100 intelligence=100 vitalite=reste",
+        "equiper tenue=donjon200",
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=fin joueur=tactique priorite=8120"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Breuil du Vénérable, combat #\\d+ : vague 5/5 à la ronde \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #\\d+ : victoire"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "banc --autotest-donjons --donjon 164 : 7 gagnés sur 7 (rondes 6 à 9), rejeu IDENTIQUE (essais\\breuil-5-essais.txt)",
+      "source": "bilan D1a-31 (Ce qui reste : réveil du Vénérable) ; D1b-57",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "breuil",
+        "boss"
+      ],
+      "note": "Gagné au banc avec un joueur très renforcé ; avec un personnage normal, à jouer par un humain (ESSAIS-BETA).",
+      "quand_humain": [
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=fin",
+        "tuer d'abord la Monture du Vénérable (8120), puis le Vénérable"
+      ],
+      "aide_d1a89": "personnage Crâ 1889 et tenue donjon200 donnés par le staff ; ni .gagner ni mode essai",
+      "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+    },
+    {
+      "id": "donjons-jeu-0004",
+      "titre": "À la Galerie du Phossile, la vague suivante arrive tout de suite quand tout est mort (avance)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 130548736,
+        "monstres": [
+          3651
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=130548736",
+        "combat groupe=grand jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Galerie du Phossile, combat #\\d+ : vague 2/5 à la ronde [1-3],"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "VaguesTests (arrivée dès que tout est mort) ; banc --autotest-donjons --donjon 79 (gagné ronde 5)",
+      "source": "bilan D1a-31 (Phossile gagné en jeu)",
+      "graine": null,
+      "etiquettes": [
+        "vagues"
+      ],
+      "note": "Si la vague 1 n'est pas vidée avant sa ronde, la vague 2 arrive à l'heure : à voir (le personnage frappe trop peu)."
+    },
+    {
+      "id": "donjons-jeu-0005",
+      "titre": "Les monstres d'une vague arrivent « Invulnérable » et le perdent après leur premier tour (icône visible puis retirée)",
+      "etant_donne": {
+        "personnage": "admin:cra:1889",
+        "carte": 236454912,
+        "monstres": [
+          8047
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "capital agilite=398 force=100 intelligence=100 vitalite=reste",
+        "equiper tenue=donjon200",
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=non",
+        "fin-de-tour tours=6",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Breuil du Vénérable, combat #\\d+ : vague 2/5 à la ronde 6"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "ProtectionDArriveeTests (3 tests) ; VaguesTests (fin de la protection)",
+      "source": "bilan D1a-33 (affichage de l'état non contrôlé) ; D1b-57",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "ecran"
+      ],
+      "quand_humain": [
+        "teleport carte=236454912",
+        "combat groupe=grand jouer=non",
+        "fin-de-tour tours=6",
+        "regarder l'état des monstres de la vague 2 à la ronde 6, puis à la ronde 7"
+      ],
+      "humain_reste": "l'icône « Invulnérable » visible, à l'œil",
+      "aide_d1a89": "personnage Crâ 1889 et tenue donjon200 donnés par le staff ; ni .gagner ni mode essai ; .annuler une fois la ronde jugée passée",
+      "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+    },
+    {
+      "id": "donjons-jeu-0006",
+      "titre": "Un monstre d'Orukam arrivé dans une vague et passé en Lotus pendant sa ronde d'arrivée reste invulnérable à la ronde suivante",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 211551232,
+        "monstres": [
+          6469
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=211551232",
+        "combat groupe=grand jouer=non",
+        "à la ronde 5 (vague 2), descendre un Imiyama à 10 % de PV avant son premier tour",
+        "passer à la ronde 6"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Mémoire d'Orukam, combat #\\d+ : vague 2/3 à la ronde 5"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "ProtectionDArriveeTests.Seule_la_ligne_de_l_arrivee_part_le_Lotus_reste",
+      "source": "D1b-57 (correctif de la protection d'arrivée)",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "orukam"
+      ]
+    },
+    {
+      "id": "donjons-jeu-0007",
+      "titre": "À Orukam, un monstre à 10 % passe en Lotus et invoque son homologue ; tuer l'homologue le tue pour de bon",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 211551232,
+        "monstres": [
+          6469
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=211551232",
+        "combat groupe=grand jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Mémoire d'Orukam, combat #"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune : bug moteur connu (banc --autotest-donjons --donjon 133 : jamais gagné, aucun homologue 6491-6495 invoqué)",
+      "source": "fiche meca-donjon ORU-28/29 ; D1b-57 essais\\manques.md n° 3",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "orukam",
+        "bug-connu"
+      ],
+      "actif": false,
+      "note": "Retiré tant que l'étape du moteur des effets n'a pas fait invoquer l'homologue (sort 18418, effet 181). Même chose à Imagiro (134)."
+    },
+    {
+      "id": "donjons-jeu-0008",
+      "titre": "Au Trône de la Cour Sombre, une seule Bonbombe ne tue pas le joueur à la fin de son premier tour",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 137102336,
+        "monstres": [
+          3726
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=137102336",
+        "combat groupe=grand jouer=non",
+        "fin-de-tour tours=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Trône de la Cour Sombre, 5 vagues aux rondes"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune : doute (banc : mort ronde 1 par la Bonbombe 3725, sort 4689, effet 141, 2 bancs sur 2)",
+      "source": "fiche meca-donjon RVO-20 ; D1b-57 essais\\manques.md n° 4",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "cour-sombre",
+        "doute"
+      ],
+      "actif": false,
+      "note": "Le guide (RVO-20) dit qu'une Bonbombe n'explose que quand le personnage en a deux sur le terrain ; le serveur la fait exploser seule. À trancher par l'étape du moteur ou des boss."
+    },
+    {
+      "id": "donjons-jeu-0009",
+      "titre": "Au Palais du roi Nidas, frapper le Lévitrof avant son tour retire la marque ; sinon la cible meurt à son tour",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 129500160,
+        "monstres": [
+          3655
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=129500160",
+        "combat groupe=grand jouer=non",
+        "attendre la marque du Lévitrof (Reflets placides)",
+        "frapper le Lévitrof avant son tour suivant"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Palais du roi Nidas, 5 vagues aux rondes"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "banc --autotest-donjons --donjon 76 : sans frapper le Lévitrof, mort ronde 2 (sort 4521, effet 141), comme le guide",
+      "source": "fiche meca-donjon NID-11 ; bilan D1a-33",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "nidas",
+        "boss"
+      ]
+    },
+    {
+      "id": "donjons-jeu-0010",
+      "titre": "À l'Autel de la Déchireuse, le délock de saison rend la Déchireuse vulnérable (à plusieurs)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 236717056,
+        "monstres": [
+          8037
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=236717056",
+        "combat groupe=grand jouer=non",
+        "jouer le délock de la saison en cours (DEC-07), à plusieurs"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Autel de la Déchireuse, 5 vagues aux rondes"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "banc --autotest-donjons --donjon 165 : 2e contact mortel ronde 2, comme le guide (DEC-02)",
+      "source": "fiche meca-donjon DEC-02, DEC-07 ; bilan D1a-33",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "autel",
+        "boss",
+        "groupe"
+      ]
+    },
+    {
+      "id": "donjons-jeu-0011",
+      "titre": "À l'Œil de Vortex, retuer chaque monstre à la même heure l'élimine pour de bon, puis le Vortex devient vulnérable",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 143393281,
+        "monstres": [
+          3835
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=143393281",
+        "combat groupe=grand jouer=non",
+        "tuer un monstre, puis le retuer à la même heure de l'Auroraire"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Œil de Vortex, combat #\\d+ : vague 2/5 à la ronde 7"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "banc --autotest-donjons --donjon 87 : 5 vagues aux rondes 1, 7, 12, 17, 22, pas gagné (le joueur du banc ne joue pas les heures)",
+      "source": "fiche meca-donjon VOR-25 à VOR-31 ; bilan D1a-33",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "vortex",
+        "boss"
+      ]
+    },
+    {
+      "id": "donjons-jeu-0012",
+      "titre": "À 5 joueurs et plus, chaque vague compte un monstre de plus par joueur (jusqu'à 8)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 236454912,
+        "monstres": [
+          8047
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "un groupe de 5 joueurs entre au Breuil et attaque la salle"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Breuil du Vénérable, combat #\\d+ : vague 2/5 à la ronde \\d+, 5 monstre\\(s\\)"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "VaguesTests (tirage selon le nombre de joueurs)",
+      "source": "bilan D1a-33 (jamais essayé à plusieurs)",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "groupe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "categorie": "guilde",
+  "section": "base-social.guilde",
+  "titre": "Guilde : coffre (onglets, déplacer, modifier, niveau), banque, XP de guilde",
+  "fabrique": {
+    "par": "à la main (D1b-73)",
+    "le": "2026-11-19",
+    "source": "Astresang/CoffreGuilde, Astresang/Banque, Astresang/XpGuilde ; tests CoffreGuildeTests, CoffreGuildeRepriseTests, XpGuildeTests",
+    "fige": false
+  },
+  "cas": [
+    {
+      "id": "guilde-0001",
+      "titre": "Le meneur dépose un objet dans l'onglet 1 du coffre et le retrouve à l'ouverture",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde créer EssaisCoffre\"",
+        "chat texte=\".coffre 1\"",
+        "deposer objet=289 quantite=10"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ \\(ouvre\\) « EssaisCoffre » onglet 1"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ dépose 289×10 \\(uid \\d+\\) dans l'onglet 1"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantite) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 1",
+          "attendu": 10
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeGestesTests.Depot_et_retrait_a_deux_comptes_et_un_rang_sans_droit_est_refuse",
+      "source": "bilan D1b-17 ; D1b-73",
+      "graine": null,
+      "etiquettes": [
+        "coffre"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisCoffre\"",
+        "chat texte=\".coffre 1\"",
+        "dépose 10 objets 289 du sac (kcr { f1: 10, f2: uid })"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "guilde-0002",
+      "titre": "Une guilde de niveau 1 ne peut pas déposer dans l'onglet 2 (ouvert au niveau 3)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 289,
+            "quantite": 5
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisNiveau\"",
+        "chat texte=\".coffre 2\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "s'ouvre au niveau 3 de la guilde"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CoffreGuildeObjets WHERE Onglet = 2",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Le_niveau_de_guilde_ouvre_les_onglets_3_7_11_et_un_onglet_ferme_garde_ses_objets",
+      "source": "client GuildLevelRewards (onglets aux niveaux 3, 7, 11) ; D1b-73",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "niveau"
+      ],
+      "note": "D1a-77 (21/11/2026) : « .guilde quitter » d'abord : le personnage d'essai était encore dans la guilde d'un cas précédent, « .guilde créer » échouait"
+    },
+    {
+      "id": "guilde-0003",
+      "titre": "Le meneur déplace une pile de l'onglet 1 à l'onglet 2 (kgy) : même objet, autre onglet",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisDeplacer\"",
+        "reglage-base cle=coffre_guilde.niveaux_onglets valeur=1,1,1,1",
+        "chat texte=\".coffre 1\"",
+        "deposer objet=289 quantite=10",
+        "coffre-deplacer objet=289 onglet=2 de=1 quantite=10",
+        "attendre s=1",
+        "reglage-base cle=coffre_guilde.niveaux_onglets valeur=defaut redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ déplace 289×10 de l'onglet 1 à l'onglet 2\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantite) FROM CoffreGuildeObjets WHERE Guilde = (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso) AND Gid = 289 AND Onglet = 2",
+          "attendu": 10
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Kgy_deplace_un_objet_vers_un_autre_onglet_avec_les_deux_droits",
+      "source": "bilan D1b-17 « Ce qui reste » (menu grisé) ; REA D1b-73 (kgy, dropTypeLimitation)",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "kgy"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisDeplacer\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "dépose 10 objets 289 (kcr { f1: 10, f2: uid })",
+        "clic droit sur la pile › Déplacer l'objet vers › Coffre 2 (kgy { f1: uid, f2: 2, f3: 10 })"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ déplace 289×10 de l'onglet 1 à l'onglet 2\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantite) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 2",
+          "attendu": 10
+        }
+      ],
+      "tour2": "Phrases → deposer + coffre-deplacer (kgy) ; .guilde quitter d'abord ; somme limitée à sa guilde ; réglage des onglets remis.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\guilde-d1b73.json"
+    },
+    {
+      "id": "guilde-0004",
+      "titre": "Le meneur renomme l'onglet 1 et le limite aux ressources (jlp) : le nom est gardé en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisNom\"",
+        "chat texte=\".coffre 1\"",
+        "envoyer op=jlp f1=\"Ressources\" f2=1 f3=34 f4=76",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ modifie l'onglet 1 : « Ressources »"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Nom FROM CoffreGuildeOnglets WHERE Onglet = 1 AND Nom = 'Ressources'",
+          "attendu": "Ressources"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Jlp_renomme_un_onglet_avec_le_droit_de_gerer_seulement",
+      "source": "bilan D1b-17 « Ce qui reste » (renommer un onglet) ; REA D1b-73 (jlp)",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "jlp"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisNom\"",
+        "chat texte=\".coffre 1\"",
+        "clic droit sur l'onglet 1 › nom « Ressources », icône, types cochés › Enregistrer (jlp { f1: \"Ressources\", f2: 1, f3: types, f4: icône })"
+      ],
+      "tour2": "Phrase → envoyer op=jlp f1=\"Ressources\" f2=1 (onglet) f3=34 (type du blé 289) f4=76 (icône de départ) ; .guilde quitter d'abord.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\guilde-d1b73.json"
+    },
+    {
+      "id": "guilde-0005",
+      "titre": "Banque ouverte chez le banquier, puis « .coffre » : la banque se ferme et le coffre de guilde s'ouvre",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde créer EssaisBanque\"",
+        "banque",
+        "chat texte=\".coffre\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ \\(perso \\d+\\) : ouverte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ \\(ouvre\\) « EssaisBanque » onglet 1"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Le_passage_chez_le_banquier_vaut_sur_sa_carte_seulement",
+      "source": "texte du client 1164108 (coffre « dans chaque banque ») ; bilan D1b-17 ; D1b-73",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "banque"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisBanque\"",
+        "parler au banquier, « Je voudrais consulter mon coffre »",
+        "chat texte=\".coffre\""
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "guilde-0006",
+      "titre": "À la banque, déposer 3 pains sur 10 : il en reste 7 dans le sac (en base et à l'écran)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "banque",
+        "deposer objet=289 quantite=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ : déposé \\d+ \\(3\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": -3
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Le_reste_d_une_pile_deposee_a_la_banque_part_en_ivj_avec_la_quantite_totale",
+      "source": "bilan D1b-17 (37 − 10 affichait 64) ; D1b-48 ; D1b-73",
+      "graine": null,
+      "etiquettes": [
+        "banque"
+      ],
+      "quand_origine": [
+        "parler au banquier, « Je voudrais consulter mon coffre »",
+        "dépose 3 objets 289 (kcr { f1: 3, f2: uid })"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "guilde-0007",
+      "titre": "Un membre de niveau 200 donne 90 % de son XP de combat à sa guilde de niveau 1 : elle en reçoit 1 % (écart de niveau, Dofus 2), plus que zéro",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisXp\"",
+        "chat texte=\".xpguilde 90\"",
+        "combat groupe=petit jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Vous donnez maintenant 90 % de votre XP de combat à votre guilde."
+        },
+        {
+          "type": "journal",
+          "contient": "(90 %)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Experience FROM Guilds WHERE Name = 'EssaisXp'",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.XpGuilde.XpGuildeTests (ReglesXpGuilde.PartRecue : 1 % au-delà de 70 niveaux d'écart)",
+      "source": "bilan D1b-33 ; textes D1b-73",
+      "graine": null,
+      "etiquettes": [
+        "xp"
+      ],
+      "note": "D1a-77 (21/11/2026) : « .guilde quitter » d'abord ; part de 90 % au lieu de 10 % : un niveau 200 dans une guilde niveau 1 ne transmet que 1 % de ce qu'il donne (règle de l'écart, officielle), et 1 % de 68 XP arrondi = 0"
+    },
+    {
+      "id": "guilde-0008",
+      "titre": "À l'écran : le menu « Déplacer l'objet vers › Coffre : … » n'est plus grisé, et la barre d'XP de la fenêtre de guilde est dans le bon ordre",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ouvrir le coffre, clic droit sur un objet de l'onglet 1",
+        "ouvrir la fenêtre de guilde (barre d'XP)"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Coffre de guilde]"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Un_onglet_sans_limite_envoie_tous_les_types_et_un_onglet_limite_les_siens",
+      "source": "bilans D1b-17 et D1b-33 (« à confirmer à l'œil ») ; D1b-73",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "ecran"
+      ]
+    }
+  ],
+  "corrections": [
+    "D1a-77 (21/11/2026) : guilde-0002 et guilde-0007 sortent d'abord de la guilde d'un cas précédent ; guilde-0007 donne 90 %"
+  ]
+}

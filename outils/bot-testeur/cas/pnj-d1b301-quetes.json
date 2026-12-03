@@ -1,0 +1,3624 @@
+{
+ "schema": 1,
+ "categorie": "pnj-d1b301-quetes",
+ "section": "monde.pnj",
+ "titre": "Réponses de PNJ liées à une quête, la quête posée avant (D1b-301)",
+ "fabrique": {
+  "par": "D1b-301 scripts/fiche_quetes.py",
+  "source": "cas « à voir » de la campagne pnj-d1b301",
+  "fige": false
+ },
+ "note": "Mêmes ids que la fiche pnj de D1a-90.",
+ "cas": [
+  {
+   "id": "pnj-00048",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25113 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": 1634
+   },
+   "quand": [
+    "parler pnj=1515 reponses=25113 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25113",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00049",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25118 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": 1634
+   },
+   "quand": [
+    "parler pnj=1515 reponses=25118 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25118",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00050",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25112 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1634,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1515 reponses=25112 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25112",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00051",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25124 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": 1635
+   },
+   "quand": [
+    "parler pnj=1515 reponses=25124 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25124",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00054",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25112,25115 (question 20926) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1634,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1515 reponses=25112,25115 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20926:25112,25115",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00069",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25311 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 1649
+   },
+   "quand": [
+    "parler pnj=2899 reponses=25311 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:25311",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00070",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 77764 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1649,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2899 reponses=77764 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:77764",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00071",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 77770 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 2512
+   },
+   "quand": [
+    "parler pnj=2899 reponses=77770 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:77770",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00072",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25312 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 2512,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2899 reponses=25312 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:25312",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00073",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25320 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 1650
+   },
+   "quand": [
+    "parler pnj=2899 reponses=25320 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:25320",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00074",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25333 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1650,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2899 reponses=25333 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:25333",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00075",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25330 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 1651
+   },
+   "quand": [
+    "parler pnj=2899 reponses=25330 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:25330",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00076",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 77804 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1651,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2899 reponses=77804 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:77804",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00077",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 77796 (question 20861) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 2513
+   },
+   "quand": [
+    "parler pnj=2899 reponses=77796 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:20861:77796",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00081",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 77770,25307 (question 21050) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 2512
+   },
+   "quand": [
+    "parler pnj=2899 reponses=77770,25307 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:21050:77770,25307",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00082",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25320,25323 (question 21056) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 1650
+   },
+   "quand": [
+    "parler pnj=2899 reponses=25320,25323 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:21056:25320,25323",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00083",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25330,77800 (question 57184) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": 1651
+   },
+   "quand": [
+    "parler pnj=2899 reponses=25330,77800 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:57184:25330,77800",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00086",
+   "titre": "Le PNJ 2886 de la carte 153879298 : la réponse 25224 (question 20974) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879298,
+    "monstres": [],
+    "objets": [],
+    "quete": 1637
+   },
+   "quand": [
+    "parler pnj=2886 reponses=25224 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2886 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2886, carte 153879298",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153879298:2886:287:20974:25224",
+   "zone": 443
+  },
+  {
+   "id": "pnj-00118",
+   "titre": "Le PNJ 2905 de la carte 154010371 : la réponse 24940 (question 20795) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010371,
+    "monstres": [],
+    "objets": [],
+    "quete": 1639
+   },
+   "quand": [
+    "parler pnj=2905 reponses=24940 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2905 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2905, carte 154010371",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "154010371:2905:361:20795:24940",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00119",
+   "titre": "Le PNJ 2905 de la carte 154010371 : la réponse 24943 (question 20795) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010371,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1639,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2905 reponses=24943 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2905 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2905, carte 154010371",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "154010371:2905:361:20795:24943",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00120",
+   "titre": "Le PNJ 2905 de la carte 154010371 : la réponse 24947 (question 20795) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010371,
+    "monstres": [],
+    "objets": [],
+    "quete": 1640
+   },
+   "quand": [
+    "parler pnj=2905 reponses=24947 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2905 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2905, carte 154010371",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "154010371:2905:361:20795:24947",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00121",
+   "titre": "Le PNJ 2905 de la carte 154010371 : la réponse 24950 (question 20795) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010371,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1640,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2905 reponses=24950 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2905 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2905, carte 154010371",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "154010371:2905:361:20795:24950",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00122",
+   "titre": "Le PNJ 2905 de la carte 154010371 : la réponse 24952 (question 20795) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010371,
+    "monstres": [],
+    "objets": [],
+    "quete": 1641
+   },
+   "quand": [
+    "parler pnj=2905 reponses=24952 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2905 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2905, carte 154010371",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "154010371:2905:361:20795:24952",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00125",
+   "titre": "Le PNJ 2905 de la carte 154010371 : la réponse 24943,24941 (question 20814) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010371,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1639,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2905 reponses=24943,24941 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2905 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2905, carte 154010371",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "154010371:2905:361:20814:24943,24941",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00126",
+   "titre": "Le PNJ 2905 de la carte 154010371 : la réponse 24950,24948 (question 20819) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010371,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1640,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2905 reponses=24950,24948 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2905 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2905, carte 154010371",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "154010371:2905:361:20819:24950,24948",
+   "zone": 450
+  },
+  {
+   "id": "pnj-00175",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37298 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4402 reponses=37298 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37298",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00176",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37295 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4402 reponses=37295 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37295",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00177",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37320 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4402 reponses=37320 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37320",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00178",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37319 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4402 reponses=37319 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37319",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00342",
+   "titre": "Le PNJ 4407 de la carte 191104004 : la réponse 37325 (question 30910) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4407 reponses=37325 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4407 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4407, carte 191104004",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "191104004:4407:233:30910:37325",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00343",
+   "titre": "Le PNJ 4407 de la carte 191104004 : la réponse 37326 (question 30910) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4407 reponses=37326 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4407 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4407, carte 191104004",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "191104004:4407:233:30910:37326",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00344",
+   "titre": "Le PNJ 4407 de la carte 191104004 : la réponse 37335 (question 30910) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4407 reponses=37335 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4407 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4407, carte 191104004",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "191104004:4407:233:30910:37335",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00404",
+   "titre": "Le PNJ 1502 de la carte 192413702 : la réponse 36872 (question 9707) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192413702,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1958,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1502 reponses=36872 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1502 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1502, carte 192413702",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192413702:1502:413:9707:36872",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00405",
+   "titre": "Le PNJ 1502 de la carte 192413702 : la réponse 37294 (question 9707) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192413702,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1958,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1502 reponses=37294 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1502 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1502, carte 192413702",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192413702:1502:413:9707:37294",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00409",
+   "titre": "Le PNJ 1502 de la carte 192413702 : la réponse 36872,36869 (question 30552) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192413702,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1958,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1502 reponses=36872,36869 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1502 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1502, carte 192413702",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192413702:1502:413:30552:36872,36869",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00410",
+   "titre": "Le PNJ 1502 de la carte 192413702 : la réponse 36872,36987 (question 30552) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192413702,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1958,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1502 reponses=36872,36987 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1502 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1502, carte 192413702",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192413702:1502:413:30552:36872,36987",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00411",
+   "titre": "Le PNJ 1502 de la carte 192413702 : la réponse 37294,37292 (question 30884) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192413702,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1958,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1502 reponses=37294,37292 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1502 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1502, carte 192413702",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192413702:1502:413:30884:37294,37292",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00412",
+   "titre": "Le PNJ 1502 de la carte 192413702 : la réponse 37294,37293 (question 30884) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192413702,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1958,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=1502 reponses=37294,37293 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1502 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1502, carte 192413702",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192413702:1502:413:30884:37294,37293",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00439",
+   "titre": "Le PNJ 4314 de la carte 192414724 : la réponse 37134 (question 30748) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192414724,
+    "monstres": [],
+    "objets": [],
+    "quete": 1615
+   },
+   "quand": [
+    "parler pnj=4314 reponses=37134 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4314 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4314, carte 192414724",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192414724:4314:384:30748:37134",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00454",
+   "titre": "Le PNJ 4310 de la carte 192415748 : la réponse 37342 (question 30925) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192415748,
+    "monstres": [],
+    "objets": [],
+    "quete": 1975
+   },
+   "quand": [
+    "parler pnj=4310 reponses=37342 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4310 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4310, carte 192415748",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192415748:4310:371:30925:37342",
+   "zone": 95
+  },
+  {
+   "id": "pnj-00562",
+   "titre": "Le PNJ 7581 de la carte 241438721 : la réponse 77743,77741 (question 20709) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241438721,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241438721",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241438721:7581:260:20709:77743,77741",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00566",
+   "titre": "Le PNJ 7581 de la carte 241438721 : la réponse 77743,77741,77750 (question 57141) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241438721,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241438721",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241438721:7581:260:57141:77743,77741,77750",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00570",
+   "titre": "Le PNJ 7581 de la carte 241438721 : la réponse 77743,77741,77750,77869 (question 60427) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241438721,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241438721",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241438721:7581:260:60427:77743,77741,77750,77869",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00571",
+   "titre": "Le PNJ 7581 de la carte 241438721 : la réponse 77743,77741,77750,77869,83200 (question 60428) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241438721,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241438721",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241438721:7581:260:60428:77743,77741,77750,77869,83200",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00572",
+   "titre": "Le PNJ 7581 de la carte 241438721 : la réponse 77743,77741,77750,77869,83200,77755 (question 57151) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241438721,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200,77755 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241438721",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241438721:7581:260:57151:77743,77741,77750,77869,83200,77755",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00573",
+   "titre": "Le PNJ 7581 de la carte 241438721 : la réponse 77743,77741,77750,77869,83200,77754 (question 57151) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241438721,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200,77754 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241438721",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241438721:7581:260:57151:77743,77741,77750,77869,83200,77754",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00581",
+   "titre": "Le PNJ 7581 de la carte 241439745 : la réponse 77743,77741 (question 20709) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241439745,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241439745",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241439745:7581:246:20709:77743,77741",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00585",
+   "titre": "Le PNJ 7581 de la carte 241439745 : la réponse 77743,77741,77750 (question 57141) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241439745,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241439745",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241439745:7581:246:57141:77743,77741,77750",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00589",
+   "titre": "Le PNJ 7581 de la carte 241439745 : la réponse 77743,77741,77750,77869 (question 60427) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241439745,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241439745",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241439745:7581:246:60427:77743,77741,77750,77869",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00590",
+   "titre": "Le PNJ 7581 de la carte 241439745 : la réponse 77743,77741,77750,77869,83200 (question 60428) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241439745,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241439745",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241439745:7581:246:60428:77743,77741,77750,77869,83200",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00591",
+   "titre": "Le PNJ 7581 de la carte 241439745 : la réponse 77743,77741,77750,77869,83200,77755 (question 57151) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241439745,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200,77755 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241439745",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241439745:7581:246:57151:77743,77741,77750,77869,83200,77755",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00592",
+   "titre": "Le PNJ 7581 de la carte 241439745 : la réponse 77743,77741,77750,77869,83200,77754 (question 57151) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241439745,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200,77754 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241439745",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241439745:7581:246:57151:77743,77741,77750,77869,83200,77754",
+   "zone": 536
+  },
+  {
+   "id": "pnj-00609",
+   "titre": "Le PNJ 7581 de la carte 241443329 : la réponse 77743,77741 (question 20709) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241443329,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241443329",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241443329:7581:206:20709:77743,77741",
+   "zone": 446
+  },
+  {
+   "id": "pnj-00613",
+   "titre": "Le PNJ 7581 de la carte 241443329 : la réponse 77743,77741,77750 (question 57141) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241443329,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241443329",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241443329:7581:206:57141:77743,77741,77750",
+   "zone": 446
+  },
+  {
+   "id": "pnj-00617",
+   "titre": "Le PNJ 7581 de la carte 241443329 : la réponse 77743,77741,77750,77869 (question 60427) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241443329,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241443329",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241443329:7581:206:60427:77743,77741,77750,77869",
+   "zone": 446
+  },
+  {
+   "id": "pnj-00618",
+   "titre": "Le PNJ 7581 de la carte 241443329 : la réponse 77743,77741,77750,77869,83200 (question 60428) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241443329,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241443329",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241443329:7581:206:60428:77743,77741,77750,77869,83200",
+   "zone": 446
+  },
+  {
+   "id": "pnj-00619",
+   "titre": "Le PNJ 7581 de la carte 241443329 : la réponse 77743,77741,77750,77869,83200,77755 (question 57151) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241443329,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200,77755 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241443329",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241443329:7581:206:57151:77743,77741,77750,77869,83200,77755",
+   "zone": 446
+  },
+  {
+   "id": "pnj-00620",
+   "titre": "Le PNJ 7581 de la carte 241443329 : la réponse 77743,77741,77750,77869,83200,77754 (question 57151) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 241443329,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1631,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=7581 reponses=77743,77741,77750,77869,83200,77754 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 7581 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 7581, carte 241443329",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "241443329:7581:206:57151:77743,77741,77750,77869,83200,77754",
+   "zone": 446
+  },
+  {
+   "id": "pnj-02377",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25054 (question 20873) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1642,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25054 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20873:25054",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02378",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25061 (question 20873) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1643,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25061 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20873:25061",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02379",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25063 (question 20873) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1644,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25063 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20873:25063",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02380",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25065 (question 20873) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1645,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25065 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20873:25065",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02381",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25067 (question 20873) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1646,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25067 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20873:25067",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02382",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25071 (question 20873) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1647,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25071 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20873:25071",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02383",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25073 (question 20873) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": 1648
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25073 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20873:25073",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02387",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25054,25049 (question 20881) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1642,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25054,25049 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20881:25054,25049",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02388",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25061,25060 (question 20887) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1643,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25061,25060 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20887:25061,25060",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02389",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25063,25062 (question 20888) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1644,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25063,25062 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20888:25063,25062",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02390",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25065,25064 (question 20889) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1645,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25065,25064 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20889:25065,25064",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02391",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25067,25066 (question 20890) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1646,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25067,25066 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20890:25067,25066",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-02392",
+   "titre": "Le PNJ 2880 de la carte 153356294 : la réponse 25071,25068 (question 20893) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356294,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 1647,
+     "etapes_a_finir": 40
+    }
+   },
+   "quand": [
+    "parler pnj=2880 reponses=25071,25068 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2880 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2880, carte 153356294",
+   "graine": null,
+   "etiquettes": [
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356294:2880:384:20893:25071,25068",
+   "zone": 20663
+  },
+  {
+   "id": "pnj-03281",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248 (question 29862) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4199 reponses=36248 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:29862:36248",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03283",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247 (question 30123) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4199 reponses=36248,36247 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30123:36248,36247",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03285",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247,36245 (question 30124) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4199 reponses=36248,36247,36245 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30124:36248,36247,36245",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03287",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247,36245,36246 (question 30125) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4199 reponses=36248,36247,36245,36246 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30125:36248,36247,36245,36246",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03288",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247,36245,36246,36244 (question 30126) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4199 reponses=36248,36247,36245,36246,36244 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30126:36248,36247,36245,36246,36244",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03291",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264 (question 30129) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36264 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30129:36264",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03292",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36265 (question 30129) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36265 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30129:36265",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03295",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254 (question 30131) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36264,36254 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30131:36264,36254",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03296",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36265,36267 (question 30142) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36265,36267 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30142:36265,36267",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03298",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257 (question 30132) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36264,36254,36257 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30132:36264,36254,36257",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03299",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256 (question 30133) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36264,36254,36257,36256 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30133:36264,36254,36257,36256",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03300",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256,36255 (question 30134) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36264,36254,36257,36256,36255 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30134:36264,36254,36257,36256,36255",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03301",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256,36255,36258 (question 30135) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36264,36254,36257,36256,36255,36258 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30135:36264,36254,36257,36256,36255,36258",
+   "zone": 901
+  },
+  {
+   "id": "pnj-03302",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256,36255,36258,36253 (question 30136) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": 1939
+   },
+   "quand": [
+    "parler pnj=4208 reponses=36264,36254,36257,36256,36255,36258,36253 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30136:36264,36254,36257,36256,36255,36258,36253",
+   "zone": 901
+  }
+ ]
+}

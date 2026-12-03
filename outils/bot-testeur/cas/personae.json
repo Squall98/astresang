@@ -1,0 +1,391 @@
+{
+ "schema": 1,
+ "categorie": "personae",
+ "section": "bot.personae",
+ "titre": "Personnages et comportements humains du bot (exemples)",
+ "fabrique": {
+  "par": "à la main (D1a-57)",
+  "le": "2026-11-17",
+  "source": "personae.py, campagne.py ; serveur : CharacterCreationHandler, FightHandler (retour en combat), Oficios",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "personae-0001",
+   "titre": "Un personnage neuf se crée sans triche : niveau 1, carte de départ, compte sans droit",
+   "etant_donne": {
+    "personnage": {
+     "type": "neuf",
+     "classe": "iop",
+     "recreer": true
+    },
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "carte",
+     "egal": 154010371
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+     "attendu": 154010371
+    },
+    {
+     "type": "base",
+     "base": "auth",
+     "requete": "SELECT Role FROM Accounts WHERE Id = :compte",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Personajes\\] Creado Novice-[a-z]+ \\(id \\d+\\), raza 8)|(?:\\[Personnages\\] Créé Novice-[a-z]+ \\(id \\d+\\), race 8)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "journal_depuis": "preparation",
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterCreationHandler.CreateAsync (journal [Personajes] Creado) + Characters (niveau 1, carte depart.carte) + Accounts.Role 1",
+   "source": "D1a-57, persona « neuf »",
+   "graine": null,
+   "etiquettes": [
+    "neuf"
+   ]
+  },
+  {
+   "id": "personae-0002",
+   "titre": "Premiers pas : le personnage neuf marche sur la carte de départ",
+   "etant_donne": {
+    "personnage": "neuf:iop",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "marche case=313"
+   ],
+   "alors": [
+    {
+     "type": "case",
+     "pres_de": 313,
+     "ecart_max": 0
+    },
+    {
+     "type": "carte",
+     "egal": 154010371
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Movement] Error",
+      "[Déplacement] Erreur"
+     ],
+     "_d1a48": "absent : ancien et nouveau texte"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "marche confirmée par le serveur (jsj du personnage) ; journal sans erreur de marche",
+   "source": "D1a-57, persona « neuf »",
+   "graine": null,
+   "etiquettes": [
+    "neuf"
+   ]
+  },
+  {
+   "id": "personae-0003",
+   "titre": "Le personnage neuf ne peut pas se téléporter par une commande du staff",
+   "etant_donne": {
+    "personnage": "neuf:iop",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=.teleport 153879300",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "carte",
+     "egal": 154010371
+    },
+    {
+     "type": "base",
+     "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+     "attendu": 154010371
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Characters.MapId inchangé (droits des commandes, RegistreCommandes)",
+   "source": "D1a-57, persona « neuf » (sans triche)",
+   "graine": null,
+   "etiquettes": [
+    "neuf"
+   ]
+  },
+  {
+   "id": "personae-0004",
+   "titre": "Le joueur pressé clique la porte sans attendre la fin de sa marche : il passe quand même",
+   "etant_donne": {
+    "personnage": "admin",
+    "joueur": "presse",
+    "carte": 83886090,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "porte element=509759 habilite=114 case=465"
+   ],
+   "alors": [
+    {
+     "type": "carte",
+     "egal": 188745223,
+     "si_echec": "a-voir"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+     "attendu": 188745223,
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Characters.MapId ; journal sans erreur",
+   "source": "portes-0507 (cas/portes.json), rejoué en joueur pressé",
+   "graine": null,
+   "etiquettes": [
+    "presse"
+   ]
+  },
+  {
+   "id": "personae-0005",
+   "titre": "Le joueur pressé change de destination en pleine marche : il finit sur la dernière case demandée",
+   "etant_donne": {
+    "personnage": "admin",
+    "joueur": "presse",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "marche case=285",
+    "marche case=299"
+   ],
+   "alors": [
+    {
+     "type": "case",
+     "pres_de": 299,
+     "ecart_max": 0,
+     "si_echec": "a-voir"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "[Movement] Error",
+      "[Déplacement] Erreur"
+     ],
+     "_d1a48": "absent : ancien et nouveau texte"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal sans erreur de marche ; case dite par le serveur (jsj)",
+   "source": "D1a-57, persona « joueur pressé »",
+   "graine": null,
+   "etiquettes": [
+    "presse"
+   ]
+  },
+  {
+   "id": "personae-0006",
+   "titre": "Déconnexion et retour hors combat : le personnage revient sur la même carte et la même case",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "case": 296,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "deconnexion s=2"
+   ],
+   "alors": [
+    {
+     "type": "carte",
+     "egal": 153879300
+    },
+    {
+     "type": "case",
+     "pres_de": 296,
+     "ecart_max": 0,
+     "si_echec": "a-voir"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+     "attendu": 153879300
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Characters.MapId / CellId sauvés à la déconnexion",
+   "source": "D1a-57, persona « déconnexion et retour »",
+   "graine": null,
+   "etiquettes": [
+    "deconnexion"
+   ]
+  },
+  {
+   "id": "personae-0007",
+   "titre": "Déconnexion en plein combat : au retour le combat reprend, et le joueur le finit",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [
+     972
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat monstre=972 nombre=1 grade=1 jouer=non",
+    "deconnexion s=3",
+    "finir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:vuelve al combate #\\d+)|(?: dans le combat #\\d+)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+: victoria)|(?:\\[Combat\\] Fin du combat #\\d+ : victoire)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "FightHandler.RejoinState (« vuelve al combate ») + fin du combat au journal ; graine dans combats.db",
+   "source": "D1a-57, persona « déconnexion et retour » ; FightHandler « Coming back into a fight »",
+   "graine": null,
+   "etiquettes": [
+    "deconnexion",
+    "combat"
+   ]
+  },
+  {
+   "id": "personae-0008",
+   "titre": "Deux joueurs récoltent la même ressource en même temps : une seule récolte",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "a-deux geste=\"recolter element=489704\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 26: \\d+ de 421, .*mapa 153879300\\.)|(?:\\[Métiers\\] Métier 26 : \\d+ de 421, .*carte 153879300\\.)",
+     "nombre_max": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio 26: \\d+ de 421, .*mapa 153879300\\.)|(?:\\[Métiers\\] Métier 26 : \\d+ de 421, .*carte 153879300\\.)",
+     "nombre": 1,
+     "si_echec": "a-voir",
+     "note": "0 fois : la ressource n'avait pas repoussé (5 min) ; à voir, pas un KO",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Oficios] : une seule ligne de récolte pour l'élément",
+   "source": "recolte-16455 (cas/recolte.json), à deux (second bot, --second)",
+   "graine": null,
+   "etiquettes": [
+    "a-deux"
+   ]
+  },
+  {
+   "id": "personae-0009",
+   "titre": "Joueur de combat : un Eniripsa se soigne pendant le combat",
+   "etant_donne": {
+    "personnage": "admin:eniripsa",
+    "carte": 153879300,
+    "monstres": [
+     972
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat monstre=1043 nombre=2 grade=1 soin_sous=0.9"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+)|(?:\\[Combat\\] Fin du combat #\\d+)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "fin du combat au journal ; soins du joueur dans le rapport (combat_infos.soins) et dans combats.db",
+   "source": "D1a-57, joueur de combat (soin)",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "joueur"
+   ]
+  },
+  {
+   "id": "personae-0010",
+   "titre": "Joueur de combat : un Osamodas invoque pendant le combat",
+   "etant_donne": {
+    "personnage": "admin:osamodas",
+    "carte": 153879300,
+    "monstres": [
+     972
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat monstre=972 nombre=4 grade=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+)|(?:\\[Combat\\] Fin du combat #\\d+)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "fin du combat au journal ; invocations du joueur dans le rapport (combat_infos.invocations)",
+   "source": "D1a-57, joueur de combat (invocation)",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "joueur"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "categorie": "guilde",
+ "section": "base-social.guilde",
+ "titre": "Guilde : pods donnés par le niveau de guilde (poids maximal du personnage)",
+ "fabrique": {
+  "par": "à la main (D1b-86)",
+  "le": "2026-11-19",
+  "source": "Managers/PodsPersonnage, Astresang/XpGuilde/EffetsNiveauGuilde ; tests Astresang.Tests.Pods.PodsPersonnageTests",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "guilde-0201",
+   "titre": "Membre d'une guilde qui donne 1 000 pods : la jauge de pods du sac monte de 1 000 au geste d'inventaire suivant",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {"objet": 1575, "quantite": 1}
+    ],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=guilde_xp.pods valeur=1:1000",
+    "chat texte=\".guilde créer EssaisPods\"",
+    "chat texte=\".item 289 1\""
+   ],
+   "alors": [
+    {"type": "base", "requete": "SELECT COUNT(*) FROM GuildMembers m JOIN Guilds g ON g.Id = m.GuildId WHERE m.CharacterId = :perso AND g.Name = 'EssaisPods'", "attendu": 1},
+    {"type": "objet", "objet": 289, "min": 1}
+   ],
+   "mode": "humain",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsPersonnageTests.Avec_guilde_le_bonus_du_palier_atteint_s_ajoute ; la jauge (iun f3 = 1000 + 5 × force + 1000) se juge à l'écran (ESSAIS-BETA D1b-86)",
+   "source": "bilan D1b-86 (réglage guilde_xp.pods ramené au niveau 1 pour ne pas avoir à monter la guilde)",
+   "graine": null,
+   "note": "Remettre le réglage officiel après le cas : .reglage guilde_xp.pods 5:1000,12:2000,19:3000"
+  },
+  {
+   "id": "guilde-0202",
+   "titre": "Sans guilde (ou guilde sous le niveau 5, réglage officiel), le poids maximal reste 1 000 + 5 par point de force",
+   "etant_donne": {
+    "personnage": "neuf",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".xpguilde\""
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildMembers WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsPersonnageTests.Sans_guilde_le_poids_maximal_est_1000_plus_5_par_point_de_force",
+   "source": "bilan D1b-86",
+   "graine": null,
+   "humain_reste": "la jauge de pods",
+   "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+  },
+  {
+   "id": "guilde-0203",
+   "titre": "À la connexion, la jauge de pods montre les pods du personnage (plus ceux de la capture : 14 109 / 25 043)",
+   "etant_donne": {
+    "personnage": "neuf",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "deconnexion s=2"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM Characters WHERE Id = :perso",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsPersonnageTests.Connexion_le_iun_capture_est_remplace_par_les_pods_du_personnage",
+   "source": "bilan D1b-86 (content/world/entry.json rejouait le iun capturé)",
+   "graine": null,
+   "humain_reste": "la jauge de pods",
+   "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+  },
+  {
+   "id": "guilde-0204",
+   "titre": "Dans un échange, chacun voit le poids maximal de l'autre bonus de guilde compris",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=guilde_xp.pods valeur=1:1000",
+    "un second compte sur la même carte, membre d'une autre guilde ou sans guilde",
+    "demander un échange au second compte et l'accepter"
+   ],
+   "alors": [
+    {"type": "journal", "contient": ": ouvert."}
+   ],
+   "mode": "humain",
+   "preuve_serveur": "Astresang.Tests.Pods.PodsPersonnageTests.Echange_chacun_voit_son_maximum_et_celui_de_l_autre_avec_les_bonus",
+   "source": "bilan D1b-86 (keq de l'échange, Echanges.Pods)",
+   "graine": null,
+   "note": "Deux comptes : 🤖 tant que le bot ne joue pas deux personnages."
+  }
+ ]
+}

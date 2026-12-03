@@ -1,0 +1,372 @@
+{
+ "_lisez_moi": "D1a-78 (morceau 3, groupe combat) : réglages et textes des gestes de gestes_combat.py (deplacer, frapper, conduite, invoquer). Clé absente : reglages.json campagne.gestes_combat.* / textes.json gestes_combat.*, puis la valeur de repli du code.",
+ "reglages": {
+  "defis": {
+   "op_cible": "kwm",
+   "_op_cible": "message du serveur qui désigne la cible d'un défi (FightProtocol.BuildChallengeObjective : kwm { f2: ldd { f2 défi, f3 { f2 case, f3 combattant } } })"
+  },
+  "frapper": {
+   "tours_max": 15,
+   "apres_coup_s": 1.5,
+   "_apres_coup_s": "D1a-80 : pause après le dernier coup de « frapper » (effets du sort joués par le serveur avant le geste suivant)",
+   "approche_essais": 3,
+   "_approche_essais": "D1a-82 4e tour : cases essayées quand une marche d'approche est refusée (tacle, case prise)",
+   "options_combat": [
+    "glyphes"
+   ],
+   "_options_combat": "D1a-82 4e tour : options du joueur de combat que frapper accepte pour la durée du geste (glyphes=0 : traverser les glyphes ennemis)"
+  },
+  "conduite": {
+   "tours_max": 40
+  },
+  "desenvouter": {
+   "effet": 132,
+   "forme_point": "P",
+   "formes_en_ligne": "X",
+   "op_ordre": "jxe",
+   "ordre_du_serveur": "1",
+   "sql_ordre": "select e.Donnees from Evenements e join Combats k on k.Id = e.Combat where e.Genre = 'debut' and k.Personnages like ? order by e.Combat desc limit 1",
+   "motif_lancer": "\\[IA\\] (-?\\d+) lance (\\d+) sur (-?\\d+) \\(case (\\d+)\\)",
+   "tours_max": 6,
+   "rayon_defaut": 1,
+   "ligne_defaut": "1",
+   "ronde_max_s": 180,
+   "attente_max_s": 600,
+   "apres_sort_s": 1.0,
+   "apres_tour_s": 1.0,
+   "pas_s": 0.05,
+   "_lisez_moi": "D1a-82 3e tour : geste desenvouter (effet « Retire les envoûtements » des SpellLevels de la copie ; ligne [IA] de MonsterAi.cs ; croix « X » : en ligne seulement)",
+   "coller_defaut": "0",
+   "commande_placer": ".placer {qui} {case}",
+   "commande_imposer": ".fairelancer {m} {s} {c}",
+   "placer_attente_s": 3.0,
+   "placer_essais": 6,
+   "_d1a86": "D1a-86 : coller=1 pose la cible au contact du désenvoûteur par la commande du staff .placer (serveur V258, réglage essai.ouvert), imposer=<sort> le lui fait lancer sur lui-même au début de son tour (.fairelancer) ; aussi lu par le geste placer"
+  }
+ },
+ "textes": {
+  "aucun_coup": "frapper {c} : aucun coup possible (portée, PA, ligne de vue)",
+  "note_ordre_serveur": "ordre de jeu du serveur (placement) après le joueur : {o}",
+  "desenv_loin": "{c} jamais dans la zone d'un monstre {m} qui joue avant lui ({n} ronde(s))",
+  "desenv_par": " (par le monstre {p})",
+  "desenv_pas_d_ordre": "aucun ennemi ne joue après un monstre {m} (ordre : {o})",
+  "desenv_reste": "« {a} » encore au journal après le désenvoûtement de {c}",
+  "desenv_rien": "aucun désenvoûtement de {c} vu en {n} tour(s) du joueur{m}",
+  "desenv_sans_sort": "aucun sort de désenvoûtement (effet {e}) dans la copie des bases",
+  "desenv_sort_refuse": "sort {s} sur {c} : pas lancé (portée, PA ou refus du serveur)",
+  "desenv_trop_tard": "{c} commence son tour sans avoir été désenvoûté (désenvoûteur {m})",
+  "note_deja_joue": "{c} a joué avant d'être désenvoûté",
+  "note_desenvoute": "désenvoûtement vu : {l} lance {s} (case {k}), cible {c}",
+  "note_ordre": "ordre de jeu après le joueur : {o}",
+  "trace_desenvouter": "{c} désenvoûté par {l} (sort {s}, case {k})",
+  "aucune_case": "aucune case atteignable ({pm} PM) pour « {g} »",
+  "cible_absente": "cible « {c} » absente du combat (attendu {n} tour(s))",
+  "cible_inconnue": "cible « {c} » inconnue (gestes_combat)",
+  "combat_deja_fini": "le combat est déjà fini avant le geste frapper",
+  "conduite_ratee": "la règle « {r} » n'a pas pu être tenue {n} fois",
+  "faute_pas_faite": "règle « {r} » jamais tenue en {n} tour(s) : la faute voulue n'a pas eu lieu",
+  "frapper_trop_long": "frapper {c} : pas fini en {n} tours ({k} coup(s))",
+  "invoc_aucune_case": "aucune case libre pour l'invocation ({g})",
+  "invoc_hors_portee": "sort {s} : aucune case voulue à portée",
+  "invoc_refusee": "invocation {s} refusée par le serveur (case {c})",
+  "invoc_absente": "sort {s} refusé : le personnage ne l'a pas dans sa barre ({b})",
+  "marche_refusee": "marche {a} → {b} refusée par le serveur",
+  "marche_taclee": "marche {a} → {b} refusée : au contact d'un ennemi (tacle) ; ",
+  "note_designe": "défi {d} : le serveur désigne {q}",
+  "note_fin_tour": "fin du tour {t} (geste de combat)",
+  "note_regle_ratee": "règle « {r} » pas tenue ce tour (case {c})",
+  "pas_de_designe": "aucune cible de défi désignée par le serveur ({op}) : « {c} » impossible",
+  "pas_en_combat": "pas en combat",
+  "pas_mon_tour": "le tour du joueur ne vient pas",
+  "quoi": "geste frapper",
+  "quoi_invoc": "geste invoquer",
+  "quoi_saut": "geste deplacer (saut)",
+  "regle_inconnue": "règle de case « {r} » inconnue (contact:, loin:, distance:)",
+  "saut_aucune_case": "sort {s} : aucune case libre à portée pour « {g} »",
+  "saut_refuse": "sort {s} vers la case {c} refusé par le serveur",
+  "sort_inconnu": "sort {s} absent de SpellLevels",
+  "trace_conduite": "conduite pas={p} fin={f} : {n} tour(s), règle tenue {t}, ratée {r}",
+  "trace_deplacer": "déplacé {a} → {b}",
+  "trace_frapper": "frappé {c} : {k} coup(s) en {n} tour(s){m}",
+  "trace_invoquer": "invocation {s} case {c}",
+  "trace_mort": ", cible morte",
+  "trace_saut": "sauté {a} → {b} (sort {s})",
+  "note_sans_pm": "approche de {c} (case {k}, à {d}) : 0 PM",
+  "note_bloque": "approche de {c} (case {k}, à {d}, portée {p}) : aucune case plus proche parmi {n} atteignable(s) avec {pm} PM",
+  "note_fuite_rien": "fuite : déjà au plus loin de « {q} » ({d} cases)",
+  "note_fuite": "fuite : à {d} cases de « {q} »",
+  "note_pas_de_coup": "pas de coup sur {c} (case {k}, à {d}) : {pa} PA, {pm} PM, sort {s}",
+  "note_fuite_fenetre": "fuite : à {d} cases de « {q} », dans la bande {a}-{b}",
+  "note_colle": "{c} posé sur la case {v}, au contact de {x} (case {k}), par {cmd}",
+  "note_pas_colle": "{c} n'a pas pu être posé au contact de {x} ({n} essai(s))",
+  "note_impose": "sort {s} imposé à {m} (sur lui-même)",
+  "placer_rate": "« {g} » : {c} n'a pas été posé (refus du serveur ou aucune case libre)",
+  "trace_placer": "{c} posé sur la case {k}"
+ },
+ "gestes_objets": {
+  "_lisez_moi": "D1a-80 : réglages et textes de gestes_objets.py (equiper, desequiper, touche, inventaire, hdv-*, coffre-deplacer, contact, redemarrer-serveur, reconnecter). Clé absente : reglages.json campagne.gestes_objets.* / textes.json gestes_objets.*, puis la valeur de repli du code. Fabriqué par developpement\\D1a-80-…\\essais\\scripts\\extraire.py (garde ce qui est changé à la main).",
+  "reglages": {
+   "coffre": {
+    "requete": "SELECT o.Uid, o.Quantite, o.Onglet FROM CoffreGuildeObjets o WHERE o.Guilde = (SELECT GuildId FROM GuildMembers WHERE CharacterId=?) AND o.Gid=? {onglet}ORDER BY o.Uid DESC LIMIT 1",
+    "reponses": [
+     "itc",
+     "itd",
+     "ivj",
+     "jll"
+    ],
+    "deplacer_op": "kgy",
+    "reponse_s": 4,
+    "apres_s": 0.8
+   },
+   "equiper": {
+    "positions": {
+     "1": [
+      0
+     ],
+     "9": [
+      2,
+      4
+     ],
+     "10": [
+      3
+     ],
+     "11": [
+      5
+     ],
+     "16": [
+      6
+     ],
+     "17": [
+      7
+     ],
+     "81": [
+      7
+     ],
+     "18": [
+      8
+     ],
+     "121": [
+      8
+     ],
+     "97": [
+      8
+     ],
+     "82": [
+      15
+     ],
+     "23": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "151": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
+    },
+    "op": "iuk",
+    "reponse": "ivq",
+    "types_armes": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     19,
+     20,
+     21,
+     22,
+     114,
+     271
+    ],
+    "tenues": {
+     "boss200": "507,499",
+     "boss150": "66,55",
+     "_": "tenues nommées pour « equiper tenue=… » : panoplies, la première d'abord (D1a-80, base de référence Dofus 3.7, classées par Vitalité)",
+     "donjon200": [
+      33608,
+      15440,
+      15698,
+      15699,
+      15692,
+      15442,
+      18008,
+      18715,
+      33607,
+      30453,
+      694,
+      7754,
+      30455,
+      13344,
+      7043
+     ],
+     "_donjon200": "D1a-89 : tenue de donjon 200 à distance (12 PA, 5 PM, +6 PO, crit 29), choisie par developpement/D1a-89-…/essais/travail/choisir_tenue.py parmi ce qui se fabrique ou tombe, plus les Dofus connus",
+     "niv20": "1,12",
+     "niv50": "34,4",
+     "niv80": "20,26",
+     "niv110": "68,67",
+     "niv140": "68,67",
+     "niv170": "57,66",
+     "niv200": "499,189",
+     "_niv": "D1b-236 (DV.197) : une tenue par tranche de niveau (niv20 … niv200) : les deux panoplies du client 3.6 au meilleur score (Vitalité + 3 x éléments), sans malus d'élément, pièces de ce niveau au plus et sans condition (30/11 : la Vitalité seule prenait la panoplie 44, -400 partout) (developpement/D1b-236-…/essais/tenues_par_niveau.py)"
+    },
+    "position_familier": 8,
+    "reponse_s": 5,
+    "apres_s": 0.3,
+    "apres_panoplie_s": 2.0,
+    "commande_panoplie": ".panoplie {n}"
+   },
+   "touche": {
+    "codes": {
+     "echap": 27,
+     "entree": 13,
+     "espace": 32,
+     "tab": 9,
+     "f1": 112
+    },
+    "defaut": "i",
+    "methode": "message",
+    "maintien_ms": 80,
+    "apres_s": 1.0,
+    "inventaire": "i"
+   },
+   "fenetre_inventaire": "PlayerInventory",
+   "hdv": {
+    "categorie_reponse": "kda",
+    "objet_reponse": "kbt",
+    "achat_reponses": [
+     "ivf",
+     "iua",
+     "ium"
+    ],
+    "prix_reponses": [
+     "kes"
+    ],
+    "retirer_reponses": [
+     "ken"
+    ],
+    "historique_reponse": "las",
+    "requete_offre": "SELECT Uid, Quantite FROM hdv_offres WHERE Personnage=? AND Gid=? ORDER BY Id DESC LIMIT 1",
+    "lots": [
+     1,
+     10,
+     100
+    ],
+    "ouvert_achat": "kdw",
+    "ouvert_vente": "kby",
+    "categorie_op": "kdk",
+    "reponse_s": 5,
+    "objet_op": "keh",
+    "acheter_op": "kbm",
+    "prix_op": "kch",
+    "retirer_op": "kcr",
+    "onglet_acheter": 6,
+    "onglet_vendre": 5,
+    "onglet_op": "iov",
+    "historique_op": "lar",
+    "apres_s": 0.8,
+    "apres_onglet_s": 1.0
+   },
+   "clics": {
+    "inventaire": [
+     12,
+     102
+    ]
+   },
+   "base": "world.db",
+   "base_attente_s": 3,
+   "clic_methode": "message",
+   "fenetres_a_fermer": [
+    "FightResult",
+    "GuildChest",
+    "Bank",
+    "Craft",
+    "LevelUp"
+   ],
+   "fenetres_kla": [
+    "drjf",
+    "Bank",
+    "GuildChest",
+    "Craft",
+    "SmithMagic"
+   ],
+   "inventaire_methode": "souris",
+   "inventaire_clics_max": 2,
+   "contact": {
+    "ami_op": "koq",
+    "ennemi_op": "kok",
+    "apres_s": 1.0
+   },
+   "serveur": {
+    "essais_connexion": 3,
+    "motif": "essai-bot",
+    "apres_retour_s": 3,
+    "retour_s": 240,
+    "sondage_s": 1.0,
+    "entre_essais_s": 3,
+    "commande": ".redemarrage {m} {motif}",
+    "arret_s": 90,
+    "pause_reconnexion_s": 1
+   },
+   "apres_fermeture_s": 0.5,
+   "fenetres_devant": [
+    "FightResult",
+    "LevelUp"
+   ],
+   "inventaire_apres_clic_s": 2.5,
+   "_fenetres_kla": "fenêtres que « fermer » fait fermer à l'écran par le mod (V227) ; pas AuctionHouse : le mod la cache seulement et le jeu ne la remontre plus ensuite (21/11)"
+  },
+  "textes": {
+   "achat_refuse": "HDV : achat refusé : {t}",
+   "achat_sans_reponse": "HDV : achat de l'objet {o} (lot {l}, {p} kamas) sans réponse",
+   "aucune_offre": "HDV : aucune offre de l'objet {o} par lot de {l}",
+   "bouton_inconnu": "bouton « {b} » inconnu (gestes_objets.clics : {l})",
+   "categorie_sans_reponse": "HDV : catégorie {t} sans réponse ({r}){x}",
+   "coffre_absent": "objet {o} absent du coffre de la guilde (copie des bases)",
+   "contact_second": "contact : le second n'a pas pu envoyer {op} ({d})",
+   "equiper_refuse": "objet {u} pas équipé en {p} (réponse : {r})",
+   "hdv_inconnu": "HDV : aucun HDV ouvert vu par le bot (kdw / kby) : element= manquant",
+   "historique_sans_reponse": "HDV : historique sans réponse ({r})",
+   "inventaire_pas_ouvert": "inventaire pas ouvert par le clic du bot (souris du bureau séparé, fenêtre cachée devant le jeu ?)",
+   "lot_inconnu": "HDV : lot {l} absent des lots de l'HDV ({ls})",
+   "mode_achat": "HDV : objet {o} acheté (lot {l}, {p} kamas)",
+   "mode_contact": "contact {g} ({p}) avec {s}",
+   "mode_equiper": "objet {o} équipé en {p}",
+   "mode_panoplie": "panoplie {n} : {k} pièce(s) équipée(s)",
+   "mode_redemarrage": "serveur redémarré en {s} s, revenu en jeu",
+   "noms_inconnus": "contact : nom du personnage inconnu (moi « {m} », second « {s} »)",
+   "objet_pas_en_vente": "HDV : objet {o} absent de sa catégorie ({n} objet(s) en vente)",
+   "objet_sans_reponse": "HDV : objet {o} sans liste d'offres ({r}){x}",
+   "offre_absente": "aucune offre de l'objet {o} à l'HDV pour ce personnage (copie des bases)",
+   "onglet_sans_reponse": "HDV : onglet {o} sans réponse ({r})",
+   "panoplie_refusee": "panoplie {n} : aucune pièce acceptée par le serveur",
+   "panoplie_vide": "panoplie {n} : aucune pièce dans le sac (copie des bases)",
+   "pas_porte": "objet {o} pas porté par le personnage (copie des bases)",
+   "pas_revenu_en_jeu": "pas revenu en jeu après le redémarrage du serveur",
+   "prix_refuse": "HDV : changement de prix refusé : {t}",
+   "prix_sans_reponse": "HDV : changement de prix de l'offre {u} sans réponse",
+   "reconnexion_ratee": "reconnexion ratée ({e}), nouvel essai",
+   "redemarrer_avec_jeu": "redémarrer le serveur : seulement en mode sans jeu",
+   "retrait_refuse": "HDV : retrait de l'offre {u} : {t}",
+   "sans_place": "objet {o} (type {t}) : aucune place connue (gestes_objets.equiper.positions)",
+   "second_pas_revenu": "le second n'est pas revenu en jeu ({d})",
+   "serveur_pas_arrete": "le serveur de la copie ne s'est pas arrêté après « .redemarrage {m} »",
+   "serveur_pas_revenu": "le serveur de la copie ne répond plus après {s} s (port {p})",
+   "tenue_inconnue": "tenue « {t} » inconnue (gestes_objets.equiper.tenues : {l})",
+   "touche_pas_devant": "touche : la fenêtre du jeu (processus {p}) n'a pas pu passer au premier plan",
+   "touche_sans_fenetre": "touche : aucune fenêtre visible pour le jeu (processus {p})",
+   "touche_sans_jeu": "touche : seulement avec le jeu (aucun jeu lancé par ce bot)",
+   "trace_clic": "clic posté à {d} px du bord droit, {h} px du haut (zone cliente {t})",
+   "uid_absent": "objet {o} absent du sac du personnage (copie des bases)"
+  }
+ }
+}

@@ -1,0 +1,865 @@
+{
+ "schema": 1,
+ "categorie": "inventaire-tenues-prereglages-souris",
+ "section": "ecran.inventaire-tenues-prereglages",
+ "titre": "Ce qui se voit à l'écran : inventaire (boîtes), tenues (Cosmétique), préréglages (Mes ensembles) — D1a-78, morceau 3 — gestes souris joués par le mod (D1a-81)",
+ "fabrique": {
+  "par": "developpement\\D1a-81-…\\essais\\scripts\\fabriquer.py",
+  "le": "2026-11-21",
+  "source": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json (lue seulement)",
+  "fige": false
+ },
+ "note": "Gestes souris joués par le mod du jeu (gestes ecran-ouvrir, ecran-cliquer, ecran-survoler, ecran-taper, ecran-glisser, ecran-fermer ; patch EtatFenetresActions) : aucune souris ni clavier du bureau séparé. Cas enchaînés dans l'ordre de la fiche (boîte Runes, puis Essai A, puis tenues), sur bases fraîches.",
+ "corrections": [
+  {
+   "le": "2026-11-21",
+   "par": "D1a-79",
+   "quoi": "prereglages-0005 : liste rouverte avant de lire lbl_name, titre lbl_presetName en 👀 (D1b-98 point 2)"
+  }
+ ],
+ "cas": [
+  {
+   "id": "inventaire-boites-0001",
+   "titre": "Le « + » des onglets crée la boîte « Runes » et le serveur la garde",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=Runes",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Boîtes] Perso"
+    },
+    {
+     "type": "journal",
+     "motif": "boîte « Runes » créée \\(.+, icône \\d+, onglet \\d+\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+     "attendu": 1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "PlayerInventory",
+     "element": "btnBox*",
+     "compte": {
+      "egal": 1
+     },
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Text",
+     "element": "text",
+     "texte": "Runes",
+     "attente_s": 3
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Creer_repond_hlp_avec_l_uuid_en_champ_3_et_garde_nom_et_icone",
+   "source": "eqs.bbna → hlx ; eqq.bbgq lit hlp.f3 (essais\\rea\\envoi-0x1818B35B0.md, recu-0x181876CF0.md)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "ecran",
+    "runes",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "inventaire",
+   "quand_origine": [
+    "ouvrir l'inventaire (touche I ou bouton du sac)",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "clic sur « + » des onglets (btnPlus)",
+    "nom « Runes », icône laissée",
+    "Valider (TagEditor › btn_valid)",
+    "survoler le nouvel onglet (btnBox1)"
+   ],
+   "id_origine": "inventaire-boites-0001"
+  },
+  {
+   "id": "inventaire-boites-0002",
+   "titre": "Une rune glissée dans l'onglet Runes y est rangée",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1519,
+      "quantite": 5
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnAll",
+    "ecran-glisser fenetre=inventaire element=itemSlot_itemTile avec=5 vers_element=btnBox1 apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 apres_ms=800"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Boîtes\\] Perso \\d+ : [1-9]\\d* objet\\(s\\) rangé\\(s\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites_objets o JOIN boites b ON b.Uuid = o.Uuid JOIN CharacterItems i ON i.Uid = o.Uid WHERE b.Personnage = :perso AND b.Nom = 'Runes' AND i.Gid = 1519",
+     "attendu": 1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "PlayerInventory",
+     "element": "btnBox*",
+     "compte": {
+      "egal": 1
+     }
+    },
+    {
+     "type": "ecran",
+     "fenetre": "PlayerInventory",
+     "element": "itemSlot_itemTile",
+     "compte": {
+      "egal": 1
+     },
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "PlayerInventory",
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Ranger_repond_hly_f3_avec_les_seuls_objets_du_sac",
+   "source": "eqs.bbmu → hmb ; eqq.bbgv lit hly.f3 (essais\\rea)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "ecran",
+    "runes",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note": "le geste exact de rangement (glisser ou menu de l'objet) est à confirmer à l'écran",
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "inventaire",
+   "quand_origine": [
+    "ouvrir l'inventaire (touche I ou bouton du sac)",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "glisser la rune (1519) sur l'onglet « Runes » (btnBox1)",
+    "cliquer l'onglet « Runes » (btnBox1)"
+   ],
+   "note_d1a78": "Dans l'onglet Runes, une seule case pleine (itemSlot_itemTile) : la rune. Le sac général montre-t-il encore la rune ? à voir sur la capture.",
+   "id_origine": "inventaire-boites-0002"
+  },
+  {
+   "id": "inventaire-boites-0004",
+   "titre": "Renommer la boîte et changer son icône est gardé",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Modifier puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Runes Vi\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Boîtes\\] Perso \\d+ : boîte .+ = « Runes Vi », icône \\d+"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes Vi'",
+     "attendu": 1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Text",
+     "element": "text",
+     "texte": "Runes Vi",
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "PlayerInventory",
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Modifier_change_nom_et_icone_et_repond_hmd_avec_l_uuid",
+   "source": "eqs.bbnd → hme ; eqq.bbha lit hmd.f1 (essais\\rea)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "inventaire",
+   "quand_origine": [
+    "ouvrir l'inventaire (touche I ou bouton du sac)",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "clic droit sur l'onglet « Runes » (btnBox1)",
+    "nom « Runes Vi », autre icône",
+    "Valider",
+    "survoler l'onglet btnBox1"
+   ],
+   "note_d1a78": "Le changement d'icône ne se lit pas en texte : capture gardée (👀).",
+   "id_origine": "inventaire-boites-0004"
+  },
+  {
+   "id": "inventaire-boites-0006",
+   "titre": "Supprimer la boîte la retire, les objets restent dans le sac",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran fenetre=* attendre=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Boîtes\\] Perso \\d+ : boîte .+ supprimée\\."
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes Vi'",
+     "attendu": 0
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1519",
+     "attendu": 1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "PlayerInventory",
+     "element": "btnBox1",
+     "visible": false,
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "PlayerInventory",
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Supprimer_repond_hlr_avec_l_uuid_et_vide_si_refuse",
+   "source": "eqs.bbng → hlq ; eqq.bbgr lit hlr.f1 (essais\\rea)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "inventaire",
+   "quand_origine": [
+    "ouvrir l'inventaire (touche I ou bouton du sac)",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "clic droit sur l'onglet « Runes Vi »",
+    "Supprimer"
+   ],
+   "note_d1a78": "Préparation : « Runes Vi » est la seule boîte. La rune revient dans le sac général : vu en base (CharacterItems) et sur la capture.",
+   "id_origine": "inventaire-boites-0006",
+   "correction_d1a81": "le menu du clic droit de l'onglet propose « Retirer » (et pas « Supprimer ») : relevé en jeu (contextMenuRoot)"
+  },
+  {
+   "id": "prereglages-0001",
+   "titre": "« Créer un nouvel ensemble » garde ce que le personnage porte",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=prereglages",
+    "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+    "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+    "ecran-ouvrir fenetre=mes-ensembles"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso",
+     "hausse": true
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] Perso \\d+ : « Ensemble \\(\\d+\\) » créé \\("
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ renommé « Essai A »\\."
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CharacterPresetList",
+     "element": "lbl_name",
+     "texte": "Essai A",
+     "attente_s": 5
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "PrereglagesTests.Deux_prereglages_se_gardent_se_renomment_et_se_suppriment ; journal [Préréglages] … créé",
+   "source": "bilan D1b-16 ; D1b-62 (igp)",
+   "graine": null,
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "prereglages",
+   "quand_origine": [
+    "ouvrir l'inventaire (bouton du sac), cliquer « MES ENSEMBLES » : fenêtre « Ensembles » (CharacterPresets)",
+    "ecran fenetre=CharacterPresets attendre=5",
+    "fenêtre Ensembles : « + » (btn_newBuild, « Créer un nouvel ensemble » : le jeu le nomme « Ensemble (n) »), puis taper le nom « Essai A » dans le champ (inp_buildName) et attendre 2 s (le jeu envoie ihf)",
+    "cliquer « VOIR TOUT » (btn_action) : fenêtre « Mes ensembles » (CharacterPresetList)",
+    "ecran fenetre=CharacterPresetList attendre=5"
+   ],
+   "alors_origine": [
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » créé \\("
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso",
+     "hausse": true
+    }
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note_d1a78": "Vrai jeu (21/11, itp) : création « Ensemble (n) » puis renommage ; la tuile ne montre le nouveau nom qu'après reconnexion (défaut connu D1b-50).",
+   "id_origine": "prereglages-0001"
+  },
+  {
+   "id": "prereglages-fin-0002",
+   "titre": "Clic sur une tuile puis « Équiper » : le clic porte l'identifiant (plus de numéro vide) et l'ensemble est remis",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=mes-ensembles",
+    "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+    "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] iio \\(id \\d+\\) : .*[0-9a-f]{8}-[0-9a-f]{4}"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\(\\d+ objet\\(s\\) mis"
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Chat",
+     "element": "content",
+     "contient": "Ensemble Essai A activé",
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CharacterPresetList",
+     "element": "lbl_name",
+     "texte": "Essai A"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "PrereglagesFenetreTests.Equiper_repond_ihq_reussi_ou_code_d_erreur ; PrereglagesFenetreTests.Les_boutons_de_la_fenetre_ont_leur_message_et_ify_n_equipe_plus",
+   "source": "BILAN D1b-41 (clic = iin {}, double-clic = iio {} : id vide) ; D1b-62 (Équiper → iio → ihq)",
+   "graine": null,
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "prereglages",
+   "quand_origine": [
+    "après le cas prereglages-fin-0001",
+    "ouvrir l'inventaire (bouton du sac), cliquer « MES ENSEMBLES » : fenêtre « Ensembles » (CharacterPresets)",
+    "ecran fenetre=CharacterPresets attendre=5",
+    "cliquer « VOIR TOUT » (btn_action) : fenêtre « Mes ensembles » (CharacterPresetList)",
+    "ecran fenetre=CharacterPresetList attendre=5",
+    "survoler la tuile « Essai A », cliquer « Équiper » (2e icône de la tuile)"
+   ],
+   "alors_origine": [
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] iio \\(id \\d+\\) : .*[0-9a-f]{8}-[0-9a-f]{4}"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\(\\d+ objet\\(s\\) mis"
+    },
+    {
+     "type": "message",
+     "contient": "équipé",
+     "si_echec": "a-voir"
+    }
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note_d1a78": "Vrai jeu (21/11, itp) : « Équiper » est dans les icônes de la tuile (survol) ; le jeu écrit « Ensemble Essai A activé. » au chat. Objets portés = ceux d'« Essai A » : la base et le journal (« équipé (n objet(s) mis ») tranchent ; préparer Essai A avec au moins un objet pour le voir dans les cases d'équipement (itemSlot_itemTile de PlayerInventory).",
+   "id_origine": "prereglages-fin-0002",
+   "correction_d1a81": "part de « Essai A » créé par prereglages-0001 (au lieu de prereglages-fin-0001, qui demande un changement d'équipement à la main)"
+  },
+  {
+   "id": "prereglages-0004",
+   "titre": "La corbeille supprime l'ensemble, en base et à l'écran",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=prereglages",
+    "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+    "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai D\" apres_ms=3000",
+    "ecran-ouvrir fenetre=mes-ensembles",
+    "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai D\" ms=500",
+    "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai D\" apres_ms=1000",
+    "ecran fenetre=* attendre=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} supprimé\\."
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai D'",
+     "attendu": 0
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CharacterPresetList",
+     "absent": [
+      "Essai D"
+     ],
+     "attente_s": 5
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "PrereglagesFenetreTests.Favori_et_icone_se_gardent_et_seulement_pour_ses_propres_ensembles (suppression) ; journal « supprimé »",
+   "source": "D1b-62 : OnDelete → dfm → iiy, réponse ihc (eqq.bbfm)",
+   "graine": null,
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "prereglages",
+   "quand_origine": [
+    "ouvrir l'inventaire (touche I), onglet « Mes ensembles »",
+    "ecran fenetre=CharacterPresetList attendre=5",
+    "créer « Essai D »",
+    "cliquer la corbeille de la tuile « Essai D », confirmer"
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "id_origine": "prereglages-0004"
+  },
+  {
+   "id": "tenues-0001",
+   "titre": "Le bouton « + » crée une tenue faite de l'aspect actuel, gardée en base",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=tenues",
+    "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Tenues] Perso"
+    },
+    {
+     "type": "journal",
+     "motif": "tenue « .+ » créée"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+     "hausse": true
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "nombre": {
+      "egal": 2
+     },
+     "attente_s": 5,
+     "element": "button_label",
+     "dans": "btn_action"
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "element": "itemSlot_itemTile",
+     "dans": "ctr_slots",
+     "compte": {
+      "egal": 2
+     }
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.TenuesTests.Creer_renommer_supprimer ; journal [Tenues] … créée",
+   "source": "bilan D1b-05 (lwk) ; ServiceTenues.CreerAsync",
+   "graine": null,
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "tenues",
+   "quand_origine": [
+    "ouvrir Cosmétique (bouton de la barre de droite ou Maj+C) : fenêtre CosmeticUi, barre TENUES en bas",
+    "ecran fenetre=CosmeticUi attendre=5",
+    "cliquer « + » (btn_newBuild) à droite de la barre des tenues"
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note_d1a78": "Préparation : 1 tenue au départ (« MES TENUES (1) ») ; après « + » : 2 vignettes et « MES TENUES (2) ». Vu le 21/11 (itp) : la nouvelle tenue s'appelle « Tenue 2 ».",
+   "id_origine": "tenues-0001"
+  },
+  {
+   "id": "tenues-0002",
+   "titre": "Porter une autre tenue (double clic) change l'aspect, et la tenue portée est notée en base",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=tenues",
+    "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM tenues_portees WHERE Personnage = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "element": "itemTile_circleTick",
+     "dans": "ctr_slots",
+     "compte": {
+      "egal": 1
+     },
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "tests xUnit TenuesTests.Porter_une_tenue_change_l_aspect_le_titre_et_l_ornement, TenuesTests.Trois_tenues_et_passage_de_l_une_a_l_autre",
+   "source": "bilans D1b-05, D1b-06 (lyy)",
+   "graine": null,
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "tenues",
+   "quand_origine": [
+    "ouvrir Cosmétique › Mes tenues",
+    "ecran fenetre=CosmeticUi attendre=5",
+    "double-cliquer une tenue qui n'est pas la tenue portée"
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note_d1a78": "L'aspect de l'aperçu ne se lit qu'en image : capture (👀). Préparation : au moins deux tenues.",
+   "id_origine": "tenues-0002"
+  },
+  {
+   "id": "tenues-0003",
+   "titre": "Supprimer une tenue (corbeille) fait disparaître sa vignette tout de suite, sans reconnexion",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=mes-tenues",
+    "ecran-survoler fenetre=mes-tenues element=ctr_presetTile sans=lbl_equiped ms=500",
+    "ecran-cliquer fenetre=mes-tenues element=btn_delete dans=ctr_presetTile apres_ms=1500"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : tenue .+ supprimée"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+     "difference": -1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "nombre": {
+      "egal": 1
+     },
+     "attente_s": 5,
+     "element": "button_label",
+     "dans": "btn_action"
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "element": "itemSlot_itemTile",
+     "dans": "ctr_slots",
+     "compte": {
+      "egal": 1
+     }
+    },
+    {
+     "type": "ecran",
+     "fenetre": "OutfitList",
+     "element": "lbl_name",
+     "compte": {
+      "egal": 1
+     }
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit TenuesTests.La_suppression_repond_par_lxl_par_defaut (réponse lxl { f1: true }, lue dans le client : eqq.bbgl retire la tuile notée à l'envoi de lyr)",
+   "source": "bilan D1b-05 (« Ce qui reste ») ; D1b-60 essais\\rea\\tenues_reponses.c",
+   "graine": null,
+   "note": "Avant D1b-60 : aucune réponse, la vignette restait jusqu'à la reconnexion. Réglage technique tenues.reponse_suppression = 13.",
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "tenues",
+   "quand_origine": [
+    "ouvrir Cosmétique (bouton de la barre de droite ou Maj+C) : fenêtre CosmeticUi, barre TENUES en bas",
+    "ecran fenetre=CosmeticUi attendre=5",
+    "cliquer « MES TENUES » (btn_action) : fenêtre OutfitList",
+    "survoler la tuile d'une tenue non portée (sans « ÉQUIPÉ »), cliquer sa corbeille (btn_delete)"
+   ],
+   "alors_origine": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : tenue .+ supprimée"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+     "difference": -1
+    },
+    {
+     "type": "message",
+     "contient": "la vignette disparaît de « Mes tenues » sans reconnexion (à voir à l'écran)",
+     "si_echec": "a-voir"
+    }
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note_d1a78": "Préparation : exactement deux tenues ; après la corbeille il en reste une (vignette retirée sans reconnexion : lxl).",
+   "id_origine": "tenues-0003"
+  },
+  {
+   "id": "tenues-0009",
+   "titre": "Le réglage « nombre de tenues » à 1 refuse une deuxième tenue",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=tenues.maximum valeur=1",
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=tenues",
+    "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+    "reglage-base cle=tenues.maximum valeur=50 redemarrer=non"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : 1 tenues déjà, refusé"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "nombre": {
+      "egal": 1
+     },
+     "attente_s": 5,
+     "element": "button_label",
+     "dans": "btn_action"
+    },
+    {
+     "type": "ecran",
+     "fenetre": "CosmeticUi",
+     "element": "itemSlot_itemTile",
+     "dans": "ctr_slots",
+     "compte": {
+      "egal": 1
+     }
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit TenuesTests.Le_reglage_du_nombre_de_tenues_reste_entre_1_et_50",
+   "source": "bilan D1b-06",
+   "graine": null,
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "tenues",
+   "quand_origine": [
+    "chat texte=\".reglage tenues.maximum 1\"",
+    "ouvrir Cosmétique (bouton de la barre de droite ou Maj+C) : fenêtre CosmeticUi, barre TENUES en bas",
+    "ecran fenetre=CosmeticUi attendre=5",
+    "cliquer « + » (btn_newBuild)",
+    "chat texte=\".reglage tenues.maximum 50\""
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note_d1a78": "Préparation : 1 tenue. Réglage posé par .reglage (copie de l'atelier, comme D1a-76) puis remis ; valeur de remise à prendre du réglage d'origine de la copie. Le refus n'envoie aucun texte au joueur.",
+   "id_origine": "tenues-0009"
+  },
+  {
+   "id": "tenues-0005",
+   "titre": "Choisir une tête (onglet Visages) puis Sauvegarder : la tête est gardée dans la tenue portée",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresetList|CharacterPresets|PlayerInventory|OutfitList|Appearance|CosmeticUi",
+    "ecran-ouvrir fenetre=apparence",
+    "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+    "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=1 apres_ms=800",
+    "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : lwl \\(f1=\\d+\\) noté"
+    },
+    {
+     "type": "journal",
+     "motif": "tête \\d+, attente .* dans la tenue"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT t.Tete > 0 FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Appearance",
+     "element": "ico_tick",
+     "dans": "facesSlotsContainer",
+     "compte": {
+      "egal": 1
+     },
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Appearance",
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "tests xUnit TenuesTests.Corps_tete_et_attente_vont_dans_la_tenue_portee_a_la_sauvegarde, TenuesTests.Le_bloc_porte_corps_tete_et_attente_sinon_la_tete_du_personnage",
+   "source": "D1b-60 : lwl = AppearanceFacesTab.AddHead, réponse lye { f2 } (essais\\rea)",
+   "graine": null,
+   "note": "La fenêtre garde la tête choisie ; l'aspect sur la carte (tête du personnage, Characters.HeadId) ne change pas encore : voir le bilan D1b-60.",
+   "fiche_origine": "outils\\bot-testeur\\cas\\inventaire-tenues-prereglages.json",
+   "groupe_ecran": "tenues",
+   "quand_origine": [
+    "ouvrir Cosmétique › Apparence (btnAppearance) › onglet Visages (tabFace)",
+    "ecran fenetre=Appearance attendre=5",
+    "cliquer une tête",
+    "cliquer SAUVEGARDER de la barre TENUES (btn_actionLeft de CosmeticUi)"
+   ],
+   "etiquettes": [
+    "ecran",
+    "souris",
+    "souris-par-le-mod"
+   ],
+   "note_d1a78": "La tête sélectionnée = Tete de la tenue portée en base : au relevé, voir si l'élément porte le numéro de la tête (sinon capture).",
+   "id_origine": "tenues-0005"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "categorie": "base-combat.ia",
+  "section": "base-combat.ia",
+  "titre": "IA des monstres (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves des étapes (a-valider-bot-21-11.json), leurs BILAN.md et ceux de leurs reprises ; lignes de journal relevées dans <racine du serveur>",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-combat.ia-82-0001",
+      "titre": "Un monstre qui attire puis frappe touche sa cible (sort 1124 : attirance puis coup direct)",
+      "etant_donne": {
+        "personnage": "admin:iop:60",
+        "carte": 88217601,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat groupe=petit jouer=fin soins=0"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] -?\\d+ lance 1124 sur ",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [IA] (MonsterAi) ; essai en jeu D1a-29b essais\\en-jeu-2 (carte 88217601)",
+      "source": "D1a-82 : preuve de D1a-29b (bilan D1a-29b « En jeu »)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-29b"
+      ],
+      "note": "Groupe naturel de la carte 88217601 (Bord de la forêt maléfique) : si le monstre qui porte 1124 n'y est pas, 👀."
+    },
+    {
+      "id": "base-combat.ia-82-0002",
+      "titre": "Un monstre qui saute (sort 29839) atterrit à côté de sa cible",
+      "etant_donne": {
+        "personnage": "admin:iop:60",
+        "carte": 98566667,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat groupe=petit jouer=fin soins=0"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] -?\\d+ lance 29839 sur ",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [IA] (MonsterTactics : saut visé à côté de la cible) ; essai en jeu D1a-29b essais\\en-jeu-1 (carte 98566667)",
+      "source": "D1a-82 : preuve de D1a-29b (bilan D1a-29b « En jeu »)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-29b"
+      ]
+    }
+  ]
+}

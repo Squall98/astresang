@@ -1,0 +1,1290 @@
+{
+ "schema": 1,
+ "categorie": "base-etablis-quete-d1b42",
+ "section": "base-metiers.metiers",
+ "titre": "Établis de quête trouvés par les guides et les cartes du client (étape D1b-42)",
+ "fabrique": {
+  "par": "developpement/D1b-42-…/essais/scripts/faire_fiche.py",
+  "le": "2026-11-20",
+  "source": "essais/scripts/poser_etablis.py (POSES) + world.db Recipes de l'atelier",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "base-etablis-quete-d1b42-0001",
+   "titre": "L'établi 480501 (carte 54531093) ouvre la compétence 217 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531093,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13873,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480501 competence=217 case=189 recette=13874"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480501\\ opened\\ with\\ skill\\ 217|\\[Atelier\\]\\ Élément\\ 480501\\ ouvert\\ avec\\ la\\ compétence\\ 217)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13874\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13874\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531093:480501 (D1b-42) : guide « Une famille en or » : Isidor (Fèvre) en [-79,-43], « utilisez l'atelier » ; type 209 « Atelier d'Isidor Fèvre »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-217"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0002",
+   "titre": "L'établi 480502 (carte 54531101) ouvre la compétence 218 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531101,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13898,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480502 competence=218 case=283 recette=13875"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480502\\ opened\\ with\\ skill\\ 218|\\[Atelier\\]\\ Élément\\ 480502\\ ouvert\\ avec\\ la\\ compétence\\ 218)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13875\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13875\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531101:480502 (D1b-42) : guide « Du plomb dans la cervelle » : Al Shab en [-79,-46] ; type 210 « Atelier d'Al Shab »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-218"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0003",
+   "titre": "L'établi 480503 (carte 54531091) ouvre la compétence 219 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531091,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13899,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480503 competence=219 case=273 recette=13876"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480503\\ opened\\ with\\ skill\\ 219|\\[Atelier\\]\\ Élément\\ 480503\\ ouvert\\ avec\\ la\\ compétence\\ 219)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13876\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13876\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531091:480503 (D1b-42) : guide « C'est bon pour le moral » (quête 1272) : Frigostine en [-83,-44] ; type 211 « Atelier de Frigostine »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-219"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0004",
+   "titre": "L'établi 480504 (carte 54531097) ouvre la compétence 220 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531097,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13900,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480504 competence=220 case=272 recette=13877"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480504\\ opened\\ with\\ skill\\ 220|\\[Atelier\\]\\ Élément\\ 480504\\ ouvert\\ avec\\ la\\ compétence\\ 220)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13877\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13877\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531097:480504 (D1b-42) : guide « Caisse qui dit » : Francky en [-75,-38] ; type 212 « Atelier de Francky »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-220"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0005",
+   "titre": "L'établi 480505 (carte 54531105) ouvre la compétence 221 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531105,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13901,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480505 competence=221 case=256 recette=13878"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480505\\ opened\\ with\\ skill\\ 221|\\[Atelier\\]\\ Élément\\ 480505\\ ouvert\\ avec\\ la\\ compétence\\ 221)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13878\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13878\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531105:480505 (D1b-42) : guide « Marche ou tombe » : Dutch à l'atelier des cordonniers en [-74,-42] ; type 213 « Atelier de Dutch »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-221"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0006",
+   "titre": "L'établi 480506 (carte 54531087) ouvre la compétence 222 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13902,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=222 case=342 recette=13879"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 222|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 222)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13879\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13879\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531087:480506 (D1b-42) : guides « Aux armes, citoyens ! », « Couic ! Quand tu nous tiens », « Scie sans soixante si », « Monsieur n'est pas une tapette », « Tourner ma neige » : Brokkeitri à l'atelier des forgerons en [-74,-33], « utiliser l'Atelier de Brokkeitri » ; type 214",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-222"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0007",
+   "titre": "L'établi 480506 (carte 54531087) ouvre la compétence 224 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13904,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=224 case=342 recette=13881"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 224|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 224)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13881\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13881\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531087:480506 (D1b-42) : guides « Aux armes, citoyens ! », « Couic ! Quand tu nous tiens », « Scie sans soixante si », « Monsieur n'est pas une tapette », « Tourner ma neige » : Brokkeitri à l'atelier des forgerons en [-74,-33], « utiliser l'Atelier de Brokkeitri » ; type 214",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-224"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0008",
+   "titre": "L'établi 480506 (carte 54531087) ouvre la compétence 225 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13905,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=225 case=342 recette=13882"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 225|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 225)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13882\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13882\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531087:480506 (D1b-42) : guides « Aux armes, citoyens ! », « Couic ! Quand tu nous tiens », « Scie sans soixante si », « Monsieur n'est pas une tapette », « Tourner ma neige » : Brokkeitri à l'atelier des forgerons en [-74,-33], « utiliser l'Atelier de Brokkeitri » ; type 214",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-225"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0009",
+   "titre": "L'établi 480506 (carte 54531087) ouvre la compétence 226 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13906,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=226 case=342 recette=13883"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 226|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 226)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13883\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13883\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531087:480506 (D1b-42) : guides « Aux armes, citoyens ! », « Couic ! Quand tu nous tiens », « Scie sans soixante si », « Monsieur n'est pas une tapette », « Tourner ma neige » : Brokkeitri à l'atelier des forgerons en [-74,-33], « utiliser l'Atelier de Brokkeitri » ; type 214",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-226"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0010",
+   "titre": "L'établi 480506 (carte 54531087) ouvre la compétence 227 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13907,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=227 case=342 recette=13884"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 227|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 227)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13884\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13884\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531087:480506 (D1b-42) : guides « Aux armes, citoyens ! », « Couic ! Quand tu nous tiens », « Scie sans soixante si », « Monsieur n'est pas une tapette », « Tourner ma neige » : Brokkeitri à l'atelier des forgerons en [-74,-33], « utiliser l'Atelier de Brokkeitri » ; type 214",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-227"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0011",
+   "titre": "L'établi 480507 (carte 54532111) ouvre la compétence 223 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54532111,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13903,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480507 competence=223 case=375 recette=13880"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480507\\ opened\\ with\\ skill\\ 223|\\[Atelier\\]\\ Élément\\ 480507\\ ouvert\\ avec\\ la\\ compétence\\ 223)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13880\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13880\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54532111:480507 (D1b-42) : guide « L'ultime rempart » : Laurent Part « à l'étage de l'atelier des forgerons » en [-74,-33] (carte 54532111 = l'étage) ; type 215 « Atelier de Laurent Part »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-223"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0012",
+   "titre": "L'établi 480508 (carte 54531103) ouvre la compétence 228 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531103,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13908,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480508 competence=228 case=330 recette=13885"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480508\\ opened\\ with\\ skill\\ 228|\\[Atelier\\]\\ Élément\\ 480508\\ ouvert\\ avec\\ la\\ compétence\\ 228)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13885\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13885\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531103:480508 (D1b-42) : guide « Gastronomie en culotte courte » : Clarisse Tosha en [-82,-42] ; type 216 « Atelier de Clarisse Tosha »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-228"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0013",
+   "titre": "L'établi 480509 (carte 54531095) ouvre la compétence 229 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531095,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13909,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480509 competence=229 case=399 recette=13886"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480509\\ opened\\ with\\ skill\\ 229|\\[Atelier\\]\\ Élément\\ 480509\\ ouvert\\ avec\\ la\\ compétence\\ 229)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13886\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13886\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531095:480509 (D1b-42) : guides « Tir au but », « Mener à la baguette », « Le jeu du Slibou » : Annette Daimpeau à l'atelier des sculpteurs en [-72,-40], « utiliser l'Atelier d'Annette Daimpeau » ; type 217",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-229"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0014",
+   "titre": "L'établi 480509 (carte 54531095) ouvre la compétence 230 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531095,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13910,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480509 competence=230 case=399 recette=13887"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480509\\ opened\\ with\\ skill\\ 230|\\[Atelier\\]\\ Élément\\ 480509\\ ouvert\\ avec\\ la\\ compétence\\ 230)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13887\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13887\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531095:480509 (D1b-42) : guides « Tir au but », « Mener à la baguette », « Le jeu du Slibou » : Annette Daimpeau à l'atelier des sculpteurs en [-72,-40], « utiliser l'Atelier d'Annette Daimpeau » ; type 217",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-230"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0015",
+   "titre": "L'établi 480509 (carte 54531095) ouvre la compétence 231 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531095,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13911,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480509 competence=231 case=399 recette=13888"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480509\\ opened\\ with\\ skill\\ 231|\\[Atelier\\]\\ Élément\\ 480509\\ ouvert\\ avec\\ la\\ compétence\\ 231)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13888\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13888\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531095:480509 (D1b-42) : guides « Tir au but », « Mener à la baguette », « Le jeu du Slibou » : Annette Daimpeau à l'atelier des sculpteurs en [-72,-40], « utiliser l'Atelier d'Annette Daimpeau » ; type 217",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-231"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0016",
+   "titre": "L'établi 480510 (carte 54531099) ouvre la compétence 232 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531099,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13912,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480510 competence=232 case=242 recette=13889"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480510\\ opened\\ with\\ skill\\ 232|\\[Atelier\\]\\ Élément\\ 480510\\ ouvert\\ avec\\ la\\ compétence\\ 232)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13889\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13889\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54531099:480510 (D1b-42) : guide « Dessine-moi un bouton » : Carla Garfield en [-76,-40] ; type 218 « Atelier de Carla Garfield »",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-232"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0017",
+   "titre": "L'établi 480511 (carte 54162750) ouvre la compétence 233 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54162750,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11248,
+      "quantite": 2
+     },
+     {
+      "objet": 11229,
+      "quantite": 2
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480511 competence=233 case=344 recette=13961"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480511\\ opened\\ with\\ skill\\ 233|\\[Atelier\\]\\ Élément\\ 480511\\ ouvert\\ avec\\ la\\ compétence\\ 233)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13961\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13961\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 54162750:480511 (D1b-42) : guide « L'ombre et la glace » : « Glace translucide [-58,-62] : cliquez sur le bloc de glace, qui n'est rien d'autre qu'un atelier » ; élément suivant de la même série (480511), dessin unique ; l'autre élément de la carte (480491) est un sac de quête posé sur deux cartes",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-233"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0018",
+   "titre": "L'établi 482551 (carte 99617026) ouvre la compétence 236 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 99617026,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 2288,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=482551 competence=236 case=292 recette=14483"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 482551\\ opened\\ with\\ skill\\ 236|\\[Atelier\\]\\ Élément\\ 482551\\ ouvert\\ avec\\ la\\ compétence\\ 236)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 14483\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 14483\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 99617026:482551 (D1b-42) : guide « Art gastronomique » : « récupérer une patte de Wabbit grillée en [28,-12] : faites-y griller une patte de Wabbit » ; seul élément libre de la carte, dessin unique",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-236"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0019",
+   "titre": "L'établi 522270 (carte 217061380) ouvre la compétence 295 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 217061380,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 749,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=522270 competence=295 case=291 recette=16351"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 522270\\ opened\\ with\\ skill\\ 295|\\[Atelier\\]\\ Élément\\ 522270\\ ouvert\\ avec\\ la\\ compétence\\ 295)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 16351\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 16351\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 217061380:522270 (D1b-42) : guide « Du repos mais pas trop » : atelier des mineurs de Bonta en [-28,-55], « montez à l'étage », « l'atelier à côté du livre recensant les ouvriers » (livre case 262) ; 217061380 = l'étage (escalier 521487) ; même dessin que l'atelier d'Isidor Fèvre (480501)",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-295"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0020",
+   "titre": "L'établi 518601 (carte 204998402) ouvre la compétence 385 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 204998402,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 7018,
+      "quantite": 20
+     },
+     {
+      "objet": 7059,
+      "quantite": 15
+     },
+     {
+      "objet": 7014,
+      "quantite": 5
+     },
+     {
+      "objet": 7016,
+      "quantite": 20
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=518601 competence=385 case=205 recette=23364"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 518601\\ opened\\ with\\ skill\\ 385|\\[Atelier\\]\\ Élément\\ 518601\\ ouvert\\ avec\\ la\\ compétence\\ 385)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 23364\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 23364\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 204998402:518601 (D1b-42) : guide « La voix de la soif » : « la distillerie en [20,-25], cliquez sur le distillateur dans le coin haut de la map » ; seul élément non ressource de la carte, case 205 (haut) ; ce dessin sert de passage sur une autre carte, mais cet élément n'est un passage nulle part",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-385"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0021",
+   "titre": "L'établi 519863 (carte 205520902) ouvre la compétence 387 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 205520902,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 23523,
+      "quantite": 1
+     },
+     {
+      "objet": 16211,
+      "quantite": 1
+     },
+     {
+      "objet": 7290,
+      "quantite": 15
+     },
+     {
+      "objet": 7291,
+      "quantite": 6
+     },
+     {
+      "objet": 16212,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=519863 competence=387 case=328 recette=23522"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 519863\\ opened\\ with\\ skill\\ 387|\\[Atelier\\]\\ Élément\\ 519863\\ ouvert\\ avec\\ la\\ compétence\\ 387)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 23522\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 23522\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 205520902:519863 (D1b-42) : objectif de quête du client (D1b-69, carte 205520902) + guide « Gokwa, voie du bâton » : « allez en [24,-29] pour utiliser l'établi en bois » ; l'autre élément libre (519671, dessin 5912) déborde sur deux cartes et revient sur 14 : grand décor, pas un établi",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-387"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0022",
+   "titre": "L'établi 517686 (carte 88088322) ouvre la compétence 378 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 88088322,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1773,
+      "quantite": 5
+     },
+     {
+      "objet": 1324,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517686 competence=378 case=330 recette=21752"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517686\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517686\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21752\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21752\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu (+ Les_dix_ateliers_de_la_Bourgade_sont_poses_avec_leur_type) ; journal [Workshop]",
+   "source": "datos/etablis_quete.json « etablis » 88088322:517686 (D1b-42) : objectif 15648 de la quête 2108 (carte 88088322, D1b-69) ; les 4 autres ateliers de cette quête sont 517687, 517688, 517689, 517690",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "competence-378"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0023",
+   "titre": "Au démarrage, le serveur signale 37 compétences de recettes sans établi (346 recettes), toutes au catalogue",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "demarrer le serveur"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshops\\]\\ 37\\ recipe\\ skills\\ have\\ no\\ station\\ \\(346\\ recipes\\),\\ 37\\ listed\\ in\\ etablis_quete\\.json\\.|\\[Ateliers\\]\\ 37\\ compétences\\ de\\ recette\\ sans\\ atelier\\ \\(346\\ recettes\\),\\ 37\\ listées\\ dans\\ etablis_quete\\.json\\.)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "journal_depuis": "preparation",
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisQueteTests.Le_catalogue_du_jeu_ne_liste_que_des_competences_sans_atelier",
+   "source": "Workshops.ReportSkillsWithoutStation",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "demarrage"
+   ]
+  },
+  {
+   "id": "base-etablis-quete-d1b42-0024",
+   "titre": "Un joueur monté normalement voit dans la fenêtre d'artisanat le filtre de niveau à son niveau de métier (pas « 1 à 1 »), et les recettes de niveau 200 (prysmaradites, compétence 380) à l'enclume de boucliers",
+   "etant_donne": {
+    "personnage": "neuf",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "monter Façonneur sans commande d'admin",
+    "ouvrir l'enclume de boucliers (compétence 380)"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:opened\\ with\\ skill\\ 380|\\ avec\\ la\\ compétence\\ 380)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "journal [Workshop] … opened with skill 380 (… recipes) ; le filtre lui-même est dans le client",
+   "source": "bilan D1a-34 « Non vérifié » ; ligne D1b-65 de developpement/ESSAIS-BETA.md",
+   "graine": null,
+   "etiquettes": [
+    "d1b-42",
+    "verification",
+    "oficios"
+   ],
+   "note": "Seul l'écran le montre ; déjà une ligne dans ESSAIS-BETA (D1b-65), pas de doublon."
+  }
+ ]
+}

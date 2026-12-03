@@ -1,0 +1,3713 @@
+{
+  "schema": 1,
+  "categorie": "combat",
+  "section": "ecran.combat",
+  "titre": "Ce qui se voit à l'écran : combat (défis, IA, effets, boss) — D1a-78, morceau 3",
+  "fabrique": {
+    "par": "developpement\\D1a-78-…\\essais\\combat\\fabriquer_combat.py",
+    "le": "2026-11-21",
+    "source": "fiches combat-defis, combat-defis-boss(-d1b53, -d1b59), combat-ia, combat-effets, combat-moteur(-suites), combat-boss-d1a68/69, journal-francais, quetes-mecaniques (outils\\bot-testeur\\cas, lues seulement) ; essais\\cas-ecran-prepa.json ; format essais\\FORMAT-ECRAN.md",
+    "fige": false,
+    "reporte_par": "developpement\\D1a-79-bot-report-des-fiches-ecran-et-defauts-du\\essais\\scripts\reporter.py",
+    "reporte_le": "2026-11-21"
+  },
+  "note": "Pour ces cas, ce qui bloquait était le geste (faute voulue, placement, conduite) : le journal du serveur tranche déjà. Attendu « ecran » seulement là où l'écran est la seule preuve vue du joueur (2 cas, frise du combat ; éléments A-RELEVER). Gestes neufs : outils\\bot-testeur\\gestes_combat.py (deplacer, frapper, conduite, invoquer ; cible « designe » lue dans le kwm). Les cas d'origine sont rangés par fiche_origine / id_origine (les doublons d1b53/d1b59 ont un id propre). Étiquette defis-imposes : réglage serveur defis.imposes = oui, à jouer à part.",
+  "cas": [
+    {
+      "id": "combat-defis-0006",
+      "titre": "Statue (défi 2) raté : finir un tour sur une autre case",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13107",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:2 jouer=non",
+        "deplacer sort=13107",
+        "fin-de-tour",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Estatua»\\ ROTO:|\\[Défis\\]\\ «\\ Statue\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Estatua» CUMPLIDO",
+            "[Défis] « Statue » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Statue_rate_si_le_personnage_finit_ailleurs",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-2",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0006",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Statue (2) est proposé et le choisir",
+        "finir un tour sur une autre case",
+        "gagner le combat"
+      ],
+      "note": "Changer de case par Bond (Iop 13107, téléportation) : une marche au contact du monstre est taclée (essai sans jeu du 21/11 : PA et PM perdus).",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0008",
+      "titre": "Pusillanime (défi 40) raté : finir un tour au contact d'un ennemi",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:40 jouer=non placement=pres",
+        "conduite fin=contact:ennemi frapper=0 tours=2 exiger=1",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Prudente»\\ ROTO:|\\[Défis\\]\\ «\\ Prudent\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Prudente» CUMPLIDO",
+            "[Défis] « Prudent » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Hardi_tient_au_contact_d_un_ennemi_et_Pusillanime_y_rate",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-40",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0008",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Pusillanime (40) est proposé et le choisir",
+        "finir un tour au contact d'un ennemi",
+        "gagner le combat"
+      ],
+      "note": "Le journal du serveur nomme ce défi « Prudent » (« Prudente ») ; la fiche dit Pusillanime : le nom affiché se relève à l'écran (à voir, pas un attendu).",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0009",
+      "titre": "Anachorète (défi 39) réussi donne +25 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat passif=1",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:39 jouer=non placement=loin",
+        "conduite fin=loin:joueur-allie"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Anacoreta»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Misanthrope\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Anachorete_ne_regarde_que_les_autres_joueurs",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-39",
+        "groupe",
+        "reussi"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul.",
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0009",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Anachorète (39) est proposé et le choisir",
+        "à deux joueurs, ne jamais finir au contact de l'autre joueur",
+        "gagner le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Anacoreta»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Misanthrope\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0010",
+      "titre": "Anachorète (défi 39) raté : finir un tour au contact de l'autre joueur",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat passif=1",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:39 jouer=non",
+        "conduite fin=contact:joueur-allie frapper=0 tours=3 exiger=1",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Anacoreta»\\ ROTO:|\\[Défis\\]\\ «\\ Misanthrope\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Anacoreta» CUMPLIDO",
+            "[Défis] « Misanthrope » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Anachorete_ne_regarde_que_les_autres_joueurs",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-39",
+        "groupe",
+        "rate"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul.",
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0010",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Anachorète (39) est proposé et le choisir",
+        "finir un tour au contact de l'autre joueur",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0011",
+      "titre": "Collant (défi 37) réussi donne +25 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat passif=1 fin=contact:joueur-allie",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:37 jouer=non",
+        "conduite fin=contact:joueur-allie"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Pegajoso»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Collant\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Collant_rate_sans_allie_au_contact",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-37",
+        "groupe",
+        "reussi"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul.",
+      "fiche_origine": "combat-defis.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Collant (37) est proposé et le choisir",
+        "à deux joueurs, finir chaque tour au contact d'un allié",
+        "gagner le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Pegajoso»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Collant\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t2": [
+        "groupe",
+        "second-combat passif=1",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:37 jouer=non",
+        "conduite fin=contact:joueur-allie"
+      ],
+      "note_tour3": "1re passe : second bot pas lancé ; rejoué avec le second bot sans jeu (--sans-client --second) qui finit ses tours au contact du premier (fin=, mission « bot »)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3b.json"
+    },
+    {
+      "id": "combat-defis-0012",
+      "titre": "Collant (défi 37) raté : finir un tour sans allié au contact",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat passif=1",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:37 jouer=non",
+        "conduite fin=loin:joueur-allie frapper=0 tours=2 exiger=1",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Pegajoso»\\ ROTO:|\\[Défis\\]\\ «\\ Collant\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Pegajoso» CUMPLIDO",
+            "[Défis] « Collant » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Collant_rate_sans_allie_au_contact",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-37",
+        "groupe",
+        "rate"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul.",
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0012",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Collant (37) est proposé et le choisir",
+        "finir un tour sans allié au contact",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0014",
+      "titre": "Versatile (défi 6) raté : lancer deux fois le même sort dans un tour",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13115",
+        "combat monstre=2336 nombre=1 grade=5 defis=choisir:6 jouer=non placement=pres",
+        "frapper sort=13115 fois=2",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Versátil»\\ ROTO:|\\[Défis\\]\\ «\\ Versatile\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Versátil» CUMPLIDO",
+            "[Défis] « Versatile » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Versatile_rate_au_meme_sort_deux_fois_dans_le_tour_et_Econome_dans_le_combat",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-6",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0014",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Versatile (6) est proposé et le choisir",
+        "lancer deux fois le même sort dans un tour",
+        "gagner le combat"
+      ],
+      "note": "Sort 13115 (Machete, 3 PA, 2 lancers par tour) ; monstre au grade 5 pour qu'il tienne au premier coup.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0015",
+      "titre": "Zombie (défi 1) réussi donne +15 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:1 jouer=non placement=pres",
+        "conduite pas=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Zombi»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Zombie\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Zombi_rate_a_zero_ou_deux_pas",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-1",
+        "reussi"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0015",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Zombie (1) est proposé et le choisir",
+        "marcher d'exactement une case à chaque tour",
+        "gagner le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Zombi»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Zombie\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0017",
+      "titre": "Nomade (défi 8) réussi donne +15 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:8 jouer=non",
+        "conduite pas=tout"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Nómada»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Nomade\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Nomade_tenu_a_zero_PM_sans_tacle_et_rate_s_il_en_reste",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-8",
+        "reussi"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0017",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Nomade (8) est proposé et le choisir",
+        "utiliser tous ses PM à chaque tour sans se faire tacler",
+        "gagner le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Nómada»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Nomade\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0020",
+      "titre": "Survivant (défi 33) raté : un joueur meurt",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat passif=1",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:33 jouer=non",
+        "frapper cible=joueur-allie jusqua=mort tours=10",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Superviviente»\\ ROTO:|\\[Défis\\]\\ «\\ Survivant\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Superviviente» CUMPLIDO",
+            "[Défis] « Survivant » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Survivant_ne_regarde_pas_les_invocations",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-33",
+        "groupe",
+        "rate"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul. Un allié tombe : le premier frappe le second (passif) jusqu'à sa mort (le serveur ne compte que les morts par dommages : FightHandler → ChallengeWatcher.AllyDiedAsync ; un abandon ne compte pas).",
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0020",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Survivant (33) est proposé et le choisir",
+        "un joueur meurt",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0022",
+      "titre": "Premier (défi 3) raté : achever un autre monstre avant le désigné",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=2 grade=1 defis=choisir:3 jouer=non",
+        "frapper cible=non-designe jusqua=mort",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Primero»\\ ROTO:|\\[Défis\\]\\ «\\ Premier\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Primero» CUMPLIDO",
+            "[Défis] « Premier » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Premier_rate_si_un_autre_tombe_d_abord_de_la_main_du_joueur",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-3",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0022",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Premier (3) est proposé et le choisir",
+        "achever un autre monstre avant le désigné",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0024",
+      "titre": "Dernier (défi 4) raté : achever le désigné alors que d'autres sont debout",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=2 grade=1 defis=choisir:4 jouer=non",
+        "frapper cible=designe jusqua=mort",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Último»\\ ROTO:|\\[Défis\\]\\ «\\ Dernier\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Último» CUMPLIDO",
+            "[Défis] « Dernier » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Dernier_rate_si_le_designe_tombe_avant_les_autres",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-4",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0024",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Dernier (4) est proposé et le choisir",
+        "achever le désigné alors que d'autres sont debout",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0026",
+      "titre": "Élitiste (défi 32) raté : frapper un autre monstre tant que le désigné vit",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=2 grade=1 defis=choisir:32 jouer=non",
+        "frapper cible=non-designe fois=1",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Elitista»\\ ROTO:|\\[Défis\\]\\ «\\ Élitiste\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Elitista» CUMPLIDO",
+            "[Défis] « Élitiste » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Elitiste_rate_en_touchant_un_autre_que_le_designe_et_pas_apres_sa_mort",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-32",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0026",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Élitiste (32) est proposé et le choisir",
+        "frapper un autre monstre tant que le désigné vit",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0028",
+      "titre": "Focus (défi 31) raté : frapper un deuxième monstre avant d'achever le premier",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13106",
+        "combat monstre=2336 nombre=2 grade=5 defis=choisir:31 jouer=non placement=pres",
+        "frapper cible=ennemi sort=13106 fois=1",
+        "frapper cible=pas-frappe sort=13106 fois=1",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Focalización»\\ ROTO:|\\[Défis\\]\\ «\\ Focus\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Focalización» CUMPLIDO",
+            "[Défis] « Focus » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Focus_rate_en_touchant_un_autre_monstre_avant_d_achever",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-31",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0028",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Focus (31) est proposé et le choisir",
+        "frapper un deuxième monstre avant d'achever le premier",
+        "gagner le combat"
+      ],
+      "note": "Sort 13106 (Presión, petit coup) et monstres au grade 5 : le premier frappé ne doit pas tomber avant le coup sur le second.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0031",
+      "titre": "Barbare (défi 9) réussi donne +5 % d'XP et +5 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=3 grade=5 defis=choisir:9 jouer=fin distance=2336:cac placement=pres"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Bárbaro»\\ CUMPLIDO\\ \\(\\+5\\ %\\ de\\ experiencia,\\ \\+5\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Barbare\\ »\\ RÉUSSI\\ \\(\\+5\\ %\\ d'expérience,\\ \\+5\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Barbare_tenu_au_corps_a_corps_rate_a_distance",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-9",
+        "reussi"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0031",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Barbare (9) est proposé et le choisir",
+        "achever chaque monstre au corps à corps (groupe au-dessus du niveau 40)",
+        "gagner le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Bárbaro»\\ CUMPLIDO\\ \\(\\+5\\ %\\ de\\ experiencia,\\ \\+5\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Barbare\\ »\\ RÉUSSI\\ \\(\\+5\\ %\\ d'expérience,\\ \\+5\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-0034",
+      "titre": "Intouchable (défi 17) raté : perdre des points de vie",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:17 jouer=non placement=pres",
+        "conduite fin=contact:ennemi frapper=0 tours=2 exiger=1",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Intocable»\\ ROTO:|\\[Défis\\]\\ «\\ Intouchable\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Intocable» CUMPLIDO",
+            "[Défis] « Intouchable » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Intouchable_ne_regarde_que_le_personnage",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-17",
+        "rate"
+      ],
+      "fiche_origine": "combat-defis.json",
+      "id_origine": "combat-defis-0034",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Intouchable (17) est proposé et le choisir",
+        "perdre des points de vie",
+        "gagner le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Intocable»\\ ROTO:|\\[Défis\\]\\ «\\ Intouchable\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Intocable» CUMPLIDO",
+            "[Défis] « Intouchable » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "note": "La faute (perdre des PV) vient du monstre : le joueur reste à son contact deux tours ; s'il ne frappe pas, 👀.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-moteur-groupe-0009",
+      "titre": "Les deux tombent : défaite pour tous les deux",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "joueurs": 2,
+        "groupe": true
+      },
+      "quand": [
+        "groupe",
+        "second-combat passif=1",
+        "combat monstre=5990 nombre=4 grade=5 jouer=non soins=0 invoquer=0",
+        "fin-de-tour tours=30"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+: derrota\\.)|(?:\\[Combat\\] Fin du combat #\\d+ : défaite\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.Tous_les_joueurs_morts_personne_ne_gagne",
+      "source": "bilan D1b-07 et reprise D1b-51",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defaite",
+        "duo"
+      ],
+      "fiche_origine": "combat-moteur.json",
+      "id_origine": "combat-moteur-groupe-0009",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+        "A attaque un groupe de monstres",
+        "A et B passent leurs tours jusqu'à tomber"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+: derrota\\.)|(?:\\[Combat\\] Fin du combat #\\d+ : défaite\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note": "Miseria (5990) ×4 au grade 5 pour que les deux tombent vite ; s'ils tiennent 30 tours, le joueur finit le combat : 🤖.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-moteur-groupe-0012",
+      "titre": "Dans un kanojedo (salle d'entraînement), le combat reste en solo",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 99090957,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "joueurs": 2,
+        "groupe": true
+      },
+      "quand": [
+        "groupe",
+        "parler pnj=7416 reponses=73825,73820",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_egal=2 si_echec=a-voir",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "[Grupo] Combate #",
+            "[Groupe] Combat #"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "FightResult",
+          "element": "lbl_result",
+          "contient": "VICTOIRE",
+          "si_echec": "a-voir",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "FightHandler.MeterAlGrupo (Kanojedo.IsDojo, Dreams.IsDreamMap)",
+      "source": "bilan D1b-07 et reprise D1b-51",
+      "graine": null,
+      "note": "Carte du kanojedo à choisir (Managers.Kanojedo) ; même règle pour une salle de songe. Kanojedo du village d'Amakna (carte 99090957, maître PNJ 7416 ; Managers\\Kanojedo.cs) : niveau 50 (réponse 73825) puis 1 puch (73820). L'écran est la seule preuve vue du joueur que le second n'entre pas : en plein combat, la frise (fenêtre timeline) n'a que 2 cases timelineFighter, le joueur et le puch (geste ecran-verifier, la frise se ferme avec le combat) ; à la fin, FightResult dit VICTOIRE (noms relevés le 21/11, fenetres-connues.md).",
+      "etiquettes": [
+        "combat-ecran",
+        "duo",
+        "ecran",
+        "rejoindre"
+      ],
+      "fiche_origine": "combat-moteur.json",
+      "id_origine": "combat-moteur-groupe-0012",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "joueurs": 2,
+        "groupe": true
+      },
+      "quand_origine": [
+        "scénario duo : A et B en groupe dans la salle du kanojedo",
+        "A frappe le sac d'entraînement"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "absent": [
+            "[Grupo] Combate #",
+            "[Groupe] Combat #"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-0006",
+      "titre": "Un monstre soigné dans la salle du Bouftou royal : « Un milubo en el corral » (980) rate",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 121374211,
+        "monstres": [
+          147
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "salle boss=147 jouer=non",
+        "frapper cible=sauf:147 fois=1",
+        "fin-de-tour tours=3",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Un milubo en el corral» ROTO: .+ cura a .+)|(?:\\[Défis\\] « Un Mulou dans la Bergerie » ÉCHOUÉ : .+ soigne .+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Pas_de_soin_aux_ennemis_ni_aux_allies_selon_le_defi",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Le soin vient d'un monstre (IA) : 🤖 s'il ne soigne pas. Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss.json",
+      "id_origine": "combat-defis-boss-0006",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "laisser un monstre soigner un autre monstre"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Un milubo en el corral» ROTO: .+ cura a .+)|(?:\\[Défis\\] « Un Mulou dans la Bergerie » ÉCHOUÉ : .+ soigne .+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-0010",
+      "titre": "Achever un monstre avant que le Coffre des Forgerons soit sous la moitié de sa vie : « Abrefácil » (988) rate",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 87294465,
+        "monstres": [
+          252
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "salle boss=252 jouer=non",
+        "frapper cible=sauf:252 jusqua=mort tours=4",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Abrefácil» ROTO: .+ cae con .+ a más del 50 % de vida)|(?:\\[Défis\\] « Ouverture facile » ÉCHOUÉ : .+ tombe avec .+ à plus de 50 % de vie)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Achever_quand_le_coffre_est_sous_la_moitie_et_le_coffre_en_dernier",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss.json",
+      "id_origine": "combat-defis-boss-0010",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "achever un autre monstre avec le boss à plus de 50 % de vie"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-0015",
+      "titre": "Obsidiantre : pousser le boss fait rater « En su hipogeo » (1049)",
+      "etant_donne": {
+        "personnage": "admin:iop:1889",
+        "carte": 57148161,
+        "monstres": [
+          2924
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin:iop:150"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=1",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=12 glyphes=0 pousser=2",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «En su hipogeo» ROTO: .* desplazado \\(empuje\\) por )|(?:\\[Défis\\] « [^»]+ » ÉCHOUÉ : .* déplacé \\(poussée\\) par )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau (V250, D1b-109 : « poussée »)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_attires_ni_pousses_1049_la_teleportation_ne_compte_pas",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "deplacement",
+        "equipe"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Poussée : Iop 13116 (Soplido, 2-8 cases, effet 5). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b53.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 57148161,
+        "monstres": [
+          2924
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de poussée sur l'Obsidiantre",
+        "finir le tour"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_avant_d1b100": [
+        "variante sort=13116",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13116 fois=1 tours=4",
+        "abandon"
+      ],
+      "verdict_d1b100": "cas mal écrit (pas un défaut du serveur)",
+      "note_d1b100": "Soplido 13116 ne touche jamais la case visée : sa poussée (effet 5, 1 case) et ses dégâts (98) ont la zone « Q » 1/1 (les 4 cases autour de la case visée, sans elle). Lancé SUR l'Obsidiantre (combats 5, 7, 19 de D1a-80, case 298), il ne pousse ni ne blesse personne : le défi 1049 reste juste. Rejeu : IDENTIQUE (essais\rejeu-defis.log). Correction : Intimidation 13108 (poussée de 2 sur la cible, zone P, portée 1-2 en ligne, niveau 5). Si l'Obsidiantre est collé à un obstacle, il n'est pas déplacé : le défi ne doit pas tomber (rejouer ailleurs).",
+      "source_d1b100": "developpement\\D1b-100-statut-et-defis-de-boss\\BILAN.md",
+      "quand_t1": [
+        "equiper tenue=boss150",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "quand_t2": [
+        "equiper tenue=boss150",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=8",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide (Iop au niveau Oméga 1889, tenue boss200) : il mourait avant de pousser le boss",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=10",
+        "abandon"
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «En su hipogeo» ROTO: .* desplazado \\(empuje\\) por )|(?:\\[Défis\\] « À son hypogée » ÉCHOUÉ : .* déplacé \\(poussée\\) par )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note_tour4": "mode essai (D1a-83) : au 3e tour l'Iop Oméga mourait avant de pousser l'Obsidiantre ; V250 écrit « déplacé (poussée) » (D1b-109) ; 3e passe : défis déjà faits effacés de la copie (le .gagner d'un début de cas les avait inscrits), glyphes traversés (mode essai) ; 6e passe : pousser=2 (à la 3e passe, poussé contre un obstacle : « le choc ne lui enlève rien », pas de déplacement)",
+      "note_tour5": "rejoué tel quel (rejeux-t4f : pousser=2) après la correction du bot « marche arrêtée en chemin » (case d'après évitée 2 tours, mission bot du 4e tour)",
+      "id_copie": "t5-b0015",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json"
+    },
+    {
+      "id": "combat-defis-boss-0016",
+      "titre": "Tynril : retirer des PM fait rater « Acomodarse » (1039)",
+      "etant_donne": {
+        "personnage": "admin:enutrof",
+        "carte": 89392130,
+        "monstres": [
+          1072
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13359",
+        "salle boss=1072 jouer=non",
+        "frapper cible=ennemi:1072 sort=13359 fois=1 tours=4",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Acomodarse» ROTO: .* quita \\d+ \\(característica 23\\))|(?:\\[Défis\\] « Prendre racine » ÉCHOUÉ : .* (?:quita|retire) \\d+ \\((?:característica|caractéristique) 23\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "retrait"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Retrait de PM : Enutrof 13359 (Llave de Brazo, 1-6 cases, effet 169). Attendu de la fiche d'origine périmé : la console écrit « retire N (caractéristique 23) » (ChallengeWatcher.Senales.cs l. 209), motif élargi (essai sans jeu du 21/11 : ❌ sur l'ancien texte, le défi a bien échoué). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b53.json",
+      "id_origine": "combat-defis-boss-0016",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 89392130,
+        "monstres": [
+          1072
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de retrait de PM sur le Tynril",
+        "finir le tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Acomodarse» ROTO: .* quita \\d+ \\(característica 23\\))|(?:\\[Défis\\] « Prendre racine » ÉCHOUÉ : .* quita \\d+ \\(característica 23\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-0017",
+      "titre": "Bworker : retirer des PA fait rater « Pelea equitable » (1058)",
+      "etant_donne": {
+        "personnage": "admin:xelor",
+        "carte": 104333827,
+        "monstres": [
+          478
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13246",
+        "salle boss=478 jouer=non",
+        "frapper cible=ennemi:478 sort=13246 fois=1 tours=4",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pelea equitable» ROTO: .* quita \\d+ \\(característica 1\\))|(?:\\[Défis\\] « Baston équitable » ÉCHOUÉ : .* (?:quita|retire) \\d+ \\((?:característica|caractéristique) 1\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "equipe",
+        "retrait"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Retrait de PA : Xélor 13242 (Ralentización, 1-6 cases, effet 84). Attendu de la fiche d'origine périmé : la console écrit « retire N (caractéristique 1) » (ChallengeWatcher.Senales.cs l. 209), motif élargi (essai sans jeu du 21/11 : ❌ sur l'ancien texte, le défi a bien échoué). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b53.json",
+      "id_origine": "combat-defis-boss-0017",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 104333827,
+        "monstres": [
+          478
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de retrait de PA sur le Bworker",
+        "finir le tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pelea equitable» ROTO: .* quita \\d+ \\(característica 1\\))|(?:\\[Défis\\] « Baston équitable » ÉCHOUÉ : .* quita \\d+ \\(característica 1\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_avant_d1b100": [
+        "variante sort=13242",
+        "salle boss=478 jouer=non",
+        "frapper cible=ennemi:478 sort=13242 fois=1 tours=4",
+        "abandon"
+      ],
+      "verdict_d1b100": "cas mal écrit (pas un défaut du serveur)",
+      "note_d1b100": "Le retrait de PA de Ralentissement 13242 (effet 1079, et le vol 84) s'esquive : 1 jet par point, P = (PA restants/PA max) × (retrait + 2)/(esquive + 2) × 1/2, bornée à 10-90 % (EffectEngine.PuntosQuePierde, formule de l'officiel). Bworker grade 4 : sagesse 720 = esquive PA 72 ; le Xélor d'essai n'a pas de retrait : 10 % de chances par lancer. Combats 6, 9, 18, 20 de D1a-80 : « -1 esquive 1 point(s) de l'effet 1079 du sort 13242 » à chaque fois, aucun PA perdu, donc défi 1058 juste. Rejeu : IDENTIQUE. Correction : sort 13246 (-2 PA non esquivable, effet 168, cercle de 3 autour de la case visée, portée 0-3, niveau 174), compté par FightHandler.AvisarSiRetiraPuntos (test DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039 avec 168 sur Bworker).",
+      "source_d1b100": "developpement\\D1b-100-statut-et-defis-de-boss\\BILAN.md"
+    },
+    {
+      "id": "combat-defis-boss-0018",
+      "titre": "Mob l'Éponge : une ronde sans la pousser fait rater « Pasar la esponja » (979)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 193725440,
+        "monstres": [
+          928
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "salle boss=928 jouer=non",
+        "fin-de-tour tours=3",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pasar la esponja» ROTO: .* no ha sido empujado ni atraído en la ronda 2)|(?:\\[Défis\\] « Passer l'éponge » ÉCHOUÉ : .* n'a été ni poussé ni attiré à la ronde 2)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.L_eponge_doit_etre_poussee_a_chaque_ronde_979",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "deplacement",
+        "ronde"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b53.json",
+      "id_origine": "combat-defis-boss-0018",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "jouer les rondes 2 et 3 sans pousser ni attirer Mob l'Éponge"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-d1b59-0015",
+      "titre": "Obsidiantre : pousser le boss fait rater « En su hipogeo » (1049)",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 57148161,
+        "monstres": [
+          2924
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "equiper tenue=boss150",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=4",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «En su hipogeo» ROTO: .* desplazado \\(empuje\\) por )|(?:\\[Défis\\] « À son hypogée » ÉCHOUÉ : .* déplacé \\(poussée\\) par )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_attires_ni_pousses_1049_la_teleportation_ne_compte_pas",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "deplacement",
+        "equipe"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Poussée : Iop 13116 (Soplido, 2-8 cases, effet 5). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "id_origine": "combat-defis-boss-0015",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 57148161,
+        "monstres": [
+          2924
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de poussée sur l'Obsidiantre",
+        "finir le tour"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_avant_d1b100": [
+        "variante sort=13116",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13116 fois=1 tours=4",
+        "abandon"
+      ],
+      "verdict_d1b100": "cas mal écrit (pas un défaut du serveur)",
+      "note_d1b100": "Soplido 13116 ne touche jamais la case visée : sa poussée (effet 5, 1 case) et ses dégâts (98) ont la zone « Q » 1/1 (les 4 cases autour de la case visée, sans elle). Lancé SUR l'Obsidiantre (combats 5, 7, 19 de D1a-80, case 298), il ne pousse ni ne blesse personne : le défi 1049 reste juste. Rejeu : IDENTIQUE (essais\rejeu-defis.log). Correction : Intimidation 13108 (poussée de 2 sur la cible, zone P, portée 1-2 en ligne, niveau 5). Si l'Obsidiantre est collé à un obstacle, il n'est pas déplacé : le défi ne doit pas tomber (rejouer ailleurs).",
+      "source_d1b100": "developpement\\D1b-100-statut-et-defis-de-boss\\BILAN.md"
+    },
+    {
+      "id": "combat-defis-boss-d1b59-0016",
+      "titre": "Tynril : retirer des PM fait rater « Acomodarse » (1039)",
+      "etant_donne": {
+        "personnage": "admin:enutrof",
+        "carte": 89392130,
+        "monstres": [
+          1072
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13359",
+        "salle boss=1072 jouer=non",
+        "frapper cible=ennemi:1072 sort=13359 fois=1 tours=4",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Acomodarse» ROTO: .* quita \\d+ \\(característica 23\\))|(?:\\[Défis\\] « Prendre racine » ÉCHOUÉ : .* (?:quita|retire) \\d+ \\((?:característica|caractéristique) 23\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "retrait"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Retrait de PM : Enutrof 13359 (Llave de Brazo, 1-6 cases, effet 169). Attendu de la fiche d'origine périmé : la console écrit « retire N (caractéristique 23) » (ChallengeWatcher.Senales.cs l. 209), motif élargi (essai sans jeu du 21/11 : ❌ sur l'ancien texte, le défi a bien échoué). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "id_origine": "combat-defis-boss-0016",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 89392130,
+        "monstres": [
+          1072
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de retrait de PM sur le Tynril",
+        "finir le tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Acomodarse» ROTO: .* quita \\d+ \\(característica 23\\))|(?:\\[Défis\\] « Prendre racine » ÉCHOUÉ : .* quita \\d+ \\(característica 23\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-d1b59-0017",
+      "titre": "Bworker : retirer des PA fait rater « Pelea equitable » (1058)",
+      "etant_donne": {
+        "personnage": "admin:xelor",
+        "carte": 104333827,
+        "monstres": [
+          478
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13246",
+        "salle boss=478 jouer=non",
+        "frapper cible=ennemi:478 sort=13246 fois=1 tours=4",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pelea equitable» ROTO: .* quita \\d+ \\(característica 1\\))|(?:\\[Défis\\] « Baston équitable » ÉCHOUÉ : .* (?:quita|retire) \\d+ \\((?:característica|caractéristique) 1\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "equipe",
+        "retrait"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Retrait de PA : Xélor 13242 (Ralentización, 1-6 cases, effet 84). Attendu de la fiche d'origine périmé : la console écrit « retire N (caractéristique 1) » (ChallengeWatcher.Senales.cs l. 209), motif élargi (essai sans jeu du 21/11 : ❌ sur l'ancien texte, le défi a bien échoué). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "id_origine": "combat-defis-boss-0017",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 104333827,
+        "monstres": [
+          478
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de retrait de PA sur le Bworker",
+        "finir le tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pelea equitable» ROTO: .* quita \\d+ \\(característica 1\\))|(?:\\[Défis\\] « Baston équitable » ÉCHOUÉ : .* quita \\d+ \\(característica 1\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_avant_d1b100": [
+        "variante sort=13242",
+        "salle boss=478 jouer=non",
+        "frapper cible=ennemi:478 sort=13242 fois=1 tours=4",
+        "abandon"
+      ],
+      "verdict_d1b100": "cas mal écrit (pas un défaut du serveur)",
+      "note_d1b100": "Le retrait de PA de Ralentissement 13242 (effet 1079, et le vol 84) s'esquive : 1 jet par point, P = (PA restants/PA max) × (retrait + 2)/(esquive + 2) × 1/2, bornée à 10-90 % (EffectEngine.PuntosQuePierde, formule de l'officiel). Bworker grade 4 : sagesse 720 = esquive PA 72 ; le Xélor d'essai n'a pas de retrait : 10 % de chances par lancer. Combats 6, 9, 18, 20 de D1a-80 : « -1 esquive 1 point(s) de l'effet 1079 du sort 13242 » à chaque fois, aucun PA perdu, donc défi 1058 juste. Rejeu : IDENTIQUE. Correction : sort 13246 (-2 PA non esquivable, effet 168, cercle de 3 autour de la case visée, portée 0-3, niveau 174), compté par FightHandler.AvisarSiRetiraPuntos (test DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039 avec 168 sur Bworker).",
+      "source_d1b100": "developpement\\D1b-100-statut-et-defis-de-boss\\BILAN.md"
+    },
+    {
+      "id": "combat-defis-boss-d1b59-0018",
+      "titre": "Mob l'Éponge : une ronde sans la pousser fait rater « Pasar la esponja » (979)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 193725440,
+        "monstres": [
+          928
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "salle boss=928 jouer=non",
+        "fin-de-tour tours=3",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pasar la esponja» ROTO: .* no ha sido empujado ni atraído en la ronda 2)|(?:\\[Défis\\] « Passer l'éponge » ÉCHOUÉ : .* n'a été ni poussé ni attiré à la ronde 2)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.L_eponge_doit_etre_poussee_a_chaque_ronde_979",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "deplacement",
+        "ronde"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "id_origine": "combat-defis-boss-0018",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "jouer les rondes 2 et 3 sans pousser ni attirer Mob l'Éponge"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-0022",
+      "titre": "« Cinturón de la reina del azar » (1036) rate quand : frapper un pepinobús",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 208146432,
+        "monstres": [
+          6256
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "defis.imposes",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "2"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=6256 jouer=non",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 6256 16847"
+        },
+        "fin-de-tour tours=1",
+        "placer qui=moi contact=ennemi:6256",
+        "frapper cible=ennemi:6256 fois=2 tours=8",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Cinturón\\ de\\ la\\ reina\\ del\\ azar» ROTO: .* pierde vida)|(?:\\[Défis\\] « Le jeu de la Dame » ÉCHOUÉ : .* perd de la vie)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisPropresTests.Pepinobus_sans_degats_1036",
+      "source": "D1b-59 : datos/defis_boss.json, ChallengeWatcher.Propios.cs",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "degats",
+        "propre-au-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Les pepinobús ne sont dans aucun groupe de la salle (MapMobs) : invoqués par Nagate, visés comme invocation ennemie ; aucune en 4 tours : 🤖. Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle de Nagate",
+        "frapper un pepinobús",
+        "finir le tour"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "salle boss=6256 jouer=non",
+        "frapper cible=invocation-ennemie fois=1 attendre=4 tours=6",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=6256 jouer=non",
+        "frapper cible=invocation-ennemie fois=1 attendre=4 tours=6",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide et plus de tours pour que le boss invoque un pepinobús",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=6256 jouer=non",
+        "frapper cible=invocation-ennemie fois=1 attendre=10 tours=14",
+        "abandon"
+      ],
+      "note_tour4": "mode essai (100 000 PV, dégâts entiers) et fuite : le boss n'invoque son pepinobús (sort 16847) que sur une cible à 13-17 cases ; le joueur va au plus loin de lui à chaque tour d'attente (option fuir= de frapper) ; 1re passe : à 22 cases, trop loin (portée du sort 13-17) : bande 14-16",
+      "quand_t4": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=6256 jouer=non",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 6256 16847"
+        },
+        "frapper cible=invocation-ennemie fois=1 attendre=6 tours=8",
+        "abandon"
+      ],
+      "note_tour5": "1re passe (t5-combat) : 16847 imposé part bien (invocation -5 posée), mais le geste visait l'invocation ; le défi 1036 (« sin_danar_con_invocaciones », ChallengeWatcher.Jefes.cs) rompt quand un ennemi QUI N'EST PAS une invocation perd de la vie pendant qu'une invocation ennemie est debout : on frappe la sorcière une fois son pepinobús posé",
+      "quand_t5": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=6256 jouer=non",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 6256 16847"
+        },
+        "fin-de-tour tours=1",
+        "frapper cible=ennemi:6256 fois=2 tours=8",
+        "abandon"
+      ],
+      "note_tour6": "D1a-86 : au 5e tour le joueur finissait coincé en case 157 de l'arène 208146438 (voisines 172 et 144 hors des cases de combat, 143 et 171 tenues par les monstres -3 et -4 collés à lui : « 0 case atteignable », ni le jeu ni le bot) ; il est posé au contact de la sorcière par .placer une fois le pepinobús posé, puis la frappe ; réglage defis.imposes mis à oui par la fiche. 2e passe : à 100 % des dégâts, le premier coup (18 096) tue la sorcière et ses invocations tombent avec elle avant que le défi soit jugé : dégâts réglés à 2 %.",
+      "id_copie": "t6-b0022",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour6\\t6-combat.json"
+    },
+    {
+      "id": "combat-defis-boss-0025",
+      "titre": "« Lío de espíritu liante » (981) rate quand : achever un ashi-magari",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 163582464,
+        "monstres": [
+          2975
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "salle boss=2975 jouer=non",
+        "frapper cible=invocation-ennemie jusqua=mort attendre=4 tours=8",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Lío\\ de\\ espíritu\\ liante» ROTO: .* cae)|(?:\\[Défis\\] « Empêtrement d'esprit entêtant » ÉCHOUÉ : .* tombe)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisPropresTests.Aucun_ashi_magari_ne_tombe_981",
+      "source": "D1b-59 : datos/defis_boss.json, ChallengeWatcher.Propios.cs",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "invocations",
+        "propre-au-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Les ashi-magari ne sont dans aucun groupe de la salle : invocations visées ; aucune en 4 tours : 🤖. Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "id_origine": "combat-defis-boss-0025",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle de Boostacho",
+        "achever un ashi-magari",
+        "finir le tour"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "combat-defis-boss-0026",
+      "titre": "« Guardia emplumado » (1028) rate quand : frapper le Minotauroro avec un tofu en jeu",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 34473474,
+        "monstres": [
+          121
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=121 jouer=non",
+        "fin-de-tour tours=3",
+        "frapper cible=ennemi:121 fois=1 tours=6",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Guardia\\ emplumado» ROTO: .* pierde vida)|(?:\\[Défis\\] « Garde emplumée » ÉCHOUÉ : .* perd de la vie)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisPropresTests.Minotoror_intouche_tant_qu_un_tofu_est_la_1028",
+      "source": "D1b-59 : datos/defis_boss.json, ChallengeWatcher.Propios.cs",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "degats",
+        "propre-au-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). « Avec un tofu en jeu » n'est pas tenu par le bot (qui pose le tofu : à relever) : 🤖 si le défi tient. Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle du Minotauroro",
+        "frapper le Minotauroro avec un tofu en jeu",
+        "finir le tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Guardia\\ emplumado» ROTO: .* pierde vida)|(?:\\[Défis\\] « Garde emplumée » ÉCHOUÉ : .* perd de la vie)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "salle boss=121 jouer=non",
+        "frapper cible=ennemi:121 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=121 jouer=non",
+        "frapper cible=ennemi:121 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour3": "1re passe : Minotauroro frappé au 1er tour, avant tout tofu : 3 tours passés d'abord (il invoque son tofu), puis le coup",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3b.json"
+    },
+    {
+      "id": "combat-defis-boss-0028",
+      "titre": "« ¡Maldito mocoso! » (1280) rate quand : achever Papa No-es sans avoir achevé de marionnette",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 66326528,
+        "monstres": [
+          1194
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=1194 jouer=non",
+        "frapper cible=ennemi:1194 jusqua=mort tours=20",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «¡Maldito\\ mocoso!» ROTO: .* cae antes que ninguno de los otros)|(?:\\[Défis\\] « Sale gosse ! » ÉCHOUÉ : .* tombe avant tous les autres)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisPropresTests.Une_marionnette_avant_Papa_Nowel_1280",
+      "source": "D1b-59 : datos/defis_boss.json, ChallengeWatcher.Propios.cs",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "ordre",
+        "propre-au-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle de Papa No-es",
+        "achever Papa No-es sans avoir achevé de marionnette",
+        "fin du combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "salle boss=1194 jouer=non",
+        "frapper cible=ennemi:1194 jusqua=mort tours=10",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=1194 jouer=non",
+        "frapper cible=ennemi:1194 jusqua=mort tours=10",
+        "abandon"
+      ],
+      "note_tour3": "1re passe : vivant, 32 coups d'environ 200 en 16 tours sur Papa No-es (9 600 PV) sans l'achever : familier de MJ pour frapper plus fort",
+      "quand_t3": [
+        "chat texte=.objet 6894 1",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=1194 jouer=non",
+        "frapper cible=ennemi:1194 jusqua=mort tours=16",
+        "abandon"
+      ],
+      "note_tour4": "mode essai (dégâts entiers) : au 3e tour, 48 coups sur Papa No-es sans l'achever",
+      "quand_t4": [
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=1194 jouer=non",
+        "frapper cible=ennemi:1194 jusqua=mort tours=20",
+        "abandon"
+      ],
+      "note_tour5": "au 4e tour ~200 de dégâts par coup contre 6 500 à 9 600 PV soignés : personnage solide de la copie (60 000 par élément, niveau 1889) à dégâts entiers",
+      "id_copie": "t5-b0028",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json"
+    },
+    {
+      "id": "combat-defis-boss-0029",
+      "titre": "« Presas del encanto » (987) rate quand : achever un ennemi sans être dans l'état Insoignable",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 104596995,
+        "monstres": [
+          792
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=100",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=792 jouer=non",
+        "frapper cible=sauf:792 jusqua=mort tours=16",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Presas\\ del\\ encanto» ROTO: .* remata a .* sin el estado pedido)|(?:\\[Défis\\] « Tombés sous le charme » ÉCHOUÉ : .* achève .* sans l'état demandé)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisPropresTests.Seuls_les_insoignables_achevent_987",
+      "source": "D1b-59 : datos/defis_boss.json, ChallengeWatcher.Propios.cs",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "etat",
+        "propre-au-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle du Bworka",
+        "achever un ennemi sans être dans l'état Insoignable",
+        "fin du coup"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "salle boss=792 jouer=non",
+        "frapper cible=sauf:792 jusqua=mort tours=4",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=792 jouer=non",
+        "frapper cible=sauf:792 jusqua=mort tours=10",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide, plus de tours pour atteindre un autre ennemi que le boss",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=792 jouer=non",
+        "frapper cible=sauf:792 jusqua=mort tours=16",
+        "abandon"
+      ],
+      "note_tour4": "mode essai (dégâts entiers) et approche refaite (portée du sort, autres cases si la marche est refusée) : au 3e tour, 0 coup en 16 tours",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour4-lot1\\rejeux-t4.json"
+    },
+    {
+      "id": "combat-defis-boss-0032",
+      "titre": "« Abyecta opulencia » (1092) rate quand : achever un autre ennemi avant Miseria",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 203427840,
+        "monstres": [
+          5990
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=5990 jouer=non",
+        "frapper cible=sauf:5990 jusqua=mort tours=16",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Abyecta\\ opulencia» ROTO: .* cae con .* todavía en pie)|(?:\\[Défis\\] « Abjecte opulence » ÉCHOUÉ : .* tombe avec .* toujours debout)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisPropresTests.Misere_d_abord_1092",
+      "source": "D1b-59 : datos/defis_boss.json, ChallengeWatcher.Propios.cs",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "ordre",
+        "propre-au-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "entrer seul dans la salle de Miseria",
+        "achever un autre ennemi avant Miseria",
+        "fin du coup"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "salle boss=5990 jouer=non",
+        "frapper cible=sauf:5990 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=5990 jouer=non",
+        "frapper cible=sauf:5990 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour3": "1re passe : combat de vagues perdu (pas assez de dégâts) : familier de MJ",
+      "quand_t3": [
+        "chat texte=.objet 6894 1",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=5990 jouer=non",
+        "frapper cible=sauf:5990 jusqua=mort tours=12",
+        "abandon"
+      ],
+      "note_tour4": "mode essai (100 000 PV, dégâts entiers) : au 3e tour, combat de vagues perdu avant d'achever un autre ennemi que Miseria",
+      "quand_t4": [
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "salle boss=5990 jouer=non",
+        "frapper cible=sauf:5990 jusqua=mort tours=16",
+        "abandon"
+      ],
+      "note_tour5": "même raison que t5-b0028 (dégâts) : personnage solide de la copie",
+      "id_copie": "t5-b0032",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json"
+    },
+    {
+      "id": "effets-003",
+      "titre": "Un poison de joueur posé sur une cible qui a déjà joué part à la ronde suivante, autant de fois",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=12907",
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12907 cible=ennemi",
+        "fin-de-tour tours=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto 98 del hechizo 12907)|(?:Poison \\(automatique\\), effet 98 du sort 12907)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test PoisonsDeJoueurTests.A_target_who_has_already_played_takes_it_in_the_next_round_all_the_same",
+      "source": "bilan D1a-50 (RondasDelVeneno, devenu ConSuVida en D1a-52)",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "ordre-de-jeu",
+        "poison-joueur"
+      ],
+      "fiche_origine": "combat-effets.json",
+      "id_origine": "effets-003",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "être un Sram qui connaît Arsenic, contre un monstre qui joue avant lui",
+        "lancer le sort 12907 sur le monstre",
+        "fin de tour",
+        "attendre trois tours du monstre"
+      ],
+      "note": "« Un monstre qui joue avant lui » n'est pas choisi par le bot (initiative) : le poison part dans les deux cas, l'attendu le voit.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "effets-005",
+      "titre": "Un désenvoûtement retire un poison désenvoûtable (Arsenic) ; celui de Vertèbre (dispellable 2) reste",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsDeJoueurTests.A_dispel_takes_a_poison_off et A_poison_that_says_it_cannot_be_dispelled_stays",
+      "source": "bilan D1a-50 (QuitarLosVenenos)",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "fiche_origine": "combat-effets.json",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (aucun sort de désenvoûtement (effet 132) dans les sorts de classe (SpellVariants) ; monstre désenvoûteur à trouver) : 🤖 « geste inconnu » tant que la donnée manque.",
+      "quand_t2": [
+        "être un Sram qui connaît Arsenic, contre un monstre",
+        "lancer le sort 12907 sur le monstre",
+        "désenvoûter le monstre",
+        "attendre le tour du monstre"
+      ],
+      "note_tour3": "1re passe : le Sram 200 (1 877 PV) meurt sous les deux Corbacs apprivoisés (niveau 102) avant que l'un soit collé à l'autre : Sram au niveau Oméga 1889 (vie seulement ; poison et désenvoûtement inchangés), 6 rondes au plus",
+      "quand_t3": [
+        "variante sort=12907",
+        "combat monstre=818 nombre=2 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "etant_donne_t3": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "note_tour4": "pas de commande du staff qui place un combattant ; mais les monstres se posent sur les cases rouges dans l'ordre (FightInstance.AddMonster) et une carte dont toutes les cases par défaut sont praticables (153879812, Pâturages [2,-4]) prend les cases par défaut 411, 424, 439… : avec 3 Corbacs, le 1er (411) et le 3e (439) sont collés",
+      "note_tour5": "1re passe : le serveur n'envoie pas de jxe dans ce combat (trafic.log) : ordre lu dans la ligne « debut » de combats.db (ordre [-1, joueur, -2, -3], cases -2 : 314, -3 : 315, collés) ; gestes_combat.py corrigé entre les deux passes",
+      "quand_t5": [
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors_t5": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "note_tour6": "D1a-86 : le Corbac qui joue juste après un autre Corbac est posé au contact de celui-ci par .placer (geste desenvouter coller=1) avant le tour du désenvoûteur ; puis l'IA joue (Plumero 803, croix de rayon 1 sur ses alliés).",
+      "id_copie": "t6-effets-005",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour6\\t6-combat.json"
+    },
+    {
+      "id": "effets-010",
+      "titre": "Un poison de monstre atteint une cible qui joue avant le monstre",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre, avec une initiative haute, un monstre qui a un poison de début de tour",
+        "laisser le monstre lancer son poison",
+        "début du tour suivant du joueur"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto \\d+ del hechizo \\d+)|(?:Poison \\(automatique\\), effet \\d+ du sort \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test EffetsDUneRondeTests.A_monsters_one_shot_poison_reaches_a_target_who_plays_before_it ; en jeu : D1a-52 essais\\preuve-poison.txt (combat n°10)",
+      "source": "bilan D1a-52",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "ordre-de-jeu",
+        "poison-monstre"
+      ],
+      "fiche_origine": "combat-effets.json",
+      "id_origine": "effets-010",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (monstre qui pose un poison de début de tour (et sa carte) : à trouver) : 🤖 « geste inconnu » tant que la donnée manque."
+    },
+    {
+      "id": "effets-016",
+      "titre": "Épidémie (Sram 12943) propage son poison aux ennemis autour de la cible à la fin de son tour",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=12943",
+        "combat monstre=2336 nombre=2 grade=3 jouer=non",
+        "sort sort=12943 cible=ennemi",
+        "fin-de-tour tours=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto \\d+ del hechizo 12956)|(?:Poison \\(automatique\\), effet \\d+ du sort 12956)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "aucune propre à la propagation (armé par le même code que les autres poisons)",
+      "source": "bilan D1a-50, « pas essayés en jeu »",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "douteux",
+        "poison-joueur"
+      ],
+      "fiche_origine": "combat-effets.json",
+      "id_origine": "effets-016",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "être un Sram qui connaît Épidémie, contre deux monstres côte à côte",
+        "lancer le sort 12943 sur un monstre",
+        "fin de tour",
+        "attendre la fin du tour du monstre"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto \\d+ del hechizo 12956)|(?:Poison \\(automatique\\), effet \\d+ du sort 12956)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note": "Les deux monstres ne sont pas forcément côte à côte : sans voisin, pas de propagation (👀).",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "ia-001",
+      "titre": "Un monstre frappe le plus proche de ses ennemis",
+      "etant_donne": {
+        "personnage": "admin:enutrof",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13328",
+        "combat monstre=101 nombre=1 grade=1 jouer=non placement=pres soins=0 invoquer=0",
+        "deplacer vers=ennemi",
+        "invoquer sort=13328 distance=3 de=ennemi",
+        "fin-de-tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a \\d+; enemigos: \\d+ a 1)|(?:\\[IA\\] -?\\d+ en \\d+ choisit \\d+ ; ennemis : \\d+ à 1)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests ; en jeu : D1a-29 essais\\serveur-essais-1-a-4.log (« -1 en 244 elige a 13825562 ; 13825562 a 1, -3 a 3 »)",
+      "source": "bilan D1a-29, tableau des essais en jeu",
+      "graine": null,
+      "etiquettes": [
+        "cible",
+        "combat-ecran"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "id_origine": "ia-001",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer en combat contre un seul monstre de corps à corps",
+        "se placer à 1 case de lui, une invocation alliée à 3 cases",
+        "fin de tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] -?\\d+ en \\d+ elige a \\d+; enemigos: \\d+ a 1"
+        }
+      ],
+      "note": "Bouftou (101), monstre de corps à corps ; invocation : Sac animé de l'Enutrof (13328, 1-5 cases).",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "ia-002",
+      "titre": "À distance égale, le monstre frappe l'invocation avant le personnage",
+      "etant_donne": {
+        "personnage": "admin:enutrof",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.objet 6894 1",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "variante sort=13328",
+        "combat monstre=101 nombre=1 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "deplacer vers=ennemi distance=3",
+        "invoquer sort=13328 distance=3 de=ennemi",
+        "fin-de-tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a -\\d+; enemigos: -\\d+ a 3 \\(invocado\\))|(?:\\[IA\\] -?\\d+ en \\d+ choisit -\\d+ ; ennemis : -\\d+ à 3 \\(invocation)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests.A_distance_egale_il_frappe_l_altere ; en jeu : D1a-29 (« -1 en 272 elige a -3 ; -3 a 3 (invocado) »)",
+      "source": "bilan D1a-29, cahier 6.2 (décision S10.13)",
+      "graine": null,
+      "etiquettes": [
+        "cible",
+        "combat-ecran"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer en combat avec une invocation (ou un Altéré)",
+        "placer le personnage et l'invocation à 3 cases du monstre",
+        "fin de tour"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t2": [
+        "variante sort=13328",
+        "combat monstre=101 nombre=1 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "deplacer vers=ennemi distance=3",
+        "invoquer sort=13328 distance=3 de=ennemi",
+        "fin-de-tour"
+      ],
+      "note_tour3": "le monstre commence collé à l'Enutrof (cases de placement voisines) et le tacle bloque la marche : familier de MJ 6894 (commande du staff .objet ; +600 agilité, donc fuite) pour se dégager ; rien ne change au choix de cible du monstre",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3.json"
+    },
+    {
+      "id": "ia-003",
+      "titre": "Rogne (état 4146) attire les coups : le monstre va vers celui qui la porte",
+      "etant_donne": {
+        "personnage": "admin:ouginak",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13803",
+        "variante sort=13774",
+        "combat monstre=101 nombre=1 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "sort sort=13803 cible=moi",
+        "invoquer sort=13774 distance=1 de=ennemi",
+        "fin-de-tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a \\d+; enemigos: \\d+ a \\d+ \\(grupo 0\\))|(?:\\[IA\\] -?\\d+ en \\d+ choisit \\d+ ; ennemis : \\d+ à \\d+ \\(.*groupe 0\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests ; en jeu : D1a-29 (« -2 en 258 elige a 13825562 ; 13825562 a 2 (grupo 0), -3 a 1 (grupo 2) ») ; réglage ia.etats_provocation",
+      "source": "bilan D1a-29 (décision S10.17)",
+      "graine": null,
+      "etiquettes": [
+        "cible",
+        "combat-ecran",
+        "reglage"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "id_origine": "ia-003",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "être Ouginak, lancer Rogne (sort 13803) sur soi",
+        "avoir une invocation plus près du monstre que soi",
+        "fin de tour"
+      ],
+      "note": "Invocation de l'Ouginak : 13774 (Lanzagozquetes, 1-3 cases), posée au contact du monstre (plus près que le joueur).",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "ia-004",
+      "titre": "Un boss dont l'interrupteur est allumé vise le dresseur avant l'invocation",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.reglage ia.boss_visent_dresseur <numéro du boss>",
+        "entrer en combat contre ce boss avec une invocation plus proche de lui",
+        "fin de tour",
+        "chat texte=.reglage ia.boss_visent_dresseur"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a \\d+; enemigos: \\d+ a \\d+ \\(grupo 1\\))|(?:\\[IA\\] -?\\d+ en \\d+ choisit \\d+ ; ennemis : \\d+ à \\d+ \\(.*groupe 1\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests.L_interrupteur_est_eteint_au_depart ; en jeu : D1a-29 (« -2 en 245 elige a 13825562 ; 13825562 a 1 (grupo 1), -3 a 4 »)",
+      "source": "bilan D1a-29 (décision MA.18)",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "cible",
+        "combat-ecran",
+        "reglage"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "id_origine": "ia-004",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (numéro du boss pour le réglage ia.boss_visent_dresseur : à trouver) : 🤖 « geste inconnu » tant que la donnée manque."
+    },
+    {
+      "id": "ia-006",
+      "titre": "Un bonus « +vitalité » posé puis tombé à sa fin rend la vie d'avant (maximum et vie du moment)",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": 2534
+      },
+      "quand": [
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=5",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] -?\\d+ pierde la vitalidad \\+\\d+ del hechizo \\d+: vida máxima \\d+ -> \\d+)|(?:\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort \\d+ : vie max \\d+ -> \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests Astresang.Tests.IA.RepriseIaTests.Un_bonus_de_vie_pose_puis_tombe_rend_la_vie_d_avant et ChoixDeCibleTests.Un_bonus_de_vie_fixe_monte_le_maximum_quand_il_se_pose ; banc --autotest-quetes (3 110 lignes « pierde la vitalidad »)",
+      "source": "bilan D1a-29 (« à la chute d'un bonus de vie, l'officiel retire la vie correspondante »)",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "vie"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "id_origine": "ia-006",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "combattre un monstre qui donne de la vitalité à ses alliés (Quarante rugissants, Sacerdotisa rhoarim)",
+        "attendre la fin du bonus sans frapper l'allié"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] -?\\d+ pierde la vitalidad \\+\\d+ del hechizo \\d+: vida máxima \\d+ -> \\d+)|(?:\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort \\d+ : vie max \\d+ -> \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note": "Combat QRU-C1 de « Quarante rugissants » (datos\\meca-donjon\\quetes\\quarante-rugissants-2534.json, comme quetes-mecaniques-0001) : la Prêtresse Rhoarim (8190) donne la vitalité ; si elle ne la donne pas en 5 tours, 👀.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "ia-007",
+      "titre": "Le monstre qui a donné un bonus de vitalité meurt : ses alliés perdent le bonus et la vie qu'il donnait",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": 2534,
+        "personnage_t2": "admin:sacrieur:200"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=3",
+        "frapper cible=ennemi:8188 jusqua=mort tours=14 attendre=8 glyphes=0",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] (-\\d+) lance 30909 sur [\\s\\S]*\\[Combat\\] \\1 n'a plus de vie\\.[^\\n]*(?:\\n[^\\n]*){0,20}?\\n[^\\n]*\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort 30909",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.RepriseIaTests.Le_bonus_de_vie_d_un_monstre_mort_quitte_ses_allies",
+      "source": "D1a-59 (manque trouvé en relisant : le maximum restait gonflé après la mort de celui qui avait posé le bonus)",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "vie"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "combattre la Sacerdotisa rhoarim et ses alliés (Quarante rugissants)",
+        "la laisser poser son bonus de vitalité sur un allié",
+        "la tuer"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] -?\\d+ pierde la vitalidad \\+\\d+ del hechizo \\d+)|(?:\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note": "Prêtresse Rhoarim = 8190 ; si elle n'a pas posé son bonus avant de tomber, 👀.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=2",
+        "frapper cible=ennemi:8190 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : à 04 h 20, combat des Quarante rugissants perdu avant la fin des tours (« pas en combat ») : personnage des bases V247 à 2 016 PV ; tenue boss200 et soin avant.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=2",
+        "frapper cible=ennemi:8190 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide (Sacrieur au niveau Oméga) : combat perdu avant la mort du donneur de vitalité",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=2",
+        "frapper cible=ennemi:8190 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour4": "mode essai (dégâts entiers), familier (+2 PM) et approche refaite : au 3e tour, 0 coup sur la Prêtresse (arrivée à la vague 2, ronde 5, loin du joueur) ; 3e passe : défis déjà faits effacés de la copie (le .gagner d'un début de cas les avait inscrits), glyphes traversés (mode essai)",
+      "note_tour4_bot": "tour 4 (mission bot) : rejoué tel quel pour prouver que le bot voit son tour (fin de tour du jeu retenue pendant les gestes)",
+      "etant_donne_t4": {
+        "personnage": "admin:sacrieur:1889",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": 2534,
+        "personnage_t2": "admin:sacrieur:200"
+      },
+      "alors_t4": [
+        {
+          "type": "journal",
+          "motif": "Monstre ID 8190 \\(combattant ID (-\\d+)[\\s\\S]*\\[Combat\\] \\1 n'a plus de vie\\.[^\\n]*(?:\\n[^\\n]*){0,20}?\\n[^\\n]*\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort 30909",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour5": "1re passe : la Prêtresse 8190 (-7) est morte (« -7 n'a plus de vie. », 10:19:37) sans perte de vitalité derrière, car ce n'est pas elle qui pose 30909 : au journal « [IA] -5 lance 30909 sur -5 » et « [IA] -6 lance 30909 sur -6 » (monstre 8188) ; on frappe un 8188 jusqu'à sa mort ; motif : celui qui a lancé 30909 meurt, puis, dans les 20 lignes, un allié perd la vitalité du sort 30909",
+      "quand_t4": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=3",
+        "frapper cible=ennemi:8190 jusqua=mort tours=14 attendre=8 glyphes=0",
+        "abandon"
+      ],
+      "id_copie": "t5-ia-007b",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat-b.json"
+    },
+    {
+      "id": "ia-008",
+      "titre": "Un désenvoûtement ôte le bonus de vitalité et la vie qu'il donnait",
+      "etant_donne": {
+        "personnage": "admin:iop",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "variante sort=13120",
+        "combat monstre=365 nombre=1 grade=1 jouer=non soins=0 invoquer=0",
+        "desenvouter cible=moi sort=13120 par=365 tours=6",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] \\d+ pierde la vitalidad \\+\\d+ del hechizo \\d+)|(?:\\[Combat\\] \\d+ perd la vitalité \\+\\d+ du sort \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.RepriseIaTests.Un_bonus_de_vie_desenvoute_rend_le_maximum",
+      "source": "D1a-59",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "vie"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (sort de vitalité de classe et désenvoûteur (effet 132 absent des sorts de classe) : à trouver) : 🤖 « geste inconnu » tant que la donnée manque.",
+      "quand_t2": [
+        "se donner un bonus de vitalité de classe",
+        "se faire désenvoûter (sort de désenvoûtement d'un monstre ou d'un allié)"
+      ],
+      "note_tour3": "geste desenvouter : le bonus de vitalité de classe = Vitalité de l'Iop (13120, % de vitalité posé en vitalité fixe) ; le Cuerbok perdu (365) frappe avec Grito Desestabilizador (624 : dégâts + désenvoûtement)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3.json"
+    },
+    {
+      "id": "ia-010",
+      "titre": "Un sort de boss sous déclencheur (armé) est lancé avant les coups",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre un boss de donjon dont un sort n'a que des lignes sous déclencheur (liste : D1a-29 essais\\autotest-boss-depuis-le-vrai-serveur.txt)",
+        "attendre 2 tours du boss"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ lanza \\d+ a -?\\d+)|(?:\\[IA\\] -?\\d+ lance \\d+ sur -?\\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests (sorts armés) ; banc --autotest-boss 137 sur 137 (D1a-59 essais\\boss-1.log)",
+      "source": "bilan D1a-29 (« 23 sorts de boss sur 26 qui ne partaient jamais partent maintenant »)",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "sorts"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "id_origine": "ia-010",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (boss et sort sous déclencheur : à prendre dans developpement\\D1a-29-ia-des-monstres\\essais\\autotest-boss-depuis-le-vrai-serveur.txt) : 🤖 « geste inconnu » tant que la donnée manque."
+    },
+    {
+      "id": "combat-moteur-suites-0001",
+      "titre": "Un piège qui fait venir une invocation pendant le tour du joueur ne lui rouvre pas son tour (PA non rendus)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2479,
+          "etape": null
+        }
+      },
+      "quand": [
+        "entrer dans le combat de quête 2479 (PHL-C1)",
+        "marcher sur un piège du boss qui fait venir une invocation",
+        "lancer ses sorts jusqu'à 0 PA",
+        "attendre"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Turno de \\d+ \\(jugador\\))|(?:\\[Combat\\] Tour de \\d+ \\(joueur\\))",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Combat.Suites.TourConfirmeTests (rouge sur l'ancien code) ; Astresang Rejeu 59 --combats D1a-59\\essais\\ecart-2414\\g-4.db n'ouvre plus le tour à la ligne 316 ; --autotest-quetes 8 passages 47/47",
+      "source": "bilan D1a-59 (rejeux de quête refusés), D1a-62 point 1",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "invocation",
+        "piege",
+        "tour"
+      ],
+      "note": "À l'écran : après le piège, les PA restent à ce qu'ils étaient ; une seule ligne « Turno de <joueur> » pour ce tour dans le journal.",
+      "fiche_origine": "combat-moteur-suites.json",
+      "id_origine": "combat-moteur-suites-0001",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (case du piège du boss (combat PHL-C1 de la quête 2479) : à trouver) : 🤖 « geste inconnu » tant que la donnée manque."
+    },
+    {
+      "id": "combat-moteur-suites-0004",
+      "titre": "Défi « Libertad » / « ¡Circulando! » : retirer des PM au boss fait rater le défi",
+      "etant_donne": {
+        "personnage": "admin:enutrof:1889",
+        "carte": 149427200,
+        "monstres": [
+          257
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin:enutrof"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=1",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "variante sort=13337",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13337 fois=6 tours=8 glyphes=0",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Libertad» ROTO: .* ha quitado \\d+ \\(efecto (77|127|169|1080|116|320)\\))|(?:\\[Défis\\] « Liberté » ÉCHOUÉ : .* a retiré \\d+ \\(effet (77|127|169|1080|116|320)\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit Astresang.Tests.Combat.Suites.RetraitDePointsTests (15 défis Ta= surveillés, signal FightEvents.RetiraPuntos)",
+      "source": "bilan D1a-60 (15 défis Ta=), D1a-62 point 4",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis",
+        "defis-imposes",
+        "ta"
+      ],
+      "fiche_origine": "combat-moteur-suites.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          257
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "réglage defis.imposes à oui",
+        "entrer en combat contre le Chêne Mou (257) dans son donjon",
+        "lancer un sort qui retire des PM au boss"
+      ],
+      "note": "Salle du Chêne Mou : donjon 10, salle 4 (DungeonRooms) = carte 149427200 ; retrait de PM : Enutrof 13359. Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "variante sort=13359",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13359 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : à 04 h 24, combat perdu avant le retrait de PM (personnage des bases V247 à 2 016 PV) ; tenue boss200 et soin avant.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13359",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13359 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide (Enutrof au niveau Oméga) : il mourait avant de retirer des PM au boss",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13359",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13359 fois=1 tours=8",
+        "abandon"
+      ],
+      "note_tour4": "mode essai, familier (+2 PM) et approche refaite (jusqu'à la portée du sort 13359, 1-6, autres cases si la marche est refusée) : au 3e tour, 0 coup en 8 tours ; 3e passe : défis déjà faits effacés de la copie (le .gagner d'un début de cas les avait inscrits), glyphes traversés (mode essai) ; 4e passe : sort 13337 (effet 1080, portée 12) au lieu de 13359 (portée 6) : le boss reste à 8-11 cases, aucune case plus proche atteignable ; 5e passe : le boss esquive les 2 points du 1er lancer (« -1 esquive 2 point(s) de l'effet 1080 ») : 6 lancers",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour4-lot1\\rejeux-t4e.json"
+    },
+    {
+      "id": "combat-moteur-suites-0006",
+      "titre": "À plusieurs, l'arrivée d'un joueur dans le combat s'annonce avec la phrase du fichier de textes",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat",
+        "combat monstre=2336 nombre=1 grade=1 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Grupo\\] Combate #\\d+: entran con)|(?:\\[Groupe\\] Combat #\\d+ : entrent avec)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "rejoint le combat."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit Astresang.Tests.Combat.Suites.TextesCombatsGroupeTests ; fichier datos\\textes_combats_groupe.json",
+      "source": "bilan D1b-51 (textes du chat de CombatsGroupe.cs), D1a-62 point 5",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "groupe",
+        "textes"
+      ],
+      "note": "Deux comptes (scénario duo du bot).",
+      "fiche_origine": "combat-moteur-suites.json",
+      "id_origine": "combat-moteur-suites-0006",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "deux personnages en groupe sur la même carte",
+        "le premier attaque un groupe de monstres"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine."
+    },
+    {
+      "id": "boss-0013",
+      "titre": "Un vol de vie sur un monstre déclenche DV (dommages de vol de vie)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=100",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0 invocs=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "chat texte=\".annuler\"",
+        "chat texte=\".essai non\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Salta DV sobre -?\\d+\\.)|(?:\\[Combat\\] Déclenchement de DV sur -?\\d+\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test TacleEtDeclencheursRepriseTests.A_life_steal_fires_DV_and_a_plain_blow_does_not",
+      "source": "bilan D1a-59 (« DS, DV jamais tirés ») ; world.db : 80 lignes listent DV (60 sorts)",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs"
+      ],
+      "note": "Geste en phrase : le bot le reprendra quand il saura choisir un sort de vol de vie de sa barre. DV = vol de vie est déduit des données (pas de texte du client) : à revoir si un boss réagit mal.",
+      "quand_origine": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non",
+        "lancer un sort de vol de vie (effet 91 à 95) sur le monstre",
+        "finir"
+      ],
+      "note_tour4_bot": "tour 4 (mission bot) : phrase traduite comme boss-0014 (sort 12728, vol de vie) ; 2e passe : le personnage d'essai (tout en vitalité) ne finissait pas le combat en 600 s : mode essai à dégâts entiers et capital dans les éléments ; invocs=0 : la Shin Larve invoque sans fin et le joueur de combat frappait d'abord les invocations ; 3e passe : un vol de vie puis .annuler (le combat ne finissait pas en 600 s)",
+      "quand_t4a": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "finir"
+      ],
+      "quand_t4b": [
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0 invocs=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "finir",
+        "chat texte=\".essai non\""
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-bot\\fiches\\t4-final.json"
+    },
+    {
+      "id": "boss-0014",
+      "titre": "Une ligne qui écoute D et DV ne part qu'une fois sur un vol de vie",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0",
+        "frapper sort=12728 fois=1 tours=3",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Salta DV sobre -?\\d+\\.)|(?:\\[Combat\\] Déclenchement de DV sur -?\\d+\\.)",
+          "nombre": 1,
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests TacleEtDeclencheursRepriseTests.A_row_that_lists_D_and_DV_goes_off_once_on_a_life_steal (1 bonus, contre-épreuve sans la garde : 2) et The_next_blow_fires_the_row_again",
+      "source": "mesure essais\\mesure-lignes-multiples.txt : 97 lignes listent deux sortes d'un même coup",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs"
+      ],
+      "note": "Pas de geste du bot pour poser un sort sur un monstre : prouvé par les tests.",
+      "note_tour2": "tour 2 : même mécanique que base-monstres.boss-82-0015 (✅ au 1er tour) : gestes repris de ce cas",
+      "quand_t2": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "finir"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; au 2e tour le monstre mourait au premier coup (combat fini en 1 ronde) : avec 1 % des dégâts il vit et sa ligne D/DV peut partir",
+      "id_copie": "t3-b0014",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    },
+    {
+      "id": "boss-0021",
+      "titre": "Merkator ne lance plus deux fois sa réaction sur un même sort reçu au contact",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": null,
+        "monstres": [
+          3534
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3534 nombre=2 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3534 sort=12725 fois=4 tours=8",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de DM sur -?\\d+ : le sort 4009 lance le sort 4007 "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de DCAC sur -?\\d+ : le sort 4009 lance le sort 4007 ",
+          "nombre_max": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test SuitesDesReprisesBossTests.A_weapons_blow_from_afar_fires_DCAC_and_a_spell_in_contact_does_not (un sort au contact tire DM, pas DCAC)",
+      "source": "sort 4009 (Mar Hino, lancé au début du combat par Merkator) : 792 sous DM sur ses alliés et 792 sous DCAC sur ses ennemis, tous deux vers le sort 4007",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs",
+        "dcac"
+      ],
+      "note": "Avant D1a-69, un sort au contact tirait DM et DCAC : le 4007 partait sur les alliés ET sur les ennemis. Le compte exact se lit au journal (une ligne par lancement).",
+      "note_tour2": "tour 2 : phrases traduites en gestes connus (combat jusqu'au bout) ; tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=3534 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; sorts au contact sur Merkator, qui ne meurt pas",
+      "id_copie": "t5-b0021",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=3534 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3534 fois=8 tours=10",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "4007",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "4009 est le sort de comportement de Merkator (pas de son IA) ; ses lignes DM visent ses alliés (« a ») : seul, aucun ne porte la ligne ; deux Merkator, et un sort au contact (12725, portée 1 : au 3e tour 12750 portait de 5 cases)",
+      "quand_t4": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3534 nombre=2 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3534 sort=12725 fois=4 tours=8",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "etant_donne_t4": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          3534
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "alors_t4": [
+        {
+          "type": "journal",
+          "motif": "4007",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour5": "V256 (D1b-113) : le sort déclenché écrit « Déclenchement de DM sur … : le sort 4009 lance le sort 4007 » ; un sort au contact tire DM et pas DCAC (aucune ligne DCAC) ; personnage solide de la copie (niveau 1889, 60 000 par élément)"
+    },
+    {
+      "id": "journal-fr-0003",
+      "titre": "Un combat contre un groupe : les lignes [Combat], [IA] et [Défis] sont en français",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          31
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=31 nombre=1 grade=1 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Fin du combat #\\d+ : (victoire|défaite)\\."
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Combate]",
+            "[Retos]",
+            "[Grupo]",
+            "hechizo",
+            "efecto",
+            "¡CRÍTICO!",
+            "CUMPLIDO",
+            "ROTO:",
+            "] Error"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Handlers/FightRewards.cs (Fin du combat), Handlers/ChallengeWatcher.cs (RÉUSSI / ÉCHOUÉ)",
+      "source": "D1a-48",
+      "graine": null,
+      "fiche_origine": "journal-francais.json",
+      "id_origine": "journal-fr-0003",
+      "groupe_ecran": "combat",
+      "quand_origine": [
+        "attaquer le groupe",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "etiquettes": [
+        "combat-ecran"
+      ]
+    },
+    {
+      "id": "quetes-mecaniques-0004",
+      "titre": "Au-delà de la Côte : un Submergé tué revient à la vie au tour d'un autre Submergé ; tuer toute la horde dans un même tour gagne",
+      "etant_donne": {
+        "personnage": "admin:cra:1889",
+        "carte": 186515970,
+        "monstres": [
+          5112,
+          5113,
+          5114,
+          5115
+        ],
+        "objets": [
+          {
+            "objet": 6894,
+            "quantite": 1
+          }
+        ],
+        "quete": {
+          "quete": 1943,
+          "etape": 2583
+        }
+      },
+      "quand": [
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=100",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "equiper objet=6894 position=familier",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=8",
+        "chat texte=\".essai non\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ ressuscite -?\\d+ \\(modèle 511[2-5]\\)",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ veut ressusciter|\\[Combat\\] -?\\d+ ressuscite"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "MecaniquesRestantesTests.Chaque_Submerge_de_la_horde_porte_Aquazomb, Aquazomb_arme_la_mort_le_debut_et_la_fin_de_tour ; banc --autotest-quetes --au-bout --donjon 1943 (« revient à la vie », gagné à la ronde 8)",
+      "source": "fiche COT-C1-M1 ; bilan D1b-77 « résurrection non codée » (elle l'était par Aquazomb)",
+      "graine": null,
+      "fiche_origine": "quetes-mecaniques.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin:sacrieur:200",
+        "carte": null,
+        "monstres": [
+          5112,
+          5113,
+          5114,
+          5115
+        ],
+        "objets": [],
+        "quete": 1943
+      },
+      "quand_origine": [
+        "lancer « Horde de Submergés » (quête 1943, étape 2583)",
+        "tuer un Submergé",
+        "passer son tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "message",
+          "contient": "le Submergé tué revient au début du tour d'un autre Submergé"
+        }
+      ],
+      "note": "Combat COT-C1 « Horde de Submergés » (datos\\meca-donjon\\quetes\\au-dela-de-la-cote-1943.json : PNJ 4222, réponse 35605, carte 186515970). Le retour du Submergé ne s'écrit au journal qu'en ligne de debug (FightHandler « ressuscite ») : la frise est la preuve vue du joueur : après la mort d'un Submergé et le tour d'un autre, la fenêtre timeline compte de nouveau ses 8 Submergés + le joueur (9 timelineFighter au moins ; geste ecran-verifier avec capture, la frise se ferme avec le combat). Journal : « veut ressusciter » à chaque tour de Submergé (vu sans jeu le 21/11). « Tuer toute la horde dans un même tour » n'est pas tenu par le bot : laissé aux tests.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "etiquettes": [
+        "combat-ecran",
+        "ecran",
+        "sans-jeu-seul"
+      ],
+      "quand_tour1": [
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "frapper cible=ennemi jusqua=mort tours=3",
+        "fin-de-tour tours=2",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "abandon"
+      ],
+      "tour2": "au 1er tour (lot 3) le sacrieur n'a rien frappé (2 marches de 3 PM) et est mort à la ronde 2 (combat n° 6 gagné par les rouges) : Crâ (sorts à distance) + tenue boss200 + .soigner, frapper sur 6 tours au lieu de 3 ; mission bot : renforcer vitalite=20000 (personnage d essai trop faible, combats perdus), joué sans jeu",
+      "quand_avant_jeu": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "frapper cible=ennemi jusqua=mort tours=6",
+        "fin-de-tour tours=2",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "abandon"
+      ],
+      "tour2_jeu": "joué le 22/11 04:28 : combat #1016 perdu à la ronde 3, puis « pas en combat » sur fin-de-tour/abandon ; la mécanique est vue (« -7 veut ressusciter quelqu'un mais aucun des siens n'est tombé ») ; relevé de la frise avant de frapper, plus de geste après frapper (le combat restant est fini d'office) ; un Submergé tué reste à obtenir (personnage trop faible : geste « renforcer »)",
+      "quand_t2": [
+        "renforcer vitalite=20000",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=6"
+      ],
+      "note_tour3": "Crâ au niveau Oméga 1889 (vie ~10 000) + tenue boss200 + familier de MJ 6894 (+40 dommages), comme le 3e tour du lot 1, au lieu de renforcer (sans jeu)",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "equiper objet=6894 position=familier",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=8"
+      ],
+      "note_tour4_bot": "tour 4 (mission bot) : le Crâ mourait à 12 795 PV sans tuer un Submergé ; mode essai (100 000 PV) à dégâts entiers ; 2e passe : capital du personnage hors vitalité (geste capital ; le mode essai donne déjà 100 000 PV)",
+      "quand_t4a": [
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "equiper objet=6894 position=familier",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=8",
+        "chat texte=\".essai non\""
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-bot\\fiches\\t4-final.json"
+    }
+  ]
+}

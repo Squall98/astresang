@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "categorie": "securite-sorts",
+  "section": "base-combat.anti-triche",
+  "titre": "Anti-triche : le serveur refuse un sort que le combattant ne porte pas (étape D1b-54)",
+  "cas": [
+    {
+      "id": "securite-sorts-001",
+      "titre": "Un Sram qui n'a pas choisi Toxines (variante d'Arsenic) ne peut pas la lancer : le serveur refuse et le note",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [
+          2336
+        ],
+        "objets": [],
+        "quete": null,
+        "variantes": [
+          12907
+        ]
+      },
+      "quand": [
+        "variante sort=12907",
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12933 cible=ennemi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Triche\\] Sort 12933 refusé pour .* : sort 12933 absent des \\d+ sorts que porte le combattant"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "efecto 98 del hechizo 28739",
+            " effet 98 du sort 28739"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test Astresang.Tests.Securite.Controles.SortsPortesTests.Variante_non_choisie_refusee_et_la_base_passe",
+      "source": "D1a-65 (trou trouvé : Toxines lancée sans le choix) ; D1b-54",
+      "graine": null
+    },
+    {
+      "id": "securite-sorts-002",
+      "titre": "Le même Sram, une fois Toxines choisie, la lance normalement (aucun refus)",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [
+          2336
+        ],
+        "objets": [],
+        "quete": null,
+        "variantes": [
+          12933
+        ]
+      },
+      "quand": [
+        "variante sort=12933",
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12933 cible=ennemi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "[Triche] Sort 12933"
+          ]
+        },
+        {
+          "type": "journal",
+          "motif": "(?:Veneno .* efecto 98 del hechizo 28739)|(?:Poison .* effet 98 du sort 28739)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test Astresang.Tests.Securite.Controles.SortsPortesTests.Variante_choisie_passe_et_la_base_est_refusee",
+      "source": "D1b-54",
+      "graine": null
+    },
+    {
+      "id": "securite-sorts-003",
+      "titre": "Un Sram qui envoie un sort de monstre (31594, d'aucune classe) est refusé",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [
+          2336
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=31594 cible=ennemi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Triche\\] Sort 31594 refusé pour .* absent des \\d+ sorts que porte le combattant"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test Astresang.Tests.Securite.Controles.SortsPortesTests.Sort_d_une_autre_classe_ou_d_un_monstre_refuse",
+      "source": "D1a-65, « Ce qui reste » ; D1b-54",
+      "graine": null
+    }
+  ]
+}

@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "categorie": "base-objets.forge",
+  "section": "base-objets.forge",
+  "titre": "Forge lisible : serveur et fenêtre du mod (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "bilans D1b-25, D1b-26, D1b-64 ; Astresang/Forge, Handlers/WorkshopHandler.cs, AstresangFix/Astresang/ForgeLisible ; essais/fenetres-connues.md (D1a-78)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-objets.forge-82-0001",
+      "titre": "La ligne annoncée « si ça rate » ne change pas après une déconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 5
+          }
+        ],
+        "quete": null,
+        "metiers": 200
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "chat texte=.forge",
+        "deconnexion s=2",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "chat texte=.forge",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "si ça rate :"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT CASE WHEN Effects LIKE '%v=1;%' THEN 1 ELSE 0 END FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 ORDER BY Uid DESC LIMIT 1",
+          "attendu": 1,
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Familles de runes illisibles"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit ForgeServeurTests (ligne annoncée stable après relecture de la base) ; état gardé dans la ligne cachée -2",
+      "source": "D1a-82 : preuve de D1b-25 (bilan D1b-25/D1b-64)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-25",
+        "sans-jeu-seul"
+      ],
+      "note": "Les deux tableaux « .forge » sont gardés dans le rapport (messages) : la ligne « si ça rate : X −n » doit être la même avant et après (comparaison à lire dans le rapport : aucun attendu ne compare deux messages).",
+      "quand_origine": [
+        "ouvrir la table des cordomages (élément 520559, case 298)",
+        "poser la ceinture 6812 sur la table",
+        "chat texte=.forge",
+        "deconnexion s=2",
+        "rouvrir la table, reposer la ceinture 6812",
+        "chat texte=.forge"
+      ],
+      "tour2": "phrases traduites : table par utiliser + iwo, ceinture du cas posée par kcr (recent:6812), .forge avant et après une déconnexion ; déconnexion = sans jeu ; mission bot : juge la ceinture du cas (la plus récente), pas toutes celles des cas d’avant",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-objets.forge.json"
+    },
+    {
+      "id": "base-objets.forge-82-0002",
+      "titre": "Équipement à 13 PA : la fiche affiche 12 PA (plafond de l'équipement)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1557,
+            "quantite": 7
+          }
+        ],
+        "quete": null,
+        "metiers": 200,
+        "note": "ceinture 6812 forgée à +7 PA (7 runes Ga PA sous .forgedieu) au lieu d'une amulette (pas de table de bijoutier relevée) : 7 PA de base au niveau 200 + 7 = 14, plafond 12"
+      },
+      "quand": [
+        "chat texte=\".forgedieu oui\"",
+        "desequiper tout=1",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "chat texte=\".forgedieu non\"",
+        "equiper objet=6812 position=auto recent=1",
+        "attendre s=2",
+        "ecran-fermer fenetre=StatSheet",
+        "fermer-fenetres",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=StatSheet apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Commandes\\] Forgegod activé"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1557 sur 6812 \\[forgegod\\]",
+          "nombre": 7
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Position <> 63 AND Effects LIKE '%[111,7,%'",
+          "attendu": 1,
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "element": "lbl_stat*",
+          "dans": "ctr_stat",
+          "motif": "(?m)^PA\n12$",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterInformations",
+          "element": "lbl_pa",
+          "texte": "12",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PlafondsServeur (Equipment.Bonuses, StatsHandler.GetEquipBonus) ; test ForgeServeurTests (plafonds) ; aucune ligne de journal pour le plafond",
+      "source": "D1a-82 : preuve de D1b-25 (bilan D1b-25/D1b-64)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-25"
+      ],
+      "note": "Nom de la fenêtre de la fiche pas encore relevé (fenetres-connues.md) : à relever avec la capture, puis remplacer « * ».",
+      "quand_origine": [
+        "chat texte=\".forgedieu oui\"",
+        "forger une amulette jusqu'à 7 PA puis l'équiper",
+        "ouvrir la fiche du personnage (touche C)",
+        "ecran fenetre=* attendre=5"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Commandes\\] Forgegod activé"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "source": "ocr",
+          "motif": "PA\\s*12|12\\s*PA",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "objets d'essai : amulette à 7 PA (forgée avec .forgedieu), plus les 6 PA de base"
+      },
+      "tour2": "« forger une amulette à 7 PA » → ceinture 6812 à la table des cordomages (gestes de forge-0001), 7 runes Ga PA posées une à une (kep sans kdx = une rune) sous .forgedieu, équipée ; « touche C » → bouton btn_carac de BannerMenu (fenêtre CharacterInformations, alias « personnage »)",
+      "quand_tour2": [
+        "chat texte=\".forgedieu oui\"",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=7 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "chat texte=\".forgedieu non\"",
+        "equiper objet=6812 position=auto recent=1",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=CharacterInformations",
+        "ecran fenetre=CharacterInformations attendre=5"
+      ],
+      "tour3": "une seule rune posée : après un kep la case de rune se vide (trafic 04:00:27 S>C kfs), les 6 kep suivants n'avaient plus de rune → kcr d'une rune avant chaque kep",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour5-d1b25\\fiches\\t5-d1b25.json",
+      "quand_t4": [
+        "chat texte=\".forgedieu oui\"",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "chat texte=\".forgedieu non\"",
+        "equiper objet=6812 position=auto recent=1",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=CharacterInformations",
+        "ecran fenetre=CharacterInformations attendre=5"
+      ],
+      "alors_t4": [
+        {
+          "type": "journal",
+          "motif": "\\[Commandes\\] Forgegod activé"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1557 sur 6812 \\[forgegod\\]",
+          "nombre": 7
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Position <> 63 AND Effects LIKE '%[111,7,%'",
+          "attendu": 1,
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterInformations",
+          "source": "ocr",
+          "motif": "PA\\s*12|12\\s*PA",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterInformations",
+          "capture": true
+        }
+      ],
+      "tour5": "tour 5 (V257) : tout déséquipé d'abord, fiche du personnage = StatSheet (btn_carac), lue par le mod (plus d'OCR)."
+    },
+    {
+      "id": "base-objets.forge-82-0003",
+      "titre": "Deux anneaux avec une exo PA chacun : une seule exo compte (amulette 3 PA → 10 PA)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 910,
+            "quantite": 1
+          },
+          {
+            "objet": 1557,
+            "quantite": 2
+          }
+        ],
+        "quete": null,
+        "metiers": 200,
+        "note": "ceinture 6812 et bottes 910 (niveau 75, sans PA) avec chacune une exo PA ; tout le reste déséquipé"
+      },
+      "quand": [
+        "chat texte=\".forgedieu oui\"",
+        "desequiper tout=1",
+        "fermer",
+        "ecran-fermer fenetre=StatSheet",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:910 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "chat texte=\".forgedieu non\"",
+        "equiper objet=6812 position=auto recent=1",
+        "equiper objet=910 position=auto recent=1",
+        "attendre s=2",
+        "fermer-fenetres",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=StatSheet apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1557 sur 6812 \\[forgegod\\]"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1557 sur 910 \\[forgegod\\]"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid IN (6812, 910) AND Position <> 63 AND Effects LIKE '%[111,1,%'",
+          "attendu": 2
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "element": "lbl_stat*",
+          "dans": "ctr_stat",
+          "motif": "(?m)^PA\n8$",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterInformations",
+          "element": "lbl_pa",
+          "texte": "8",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PlafondsServeur.Exos (une seule exo de chaque type, la plus forte) ; test ForgeServeurTests",
+      "source": "D1a-82 : preuve de D1b-25 (bilan D1b-25/D1b-64)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-25"
+      ],
+      "quand_origine": [
+        "chat texte=\".forgedieu oui\"",
+        "forger deux anneaux avec une exo PA (rune Ga PA 1557) et une amulette à 3 PA, les équiper",
+        "ouvrir la fiche du personnage (touche C)"
+      ],
+      "tour2": "laissé en phrases : le total attendu (10 PA) suppose un personnage sans autre objet à PA ; le compte d'essai porte des tenues des autres cas (geste « desequiper tout » à créer) ; les deux exos PA peuvent se faire comme base-objets.forge-82-0002 (ceinture 6812 + bottes à la table des cordomages)",
+      "quand_tour2": [
+        "chat texte=\".forgedieu oui\"",
+        "desequiper tout (geste à créer : remettre au sac chaque objet porté, pour partir d'un total de PA connu)",
+        "forger deux objets avec une exo PA (rune Ga PA 1557) et un troisième à 3 PA, les équiper",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=CharacterInformations",
+        "ecran fenetre=CharacterInformations attendre=5"
+      ],
+      "alors_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1557 sur \\d+ \\[forgegod\\]"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "source": "ocr",
+          "motif": "PA\\s*10|10\\s*PA",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "tour3": "traduit avec desequiper tout=1 : deux objets de la table des cordomages (ceinture 6812, bottes 910) reçoivent chacun une rune Ga PA sous .forgedieu, puis sont équipés : une seule exo PA compte (PlafondsServeur.Exos) ; PA attendus = PA de base du niveau 200 (7) + 1",
+      "quand_t3": [
+        "chat texte=\".forgedieu oui\"",
+        "desequiper tout=1",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:910 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "chat texte=\".forgedieu non\"",
+        "equiper objet=6812 position=auto recent=1",
+        "equiper objet=910 position=auto recent=1",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=CharacterInformations",
+        "ecran fenetre=CharacterInformations attendre=5"
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1557 sur 6812 \\[forgegod\\]"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1557 sur 910 \\[forgegod\\]"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid IN (6812, 910) AND Position <> 63 AND Effects LIKE '%[111,1,%'",
+          "attendu": 2
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterInformations",
+          "source": "ocr",
+          "motif": "PA\\s*8|8\\s*PA",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterInformations",
+          "capture": true
+        }
+      ],
+      "note_tour4_bot": "tour 4 (mission bot) : en combat le serveur donne 8 PA (règle juste) ; la jauge hors combat montre 7, même après relance du jeu : défaut du jeu (fiche kub à 6 PA de base). L'attendu écran passera quand le défaut sera corrigé.",
+      "quand_t4a": [
+        "chat texte=\".forgedieu oui\"",
+        "desequiper tout=1",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "envoyer op=kcr f1=1 f2=recent:910 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1557 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1.5",
+        "envoyer op=kla apres_s=2",
+        "chat texte=\".forgedieu non\"",
+        "equiper objet=6812 position=auto recent=1",
+        "equiper objet=910 position=auto recent=1",
+        "attendre s=2",
+        "ecran-verifier fenetre=GaugeCharacter capture=true",
+        "teleport carte=191105026",
+        "teleport carte=54530069",
+        "attendre s=2",
+        "combat monstre=101 nombre=1 grade=1 jouer=fin soins=0 invoquer=0"
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour5-d1b25\\fiches\\t5-d1b25.json",
+      "tour5": "tour 5 (V257) : la fiche du personnage est la fenêtre StatSheet, ouverte par btn_carac (au 3e tour le clic n'était pas fait : « puis=CharacterInformations » = la jauge du bas, toujours ouverte ; la fenêtre Attitudes était déjà affichée avant)."
+    },
+    {
+      "id": "base-objets.forge-82-0004",
+      "titre": "La fenêtre de forgemagie montre l'état de la forge lisible (reliquat, chaleur, exo) et ses cases",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 5
+          }
+        ],
+        "quete": null,
+        "metiers": 200
+      },
+      "quand": [
+        "chat texte=\".forgedieu non\"",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "ecran fenetre=SmithMagic attendre=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Forge\\] Fenêtre : le mod de .+ lit la forge\\."
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "astresang-forge-etat",
+          "contient": "Reliquat",
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "astresang-forge-reliquat",
+          "contient": "reliquat",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "astresang-forge-arret",
+          "visible": true
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Forge] Fenêtre (ForgeMod) ; mod AstresangFix/Astresang/ForgeLisible",
+      "source": "D1a-82 : preuve de D1b-26 (bilan D1b-26/D1b-64)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-26"
+      ],
+      "quand_origine": [
+        "ouvrir la table des cordomages (élément 520559, case 298)",
+        "ecran fenetre=SmithMagic attendre=5",
+        "poser la ceinture 6812 sur la table"
+      ],
+      "tour2": "« ouvrir la table », « poser la ceinture » traduits (utiliser + iwo, kcr recent:6812) ; fermer + fermer-fenetres au début ; la table reste ouverte pour les attendus écran (le cas suivant la ferme au début)",
+      "quand_tour2": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "ecran fenetre=SmithMagic attendre=2"
+      ],
+      "tour3": "la ligne « [Forge] Fenêtre : le mod de … lit la forge » ne s'écrit qu'une fois par compte et par démarrage du serveur (ForgeMod.cs:89, Annonces.Add) : attendu lu depuis le démarrage ; .forgedieu non au départ (base-objets.forge-82-0003 le laissait actif)",
+      "journal_depuis": "demarrage",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-objets.forge.json"
+    },
+    {
+      "id": "base-objets.forge-82-0005",
+      "titre": "Après une rune ratée, l'historique et l'état du mod montrent le reliquat qui monte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 20
+          }
+        ],
+        "quete": null,
+        "metiers": 200
+      },
+      "quand": [
+        "chat texte=\".forgedieu non\"",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kcr f1=1 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "ecran fenetre=SmithMagic attendre=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1519 sur 6812 : "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1519 sur 6812 : Failure",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "lbl_relicats",
+          "motif": "\\d+ / 101"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "astresang-forge-etat",
+          "motif": "Reliquat \\d+ / 101"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Atelier] Rune … (WorkshopHandler) ; ligne cachée -1 (reliquat)",
+      "source": "D1a-82 : preuve de D1b-26 (bilan D1b-26/D1b-64)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-26"
+      ],
+      "quand_origine": [
+        "ouvrir la table des cordomages (élément 520559, case 298)",
+        "ecran fenetre=SmithMagic attendre=5",
+        "poser la ceinture 6812, poser des runes Fo une à une jusqu'à un échec"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1519 sur 6812 : "
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "lbl_relicats",
+          "motif": "\\d+ / 101"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "astresang-forge-etat",
+          "motif": "Reliquat \\d+ / 101"
+        }
+      ],
+      "tour2": "« poser des runes une à une jusqu'à un échec » → 8 runes Fo posées une à une (kep sans kdx) ; un échec n'est pas sûr (hasard) : attendu « Failure » en 👀 ; table laissée ouverte pour les attendus écran",
+      "quand_tour2": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=20 f2=uid:1519 attendre=kfb",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=1",
+        "ecran fenetre=SmithMagic attendre=2"
+      ],
+      "alors_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1519 sur 6812 : "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1519 sur 6812 : Failure",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "lbl_relicats",
+          "motif": "\\d+ / 101"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "astresang-forge-etat",
+          "motif": "Reliquat \\d+ / 101"
+        }
+      ],
+      "tour3": "les lignes portaient « [forgegod] » (forgedieu laissé actif par 82-0003 : « Rune 1519 sur 6812 [forgegod] : ») et une seule rune était posée (case de rune vidée après chaque kep) : .forgedieu non au départ, kcr d'une rune avant chaque kep",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-objets.forge.json"
+    },
+    {
+      "id": "base-objets.forge-82-0006",
+      "titre": "Les captures de la fenêtre du mod ressemblent à la maquette validée (atelier, id=66)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "metiers": 200
+      },
+      "quand": [
+        "ouvrir la table des cordomages (élément 520559, case 298)",
+        "ecran fenetre=SmithMagic attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Forge\\] Fenêtre : le mod de .+ lit la forge\\."
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [Forge] Fenêtre",
+      "source": "D1a-82 : preuve de D1b-26 (bilan D1b-26/D1b-64)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-26"
+      ],
+      "note": "Humain : comparer une image à la maquette validée par le responsable du projet est un jugement de l'œil (mise en page, lisibilité), pas une valeur ; le bot fournit la capture (cas 0004)."
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\base-objets.forge.json avec les cas corrigés des tours suivants"
+}

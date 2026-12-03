@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "categorie": "base-combat.moteur",
+  "section": "base-combat.moteur",
+  "titre": "Combats à plusieurs (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves des étapes (a-valider-bot-21-11.json), leurs BILAN.md et ceux de leurs reprises ; lignes de journal relevées dans <racine du serveur>",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-combat.moteur-82-0001",
+      "titre": "Kolizéum 3 contre 3 : inscription d'un groupe, partie trouvée, combat sans recul après D1b-07",
+      "etant_donne": {
+        "personnage": "6 vrais comptes (deux groupes de 3)",
+        "carte": 0,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chaque groupe s'inscrit au Kolizéum (fenêtre du jeu)",
+        "accepter la partie",
+        "jouer le combat jusqu'au bout"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Kolizéum\\] Groupe de \\d+ dans la file de "
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [Kolizéum] (KolizeumHandler) ; tests Kolizéum",
+      "source": "D1a-82 : preuve de D1b-07 (bilan D1b-07 « Fin du placement pour tous »)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-07"
+      ],
+      "note": "Humain : il faut 6 joueurs en deux groupes ; le bot n'a qu'un second."
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "categorie": "panel.staff",
+  "section": "panel.staff",
+  "titre": "D1a-82 : cas manquants des étapes à valider par le bot (panel.staff)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves de a-valider-bot-21-11.json, bilans des étapes et de leurs reprises, code Astresang (lignes de journal, tables) relu le 21/11",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "panel.staff-82-0002",
+      "titre": "Une ligne normale est gardée dans chat.db et prête pour la copie Discord (non envoyée depuis une copie)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=chat.discord_copie valeur=oui",
+        "chat texte=\"Vends bois de frene, 10k le lot (essai D1a-82)\"",
+        "attendre s=6",
+        "reglage-base cle=chat.discord_copie valeur=non redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "chat",
+          "requete": "SELECT Etat FROM Messages WHERE Compte = :compte AND Texte LIKE 'Vends bois de frene%' ORDER BY N DESC LIMIT 1",
+          "attendu": "envoye"
+        },
+        {
+          "type": "journal",
+          "contient": "[Chat → Discord] Non envoyée (Discord coupé ici)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "chat.db Messages + journal [Chat → Discord] (Admin/Chat/CopieDiscordChat.cs)",
+      "source": "D1a-82 : preuve de DP-19 (bilan DP-19/DP-40)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-19"
+      ],
+      "note": "Le vrai envoi vers le salon du staff (secret discord-chat) est un geste du responsable (DP-40, « En attente du responsable »). Le canal recopié dépend de chat.canaux_discord : 👀 si la ligne générale n'est pas dans la liste."
+    },
+    {
+      "id": "panel.staff-82-0003",
+      "titre": "Un message du staff part marqué « [MJ] » devant son nom",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"attendre s=1\"",
+        "chat texte=\"Bonjour, ici le staff (essai D1a-82)\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "[MJ]"
+        },
+        {
+          "type": "base",
+          "base": "chat",
+          "requete": "SELECT Etat FROM Messages WHERE Compte = :compte AND Texte LIKE 'Bonjour, ici le staff%' ORDER BY N DESC LIMIT 1",
+          "attendu": "envoye"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "chat.db Messages + réglage staff.marque_active (Admin/StaffEnJeu) ; tests Admin/StaffEnJeuTests.cs",
+      "source": "D1a-82 : preuve de DP-20 (bilan DP-20/DP-41)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-20"
+      ],
+      "note": "Le second bot vient sur la carte pour recevoir la ligne. Si staff.marque_active n'a jamais été changé, il n'est pas dans Valeurs (valeur de départ) : l'attendu reglages vaut alors 👀. La couleur de la marque : staff-en-jeu-0004 (humain).",
+      "alors_origine": [
+        {
+          "type": "message",
+          "contient": "[MJ]"
+        },
+        {
+          "type": "base",
+          "base": "chat",
+          "requete": "SELECT Etat FROM Messages WHERE Compte = :compte AND Texte LIKE 'Bonjour, ici le staff%' ORDER BY N DESC LIMIT 1",
+          "attendu": "envoye"
+        },
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'staff.marque_active'",
+          "attendu": "oui",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "Attendu reglages.db retiré : staff.marque_active n'est pas écrit tant qu'il garde sa valeur de départ ; la marque se juge par le message « [MJ] » (le bot lit le chat) et chat.db.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\panel.staff.json"
+    },
+    {
+      "id": "panel.staff-82-0004",
+      "titre": "Un personnage nommé « M0d0 » est refusé (nom interdit : modo) et rien n'est créé",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"envoyer op=kvz f1.1=M0d0 f1.2=9 f1.4=0 f1.5=26 f1.7=1\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Personnages\\] Compte \\d+ : nom « M0d0 » refusé \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Characters WHERE Name = 'M0d0'",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Personnages] (CharacterCreationHandler, NomsInterdits.Juger) + Characters.Name",
+      "source": "D1a-82 : preuve de DP-20 (bilan DP-20/DP-41)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-20"
+      ],
+      "note": "🤖 tant que le bot n'a pas de geste « créer un personnage nommé ». Le jeu lui-même refuse « M0d0 » avant d'envoyer : le refus serveur ne se voit qu'avec un message forgé.",
+      "quand_origine": [
+        "créer un personnage nommé « M0d0 » sur le compte du second bot (message de création forgé, comme le bot B de DP-20)"
+      ],
+      "tour2": "Création forgée par le second (sans jeu) : kvz { f1 { f1 nom, f2 tête, f4 sexe, f5, f7 classe } }, traitée par le serveur même en jeu ; refus lu au journal.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\panel.staff.json"
+    },
+    {
+      "id": "panel.staff-82-0005",
+      "titre": "Sous malus, .taux montre la couche « malus de sanction x0,5 »",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=auth sql=\"UPDATE Sanctions SET LeveeLe = :maintenant, LeveePar = 'bot D1b-253', MotifLevee = 'nettoyage avant cas' WHERE Compte = :compte AND LeveeLe IS NULL\" si_vide=ok",
+        "base-ecrire base=auth sql=\"INSERT INTO Sanctions (Compte, Type, Nom, Niveau, Debut, GainsGardes, Gains, CombatsTotal, CombatsRestants, Motif, ParNom) VALUES (:compte, 'malus_gains', 'XP et butin divisés par 2', 3, :maintenant, 50, 'xp, butin, kamas', 3, 3, 'Essai du bot testeur (copie)', 'bot D1b-253')\"",
+        "deconnexion s=2",
+        "chat texte=\".taux\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "malus de sanction x0,5"
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT COUNT(*) FROM Sanctions WHERE Compte = :compte AND LeveeLe IS NULL AND CombatsRestants > 0 AND GainsGardes < 100",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "auth.db Sanctions + Managers/Taux.cs (couche.malus) ; tests Admin/SanctionsTests.cs",
+      "source": "D1a-82 : preuve de DP-21 (bilan DP-21/DP-42)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-21"
+      ],
+      "quand_origine": [
+        "préparation : poser dans la copie d'auth.db une sanction « malus_gains » sur le compte d'essai (Sanctions : GainsGardes=50, Gains='xp, butin, kamas', CombatsTotal=3, CombatsRestants=3), comme essais\\poser_malus_essai.py de DP-21",
+        "deconnexion s=2",
+        "chat texte=\".taux\""
+      ],
+      "tour_d1b253": "préparation traduite en gestes base-ecrire (copie d'auth.db) : malus d'avant levé, puis malus « malus_gains » posé comme ServiceSanctions (DP-21)"
+    },
+    {
+      "id": "panel.staff-82-0006",
+      "titre": "Un combat gagné sous malus donne de l'XP et décompte un combat du malus",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "alors": [
+        {
+          "type": "xp",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT CombatsRestants FROM Sanctions WHERE Compte = :compte AND LeveeLe IS NULL ORDER BY Id DESC LIMIT 1",
+          "difference": -1
+        },
+        {
+          "type": "message",
+          "contient": "Malus de sanction : gains x0,5, encore"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "auth.db Sanctions.CombatsRestants (ServiceSanctions, FightEvents) + Characters.Experience",
+      "source": "D1a-82 : preuve de DP-21 (bilan DP-21/DP-42)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-21"
+      ],
+      "note": "La moitié exacte de l'XP se compare au même groupe sans malus (DP-21 : 1 065 = 2 130 / 2) : graine notée par le bot, rejeu Astresang Rejeu pour comparer."
+    },
+    {
+      "id": "panel.staff-82-0007",
+      "titre": "Le dernier combat du malus le termine : message de fin, plus aucun combat restant",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=auth sql=\"UPDATE Sanctions SET LeveeLe = :maintenant, LeveePar = 'bot D1b-253', MotifLevee = 'nettoyage avant cas' WHERE Compte = :compte AND LeveeLe IS NULL\" si_vide=ok",
+        "base-ecrire base=auth sql=\"INSERT INTO Sanctions (Compte, Type, Nom, Niveau, Debut, GainsGardes, Gains, CombatsTotal, CombatsRestants, Motif, ParNom) VALUES (:compte, 'malus_gains', 'XP et butin divisés par 2', 3, :maintenant, 50, 'xp, butin, kamas', 3, 1, 'Essai du bot testeur (copie)', 'bot D1b-253')\"",
+        "deconnexion s=2",
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Votre malus de sanction est terminé : vos gains redeviennent normaux."
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT CombatsRestants FROM Sanctions WHERE Compte = :compte ORDER BY Id DESC LIMIT 1",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "auth.db Sanctions + TextesSanctions (MalusFini)",
+      "source": "D1a-82 : preuve de DP-21 (bilan DP-21/DP-42)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-21"
+      ],
+      "quand_origine": [
+        "préparation : poser dans la copie d'auth.db une sanction « malus_gains » sur le compte d'essai (Sanctions : GainsGardes=50, Gains='xp, butin, kamas', CombatsTotal=3, CombatsRestants=1), comme essais\\poser_malus_essai.py de DP-21",
+        "deconnexion s=2",
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "tour_d1b253": "préparation traduite en gestes base-ecrire (copie d'auth.db) : malus d'avant levé, puis malus « malus_gains » posé comme ServiceSanctions (DP-21)"
+    },
+    {
+      "id": "panel.staff-82-0008",
+      "titre": "Le joueur signalé puis jugé fondé reçoit sa sanction tout de suite en jeu",
+      "etant_donne": {
+        "personnage": "neuf",
+        "carte": null,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "compte-mdp",
+          "nom": "Juge",
+          "role": 5
+        },
+        {
+          "geste": "compte-mdp",
+          "nom": "Temoin"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Temoin",
+          "route": "/site/v1/connexion",
+          "identifiant": "{login}",
+          "motDePasse": "{mdp}",
+          "garder": "jeton:site"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Temoin",
+          "route": "/site/v1/signalements",
+          "cible": "{moi}",
+          "raison": "essai du bot testeur (copie)",
+          "lieu": "autre",
+          "garder": "id:signalement",
+          "code": 200
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Juge",
+          "route": "/admin/v1/session",
+          "identifiant": "{login}",
+          "motDePasse": "{mdp}",
+          "garder": "jeton:staff"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Juge",
+          "route": "/admin/v1/signalements/{Temoin.signalement}/juger",
+          "decision": "fonde",
+          "type": "malus_gains",
+          "motif": "essai du bot testeur (copie)",
+          "note": "",
+          "code": 200
+        },
+        "attendre s=2",
+        "chat texte=\".taux\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Signalements\\] n° \\d+ jugé .+, sanction n° \\d+"
+        },
+        {
+          "type": "message",
+          "contient": "Sanction : XP et butin divisés par 2"
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT COUNT(*) FROM Signalements WHERE Etat = 'fonde' AND Sanction > 0",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Signalements] (ServiceSignalements) + auth.db Signalements",
+      "source": "D1a-82 : preuve de DP-22 ; tour 8 (clé de service, DV.136)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-22",
+        "tour8"
+      ],
+      "note_tour8": "personnage neuf (compte sans rang : le staff n'agit que sur un rang plus bas) ; un compte témoin signale par le site, le compte staff de test (rôle 5) se connecte au panel (/admin/v1/session) et juge « fondé » avec « XP et butin divisés par 2 »",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour8\\fiches\\tour8-cle.json"
+    },
+    {
+      "id": "panel.staff-82-0001",
+      "titre": "Six lignes en une demi-seconde : le joueur est rendu muet 1 min, la restriction est posée dans auth.db",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "chat",
+          "texte": "flood 1"
+        },
+        {
+          "geste": "chat",
+          "texte": "flood 2"
+        },
+        {
+          "geste": "chat",
+          "texte": "flood 3"
+        },
+        {
+          "geste": "chat",
+          "texte": "flood 4"
+        },
+        {
+          "geste": "chat",
+          "texte": "flood 5"
+        },
+        {
+          "geste": "chat",
+          "texte": "flood 6"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] Ligne de .+ refusée \\(flood\\)"
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT COUNT(*) FROM Restrictions WHERE Compte = :compte AND Genre = 'Muet' AND Source = 'chat.antiflood' AND LeveeLe IS NULL",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "base": "chat",
+          "requete": "SELECT COUNT(*) FROM Messages WHERE Compte = :compte AND Etat IN ('flood', 'muet')",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "auth.db Restrictions (Source chat.antiflood) + chat.db Messages.Etat (ServiceChat) ; tests Admin/ChatTests.cs",
+      "source": "D1a-82 : preuve de DP-19 (bilan DP-19/DP-40)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-19"
+      ],
+      "note": "Complète chat-0003 (DP-40) par la restriction en base. joueur « presse » conseillé ; le staff n'est pas exempté de l'anti-flood dans ServiceChat. Placé en dernier : il rend le compte muet 1 min (fausserait 0003).",
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Restrictions\\]|Anti-flood|chat\\.antiflood",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT COUNT(*) FROM Restrictions WHERE Compte = :compte AND Genre = 'Muet' AND Source = 'chat.antiflood' AND LeveeLe IS NULL",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "base": "chat",
+          "requete": "SELECT COUNT(*) FROM Messages WHERE Compte = :compte AND Etat IN ('flood', 'muet')",
+          "hausse": true
+        }
+      ],
+      "tour2": "Motif corrigé : la console écrit « [Chat] Ligne de … refusée (flood) » ; placé en dernier dans la fiche (muet 1 min).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\panel.staff.json"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\panel.staff.json avec les cas corrigés des tours suivants",
+  "_d1b253": "D1b-253 (29/11) : 0001 (anti-flood, muet 1 min) mis en dernier comme le dit sa note ; 0005 et 0007 : préparation en gestes base-ecrire. Copie d'avant : panel.staff.avant-20261129-d1b253.json"
+}

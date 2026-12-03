@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "categorie": "familiers-xp",
+  "section": "personnage.familiers",
+  "titre": "XP des familiers : part de l'XP de combat, paliers, nourriture",
+  "fabrique": {
+    "par": "étape D1b-63 (à la main)",
+    "le": "2026-11-18",
+    "source": "Astresang/Familiers (ServiceFamiliers, NourritureFamiliers, ReglesFamiliers), bilan D1b-10, essais\\manques.md",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "familiers-0001",
+      "titre": ".xpfamilier 30 garde la part de 30 % pour le personnage",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.xpfamilier 30"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Vous donnez maintenant 30 % de votre XP de combat à votre familier."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Pourcent FROM FamilierXpPart WHERE Personnage = :perso",
+          "attendu": 30
+        },
+        {
+          "type": "journal",
+          "contient": "[Familiers] Le personnage"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PartsFamilierEtGuildeTests.Guilde_et_familier_se_partagent_le_meme_gain_sans_double_compte (MagasinFamiliers.FixerPourcent) ; journal [Familiers] … donne maintenant 30 %",
+      "source": "bilan D1b-10 (commande .xpfamilier)",
+      "graine": null
+    },
+    {
+      "id": "familiers-0002",
+      "titre": "Une part au-dessus de 90 % est ramenée à 90 %",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.xpfamilier 95"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Au plus 90 % : vous donnez maintenant 90 %"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Pourcent FROM FamilierXpPart WHERE Personnage = :perso",
+          "attendu": 90
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "ReglesFamiliersTests.Trente_pourcent_du_gain_font_monter_le_familier_et_recalculent_ses_bonus (Borner : 100 % → 900 sur 1 000)",
+      "source": "réglage familiers_xp.pourcent_max (90)",
+      "graine": null
+    },
+    {
+      "id": "familiers-0003",
+      "titre": "Un combat gagné donne 30 % de l'XP au familier porté remis au niveau 0, qui passe des paliers",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 0",
+        "chat texte=.xpfamilier 30",
+        "combat monstre=31 nombre=4 grade=1 jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne",
+          "si_echec": "bot"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Position = 8 AND Effects LIKE '%2819%' AND Effects LIKE '%2821%'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Chat",
+          "element": "content",
+          "contient": "Votre familier gagne",
+          "attente_s": 5,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "ReglesFamiliersTests.Trente_pourcent_du_gain_font_monter_le_familier_et_recalculent_ses_bonus ; prouvé en jeu par D1b-10 (niveau 0 → 30 → 35)",
+      "source": "bilan D1b-10, D1b-10-03",
+      "graine": null,
+      "quand_origine": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "tour2": "« combat groupe=petit » sur une carte sans groupe → groupe posé par .monstre (Larves 31, carte 153879300 comme les fiches de combat) ; Chacha équipé par le geste equiper recent=1 (le plus récent, celui du cas)",
+      "alors_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Position = 8 AND Effects LIKE '%2819%' AND Effects LIKE '%2821%'",
+          "attendu": 1
+        }
+      ],
+      "tour3": "le serveur donne l'XP (journal [Familiers] Combat #… niveau 0 → 61) et envoie le message (trafic S>C lqn 84 octets à la même milliseconde) : le bot ne note pas un lqn reçu pendant le combat → attendu message en 🤖, preuve écran (chat) en 👀",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\familiers-xp.json"
+    },
+    {
+      "id": "familiers-0004",
+      "titre": "Une Croquette enrichie donne 500 XP au familier porté (niveau 0 → 38)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 20125,
+            "quantite": 3
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Familiers] Nourriture : l'objet 20125 donne 500 XP au familier 1728"
+        },
+        {
+          "type": "journal",
+          "contient": "niveau 0 → 38"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne 500 XP et passe au niveau 38 !"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Position = 8 AND Effects LIKE '%2819,%500%'",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.Une_croquette_donne_500_XP_et_fait_passer_les_paliers",
+      "source": "D1b-63 (effet 2820, base de référence 3.7 : Croquette enrichie +500 XP)",
+      "graine": null,
+      "note": "Si le jeu n'envoie pas « utiliser » (iuu) pour une ressource : rien au journal [Familiers], un message inconnu au journal ; voir ESSAIS-BETA D1b-63.",
+      "quand_origine": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "familiers-0005",
+      "titre": "Un familier obtenu en jeu (complet, sans niveau) refuse la croquette, qui reste dans le sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 20125,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "familier complet = niveau 100, obtenu par .familiermj 100 (pas par .item, qui donne un familier neuf de niveau 0)"
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 100",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "l'objet 20125 refusé (message 1/1)"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Familiers] Nourriture"
+          ]
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20125",
+          "difference": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.Une_croquette_ne_depasse_pas_le_niveau_100_et_un_familier_complet_la_refuse",
+      "source": "D1b-10 (ancien familier sans niveau = complet), D1b-63",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 20125,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 100",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "l'objet 20125 refusé (message 1/1)"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Familiers] Nourriture"
+          ]
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20125",
+          "attendu": 1
+        }
+      ],
+      "tour2": "attendu « 1 croquette au sac » (faux : 2 restent de familiers-0004) remplacé par « difference 0 » : la croquette donnée à la préparation n'est pas mangée",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\familiers-xp.json"
+    },
+    {
+      "id": "familiers-0006",
+      "titre": "Sans familier porté, la croquette est refusée et reste dans le sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 20125,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "desequiper objet=1728 absent=ok",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "l'objet 20125 refusé (message 1/1)"
+        },
+        {
+          "type": "message",
+          "contient": "conditions",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.L_effet_2820_est_traite_et_sans_familier_porte_l_objet_reste_dans_le_sac",
+      "source": "D1b-63",
+      "graine": null,
+      "quand_origine": [
+        "fermer",
+        "fermer-fenetres",
+        "desequiper objet=1728 absent=ok",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "familiers-0007",
+      "titre": "La Potion d'expérience pour monture donne 4 000 XP au familier ou montilier porté",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 28294,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=28294",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Familiers] Nourriture : l'objet 28294 donne 4000 XP au familier 1728"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28294",
+          "attendu": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.Une_croquette_donne_500_XP_et_fait_passer_les_paliers (même règle, autre montant) ; ItemUseHandler (iuu)",
+      "source": "D1b-63 (effet 2820 de 28294 : 4 000)",
+      "graine": null,
+      "quand_origine": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=28294",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "familiers-0008",
+      "titre": "L'infobulle du familier montre son niveau, son XP et ses bonus à jour sans reconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 20125,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "équiper le Chacha, .familiermj 0, manger une croquette",
+        "survoler le familier dans l'inventaire"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Familiers] Nourriture : l'objet 20125 donne 500 XP"
+        },
+        {
+          "type": "message",
+          "contient": "niveau 38"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "XpFamiliersTests.L_objet_change_part_dans_le_champ_2_de_iua_a_sa_place",
+      "source": "bilan D1b-10 (infobulle pas vue), ESSAIS-BETA D1b-63",
+      "graine": null
+    }
+  ]
+}

@@ -1,0 +1,2196 @@
+{
+ "schema": 1,
+ "categorie": "pnj-d1b301-quetes2",
+ "section": "monde.pnj",
+ "titre": "Réponses de PNJ liées à une quête à préalables, chaîne posée par le staff (D1b-301)",
+ "fabrique": {
+  "par": "D1b-301 scripts/fiche_quetes2.py",
+  "source": "cas « à voir » de pnj-d1b301-quetes",
+  "fige": false
+ },
+ "note": "Mêmes ids que la fiche pnj de D1a-90.",
+ "cas": [
+  {
+   "id": "pnj-00048",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25113 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1632\"",
+    "chat texte=\".quete donner 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete zero 1634\"",
+    "chat texte=\".quete donner 1634\"",
+    "parler pnj=1515 reponses=25113 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25113",
+   "zone": 450,
+   "prealables": [
+    1632
+   ]
+  },
+  {
+   "id": "pnj-00049",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25118 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1632\"",
+    "chat texte=\".quete donner 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete zero 1634\"",
+    "chat texte=\".quete donner 1634\"",
+    "parler pnj=1515 reponses=25118 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25118",
+   "zone": 450,
+   "prealables": [
+    1632
+   ]
+  },
+  {
+   "id": "pnj-00050",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25112 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1632\"",
+    "chat texte=\".quete donner 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete zero 1634\"",
+    "chat texte=\".quete donner 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "parler pnj=1515 reponses=25112 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25112",
+   "zone": 450,
+   "prealables": [
+    1632
+   ]
+  },
+  {
+   "id": "pnj-00051",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25124 (question 20915) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1632\"",
+    "chat texte=\".quete donner 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete zero 1634\"",
+    "chat texte=\".quete donner 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete zero 1635\"",
+    "chat texte=\".quete donner 1635\"",
+    "parler pnj=1515 reponses=25124 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20915:25124",
+   "zone": 450,
+   "prealables": [
+    1632,
+    1634
+   ]
+  },
+  {
+   "id": "pnj-00054",
+   "titre": "Le PNJ 1515 de la carte 153356296 : la réponse 25112,25115 (question 20926) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153356296,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1632\"",
+    "chat texte=\".quete donner 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete finir 1632\"",
+    "chat texte=\".quete zero 1634\"",
+    "chat texte=\".quete donner 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "chat texte=\".quete finir 1634\"",
+    "parler pnj=1515 reponses=25112,25115 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 1515 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 1515, carte 153356296",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153356296:1515:343:20926:25112,25115",
+   "zone": 450,
+   "prealables": [
+    1632
+   ]
+  },
+  {
+   "id": "pnj-00082",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25320,25323 (question 21056) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1649\"",
+    "chat texte=\".quete donner 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete zero 2512\"",
+    "chat texte=\".quete donner 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete zero 1650\"",
+    "chat texte=\".quete donner 1650\"",
+    "parler pnj=2899 reponses=25320,25323 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:21056:25320,25323",
+   "zone": 450,
+   "prealables": [
+    1649,
+    2512
+   ]
+  },
+  {
+   "id": "pnj-00083",
+   "titre": "Le PNJ 2899 de la carte 153878787 : la réponse 25330,77800 (question 57184) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153878787,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1649\"",
+    "chat texte=\".quete donner 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete finir 1649\"",
+    "chat texte=\".quete zero 2512\"",
+    "chat texte=\".quete donner 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete finir 2512\"",
+    "chat texte=\".quete zero 1650\"",
+    "chat texte=\".quete donner 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete finir 1650\"",
+    "chat texte=\".quete zero 1651\"",
+    "chat texte=\".quete donner 1651\"",
+    "parler pnj=2899 reponses=25330,77800 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 2899 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 2899, carte 153878787",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse",
+    "donne-une-quete"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "153878787:2899:354:57184:25330,77800",
+   "zone": 450,
+   "prealables": [
+    1649,
+    2512,
+    1650
+   ]
+  },
+  {
+   "id": "pnj-00175",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37298 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1975\"",
+    "chat texte=\".quete donner 1975\"",
+    "parler pnj=4402 reponses=37298 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37298",
+   "zone": 95,
+   "prealables": [
+    1958
+   ]
+  },
+  {
+   "id": "pnj-00176",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37295 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1975\"",
+    "chat texte=\".quete donner 1975\"",
+    "parler pnj=4402 reponses=37295 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37295",
+   "zone": 95,
+   "prealables": [
+    1958
+   ]
+  },
+  {
+   "id": "pnj-00177",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37320 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1975\"",
+    "chat texte=\".quete donner 1975\"",
+    "parler pnj=4402 reponses=37320 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37320",
+   "zone": 95,
+   "prealables": [
+    1958
+   ]
+  },
+  {
+   "id": "pnj-00178",
+   "titre": "Le PNJ 4402 de la carte 188744194 : la réponse 37319 (question 30885) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188744194,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1975\"",
+    "chat texte=\".quete donner 1975\"",
+    "parler pnj=4402 reponses=37319 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4402 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4402, carte 188744194",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188744194:4402:357:30885:37319",
+   "zone": 95,
+   "prealables": [
+    1958
+   ]
+  },
+  {
+   "id": "pnj-00342",
+   "titre": "Le PNJ 4407 de la carte 191104004 : la réponse 37325 (question 30910) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1975\"",
+    "chat texte=\".quete donner 1975\"",
+    "parler pnj=4407 reponses=37325 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4407 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4407, carte 191104004",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "191104004:4407:233:30910:37325",
+   "zone": 95,
+   "prealables": [
+    1958
+   ]
+  },
+  {
+   "id": "pnj-00343",
+   "titre": "Le PNJ 4407 de la carte 191104004 : la réponse 37326 (question 30910) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1975\"",
+    "chat texte=\".quete donner 1975\"",
+    "parler pnj=4407 reponses=37326 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4407 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4407, carte 191104004",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "191104004:4407:233:30910:37326",
+   "zone": 95,
+   "prealables": [
+    1958
+   ]
+  },
+  {
+   "id": "pnj-00344",
+   "titre": "Le PNJ 4407 de la carte 191104004 : la réponse 37335 (question 30910) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1975\"",
+    "chat texte=\".quete donner 1975\"",
+    "parler pnj=4407 reponses=37335 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4407 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4407, carte 191104004",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "191104004:4407:233:30910:37335",
+   "zone": 95,
+   "prealables": [
+    1958
+   ]
+  },
+  {
+   "id": "pnj-00439",
+   "titre": "Le PNJ 4314 de la carte 192414724 : la réponse 37134 (question 30748) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192414724,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".quete zero 1958\"",
+    "chat texte=\".quete donner 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete finir 1958\"",
+    "chat texte=\".quete zero 1959\"",
+    "chat texte=\".quete donner 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete finir 1959\"",
+    "chat texte=\".quete zero 2009\"",
+    "chat texte=\".quete donner 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete finir 2009\"",
+    "chat texte=\".quete zero 1615\"",
+    "chat texte=\".quete donner 1615\"",
+    "parler pnj=4314 reponses=37134 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4314 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4314, carte 192414724",
+   "graine": null,
+   "etiquettes": [
+    "premiere-heure",
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "192414724:4314:384:30748:37134",
+   "zone": 95,
+   "prealables": [
+    1958,
+    1959,
+    2009
+   ]
+  },
+  {
+   "id": "pnj-03281",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248 (question 29862) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4199 reponses=36248 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:29862:36248",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03283",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247 (question 30123) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4199 reponses=36248,36247 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30123:36248,36247",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03285",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247,36245 (question 30124) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4199 reponses=36248,36247,36245 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30124:36248,36247,36245",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03287",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247,36245,36246 (question 30125) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4199 reponses=36248,36247,36245,36246 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30125:36248,36247,36245,36246",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03288",
+   "titre": "Le PNJ 4199 de la carte 188220416 : la réponse 36248,36247,36245,36246,36244 (question 30126) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4199 reponses=36248,36247,36245,36246,36244 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4199 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4199, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4199:369:30126:36248,36247,36245,36246,36244",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03291",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264 (question 30129) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36264 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30129:36264",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03292",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36265 (question 30129) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36265 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30129:36265",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03295",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254 (question 30131) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36264,36254 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30131:36264,36254",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03296",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36265,36267 (question 30142) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36265,36267 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30142:36265,36267",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03298",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257 (question 30132) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36264,36254,36257 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30132:36264,36254,36257",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03299",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256 (question 30133) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36264,36254,36257,36256 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30133:36264,36254,36257,36256",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03300",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256,36255 (question 30134) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36264,36254,36257,36256,36255 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30134:36264,36254,36257,36256,36255",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03301",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256,36255,36258 (question 30135) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36264,36254,36257,36256,36255,36258 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30135:36264,36254,36257,36256,36255,36258",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  },
+  {
+   "id": "pnj-03302",
+   "titre": "Le PNJ 4208 de la carte 188220416 : la réponse 36264,36254,36257,36256,36255,36258,36253 (question 30136) mène quelque part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 188220416,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".level 200\"",
+    "chat texte=\".teleport 183767052\"",
+    "chat texte=\".quete zero 1938\"",
+    "chat texte=\".quete donner 1938\"",
+    "chat texte=\".teleport 188220416\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete finir 1938\"",
+    "chat texte=\".quete zero 1939\"",
+    "chat texte=\".quete donner 1939\"",
+    "parler pnj=4208 reponses=36264,36254,36257,36256,36255,36258,36253 absente=a-voir"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[PNJ\\] Dialogue du PNJ 4208 : question \\d+"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "pas encore faite",
+      "n'a pas pu",
+      "Impossible de remettre"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [PNJ] Dialogue",
+   "source": "inventaire du serveur : PNJ 4208, carte 188220416",
+   "graine": null,
+   "etiquettes": [
+    "reponse"
+   ],
+   "aide": [
+    "staff : .teleport"
+   ],
+   "cle": "188220416:4208:383:30136:36264,36254,36257,36256,36255,36258,36253",
+   "zone": 901,
+   "prealables": [
+    1938
+   ]
+  }
+ ]
+}

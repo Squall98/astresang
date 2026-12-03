@@ -1,0 +1,894 @@
+{
+ "_lisez_moi": "Réglages du bot testeur (D1a-55). Le code garde une valeur de repli pour chacun : une clé absente ne casse rien. Délais en secondes. Relu par « ordre.py recharger ».",
+ "chemins": {
+  "client_a_cote_de_l_atelier": "Cliente 3.6.10.11",
+  "journal_serveur": "logs/emulator_console.log",
+  "empreinte_tls": "Astresang/tls-{instance}.empreinte",
+  "cas": "cas",
+  "trajets": "trajets",
+  "rapports": "rapports",
+  "journaux": "journaux"
+ },
+ "compte": {
+  "nom": "Testeur",
+  "nom_second": "Testeur2",
+  "modele_a_recopier": "Testeur",
+  "perso_second": "Essaiun",
+  "role": 5,
+  "serveur": 290,
+  "langue": "fr",
+  "fenetre": [
+   1280,
+   720
+  ],
+  "fenetre_second": [
+   960,
+   540
+  ],
+  "connexion_auto": 2
+ },
+ "ports": {
+  "haapi_defaut": 8888,
+  "zaap_defaut": 15881,
+  "jeu_defaut": 5555,
+  "proxy_plus": 5,
+  "relais_plus": 5,
+  "zaap_plus": 5,
+  "controle_plus": 35,
+  "decalage_second": 50,
+  "tls_defaut": 7443
+ },
+ "delais": {
+  "api_s": 5,
+  "api_lancement_s": 15,
+  "relais_http_s": 30,
+  "demarrage_serveur_s": 240,
+  "connexion_s": 600,
+  "pause_perso_s": 10,
+  "choix_perso_max_s": 60,
+  "lecture_ordre_s": 10,
+  "teleport_s": 20,
+  "apres_teleport_s": 0.5,
+  "marche_confirmation_s": 3,
+  "marche_base_s": 0.4,
+  "marche_par_case_s": 0.3,
+  "porte_jqi_du_jeu_s": 6,
+  "porte_changement_carte_s": 12,
+  "apres_arrivee_s": 0.3,
+  "commande_reponse_s": 5,
+  "recolte_debut_s": 4,
+  "recolte_gain_s": 8,
+  "recolte_etat_s": 2,
+  "deux_recoltes_second_s": 1.5,
+  "combat_s": 600,
+  "parler_s": 6,
+  "sortie_combat_s": 10,
+  "fermeture_jeu_s": 20,
+  "session_fermee_s": 10,
+  "relance_jeu_s": 300,
+  "apres_relance_s": 3,
+  "combat_max_s": 1800
+ },
+ "seuils": {
+  "porte_ecart_max_cases": 3,
+  "metiers_niveau": 200,
+  "combat_tours_bloques": 6,
+  "repos_vie_renforce": 100000,
+  "repos_part_renforce": 0.2,
+  "repos_max_s": 300,
+  "repos_s_par_point": 0.5
+ },
+ "commandes": {
+  "teleport": ".teleport {carte}",
+  "niveau": ".level {niveau}",
+  "metiers": ".oficios {niveau}",
+  "objet": ".item {objet} {quantite}",
+  "gagner": ".gagner",
+  "monstre": ".monstre {monstre} {nombre} {grade}",
+  "quete_zero": ".quete zero {quete}",
+  "quete_donner": ".quete donner {quete}",
+  "quete_finir": ".quete finir {quete}",
+  "soigner": ".soigner",
+  "percepteur_attaquer": ".percepteur attaquer",
+  "annuler": ".annuler"
+ },
+ "motifs": {
+  "points_disponibles": "Points disponibles : (\\d+)/(\\d+)"
+ },
+ "ids": {
+  "sort_controle_denouement": 30669,
+  "carte_sortie_nid_kwakwa": 185861122
+ },
+ "defauts": {
+  "portes_n": 20,
+  "recolte_zone": 445,
+  "groupes_zone": 445,
+  "groupes_n": 5
+ },
+ "campagne": {
+  "_eviter_cases_de_passage": "D1a-73 : le bot ne finit pas une marche d'approche (à côté d'une ressource, d'une porte, au plus près) sur une case de passage de la carte (InteractiveTeleports Enabled=1 + passages à la main) : le serveur l'enverrait sur une autre carte (recolte-03149, D1a-71).",
+  "eviter_cases_de_passage": true,
+  "_reteleporter_meme_carte": "D1b-82 : un cas qui part de la carte où le bot est déjà refait .teleport (le bot peut être dans une autre partie de la carte que celle où .teleport pose). false = ancien comportement (rien).",
+  "reteleporter_meme_carte": true,
+  "resume_lignes_max": 20,
+  "ko_listes_max": 12,
+  "base_attente_s": 3,
+  "base_pas_s": 0.3,
+  "journal_attente_s": 1.0,
+  "journal_absent": [
+   "Exception",
+   "] Error",
+   "!! Error",
+   "[Movement] Error",
+   "] Erreur",
+   "!! Erreur",
+   "[Déplacement] Erreur"
+  ],
+  "journal_absent_si_echec": "a-voir",
+  "modes_joues": [
+   "avec-jeu",
+   "sans-jeu"
+  ],
+  "pause_entre_cas_s": 0.2,
+  "moteurs": {
+   "_lisez_moi": "D1a-56. Le moteur du bot (avec-jeu : proxy + vrai jeu ; sans-jeu : --sans-client) joue les cas dont le « mode » est dans sa liste « modes ». Le moteur sans jeu joue aussi les cas « avec-jeu » des catégories de « categories_validees » (comparaison cas par cas avec le jeu à 100 % d'accord). L'ordre « campagne … tous_modes=1 » joue tout (pour comparer). Un cas non joué pour cette raison est compté à part (« autre moteur »).",
+   "avec-jeu": {
+    "modes": [
+     "avec-jeu",
+     "sans-jeu"
+    ]
+   },
+   "sans-jeu": {
+    "modes": [
+     "sans-jeu"
+    ],
+    "categories_validees": [
+     "portes",
+     "recolte"
+    ],
+    "_portes": "portes validée le 17/11/2026 (D1a-56) : zone 95, 100 cas sur 100 d'accord avec le jeu (verdict, carte, case), aux délais du jeu et au profil rapide. Puis n=500 sans jeu (491 ok, 9 ko) et 59 cas rejoués avec le jeu (10 % + les 9 ko) : 59/59 d'accord.",
+    "_recolte": "recolte validée le 17/11/2026 (D1a-64) : zone 445, 41 cas sur 41 d'accord avec le jeu (verdict, objet reçu ; 35 ok, 6 à voir identiques), 281 s avec jeu contre 184 s sans."
+   }
+  },
+  "sortir_combat": true,
+  "_sortir_combat": "D1a-56 : en combat au début d'un cas (un cas précédent l'a lancé), le bot envoie commandes.gagner et attend delais.sortie_combat_s ; false = ne rien faire (les cas suivants échouent à la téléportation).",
+  "combat_a_la_fin": "jouer",
+  "_combat_a_la_fin": "D1a-57 : un combat lancé par un cas (geste combat jouer=non) et pas fini par ses gestes : « jouer » = le joueur de combat le finit avant de juger les attendus ; autre valeur = rien (le cas suivant sort du combat par commandes.gagner).",
+  "quete_etapes_max": 10,
+  "apres_delai_combat": "annuler",
+  "_apres_delai_combat": "D1a-64 : un combat d'un cas pas fini au délai (delais.combat_s) est annulé (commandes.annuler) et le bot remis hors combat ; « garder » = l'ancien comportement (le combat reste ouvert).",
+  "ops_evenements": [
+   "hng",
+   "kgq",
+   "kdr",
+   "kci",
+   "kfz",
+   "kha",
+   "kgt",
+   "khd",
+   "ium",
+   "iua",
+   "itd",
+   "ivj",
+   "itc",
+   "kfb",
+   "kex",
+   "kfs",
+   "ket",
+   "ivx",
+   "lyu",
+   "kby",
+   "kdw",
+   "kes",
+   "kcq",
+   "kgl",
+   "iry",
+   "hjj"
+  ],
+  "variante": {
+   "_lisez_moi": "D1a-64 : geste « variante sort=<n°> » (choisir la variante d'une paire de sorts hors combat). op = message envoyé (f1 = sort), reponse = message du serveur attendu, attente_s = délai max, apres_s = pause après.",
+   "op": "hmt",
+   "reponse": "hng",
+   "attente_s": 5,
+   "apres_s": 0.5
+  },
+  "relance_initiale": {
+   "_lisez_moi": "D1b-233 : les gestes sort et invoquer passent d'abord les tours de la relance initiale du sort (SpellLevels.InitialCooldown) ; attendre = false pour ne plus le faire (ou attendre=non sur le geste) ; tours_max = tours passés au plus.",
+   "attendre": true,
+   "tours_max": 5
+  },
+  "utiliser": {
+   "_lisez_moi": "D1b-76 : geste « utiliser element= competence= [recette=] [forcer=1] » (ouvrir un atelier, y faire une recette). ouvert = message du serveur qui dit l'atelier ouvert (kgq) ; choisir/fabriquer/fermer = messages envoyés (kew, kep, kla) ; resultat = réponse à la fabrication (kdr, vide = refusée) ; instance_modulo/instance_base = instance d'un clic forcé, comme Interactives.SkillInstanceOf du serveur ; délais en secondes.",
+   "ouvert": "kgq",
+   "choisir": "kew",
+   "fabriquer": "kep",
+   "fermer": "kla",
+   "resultat": "kdr",
+   "instance_modulo": 900000,
+   "instance_base": 10000,
+   "ouverture_s": 4,
+   "apres_choix_s": 0.5,
+   "resultat_s": 5,
+   "apres_fabrication_s": 1,
+   "apres_fermeture_s": 0.3
+  },
+  "bord": {
+   "_lisez_moi": "D1b-52 : geste « bord cote=droite|gauche|haut|bas [case=<n>] » (changer de carte par un bord, comme le jeu). cotes : côté -> [colonne de MapScrolls, repère du bord (0/13 = colonne ; -1 = rangées du haut < 28 ; -2 = rangées du bas >= 532), orientation de sortie du dernier pas] ; essais = cases du bord essayées sans case=.",
+   "cotes": {
+    "droite": [
+     "RightMapId",
+     13,
+     0
+    ],
+    "gauche": [
+     "LeftMapId",
+     0,
+     4
+    ],
+    "haut": [
+     "TopMapId",
+     -1,
+     6
+    ],
+    "bas": [
+     "BottomMapId",
+     -2,
+     2
+    ]
+   },
+   "essais": 8,
+   "_voisines": "D1b-82 : carte demandée au serveur en sortant (jqk), dans cet ordre : « client » = datos/<fichier_client> (la voisine que demande le vrai jeu ; cles_client : côté -> clé du fichier), « MapScrolls » = la table du serveur. Le serveur peut la corriger (WorldMoveHandler.Neighbour) : toute nouvelle carte est acceptée.",
+   "voisines": [
+    "client",
+    "MapScrolls"
+   ],
+   "fichier_client": "map_neighbours.json",
+   "cles_client": {
+    "droite": "right",
+    "gauche": "left",
+    "haut": "top",
+    "bas": "bottom"
+   }
+  },
+  "_ops_evenements_d1a76": "D1a-76 : réponses attendues par les gestes de gestes_plus.py (banque kci, échange kfz/kha/kgt/khd, objets ium/iua/itd/ivj/itc, offre kfb/kex/kfs/ket, fin d'échange ivx).",
+  "gestes_plus": {
+   "_lisez_moi": "D1a-76 : réglages des gestes de gestes_plus.py (parler, repondre, banque, deposer, kamas, utiliser-objet, envoyer, second, echange, groupe, second-combat, salle, combat defis=choisir:<n°>). Mode d'emploi : cas/SCHEMA.md.",
+   "reponse_premiere": "premiere",
+   "reponse_derniere": "derniere",
+   "position_sac": 63,
+   "uid_attente_s": 3,
+   "reponse_s": 5,
+   "apres_envoi_s": 0.8,
+   "parler_s": 6,
+   "apres_reponse_s": 0.5,
+   "fermer_op": "kla",
+   "apres_fermeture_s": 0.5,
+   "banque": {
+    "_banquiers": "modèle de PNJ -> réponses « Je voudrais consulter mon coffre » (Astresang/Banque/Banque.cs, Banquiers)",
+    "banquiers": {
+     "100": [
+      5422,
+      259,
+      2556,
+      64366,
+      64367
+     ],
+     "6374": [
+      62360,
+      62362,
+      62361
+     ],
+     "6394": [
+      63534,
+      63535
+     ]
+    },
+    "carte": 192415750,
+    "_carte": "carte d'un banquier (modèle 100, datos/npc_spawns_derived.json : 192415750), quand le cas n'est pas déjà chez un banquier",
+    "ouverte": "kci",
+    "ouverture_s": 6,
+    "apres_s": 0.5
+   },
+   "objet_op": "kcr",
+   "depot_reponses": [
+    "ium",
+    "ivj",
+    "itd",
+    "iua",
+    "kfb",
+    "kex",
+    "kfs"
+   ],
+   "depot_s": 4,
+   "apres_depot_s": 0.5,
+   "kamas_op": "kee",
+   "apres_kamas_s": 0.8,
+   "utiliser_objet": {
+    "op": "iuu",
+    "champ_uid": 3,
+    "_champ_uid": "iuu { f3: uid } (Handlers/ItemUseHandler.cs)",
+    "reponses": [
+     "ium",
+     "iua",
+     "itc",
+     "ivj"
+    ],
+    "reponse_s": 5,
+    "apres_s": 1.0
+   },
+   "second_delai_s": 30,
+   "second_geste_s": 120,
+   "apres_arrivee_second_s": 1.0,
+   "echange": {
+    "demander": "kbl",
+    "type": 1,
+    "demande_vue": "kfz",
+    "accepter": "kgi",
+    "ouvert": "kha",
+    "pret": "kep",
+    "pret_vu": "kgt",
+    "reponse_s": 5,
+    "apres_pret_s": 1.0,
+    "apres_ouverture_s": 1.0
+   },
+   "groupe": {
+    "inviter": "ime",
+    "accepter_s": 15,
+    "avant_invitation_s": 0.5,
+    "vu_s": 5,
+    "quitter": "inh",
+    "quitter_a_la_fin": true,
+    "apres_quitter_s": 1.0
+   },
+   "second_combat": {
+    "attente_s": 40,
+    "avant_s": 0.3,
+    "cocher_auto": "ilf"
+   },
+   "salle": {
+    "groupe_s": 5
+   },
+   "defis": {
+    "essais": 20,
+    "_essais": "combien de combats au plus pour qu'un défi précis soit proposé (le serveur tire la paire au hasard) : chaque essai raté est annulé (.annuler)",
+    "paires_max": 3,
+    "entre_deux_s": 1.0,
+    "reapparition_s": 2
+   }
+  },
+  "_ops_evenements_d1a79": "D1a-79 : lyu (réponse vue par D1a-78, carte-monde-autres), kby, kdw, kes, kcq, kgl, iry (hdv-forge-banque-familiers) ajoutés : « envoyer … attendre=<code> » les voit.",
+  "journal_absent_sauf": [
+   "[Zaap] Erreur de traitement Thrift : TTransportException",
+   "[Serveur de chat] Erreur de connexion TLS : Unable to read data from the transport connection"
+  ],
+  "_journal_absent_sauf": "D1a-82 tour 3 (lot 3) : lignes ignorées par le contrôle automatique « Exception » : celles que le bot provoque quand il ferme le jeu pour le relancer (liaison Zaap et chat coupées)",
+  "sortir_combat_commandes": [
+   ".annuler",
+   ".gagner"
+  ],
+  "_sortir_combat_commandes": "D1a-82 tour 4 : commandes du staff essayées dans l ordre pour sortir d un combat laissé par un cas d avant ; .annuler d abord (ni gagnant ni gain : un .gagner inscrivait les défis en cours comme faits dans CharacterChallenges et faussait le cas suivant du même boss), puis .gagner si le combat tient."
+ },
+ "fabrique": {
+  "portes": {
+   "_lisez_moi": "D1b-82 : cas/fabriquer.py portes (cas/entrees.py). profondeur = gestes au plus pour entrer dans la partie de la porte (bord / porte) ; case_teleport = case visée par .teleport (TeleportHandler.MapCentre) ; passages_a_la_main = fichier de l'atelier posé au démarrage du serveur ; type_a_la_main = type d'interactif noté pour eux ; motif_retire = raison écrite sur un cas passé « actif: false ».",
+   "profondeur": 5,
+   "case_teleport": 280,
+   "fichiers": {
+    "marche": "map_marche_cells.json",
+    "pisables": "map_walkable_cells.json",
+    "voisines": "map_neighbours.json"
+   },
+   "passages_a_la_main": "content/interactives/teleports.json",
+   "type_a_la_main": 0,
+   "motif_retire": "passage plus actif dans les données du serveur (Enabled=0)"
+  },
+  "recolte": {
+   "_lisez_moi": "D1b-87 : cas/fabriquer.py recolte. L'objet attendu est celui du serveur (« elementos » gagne sur le dessin). motif_carte_absente / motif_passage = raison écrite sur un cas passé « actif: false ».",
+   "motif_carte_absente": "carte que le serveur ne charge pas (pas de MapPositions) et qu'aucun bord, porte ni zaap ne rejoint ; le client figé non plus ne la place pas dans le monde (aucune MapInformationData : ni position, ni sous-zone, D1b-89) : la ressource ne peut pas être récoltée en jeu",
+   "motif_passage": "passage entre cartes, pas une ressource (« no_recurso »)",
+   "_entree": "D1a-73 : entree = chercher l'entrée d'un vrai joueur (gestes bord / porte, cas/entrees.py) quand la ressource est dans une autre partie de la carte que la case du .teleport ; portee et marge = règle du serveur (ControleInteractifs.APortee : case voisine, ou case marchable la plus proche + marge).",
+   "entree": true,
+   "portee": 1,
+   "marge": 1
+  }
+ },
+ "sans_client": {
+  "_lisez_moi": "D1a-56. Mode sans jeu (bot.py --sans-client) : le bot parle lui-même au serveur de la copie. Étude : developpement/D1a-56-…/essais/ce-que-le-client-envoie-seul.md. Tout est relu par « ordre.py recharger ».",
+  "liaison": "clair",
+  "_liaison": "clair = 127.0.0.1, port de jeu de la copie (comme le jeu derrière le proxy) ; tls = terminal TLS de la copie (ports.tls_defaut + desfase), ALPN alpn_jeu, clé du serveur vérifiée par son empreinte (chemins.empreinte_tls). Le serveur ne demande aucun certificat au client : il n'y a pas d'empreinte du client à imiter.",
+  "alpn_jeu": "jeu/1",
+  "delai_reponse_s": 10,
+  "connexion": {
+   "_lisez_moi": "Le premier message du jeu (AuthenticationTicket de GameProtocol.proto) : langue_auth (f1, « 0 » chez le vrai jeu), machine (f3.f1, 64 caractères chez le vrai jeu : une valeur fixe ici, le serveur ne la lit pas), jeton (f3.f3.f1 : le LauncherToken posé dans la copie par le bot), version (f3.f5). Puis le choix du serveur : langue_choix (f1, « 1 ») et compte.serveur.",
+   "langue_auth": "0",
+   "machine": "bot-testeur-astresang-sans-client",
+   "version": "3.6.10.11",
+   "langue_choix": "1"
+  },
+  "delais": {
+   "_lisez_moi": "Délais du moteur sans jeu : remplacent ceux de « delais » (même nom ; journal_attente_s et pause_entre_cas_s remplacent ceux de « campagne »). Retirer une clé = le même délai qu'avec le jeu. Plancher du serveur : 60 ms par case de marche (triche.marche_ms_par_case). Profil rapide prouvé le 17/11/2026 sur portes zone 95 (D1a-56).",
+   "marche_base_s": 0.1,
+   "marche_par_case_s": 0.1,
+   "apres_teleport_s": 0.1,
+   "apres_arrivee_s": 0.1,
+   "journal_attente_s": 0.5,
+   "pause_entre_cas_s": 0.05,
+   "avant_geste_s": 0.3,
+   "apres_sort_s": 0.3
+  },
+  "envoie_seul": [
+   {
+    "id": "demande-de-la-liste",
+    "quand": "krs",
+    "delai_s": 0.05,
+    "envoyer": [
+     {
+      "op": "kvc"
+     }
+    ],
+    "source": "ConnectionProtocol.BuildWelcomeBurst : un personnage du compte encore en combat : le salut s'arrête au krs, le jeu demande la liste (kvc), le serveur répond kvi puis kvd vide (captures de reconnexion) ; à un salut ordinaire, kvc est ignoré (GameNodeProxy).",
+    "note": "D1a-57 (déconnexion en plein combat)."
+   },
+   {
+    "id": "choix-du-personnage",
+    "quand": "liste-des-personnages",
+    "delai_s": 0.3,
+    "envoyer": [
+     {
+      "op": "kvw",
+      "champs": {
+       "1": "{perso_choisi}"
+      }
+     },
+     {
+      "op": "lqc",
+      "champs": {
+       "1": 1
+      },
+      "calme_s": 0.3,
+      "calme_max_s": 5
+     }
+    ],
+    "journal": "personnage {perso_choisi} choisi, premier bloc digéré (lqc 1)",
+    "source": "trafic.log : kvw après kvi/jtg (284 fois), lqc f1=1 après la salve d'entrée (18 fois, journal serveur)",
+    "sauf_si_reprise": true
+   },
+   {
+    "id": "reprise-du-combat",
+    "quand": "kvd",
+    "vide": true,
+    "delai_s": 0.3,
+    "envoyer": [
+     {
+      "op": "kwb"
+     },
+     {
+      "op": "lqc",
+      "champs": {
+       "1": 1
+      },
+      "calme_s": 0.3,
+      "calme_max_s": 5
+     }
+    ],
+    "journal": "combat à reprendre (kvd vide) : reprise acceptée (kwb), premier bloc digéré (lqc 1)",
+    "source": "FightHandler, « Coming back into a fight » : kvi puis kvd VIDE, le client répond kwb vide (captures de reconnexion)",
+    "note": "D1a-57 : la règle du choix (kvw) ne part pas quand le serveur propose une reprise (sauf_si_reprise)."
+   },
+   {
+    "id": "chargement-de-carte",
+    "quand": "jru",
+    "delai_s": 0.3,
+    "envoyer": [
+     {
+      "op": "kmv",
+      "champs": {
+       "1": "{carte}"
+      }
+     },
+     {
+      "op": "jrh",
+      "champs": {
+       "1": "{carte}"
+      }
+     }
+    ],
+    "source": "trafic.log : kmv puis jrh, f1 = carte, 0,31 s (médiane) après jru/hjk/lqn (2 168 fois) ; le serveur répond jss puis lva (GameNodeProxy, branche jrh)"
+   },
+   {
+    "id": "fin-de-marche",
+    "quand": "jsj-du-perso",
+    "hors_combat": true,
+    "delai_s": 0.05,
+    "delai_par_case_s": 0.08,
+    "envoyer": [
+     {
+      "op": "jqi"
+     }
+    ],
+    "source": "trafic.log : jqi vide 0,97 s (médiane) après le jsj du personnage (1 022 fois) ; le serveur répond jsq et déclenche la case de passage (WorldMoveHandler.AllowMapExitAsync)",
+    "note": "Le vrai jeu l'envoie à la fin de l'animation (0,97 s en médiane) ; ici plus tôt, pour qu'il parte avant le geste suivant du bot, comme avec le jeu.",
+    "note_D1a_64": "D1a-64 (18/11/2026) : 0,05 s par case passait sous le plancher du serveur (60 ms par case, triche.marche_ms_par_case) : sur une longue marche, le serveur arrêtait le personnage en route et refusait ensuite le clic (« [Triche] Élément … refusé … à N cases ») : ressources en « clic sans effet ». Passé à 0,08 s."
+   },
+   {
+    "id": "battement",
+    "quand": "periodique",
+    "periode_s": 5,
+    "envoyer": [
+     {
+      "op": "kqo",
+      "champs": {
+       "2": 1
+      }
+     }
+    ],
+    "source": "trafic.log : kqo f2=1 toutes les 5 s en jeu (438 fois, absent du client du 17/11) ; le serveur répond kqy"
+   },
+   {
+    "id": "pret-en-combat",
+    "quand": "jxh",
+    "actif": true,
+    "delai_s": 0.02,
+    "envoyer": [
+     {
+      "op": "jwz",
+      "champs": {
+       "1": 1
+      }
+     }
+    ],
+    "note": "Combat : actif depuis D1a-57. Forme vue : jwz f1=1 après jxh (14 333 fois).",
+    "source": "trafic.log des combats (28/10 au 08/11)"
+   },
+   {
+    "id": "accuse-d-action",
+    "quand": "jwi",
+    "actif": true,
+    "delai_s": 0.0,
+    "envoyer": [
+     {
+      "op": "jti",
+      "champs": {
+       "1": 1,
+       "2": "{action}"
+      }
+     }
+    ],
+    "note": "Combat (étape 3) : jti f1=1 f2=numéro de l'action accusée (33 184 fois, après jwi, jxh, jyj). {action} = f1 du jwi (BuildSequenceEnd), lu par sans_client.valeurs (D1a-57) ; actif depuis D1a-57.",
+    "source": "trafic.log des combats (28/10 au 08/11)"
+   },
+   {
+    "id": "fermeture-de-fenetre",
+    "quand": "khd",
+    "delai_s": 0.01,
+    "envoyer": [
+     {
+      "op": "kla"
+     }
+    ],
+    "source": "trafic.log du jeu (D1b-233, 28/11) : le jeu répond kla 12 ms après chaque khd (fermeture d'une fenêtre d'échange : banque, coffre, échange) ; sans lui, le coffre de guilde ouvert depuis le banquier ne s'ouvrait jamais pour le bot sans jeu"
+   }
+  ]
+ },
+ "serveur": {
+  "_lisez_moi": "D1a-56 (règle dure du 17/11/2026) : serveur, jeu et bot se lancent par le bureau séparé (l'outil de bureau séparé). false = le bot ne lance jamais le serveur, il attend qu'il réponde (delais.demarrage_serveur_s). true = ancien comportement (Popen), seulement si le bot tourne lui-même dans le bureau séparé.",
+  "lancer_par_le_bot": false
+ },
+ "combat": {
+  "_lisez_moi": "D1a-57 : le joueur de combat (combat.py). Il se soigne sous soin_sous (part de sa vie) avec un sort aux effets effets_soin, pose une invocation (effets_invocation, invocations_max vivantes au plus), se place (placement : auto = loin s'il frappe à distance, portée >= portee_distance ; pres ; loin) et recule s'il finit au contact (reculer). Options de l'ordre ou du geste : placement=, soins=0, invoquer=0.",
+  "effets_soin": [
+   108,
+   1109,
+   81,
+   143,
+   2998,
+   2999,
+   3000,
+   3001,
+   3002
+  ],
+  "effets_invocation": [
+   181,
+   180,
+   1008,
+   1011
+  ],
+  "soin_sous": 0.5,
+  "invocations_max": 1,
+  "placement": "auto",
+  "portee_distance": 4,
+  "reculer": true,
+  "lancer_reponse_s": 6,
+  "apres_sort_s": 0.6,
+  "tour_max_s": 120,
+  "avant_geste_s": 0.8,
+  "premier_tour_s": 90,
+  "debut_s": 20,
+  "retour_carte_s": 30,
+  "apres_fin_de_tour_s": 0.5,
+  "case_bloquee_tours": 2,
+  "jxy_hors_tour": "retenir",
+  "jxy_du_jeu_s": 0.5,
+  "retenir_jxy_du_jeu_pendant_un_cas": true,
+  "_d1a82_tour4": "D1a-82 tour 4 : case_bloquee_tours = combien de tours la case où une marche s est arrêtée en chemin est évitée (monstre invisible, piège) ; jxy_hors_tour = retenir : le bot n envoie pas « fin de tour » quand ce n est plus son tour (le serveur finirait le tour du combattant en cours) ; retenir_jxy_du_jeu_pendant_un_cas + jxy_du_jeu_s : pendant les gestes d un cas, la « fin de tour » que le jeu envoie lui-même moins de jxy_du_jeu_s après « à toi » est retenue (avant : seulement quand le joueur de combat jouait).",
+  "action_finie_s": 4,
+  "_lancer_reponse_s": "D1a-89 : 3 → 6 : un serveur dont la console est lente répondait en 3 à 5 s, lu « REFUSÉ » à tort ; c'est la patience du bot, pas un délai du jeu.",
+  "joueur": "simple",
+  "_joueur": "D1a-89 : qui joue un combat : simple (celui de D1a-57) ou tactique (tactique.py : choisit case, sort et cible pour gagner) ; option joueur= d'un ordre ou d'un geste. Réglages de tactique : combat.tactique.<clé>, valeurs de repli dans tactique.REPLI.",
+  "manger": {
+   "objet": "",
+   "fois_max": 60,
+   "_lisez_moi": "D1a-89 : après une salle gagnée, ce que mange le personnage au lieu du repos ; vide = repos. Option d'un geste : manger=24002 (500 PV, niveau 200)."
+  }
+ },
+ "graine": {
+  "_lisez_moi": "D1a-57 : la graine de chaque combat joué (FightInstance.Dado, ligne « debut » de bases/combats.db de l'atelier) est notée dans le rapport (resultats.json : combats[].numero, graine, rejeu ; détail du cas). Rejouer : la commande « rejeu », depuis le dossier Astresang (docs/fight.md).",
+  "base": "combats.db",
+  "attente_s": 3,
+  "rejeu": "dotnet run --project Astresang.Rejeu -c Release -- {numero} --combats \"{combats}\" --bases \"{bases}\""
+ },
+ "personae": {
+  "_lisez_moi": "D1a-57 : les personnages des cas (personae.py). etant_donne.personnage = admin | admin:<classe>[:niveau] | neuf[:<classe>] | objet {type, classe, sexe, niveau, recreer}. etant_donne.joueur = normal | presse. Changer de personnage = se reconnecter : mode sans jeu seulement.",
+  "classes": {
+   "feca": 1,
+   "osamodas": 2,
+   "enutrof": 3,
+   "sram": 4,
+   "xelor": 5,
+   "ecaflip": 6,
+   "eniripsa": 7,
+   "iop": 8,
+   "cra": 9,
+   "sadida": 10,
+   "sacrieur": 11,
+   "pandawa": 12,
+   "roublard": 13,
+   "zobal": 14,
+   "steamer": 15,
+   "eliotrope": 16,
+   "huppermage": 17,
+   "ouginak": 18,
+   "forgelance": 20
+  },
+  "admin": {
+   "prefixe_nom": "Essai",
+   "niveau_classe": 200,
+   "niveau": 200,
+   "capital_en_vitalite": true,
+   "_niveau": "le personnage « admin » est mis à ce niveau (.level, copie) au premier cas qui le demande, s'il est plus bas, et son capital part en vitalité (comme le scénario groupes niveau=) ; null = ne pas y toucher.",
+   "soigner_avant_combat": true,
+   "redescendre": true,
+   "_redescendre": "D1a-79 : vrai = un personnage plus haut que le niveau voulu du cas y est remis (.level) ; avant, il ne redescendait jamais (un cas admin:iop:150 après admin:iop gardait le niveau 200 et l'XP figée)."
+  },
+  "neuf": {
+   "compte": "Novice",
+   "role": 1,
+   "classe": 8,
+   "prefixe_nom": "Novice",
+   "lettres_au_hasard": 6,
+   "max_gardes": 6,
+   "compte_garage": 0,
+   "_compte_garage": "les plus vieux personnages neufs du compte (au-delà de max_gardes) passent sur ce compte dans la copie : la ligne reste, rien n'est effacé ; la limite du serveur est personnages.max_par_compte (8).",
+   "a_pied": true,
+   "_a_pied": "D1a-89 : un cas « neuf » qui part d'une autre carte : le personnage y va à pied (bords)."
+  },
+  "creation": {
+   "_lisez_moi": "kvz comme l'écran de création du jeu (CharacterCreationHandler) : tête = tete_base + (classe - 1) × tete_par_classe (vu dans la base : 121 Iop, 137 Crâ, 169 Sacrieur), couleurs -1 = celles de la classe, f5 = 26 (vu dans la capture).",
+   "delai_s": 0.5,
+   "tete_base": 9,
+   "tete_par_classe": 16,
+   "couleurs": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "f5": 26
+  },
+  "reconnexion_s": 30,
+  "pause_reconnexion_s": 0.5,
+  "deconnexion_s": 2,
+  "reprise_combat_s": 10,
+  "presse": {
+   "_lisez_moi": "Le joueur pressé : ces délais remplacent les autres pendant le cas, et la marche n'attend pas la confirmation du serveur ; les attendus se jugent après attente_finale_s.",
+   "attente_finale_s": 3,
+   "delais": {
+    "marche_base_s": 0,
+    "marche_par_case_s": 0,
+    "apres_teleport_s": 0,
+    "apres_arrivee_s": 0,
+    "avant_geste_s": 0,
+    "apres_sort_s": 0
+   }
+  },
+  "second": {
+   "nom": "{bot}-b",
+   "delai_s": 60
+  },
+  "avec_jeu": {
+   "_lisez_moi": "D1a-76 : avec le jeu, changer de personnage = fermer le jeu (fin de lancement dite au serveur), dater le personnage voulu de maintenant (LastConnection, copie), relancer le jeu, qui le reprend seul. Un personnage à créer l'est d'abord par une courte session sans jeu (kvz). relancer=false : l'ancien 🤖.",
+   "relancer": true,
+   "apres_creation_s": 2,
+   "liste_reduite": true,
+   "_liste_reduite": "le jeu reprend seul un personnage de la liste kvi, pas le dernier daté (vu le 21/11 : toujours le premier) : pendant la relance, le proxy ne lui montre que le personnage voulu"
+  },
+  "fermer_montee_niveau": true,
+  "fermer_montee_niveau_apres_s": 1.5,
+  "_fermer_montee_niveau": "D1a-79 : avec le jeu, après un .level de la préparation, le mod cache la fenêtre « NIVEAU n » (ecran.fermer_avant_ocr) : elle couvrait le chat et retenait la fin de combat (FightResult).",
+  "creer": {
+   "_lisez_moi": "D1a-82 tour 3 (lot 3) : le personnage « admin » d'un bot lancé sur un compte --creer (pas Testeur) : mis à ce niveau (niveau Oméga : la vie suit le niveau) et vêtu de cette tenue (gestes_objets equiper tenue=) une fois par session, puis soigné. null = comme avant.",
+   "niveau": 1889,
+   "tenue": "boss200"
+  }
+ },
+ "pauses": {
+  "_lisez_moi": "D1a-64 : les pauses (secondes) des anciens scénarios et du joueur de combat, sorties du code (asyncio.sleep et délais d'attente écrits en dur). Clé = fichier.fonction_n° ; le code garde la même valeur de repli.",
+  "scenarios": {
+   "mettre_niveau_1": 1,
+   "mettre_niveau_2": 1,
+   "un_combat_attente_1": 20,
+   "un_combat_2": 1.0,
+   "un_combat_attente_3": 30,
+   "trouver_pnj_1": 0.3,
+   "sorts_1": 1,
+   "sorts_attente_2": 6,
+   "sorts_3": 0.5,
+   "sorts_4": 1,
+   "sorts_attente_5": 8,
+   "sorts_attente_6": 5,
+   "sorts_attente_7": 6,
+   "sorts_attente_8": 5,
+   "quete_1": 1.5,
+   "quete_attente_2": 30,
+   "quete_3": 1.5,
+   "quete_4": 1.5,
+   "quete_attente_5": 5,
+   "quete_6": 1,
+   "quete_attente_7": 25,
+   "quete_8": 1.5,
+   "quete_attente_9": 25,
+   "quete_attente_10": 5,
+   "groupes_1": 0.5,
+   "percepteur_1": 1.0,
+   "percepteur_2": 1.0,
+   "percepteur_attente_3": 8,
+   "percepteur_attente_4": 30,
+   "traverser_1": 1,
+   "traverser_attente_2": 12,
+   "traverser_attente_3": 6,
+   "donjon_1": 1,
+   "donjon_attente_2": 10,
+   "donjon_attente_3": 5,
+   "donjon_4": 1,
+   "passer_le_gardien_attente_1": 6,
+   "passer_le_gardien_attente_2": 6,
+   "passer_le_gardien_3": 0.5,
+   "passer_le_gardien_attente_4": 6,
+   "jouer_les_salles_1": 1,
+   "jouer_les_salles_attente_2": 5,
+   "jouer_les_salles_attente_3": 15,
+   "jouer_les_salles_attente_4": 15,
+   "changer_par_le_bord_1": 0.6,
+   "prendre_zaapi_attente_1": 6,
+   "prendre_zaapi_2": 0.8,
+   "trajet_1": 0.4,
+   "trajet_attente_2": 12,
+   "trajet_attente_3": 6,
+   "trajet_attente_4": 4,
+   "double_1": 1,
+   "duo_1": 2,
+   "duo_2": 0.5,
+   "duo_3": 1.5,
+   "duo_4": 2,
+   "duo_5": 2,
+   "duo_6": 0.5,
+   "duo_7": 2,
+   "duo_attente_8": 20,
+   "duo_attente_9": 10
+  },
+  "combat": {
+   "marcher_1": 0.25,
+   "marcher_2": 0.1,
+   "placer_1": 0.6,
+   "jouer_controle_1": 0.5,
+   "jouer_controle_2": 1,
+   "jouer_controle_3": 0.4,
+   "jouer_ouverture_1": 1.0,
+   "jouer_tour_1": 0.3,
+   "jouer_tour_2": 0.3,
+   "jouer_1": 1.0,
+   "jouer_2": 0.8,
+   "jouer_3": 0.1,
+   "graines_apres_1": 0.3
+  },
+  "jouer_combat": {
+   "avant_abandon_s": 1.0
+  }
+ },
+ "ecran": {
+  "_lisez_moi": "D1a-78 : lecture de l'écran (ecran.py). Le mod du jeu (EtatFenetres) répond aux demandes. alias = noms courts des fenêtres pour les fiches -> nom du conteneur de la fenêtre dans l'interface du jeu (relevés dans le jeu ; liste et éléments : developpement\\D1a-78-…\\essais\fenetres-connues.md).",
+  "dossier": "Astresang/ecran",
+  "journal_du_jeu": "MelonLoader/Latest.log",
+  "reponse_s": 5,
+  "pas_s": 0.1,
+  "attente_s": 3,
+  "relance_s": 0.5,
+  "capture_s": 4,
+  "detail_max": 120,
+  "dossier_preuves": "ecran",
+  "ocr": {
+   "script": "ocr.ps1",
+   "powershell": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "langue": "fr-FR",
+   "delai_s": 30,
+   "contrastes": [
+    1.0,
+    2.0
+   ],
+   "marge_px": 6
+  },
+  "alias": {
+   "banque": "Bank",
+   "chat": "Chat",
+   "carte-info": "MapInfo",
+   "niveau": "GaugeCharacter",
+   "personnage": "StatSheet",
+   "jauge-personnage": "CharacterInformations",
+   "barre-sorts": "ActionBar1",
+   "mini-carte": "CartographyBanner",
+   "attitudes": "Smiley",
+   "niveau-gagne": "LevelUp",
+   "dialogue": "drjf",
+   "menu": "GameMenu",
+   "fin-de-combat": "FightResult",
+   "forge": "SmithMagic",
+   "hdv": "AuctionHouse",
+   "coffre-guilde": "GuildChest",
+   "atelier": "Craft",
+   "inventaire": "PlayerInventory",
+   "tenues": "CosmeticUi",
+   "mes-tenues": "OutfitList",
+   "apparence": "Appearance",
+   "prereglages": "CharacterPresets",
+   "mes-ensembles": "CharacterPresetList",
+   "frise": "timeline",
+   "fin-de-tour": "EndTurnWidget",
+   "defis": "UIChallengeSelectionDisplay",
+   "a-toi": "playerTurnStart",
+   "infobulle": "Text",
+   "boite": "TagEditor"
+  },
+  "_alias_d1a79": "D1a-79 : alias ajoutés d'après les noms relevés en jeu par D1a-78 (essais\fenetres-connues.md) : fin-de-combat = FightResult (client 3.6.10.11), forge = SmithMagic, hdv = AuctionHouse, coffre-guilde = GuildChest, atelier = Craft…",
+  "fermer_avant_ocr": [
+   "LevelUp"
+  ],
+  "_fermer_avant_ocr": "D1a-79 : fenêtres que le mod cache (visible = faux) avant une lecture OCR si elles sont ouvertes : la montée de niveau « NIVEAU 200 » de la préparation couvre le chat. Geste « ecran fermer=<noms|alias> » pour le faire à la main.",
+  "apres_fermer_s": 0.3,
+  "dossier_par_bot": true,
+  "_dossier_par_bot": "D1a-79 : demandes et relevés dans <dossier>\\<nom du bot> (comme le mod : réglage DossierParCopie, nom reçu avec le titre, jeu.titre) : plusieurs jeux d'une même copie ne se répondent plus les uns aux autres. false = l'ancien dossier commun (mod d'avant V227)."
+ },
+ "jeu": {
+  "titre": {
+   "_lisez_moi": "D1a-79 : le bot donne au jeu qu'il lance le nom de sa copie (variable d'environnement lue par le patch EtatFenetresTitre du mod) : titre de la fenêtre « Astresang · <nom> » ; plusieurs jeux du bureau séparé se distinguent. copie : {nom} = nom du bot (atelier + suffixe).",
+   "actif": true,
+   "variable": "ASTRESANG_TITRE_COPIE",
+   "copie": "{nom}"
+  }
+ },
+ "rapports_avec_nom_du_bot": true,
+ "_rapports_avec_nom_du_bot": "D1a-79 : le dossier d'un rapport finit par le nom du bot (rapports\\<date>-campagne-<catégorie>-<bot>) : trois bots lancés la même seconde écrivaient dans le même dossier.",
+ "protections": {
+  "_lisez_moi": "D1a-89 : protections.py. pin.repondre : le bot tape son PIN d'essai (calculé, jamais écrit) quand le serveur le demande ; agression.s_eloigner : au début d'un cas, il s'écarte d'un groupe qui le vise.",
+  "pin": {
+   "repondre": true,
+   "chiffres": 6,
+   "motif": "code PIN",
+   "motif_refaire": "refaire votre action"
+  },
+  "agression": {
+   "s_eloigner": true,
+   "hors_de_vue_cases": 6
+  }
+ }
+}

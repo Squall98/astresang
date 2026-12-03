@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "categorie": "d299-autres5",
+ "section": "objets.utilisables",
+ "titre": "D1b-299 : 19 objets utilisables rejoues",
+ "cas": [
+  {
+   "id": "utilisables-00064",
+   "titre": "Potion de couleurs (objet 27724)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27724,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"INSERT OR REPLACE INTO CharacterAlterations (Personnage, Alteration, Debut, Sorte, Valeur, Source) VALUES (:perso, 137, 1796130458137, 1, 0, 'objet')\"",
+    "rentrer",
+    "utiliser-objet objet=27724",
+    "attendre s=2",
+    "envoyer op=lvq f2=16711680 f4=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(couleurs\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 9
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Remodelage … fait (couleurs) + Characters.Breed",
+   "source": "D1b-299 d'apres changement-classe-0008"
+  }
+ ]
+}

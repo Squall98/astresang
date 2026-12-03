@@ -1,0 +1,404 @@
+{
+ "schema": 1,
+ "categorie": "inventaire-boites",
+ "section": "jeu-de-base.confort",
+ "titre": "Boîtes de rangement : onglets d'inventaire créés par le joueur (D1b-27)",
+ "fabrique": {
+  "par": "à la main, étape D1b-27",
+  "le": "2026-11-19",
+  "source": "client 3.6.10.11 lu par REA (essais\\rea), code Astresang\\Boites",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "inventaire-boites-0001",
+   "titre": "Le « + » des onglets crée la boîte « Runes » et le serveur la garde",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=Runes",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Boîtes] Perso"
+    },
+    {
+     "type": "journal",
+     "motif": "boîte « Runes » créée \\(.+, icône \\d+, onglet \\d+\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Creer_repond_hlp_avec_l_uuid_en_champ_3_et_garde_nom_et_icone",
+   "source": "eqs.bbna → hlx ; eqq.bbgq lit hlp.f3 (essais\\rea\\envoi-0x1818B35B0.md, recu-0x181876CF0.md)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "runes",
+    "souris-par-le-mod"
+   ],
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=Runes",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  },
+  {
+   "id": "inventaire-boites-0002",
+   "titre": "Une rune glissée dans l'onglet Runes y est rangée",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1519,
+      "quantite": 5
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnAll",
+    "ecran-glisser fenetre=inventaire element=itemSlot_itemTile avec=5 vers_element=btnBox1 apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 apres_ms=800"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Boîtes\\] Perso \\d+ : [1-9]\\d* objet\\(s\\) rangé\\(s\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites_objets o JOIN boites b ON b.Uuid = o.Uuid JOIN CharacterItems i ON i.Uid = o.Uid WHERE b.Personnage = :perso AND b.Nom = 'Runes' AND i.Gid = 1519",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Ranger_repond_hly_f3_avec_les_seuls_objets_du_sac",
+   "source": "eqs.bbmu → hmb ; eqq.bbgv lit hly.f3 (essais\\rea)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "runes",
+    "souris-par-le-mod"
+   ],
+   "note": "le geste exact de rangement (glisser ou menu de l'objet) est à confirmer à l'écran",
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnAll",
+    "ecran-glisser fenetre=inventaire element=itemSlot_itemTile avec=5 vers_element=btnBox1 apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 apres_ms=800"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  },
+  {
+   "id": "inventaire-boites-0003",
+   "titre": "Après déconnexion, l'onglet Runes et sa rune reviennent",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Boîtes\\] Perso \\d+ : [1-9]\\d* boîte\\(s\\) envoyée\\(s\\) \\(hlm\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.La_liste_hlm_garde_les_boites_d_une_connexion_a_l_autre",
+   "source": "eqq RefreshTagsWhenContentReceived (essais\\rea\\recu-hlm.md) ; preuve attendue de la fiche ETAPE.md",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "reconnexion",
+    "runes",
+    "souris-par-le-mod"
+   ],
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  },
+  {
+   "id": "inventaire-boites-0004",
+   "titre": "Renommer la boîte et changer son icône est gardé",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Modifier puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Runes Vi\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Boîtes\\] Perso \\d+ : boîte .+ = « Runes Vi », icône \\d+"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes Vi'",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Modifier_change_nom_et_icone_et_repond_hmd_avec_l_uuid",
+   "source": "eqs.bbnd → hme ; eqq.bbha lit hmd.f1 (essais\\rea)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "souris-par-le-mod"
+   ],
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Modifier puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Runes Vi\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  },
+  {
+   "id": "inventaire-boites-0005",
+   "titre": "Une neuvième boîte est refusée (8 au plus)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 2\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 3\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 4\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 5\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 6\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 7\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 8\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-verifier fenetre=PlayerInventory element=btnPlus visible=0"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "création refusée (nom vide ou 8 boîtes déjà)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso",
+     "attendu": 8
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Creer_au_dela_de_8_boites_ou_sans_nom_repond_hlp_vide",
+   "source": "devblog officiel (8 boîtes) ; client : 8 onglets Box1 à Box8",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "souris-par-le-mod"
+   ],
+   "note": "le client n'offre peut-être plus le « + » à 8 boîtes : alors le cas se juge en mode sans-jeu",
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 2\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 3\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 4\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 5\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 6\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 7\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 8\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-verifier fenetre=PlayerInventory element=btnPlus visible=0"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  },
+  {
+   "id": "inventaire-boites-0006",
+   "titre": "Supprimer la boîte la retire, les objets restent dans le sac",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox8 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox7 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox6 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox5 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox4 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox3 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox2 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran fenetre=* attendre=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Boîtes\\] Perso \\d+ : boîte .+ supprimée\\."
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes Vi'",
+     "attendu": 0
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1519",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Supprimer_repond_hlr_avec_l_uuid_et_vide_si_refuse",
+   "source": "eqs.bbng → hlq ; eqq.bbgr lit hlr.f1 (essais\\rea)",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "souris-par-le-mod"
+   ],
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox8 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox7 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox6 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox5 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox4 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox3 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-cliquer fenetre=inventaire element=btnBox2 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+    "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+    "ecran fenetre=* attendre=1"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  }
+ ]
+}

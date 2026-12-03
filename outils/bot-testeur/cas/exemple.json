@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "categorie": "exemple",
+ "section": "exemple",
+ "titre": "Exemple de fiche (un cas de chaque sorte)",
+ "fabrique": {
+  "par": "à la main (D1a-55)",
+  "le": "2026-11-17",
+  "source": "SCHEMA.md",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "exemple-0001",
+   "titre": "La porte 509759 de la carte 83886090 mène à la carte 188745223, case 517",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 83886090,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "porte element=509759 habilite=114 case=465"
+   ],
+   "alors": [
+    {
+     "type": "carte",
+     "egal": 188745223
+    },
+    {
+     "type": "case",
+     "pres_de": 517,
+     "ecart_max": 3,
+     "marchable": true,
+     "si_echec": "a-voir"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+     "attendu": 188745223
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Teleport\\]\\ Elemento\\ 509759:\\ 83886090\\ \\->\\ 188745223|\\[Téléportation\\]\\ Élément\\ 509759\\ :\\ 83886090\\ \\->\\ 188745223)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Teleport] + Characters.MapId",
+   "source": "InteractiveTeleports, rapport du bot du 28/10/2026",
+   "graine": null
+  },
+  {
+   "id": "exemple-0002",
+   "titre": "La ressource 489704 de la carte 153879300 donne l'objet 421 (métier 26)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "metiers": 200,
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    {
+     "geste": "recolter",
+     "element": 489704
+    }
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 421,
+     "min": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 421",
+     "hausse": true
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterJobs WHERE CharacterId = :perso AND JobId = 26",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de 421, .*mapa 153879300\\.)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de 421, .*carte 153879300\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Oficios] + CharacterItems + CharacterJobs",
+   "source": "cas recolte-16455 de recolte.json (Pré d'Incarnam)",
+   "graine": null
+  },
+  {
+   "id": "exemple-0003",
+   "titre": "Le poison de Toxines inflige ses dégâts au début du tour de la cible",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [
+     31
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "lancer le sort 1234 sur le monstre",
+    "fin de tour"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "texte attendu dans le journal du serveur"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test xUnit Nom.Du.Test",
+   "source": "forme provisoire de MISSION-COMMUN.md : gestes en phrases, que le bot note 🤖 tant qu'il ne les sait pas",
+   "graine": 42
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "categorie": "tenues",
+  "section": "base-objets.equip",
+  "titre": "Tenues de la fenêtre Cosmétique : créer, porter, supprimer, corps, tête, attente",
+  "fabrique": {
+    "par": "étape D1b-60 (à la main)",
+    "le": "2026-11-18",
+    "source": "Astresang/Tenues (ServiceTenues, MagasinTenues), bilans D1b-05, D1b-06, D1b-60",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "tenues-0001",
+      "titre": "Le bouton « + » crée une tenue faite de l'aspect actuel, gardée en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Tenues] Perso"
+        },
+        {
+          "type": "journal",
+          "motif": "tenue « .+ » créée"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.TenuesTests.Creer_renommer_supprimer ; journal [Tenues] … créée",
+      "source": "bilan D1b-05 (lwk) ; ServiceTenues.CreerAsync",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "tenues-0002",
+      "titre": "Porter une autre tenue (double clic) change l'aspect, et la tenue portée est notée en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-fermer fenetre=CosmeticUi",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=tenues",
+        "attendre s=1",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues_portees WHERE Personnage = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit TenuesTests.Porter_une_tenue_change_l_aspect_le_titre_et_l_ornement, TenuesTests.Trois_tenues_et_passage_de_l_une_a_l_autre",
+      "source": "bilans D1b-05, D1b-06 (lyy)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-fermer fenetre=CosmeticUi",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=tenues",
+        "attendre s=1",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "tenues-0003",
+      "titre": "Supprimer une tenue (corbeille) fait disparaître sa vignette tout de suite, sans reconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-tenues",
+        "ecran-survoler fenetre=mes-tenues element=ctr_presetTile sans=lbl_equiped ms=500",
+        "ecran-cliquer fenetre=mes-tenues element=btn_delete dans=ctr_presetTile apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tenue .+ supprimée"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "difference": -1
+        },
+        {
+          "type": "message",
+          "contient": "la vignette disparaît de « Mes tenues » sans reconnexion (à voir à l'écran)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.La_suppression_repond_par_lxl_par_defaut (réponse lxl { f1: true }, lue dans le client : eqq.bbgl retire la tuile notée à l'envoi de lyr)",
+      "source": "bilan D1b-05 (« Ce qui reste ») ; D1b-60 essais\\rea\\tenues_reponses.c",
+      "graine": null,
+      "note": "Avant D1b-60 : aucune réponse, la vignette restait jusqu'à la reconnexion. Réglage technique tenues.reponse_suppression = 13.",
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-tenues",
+        "ecran-survoler fenetre=mes-tenues element=ctr_presetTile sans=lbl_equiped ms=500",
+        "ecran-cliquer fenetre=mes-tenues element=btn_delete dans=ctr_presetTile apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "tenues-0004",
+      "titre": "La tenue portée ne se supprime pas (le serveur refuse et répond lxl { f1: false })",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE tenues_portees SET Uuid = (SELECT t.Uuid FROM tenues t WHERE t.Personnage = tenues_portees.Personnage AND t.Uuid <> 'essai-t2-0004' ORDER BY t.Rang, t.Uuid LIMIT 1) WHERE Uuid = 'essai-t2-0004'; DELETE FROM tenues WHERE Uuid = 'essai-t2-0004'",
+          "si_vide": "ok"
+        },
+        {
+          "geste": "envoyer",
+          "op": "lyy",
+          "f1": "aucune",
+          "attendre": "lxo"
+        },
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "INSERT INTO tenues (Uuid, Personnage, Nom, Prendes, Titre, Ornement, ModifieeLe, Rang, Icone, Tete, Attente) SELECT 'essai-t2-0004', Personnage, Nom, Prendes, Titre, Ornement, ModifieeLe, Rang, Icone, Tete, Attente FROM tenues WHERE Personnage = :perso AND Uuid = (SELECT Uuid FROM tenues_portees WHERE Personnage = :perso) ; UPDATE tenues_portees SET Uuid = 'essai-t2-0004' WHERE Personnage = :perso",
+          "lignes": "2"
+        },
+        {
+          "geste": "envoyer",
+          "op": "lyr",
+          "f2": "essai-t2-0004",
+          "attendre": "lxl"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "suppression de la tenue portée refusée (essai-t2-0004)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso AND Uuid = 'essai-t2-0004'",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "ServiceTenues.SupprimerAsync (refus + RefuserSuppressionAsync) ; journal",
+      "source": "bilan D1b-05 ; D1b-60",
+      "graine": null,
+      "quand_origine": [
+        "envoyer lyr avec l'uuid de la tenue portée (le jeu ne montre pas la corbeille sur elle : bot sans jeu ou trafic forgé)"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "suppression de la tenue portée refusée"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "difference": 0
+        }
+      ],
+      "tour2": "lyy (uuid inconnu) force la 1re tenue (MagasinTenues.Assurer) ; base-ecrire copie la tenue portée sous un uuid connu et la marque portée (relue en base par MagasinTenues.Portee à chaque message) ; lyr de cet uuid, réponse lxl attendue ; attendu base « difference 0 » remplacé (l'insertion de la préparation compte)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\tenues-d1b60.json",
+      "maj_d1b228": "La tenue d'essai (uuid fixe) laissée par un passage précédent, de n'importe quel personnage de la copie, est retirée avant la préparation."
+    },
+    {
+      "id": "tenues-0005",
+      "titre": "Choisir une tête (onglet Visages) puis Sauvegarder : la tête est gardée dans la tenue portée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : lwl \\(f1=\\d+\\) noté"
+        },
+        {
+          "type": "journal",
+          "motif": "tête \\d+, attente .* dans la tenue"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT t.Tete > 0 FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit TenuesTests.Corps_tete_et_attente_vont_dans_la_tenue_portee_a_la_sauvegarde, TenuesTests.Le_bloc_porte_corps_tete_et_attente_sinon_la_tete_du_personnage",
+      "source": "D1b-60 : lwl = AppearanceFacesTab.AddHead, réponse lye { f2 } (essais\\rea)",
+      "graine": null,
+      "note": "La fenêtre garde la tête choisie ; l'aspect sur la carte (tête du personnage, Characters.HeadId) ne change pas encore : voir le bilan D1b-60.",
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "tenues-0006",
+      "titre": "Choisir une attente (onglet Attentes) puis Sauvegarder : l'attente est gardée dans la tenue portée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabIdles apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=idlesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : lwu \\(f1=\\d+\\) noté"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT t.Attente > 0 FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Corps_tete_et_attente_vont_dans_la_tenue_portee_a_la_sauvegarde",
+      "source": "D1b-60 : lwu = AppearanceIdlesTab.AddIdle, réponse lwn { f2 }",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabIdles apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=idlesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "tenues-0007",
+      "titre": "Choisir un corps (onglet Corps) puis Sauvegarder : le corps est gardé dans la tenue portée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabBodies apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=bodiesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : lyo \\(.*f2=\\d+.*\\) noté"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT t.Icone > 0 FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Corps_tete_et_attente_vont_dans_la_tenue_portee_a_la_sauvegarde",
+      "source": "D1b-60 : lyo = AppearanceBodiesTab.AddBody, réponse lyz { f1 }",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabBodies apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=bodiesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "tenues-0008",
+      "titre": "Un choix (tête, corps, attente) non sauvegardé est oublié quand on porte une autre tenue",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=2 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "dans la tenue"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Porter_une_autre_tenue_oublie_les_choix_pas_sauvegardes",
+      "source": "D1b-60",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=2 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "tenues-0009",
+      "titre": "Le réglage « nombre de tenues » à 1 refuse une deuxième tenue",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=Appearance",
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "DELETE FROM tenues WHERE Personnage = :perso AND Uuid <> COALESCE((SELECT t.Uuid FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE t.Personnage = :perso AND p.Personnage = :perso), (SELECT Uuid FROM tenues WHERE Personnage = :perso ORDER BY Rang, Uuid LIMIT 1))"
+        },
+        "reglage-base cle=tenues.maximum valeur=1",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "reglage-base cle=tenues.maximum valeur=50 redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : 1 tenues déjà, refusé"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Le_reglage_du_nombre_de_tenues_reste_entre_1_et_50",
+      "source": "bilan D1b-06",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=Appearance",
+        "ecran-ouvrir fenetre=mes-tenues",
+        "ecran-survoler fenetre=mes-tenues element=ctr_presetTile sans=lbl_equiped ms=500",
+        "ecran-cliquer fenetre=mes-tenues element=btn_delete dans=ctr_presetTile apres_ms=1500",
+        "ecran-fermer fenetre=OutfitList",
+        "chat texte=\".reglage tenues.maximum 1\"",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "chat texte=\".reglage tenues.maximum 50\""
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "maj_d1b228": "La préparation conserve au plus une tenue dans la copie, de préférence la tenue portée, avant le test du plafond."
+    },
+    {
+      "id": "tenues-0010",
+      "titre": "Un deuxième joueur sur la carte voit le changement de tenue tout de suite",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "a-deux : le second joueur rejoint la carte",
+        "le premier porte une autre tenue (double clic)"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+        },
+        {
+          "type": "message",
+          "contient": "le second joueur reçoit jsn avec le nouvel aspect (image : ESSAIS-BETA, ligne D1b-06)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "trafic reçu par B, bilan D1b-06 (essais\\trafic-B.log)",
+      "source": "bilan D1b-06 « Ce qui reste »",
+      "graine": null
+    }
+  ]
+}

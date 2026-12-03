@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "categorie": "panel.panel",
+  "section": "panel.panel",
+  "titre": "D1a-82 : cas manquants des étapes à valider par le bot (panel.panel)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves de a-valider-bot-21-11.json, bilans des étapes et de leurs reprises, code Astresang (lignes de journal, tables) relu le 21/11",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "panel.panel-82-0001",
+      "titre": ".monstre pose un groupe de 3 bouftous sur la carte, .vider l'enlève, .repeupler remet les groupes de la carte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".monstre 101 3 2\"",
+        "attendre s=2",
+        "chat texte=\".vider\"",
+        "attendre s=2",
+        "chat texte=\".repeupler\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[SurPlace\\] .+ pose 3 × monstre 101 \\(grade 2\\) sur la carte 154010371"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[SurPlace\\] .+ vide la carte 154010371 : \\d+ groupe\\(s\\)\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[SurPlace\\] .+ repeuple la carte 154010371 : \\d+ retiré\\(s\\), \\d+ posé\\(s\\)\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [SurPlace] (Handlers/CommandesSurPlace.cs) ; tests Admin/SurPlaceTests.cs",
+      "source": "D1a-82 : preuve de DP-13b (bilan DP-13b/DP-36)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-13b"
+      ],
+      "note": "Avec le jeu : la carte doit aussi se vider à l'écran (correctif du 08/11) ; un 2e joueur qui voit la carte se recharger reste en ESSAIS-BETA (DP-13b)."
+    },
+    {
+      "id": "panel.panel-82-0002",
+      "titre": ".quete donner, .quete finir puis .quete zero sur la quête 1632 : la base suit chaque commande",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".quete donner 1632\"",
+        "attendre s=1",
+        "chat texte=\".quete zero 1632\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[SurPlace\\] .+ remet à zéro la quête 1632 du personnage \\d+\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1632",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [SurPlace] (Handlers/CommandesQuetes.cs) + CharacterQuests",
+      "source": "D1a-82 : preuve de DP-13b (bilan DP-13b/DP-36)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-13b"
+      ],
+      "note": "Même quête que la preuve de DP-13b (04/11)."
+    },
+    {
+      "id": "panel.panel-82-0003",
+      "titre": ".incarnam envoie le staff à Incarnam, .retour le ramène sur sa carte de départ",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".incarnam\"",
+        "attendre s=3",
+        "chat texte=\".retour\"",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "carte",
+          "egal": 154010371
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 154010371
+        },
+        {
+          "type": "base",
+          "base": "journal-staff",
+          "requete": "SELECT COUNT(*) FROM Lignes WHERE Compte = :compte AND Action = 'commande' AND Details LIKE '%incarnam%'",
+          "hausse": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Characters.MapId + journal-staff.db Lignes (action commande)",
+      "source": "D1a-82 : preuve de DP-13b (bilan DP-13b/DP-36)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-13b"
+      ]
+    },
+    {
+      "id": "panel.panel-82-0004",
+      "titre": ".carte, .chercher monstre, .case, .soigner et .lieu noter répondent et se notent au journal du staff",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".carte\"",
+        "chat texte=\".chercher monstre bouftou\"",
+        "chat texte=\".case\"",
+        "chat texte=\".soigner\"",
+        "chat texte=\".lieu noter essai-d1a82\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "journal-staff",
+          "requete": "SELECT COUNT(*) FROM Lignes WHERE Compte = :compte AND Action = 'commande' AND Details LIKE '%lieu%'",
+          "hausse": true,
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "base",
+          "base": "journal-staff",
+          "requete": "SELECT COUNT(*) FROM Lignes WHERE Compte = :compte AND Action = 'commande' AND Details LIKE '%soigner%'",
+          "hausse": true,
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "base",
+          "base": "journal-staff",
+          "requete": "SELECT COUNT(*) FROM Lignes WHERE Compte = :compte AND Action = 'commande'",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal-staff.db Lignes (JournalStaff.Commande, une ligne par commande à droit)",
+      "source": "D1a-82 : preuve de DP-13b (bilan DP-13b/DP-36)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-13b"
+      ],
+      "note": "Le texte rendu par chaque commande n'est pas encore en JSON (fiche de DP-36 : étape « textes des commandes du staff ») : jugé par le journal du staff."
+    },
+    {
+      "id": "panel.panel-82-0005",
+      "titre": "Un PNJ posé par .pnj poser est retrouvé après un redémarrage du serveur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".pnj poser 784\"",
+        "attendre s=2",
+        "redemarrer-serveur minutes=0",
+        "attendre s=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[PNJ\\] Poses du staff : [1-9]\\d* posé\\(s\\), \\d+ retiré\\(s\\)"
+        },
+        {
+          "type": "base",
+          "base": "journal-staff",
+          "requete": "SELECT COUNT(*) FROM Lignes WHERE Compte = :compte AND Action = 'commande' AND Details LIKE '%pnj%'",
+          "hausse": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [PNJ] Poses du staff (Managers/Npcs.cs, content/npcs/poses-mj.json) + journal-staff.db",
+      "source": "D1a-82 : preuve de DP-13b (bilan DP-13b/DP-36)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-13b",
+        "sans-jeu-seul"
+      ],
+      "note": "Le PNJ posé reste dans poses-mj.json de la copie : le retirer ensuite (.pnj retirer, n° donné par .pnj liste). Si le journal de la copie repart à zéro au redémarrage, l'attendu journal se lit avec « journal_depuis » : à revoir au premier passage (👀).",
+      "journal_depuis": "demarrage",
+      "tour2": "redemarrer-serveur : sans jeu seulement → étiquette sans-jeu-seul ; « [PNJ] Poses du staff » s'écrit au démarrage : journal lu depuis le démarrage",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\panel.panel.json"
+    },
+    {
+      "id": "panel.panel-82-0006",
+      "titre": "En bêta fermée, un compte hors liste blanche est refusé avec la phrase de la bêta",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=ouverture.etat valeur=beta_fermee",
+        "lancement compte=neuf attendu=refus",
+        "reglage-base cle=ouverture.etat valeur=ouvert redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "lancement refusé (Novice) : Le serveur est en bêta fermée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "reglages.db Valeurs ouverture.etat + Admin/Ouverture/Ouverture.cs (MotifListeBlanche) ; tests Admin/OuvertureTests.cs",
+      "source": "D1a-82 : preuve de DP-17 (bilan DP-17/DP-39)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-17"
+      ],
+      "note": "Le staff passe toujours (Ouverture.Verifier) : seul un compte sans droit montre le refus. À suivre de panel.panel-82-0007 (remise à « ouvert »), sinon la copie reste fermée.",
+      "quand_origine": [
+        "chat texte=\".reglage ouverture.etat beta_fermee\"",
+        "le compte sans droit du bot (personae neuf, compte Novice, sans « beta.tester ») demande à entrer en jeu"
+      ],
+      "alors_origine": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'ouverture.etat'",
+          "attendu": "beta_fermee"
+        },
+        {
+          "type": "message",
+          "contient": "Le serveur est en bêta fermée : seuls les bêta-testeurs peuvent jouer pour l'instant.",
+          "si_echec": "bot"
+        }
+      ],
+      "tour2": "geste lancement (POST /api/lanzamiento, où se fait le contrôle d'entrée) pour le compte neuf ; copie remise à « ouvert » à la fin",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\lancement-t2.json"
+    },
+    {
+      "id": "panel.panel-82-0007",
+      "titre": "Remis à « ouvert », le même compte entre de nouveau",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=ouverture.etat valeur=beta_fermee redemarrer=non",
+        "reglage-base cle=ouverture.etat valeur=ouvert",
+        "lancement compte=neuf attendu=ok"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "lancement : ok (Novice)"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "bêta fermée"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "reglages.db Valeurs ouverture.etat",
+      "source": "D1a-82 : preuve de DP-17 (bilan DP-17/DP-39)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-17"
+      ],
+      "note": "L'entrée du compte neuf se voit à son arrivée en jeu (le bot le joue) ; la liste blanche ajoutée depuis le panel reste hors bot.",
+      "quand_origine": [
+        "chat texte=\".reglage ouverture.etat ouvert\"",
+        "le compte sans droit du bot (personae neuf) entre en jeu"
+      ],
+      "alors_origine": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'ouverture.etat'",
+          "attendu": "ouvert"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "bêta fermée"
+          ],
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "geste lancement pour le compte neuf après remise à « ouvert »",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\lancement-t2.json"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\panel.panel.json avec les cas corrigés des tours suivants"
+}

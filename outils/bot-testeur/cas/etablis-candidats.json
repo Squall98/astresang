@@ -1,0 +1,3915 @@
+{
+ "schema": 1,
+ "categorie": "etablis-candidats",
+ "section": "metiers.etablis-quete",
+ "titre": "Établis de quête : témoins posés et candidats à départager",
+ "fabrique": {
+  "par": "developpement/D1b-76-…/essais/scripts/faire_fiche.py",
+  "le": "2026-11-18",
+  "source": "datos/etablis_quete.json (etablis, candidats) + world.db Recipes",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "etablis-candidats-0001",
+   "titre": "Témoin : l'établi posé 480598 (carte 111673344) ouvre la compétence 234 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 111673344,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 12001,
+      "quantite": 3
+     },
+     {
+      "objet": 13919,
+      "quantite": 3
+     },
+     {
+      "objet": 13929,
+      "quantite": 3
+     },
+     {
+      "objet": 13941,
+      "quantite": 3
+     },
+     {
+      "objet": 13977,
+      "quantite": 3
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480598 competence=234 case=330 recette=14038"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480598\\ opened\\ with\\ skill\\ 234|\\[Atelier\\]\\ Élément\\ 480598\\ ouvert\\ avec\\ la\\ compétence\\ 234)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 14038\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 14038\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 111673344:480598 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-234"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0002",
+   "titre": "Témoin : l'établi posé 484125 (carte 99356682) ouvre la compétence 246 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 99356682,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1456,
+      "quantite": 6
+     },
+     {
+      "objet": 13730,
+      "quantite": 8
+     },
+     {
+      "objet": 416,
+      "quantite": 10
+     },
+     {
+      "objet": 544,
+      "quantite": 2
+     },
+     {
+      "objet": 1985,
+      "quantite": 4
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=484125 competence=246 case=315 recette=14980"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 484125\\ opened\\ with\\ skill\\ 246|\\[Atelier\\]\\ Élément\\ 484125\\ ouvert\\ avec\\ la\\ compétence\\ 246)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 14980\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 14980\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 99356682:484125 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-246"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0003",
+   "titre": "Témoin : l'établi posé 521470 (carte 214435844) ouvre la compétence 332 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 214435844,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 9976,
+      "quantite": 1
+     },
+     {
+      "objet": 8682,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=521470 competence=332 case=260 recette=9977"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 521470\\ opened\\ with\\ skill\\ 332|\\[Atelier\\]\\ Élément\\ 521470\\ ouvert\\ avec\\ la\\ compétence\\ 332)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 9977\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 9977\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 214435844:521470 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-332"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0004",
+   "titre": "Témoin : l'établi posé 521470 (carte 214435844) ouvre la compétence 337 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 214435844,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 17442,
+      "quantite": 1
+     },
+     {
+      "objet": 17443,
+      "quantite": 1
+     },
+     {
+      "objet": 17444,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=521470 competence=337 case=260 recette=10046"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 521470\\ opened\\ with\\ skill\\ 337|\\[Atelier\\]\\ Élément\\ 521470\\ ouvert\\ avec\\ la\\ compétence\\ 337)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 10046\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 10046\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 214435844:521470 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-337"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0005",
+   "titre": "Témoin : l'établi posé 509207 (carte 158336514) ouvre la compétence 349 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 158336514,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 2358,
+      "quantite": 10
+     },
+     {
+      "objet": 8252,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=509207 competence=349 case=246 recette=18203"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 509207\\ opened\\ with\\ skill\\ 349|\\[Atelier\\]\\ Élément\\ 509207\\ ouvert\\ avec\\ la\\ compétence\\ 349)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 18203\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 18203\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 158336514:509207 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-349"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0006",
+   "titre": "Témoin : l'établi posé 509216 (carte 155975694) ouvre la compétence 350 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 155975694,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 18198,
+      "quantite": 1
+     },
+     {
+      "objet": 380,
+      "quantite": 20
+     },
+     {
+      "objet": 1734,
+      "quantite": 10
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=509216 competence=350 case=183 recette=18208"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 509216\\ opened\\ with\\ skill\\ 350|\\[Atelier\\]\\ Élément\\ 509216\\ ouvert\\ avec\\ la\\ compétence\\ 350)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 18208\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 18208\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 155975694:509216 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-350"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0007",
+   "titre": "Témoin : l'établi posé 511904 (carte 186385924) ouvre la compétence 358 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 186385924,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 17995,
+      "quantite": 3
+     },
+     {
+      "objet": 17993,
+      "quantite": 3
+     },
+     {
+      "objet": 17992,
+      "quantite": 3
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=511904 competence=358 case=291 recette=19415"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 511904\\ opened\\ with\\ skill\\ 358|\\[Atelier\\]\\ Élément\\ 511904\\ ouvert\\ avec\\ la\\ compétence\\ 358)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 19415\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 19415\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 186385924:511904 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-358"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0008",
+   "titre": "Témoin : l'établi posé 538505 (carte 197132288) ouvre la compétence 373 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 197132288,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20853,
+      "quantite": 1
+     },
+     {
+      "objet": 6765,
+      "quantite": 5
+     },
+     {
+      "objet": 395,
+      "quantite": 3
+     },
+     {
+      "objet": 1634,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=538505 competence=373 case=509 recette=21106"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 538505\\ opened\\ with\\ skill\\ 373|\\[Atelier\\]\\ Élément\\ 538505\\ ouvert\\ avec\\ la\\ compétence\\ 373)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21106\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21106\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 197132288:538505 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-373"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0009",
+   "titre": "Témoin : l'établi posé 517682 (carte 95687169) ouvre la compétence 377 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 95687169,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 425,
+      "quantite": 5
+     },
+     {
+      "objet": 311,
+      "quantite": 4
+     },
+     {
+      "objet": 381,
+      "quantite": 7
+     },
+     {
+      "objet": 10831,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517682 competence=377 case=352 recette=21751"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517682\\ opened\\ with\\ skill\\ 377|\\[Atelier\\]\\ Élément\\ 517682\\ ouvert\\ avec\\ la\\ compétence\\ 377)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21751\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21751\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 95687169:517682 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-377"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0010",
+   "titre": "Témoin : l'établi posé 517687 (carte 84541960) ouvre la compétence 378 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 84541960,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1773,
+      "quantite": 5
+     },
+     {
+      "objet": 1324,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517687 competence=378 case=131 recette=21752"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517687\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517687\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21752\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21752\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 84541960:517687 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-378"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0011",
+   "titre": "Témoin : l'établi posé 517689 (carte 126617600) ouvre la compétence 378 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 126617600,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1773,
+      "quantite": 5
+     },
+     {
+      "objet": 1324,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517689 competence=378 case=435 recette=21752"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517689\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517689\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21752\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21752\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 126617600:517689 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-378"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0012",
+   "titre": "Témoin : l'établi posé 517688 (carte 183109639) ouvre la compétence 378 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 183109639,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1773,
+      "quantite": 5
+     },
+     {
+      "objet": 1324,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517688 competence=378 case=469 recette=21752"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517688\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517688\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21752\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21752\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 183109639:517688 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-378"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0013",
+   "titre": "Témoin : l'établi posé 517690 (carte 192413704) ouvre la compétence 378 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192413704,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1773,
+      "quantite": 5
+     },
+     {
+      "objet": 1324,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517690 competence=378 case=441 recette=21752"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517690\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517690\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21752\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21752\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 192413704:517690 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-378"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0014",
+   "titre": "Témoin : l'établi posé 519864 (carte 207624196) ouvre la compétence 388 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 207624196,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 7018,
+      "quantite": 5
+     },
+     {
+      "objet": 311,
+      "quantite": 1
+     },
+     {
+      "objet": 287,
+      "quantite": 10
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=519864 competence=388 case=330 recette=23167"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 519864\\ opened\\ with\\ skill\\ 388|\\[Atelier\\]\\ Élément\\ 519864\\ ouvert\\ avec\\ la\\ compétence\\ 388)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 23167\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 23167\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 207624196:519864 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-388"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0015",
+   "titre": "Témoin : l'établi posé 520772 (carte 211294210) ouvre la compétence 394 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 211294210,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 24056,
+      "quantite": 10
+     },
+     {
+      "objet": 7018,
+      "quantite": 2
+     },
+     {
+      "objet": 1977,
+      "quantite": 10
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=520772 competence=394 case=299 recette=24061"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 520772\\ opened\\ with\\ skill\\ 394|\\[Atelier\\]\\ Élément\\ 520772\\ ouvert\\ avec\\ la\\ compétence\\ 394)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 24061\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 24061\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 211294210:520772 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-394"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0016",
+   "titre": "Témoin : l'établi posé 524200 (carte 221249536) ouvre la compétence 401 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 221249536,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 463,
+      "quantite": 30
+     },
+     {
+      "objet": 464,
+      "quantite": 6
+     },
+     {
+      "objet": 1660,
+      "quantite": 6
+     },
+     {
+      "objet": 1528,
+      "quantite": 6
+     },
+     {
+      "objet": 2540,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=524200 competence=401 case=264 recette=26369"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 524200\\ opened\\ with\\ skill\\ 401|\\[Atelier\\]\\ Élément\\ 524200\\ ouvert\\ avec\\ la\\ compétence\\ 401)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 26369\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 26369\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 221249536:524200 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-401"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0017",
+   "titre": "Témoin : l'établi posé 529578 (carte 227279878) ouvre la compétence 412 et fabrique sa recette",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 227279878,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27403,
+      "quantite": 1
+     },
+     {
+      "objet": 27397,
+      "quantite": 1
+     },
+     {
+      "objet": 27401,
+      "quantite": 1
+     },
+     {
+      "objet": 27400,
+      "quantite": 1
+     },
+     {
+      "objet": 27399,
+      "quantite": 1
+     },
+     {
+      "objet": 27398,
+      "quantite": 1
+     },
+     {
+      "objet": 27621,
+      "quantite": 7
+     },
+     {
+      "objet": 16387,
+      "quantite": 7
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=529578 competence=412 case=271 recette=27714"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 529578\\ opened\\ with\\ skill\\ 412|\\[Atelier\\]\\ Élément\\ 529578\\ ouvert\\ avec\\ la\\ compétence\\ 412)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 27714\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 27714\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « etablis » 227279878:529578 (D1b-69)",
+   "graine": null,
+   "etiquettes": [
+    "temoin",
+    "competence-412"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0018",
+   "titre": "Candidat : l'élément 465414 (carte 85986816) ouvre-t-il « Préparer de l'huile de foie » (compétence 206) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 85986816,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1750,
+      "quantite": 50
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=465414 competence=206 case=310 recette=12934 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 465414\\ opened\\ with\\ skill\\ 206|\\[Atelier\\]\\ Élément\\ 465414\\ ouvert\\ avec\\ la\\ compétence\\ 206)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 12934\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 12934\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 206 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-206"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0019",
+   "titre": "Candidat : l'élément 465446 (carte 85986816) ouvre-t-il « Préparer de l'huile de foie » (compétence 206) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 85986816,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1750,
+      "quantite": 50
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=465446 competence=206 case=498 recette=12934 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 465446\\ opened\\ with\\ skill\\ 206|\\[Atelier\\]\\ Élément\\ 465446\\ ouvert\\ avec\\ la\\ compétence\\ 206)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 12934\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 12934\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 206 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-206"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0020",
+   "titre": "Candidat : l'élément 465744 (carte 85986816) ouvre-t-il « Préparer de l'huile de foie » (compétence 206) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 85986816,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1750,
+      "quantite": 50
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=465744 competence=206 case=242 recette=12934 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 465744\\ opened\\ with\\ skill\\ 206|\\[Atelier\\]\\ Élément\\ 465744\\ ouvert\\ avec\\ la\\ compétence\\ 206)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 12934\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 12934\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 206 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-206"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0021",
+   "titre": "Candidat : l'élément 465746 (carte 85986816) ouvre-t-il « Préparer de l'huile de foie » (compétence 206) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 85986816,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1750,
+      "quantite": 50
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=465746 competence=206 case=396 recette=12934 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 465746\\ opened\\ with\\ skill\\ 206|\\[Atelier\\]\\ Élément\\ 465746\\ ouvert\\ avec\\ la\\ compétence\\ 206)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 12934\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 12934\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 206 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-206"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0022",
+   "titre": "Candidat : l'élément 456510 (carte 54531087) ouvre-t-il « Fabriquer une Épée Tunkou » (compétence 222) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13902,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456510 competence=222 case=243 recette=13879 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456510\\ opened\\ with\\ skill\\ 222|\\[Atelier\\]\\ Élément\\ 456510\\ ouvert\\ avec\\ la\\ compétence\\ 222)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13879\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13879\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 222 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-222"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0023",
+   "titre": "Candidat : l'élément 456511 (carte 54531087) ouvre-t-il « Fabriquer une Épée Tunkou » (compétence 222) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13902,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456511 competence=222 case=284 recette=13879 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456511\\ opened\\ with\\ skill\\ 222|\\[Atelier\\]\\ Élément\\ 456511\\ ouvert\\ avec\\ la\\ compétence\\ 222)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13879\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13879\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 222 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-222"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0024",
+   "titre": "Candidat : l'élément 480506 (carte 54531087) ouvre-t-il « Fabriquer une Épée Tunkou » (compétence 222) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13902,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=222 case=342 recette=13879 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 222|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 222)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13879\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13879\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 222 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-222"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0025",
+   "titre": "Candidat : l'élément 456713 (carte 54170914) ouvre-t-il « Fabriquer un Bouclier frigostien » (compétence 223) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54170914,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13903,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456713 competence=223 case=225 recette=13880 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456713\\ opened\\ with\\ skill\\ 223|\\[Atelier\\]\\ Élément\\ 456713\\ ouvert\\ avec\\ la\\ compétence\\ 223)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13880\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13880\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 223 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-223"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0026",
+   "titre": "Candidat : l'élément 456714 (carte 54170914) ouvre-t-il « Fabriquer un Bouclier frigostien » (compétence 223) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54170914,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13903,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456714 competence=223 case=415 recette=13880 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456714\\ opened\\ with\\ skill\\ 223|\\[Atelier\\]\\ Élément\\ 456714\\ ouvert\\ avec\\ la\\ compétence\\ 223)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13880\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13880\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 223 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-223"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0027",
+   "titre": "Candidat : l'élément 538583 (carte 54170914) ouvre-t-il « Fabriquer un Bouclier frigostien » (compétence 223) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54170914,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13903,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=538583 competence=223 case=335 recette=13880 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 538583\\ opened\\ with\\ skill\\ 223|\\[Atelier\\]\\ Élément\\ 538583\\ ouvert\\ avec\\ la\\ compétence\\ 223)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13880\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13880\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 223 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-223"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0028",
+   "titre": "Candidat : l'élément 456510 (carte 54531087) ouvre-t-il « Fabriquer une Scie Bill » (compétence 225) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13905,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456510 competence=225 case=243 recette=13882 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456510\\ opened\\ with\\ skill\\ 225|\\[Atelier\\]\\ Élément\\ 456510\\ ouvert\\ avec\\ la\\ compétence\\ 225)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13882\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13882\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 225 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-225"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0029",
+   "titre": "Candidat : l'élément 456511 (carte 54531087) ouvre-t-il « Fabriquer une Scie Bill » (compétence 225) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13905,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456511 competence=225 case=284 recette=13882 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456511\\ opened\\ with\\ skill\\ 225|\\[Atelier\\]\\ Élément\\ 456511\\ ouvert\\ avec\\ la\\ compétence\\ 225)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13882\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13882\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 225 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-225"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0030",
+   "titre": "Candidat : l'élément 480506 (carte 54531087) ouvre-t-il « Fabriquer une Scie Bill » (compétence 225) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13905,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=225 case=342 recette=13882 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 225|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 225)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13882\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13882\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 225 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-225"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0031",
+   "titre": "Candidat : l'élément 456510 (carte 54531087) ouvre-t-il « Fabriquer une Tapette Essapu » (compétence 226) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13906,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456510 competence=226 case=243 recette=13883 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456510\\ opened\\ with\\ skill\\ 226|\\[Atelier\\]\\ Élément\\ 456510\\ ouvert\\ avec\\ la\\ compétence\\ 226)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13883\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13883\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 226 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-226"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0032",
+   "titre": "Candidat : l'élément 456511 (carte 54531087) ouvre-t-il « Fabriquer une Tapette Essapu » (compétence 226) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13906,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456511 competence=226 case=284 recette=13883 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456511\\ opened\\ with\\ skill\\ 226|\\[Atelier\\]\\ Élément\\ 456511\\ ouvert\\ avec\\ la\\ compétence\\ 226)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13883\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13883\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 226 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-226"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0033",
+   "titre": "Candidat : l'élément 480506 (carte 54531087) ouvre-t-il « Fabriquer une Tapette Essapu » (compétence 226) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54531087,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13906,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=480506 competence=226 case=342 recette=13883 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 480506\\ opened\\ with\\ skill\\ 226|\\[Atelier\\]\\ Élément\\ 480506\\ ouvert\\ avec\\ la\\ compétence\\ 226)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13883\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13883\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 226 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-226"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0034",
+   "titre": "Candidat : l'élément 456713 (carte 54170914) ouvre-t-il « Fabriquer une Pelle Sbelsse » (compétence 227) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54170914,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13907,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456713 competence=227 case=225 recette=13884 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456713\\ opened\\ with\\ skill\\ 227|\\[Atelier\\]\\ Élément\\ 456713\\ ouvert\\ avec\\ la\\ compétence\\ 227)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13884\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13884\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 227 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-227"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0035",
+   "titre": "Candidat : l'élément 456714 (carte 54170914) ouvre-t-il « Fabriquer une Pelle Sbelsse » (compétence 227) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54170914,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13907,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=456714 competence=227 case=415 recette=13884 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 456714\\ opened\\ with\\ skill\\ 227|\\[Atelier\\]\\ Élément\\ 456714\\ ouvert\\ avec\\ la\\ compétence\\ 227)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13884\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13884\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 227 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-227"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0036",
+   "titre": "Candidat : l'élément 538583 (carte 54170914) ouvre-t-il « Fabriquer une Pelle Sbelsse » (compétence 227) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54170914,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11250,
+      "quantite": 1
+     },
+     {
+      "objet": 11254,
+      "quantite": 1
+     },
+     {
+      "objet": 11257,
+      "quantite": 1
+     },
+     {
+      "objet": 11253,
+      "quantite": 1
+     },
+     {
+      "objet": 11475,
+      "quantite": 1
+     },
+     {
+      "objet": 13907,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=538583 competence=227 case=335 recette=13884 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 538583\\ opened\\ with\\ skill\\ 227|\\[Atelier\\]\\ Élément\\ 538583\\ ouvert\\ avec\\ la\\ compétence\\ 227)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 13884\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 13884\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 227 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-227"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0037",
+   "titre": "Candidat : l'élément 486661 (carte 145228295) ouvre-t-il « Fabriquer une savonnette » (compétence 279) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 145228295,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 309,
+      "quantite": 1
+     },
+     {
+      "objet": 389,
+      "quantite": 1
+     },
+     {
+      "objet": 997,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=486661 competence=279 case=468 recette=15828 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 486661\\ opened\\ with\\ skill\\ 279|\\[Atelier\\]\\ Élément\\ 486661\\ ouvert\\ avec\\ la\\ compétence\\ 279)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 15828\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 15828\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 279 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-279"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0038",
+   "titre": "Candidat : l'élément 486662 (carte 145228295) ouvre-t-il « Fabriquer une savonnette » (compétence 279) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 145228295,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 309,
+      "quantite": 1
+     },
+     {
+      "objet": 389,
+      "quantite": 1
+     },
+     {
+      "objet": 997,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=486662 competence=279 case=444 recette=15828 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 486662\\ opened\\ with\\ skill\\ 279|\\[Atelier\\]\\ Élément\\ 486662\\ ouvert\\ avec\\ la\\ compétence\\ 279)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 15828\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 15828\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 279 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-279"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0039",
+   "titre": "Candidat : l'élément 486770 (carte 145228295) ouvre-t-il « Fabriquer une savonnette » (compétence 279) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 145228295,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 309,
+      "quantite": 1
+     },
+     {
+      "objet": 389,
+      "quantite": 1
+     },
+     {
+      "objet": 997,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=486770 competence=279 case=359 recette=15828 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 486770\\ opened\\ with\\ skill\\ 279|\\[Atelier\\]\\ Élément\\ 486770\\ ouvert\\ avec\\ la\\ compétence\\ 279)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 15828\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 15828\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 279 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-279"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0040",
+   "titre": "Candidat : l'élément 515663 (carte 192940036) ouvre-t-il « Utiliser l'atelier du Mage Ax » (compétence 333) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192940036,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1337,
+      "quantite": 5
+     },
+     {
+      "objet": 16467,
+      "quantite": 35
+     },
+     {
+      "objet": 11338,
+      "quantite": 2
+     },
+     {
+      "objet": 519,
+      "quantite": 10
+     },
+     {
+      "objet": 1986,
+      "quantite": 10
+     },
+     {
+      "objet": 16387,
+      "quantite": 35
+     },
+     {
+      "objet": 17060,
+      "quantite": 3
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=515663 competence=333 case=347 recette=10065 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 515663\\ opened\\ with\\ skill\\ 333|\\[Atelier\\]\\ Élément\\ 515663\\ ouvert\\ avec\\ la\\ compétence\\ 333)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 10065\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 10065\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 333 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-333"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0041",
+   "titre": "Candidat : l'élément 515664 (carte 192940036) ouvre-t-il « Utiliser l'atelier du Mage Ax » (compétence 333) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 192940036,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1337,
+      "quantite": 5
+     },
+     {
+      "objet": 16467,
+      "quantite": 35
+     },
+     {
+      "objet": 11338,
+      "quantite": 2
+     },
+     {
+      "objet": 519,
+      "quantite": 10
+     },
+     {
+      "objet": 1986,
+      "quantite": 10
+     },
+     {
+      "objet": 16387,
+      "quantite": 35
+     },
+     {
+      "objet": 17060,
+      "quantite": 3
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=515664 competence=333 case=340 recette=10065 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 515664\\ opened\\ with\\ skill\\ 333|\\[Atelier\\]\\ Élément\\ 515664\\ ouvert\\ avec\\ la\\ compétence\\ 333)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 10065\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 10065\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 333 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-333"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0042",
+   "titre": "Candidat : l'élément 508323 (carte 168559616) ouvre-t-il « Atelier Indicible » (compétence 346) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 168559616,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 17991,
+      "quantite": 3
+     },
+     {
+      "objet": 17992,
+      "quantite": 3
+     },
+     {
+      "objet": 17993,
+      "quantite": 3
+     },
+     {
+      "objet": 17994,
+      "quantite": 3
+     },
+     {
+      "objet": 17995,
+      "quantite": 3
+     },
+     {
+      "objet": 17160,
+      "quantite": 3
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=508323 competence=346 case=324 recette=18082 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 508323\\ opened\\ with\\ skill\\ 346|\\[Atelier\\]\\ Élément\\ 508323\\ ouvert\\ avec\\ la\\ compétence\\ 346)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 18082\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 18082\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 346 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-346"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0043",
+   "titre": "Candidat : l'élément 508406 (carte 168559616) ouvre-t-il « Atelier Indicible » (compétence 346) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 168559616,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 17991,
+      "quantite": 3
+     },
+     {
+      "objet": 17992,
+      "quantite": 3
+     },
+     {
+      "objet": 17993,
+      "quantite": 3
+     },
+     {
+      "objet": 17994,
+      "quantite": 3
+     },
+     {
+      "objet": 17995,
+      "quantite": 3
+     },
+     {
+      "objet": 17160,
+      "quantite": 3
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=508406 competence=346 case=155 recette=18082 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 508406\\ opened\\ with\\ skill\\ 346|\\[Atelier\\]\\ Élément\\ 508406\\ ouvert\\ avec\\ la\\ compétence\\ 346)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 18082\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 18082\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 346 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-346"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0044",
+   "titre": "Candidat : l'élément 508147 (carte 88088322) ouvre-t-il « Atelier de fortune » (compétence 378) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 88088322,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1773,
+      "quantite": 5
+     },
+     {
+      "objet": 1324,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=508147 competence=378 case=317 recette=21752 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 508147\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 508147\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21752\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21752\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 378 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-378"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0045",
+   "titre": "Candidat : l'élément 517686 (carte 88088322) ouvre-t-il « Atelier de fortune » (compétence 378) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 88088322,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1773,
+      "quantite": 5
+     },
+     {
+      "objet": 1324,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517686 competence=378 case=330 recette=21752 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517686\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517686\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21752\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21752\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 378 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-378"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0046",
+   "titre": "Candidat : l'élément 474822 (carte 99091969) ouvre-t-il « Restaurer un livre » (compétence 381) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 99091969,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 21982,
+      "quantite": 1
+     },
+     {
+      "objet": 8364,
+      "quantite": 10
+     },
+     {
+      "objet": 11497,
+      "quantite": 5
+     },
+     {
+      "objet": 425,
+      "quantite": 50
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=474822 competence=381 case=399 recette=21983 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 474822\\ opened\\ with\\ skill\\ 381|\\[Atelier\\]\\ Élément\\ 474822\\ ouvert\\ avec\\ la\\ compétence\\ 381)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21983\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21983\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 381 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-381"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0047",
+   "titre": "Candidat : l'élément 507900 (carte 99091969) ouvre-t-il « Restaurer un livre » (compétence 381) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 99091969,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 21982,
+      "quantite": 1
+     },
+     {
+      "objet": 8364,
+      "quantite": 10
+     },
+     {
+      "objet": 11497,
+      "quantite": 5
+     },
+     {
+      "objet": 425,
+      "quantite": 50
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=507900 competence=381 case=370 recette=21983 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 507900\\ opened\\ with\\ skill\\ 381|\\[Atelier\\]\\ Élément\\ 507900\\ ouvert\\ avec\\ la\\ compétence\\ 381)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 21983\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 21983\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 381 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-381"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0048",
+   "titre": "Candidat : l'élément 519671 (carte 205520902) ouvre-t-il « Sculpter un bâton en bambou spirituel » (compétence 387) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 205520902,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 23523,
+      "quantite": 1
+     },
+     {
+      "objet": 16211,
+      "quantite": 1
+     },
+     {
+      "objet": 7290,
+      "quantite": 15
+     },
+     {
+      "objet": 7291,
+      "quantite": 6
+     },
+     {
+      "objet": 16212,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=519671 competence=387 case=517 recette=23522 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 519671\\ opened\\ with\\ skill\\ 387|\\[Atelier\\]\\ Élément\\ 519671\\ ouvert\\ avec\\ la\\ compétence\\ 387)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 23522\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 23522\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 387 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-387"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0049",
+   "titre": "Candidat : l'élément 519863 (carte 205520902) ouvre-t-il « Sculpter un bâton en bambou spirituel » (compétence 387) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 205520902,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 23523,
+      "quantite": 1
+     },
+     {
+      "objet": 16211,
+      "quantite": 1
+     },
+     {
+      "objet": 7290,
+      "quantite": 15
+     },
+     {
+      "objet": 7291,
+      "quantite": 6
+     },
+     {
+      "objet": 16212,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=519863 competence=387 case=328 recette=23522 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 519863\\ opened\\ with\\ skill\\ 387|\\[Atelier\\]\\ Élément\\ 519863\\ ouvert\\ avec\\ la\\ compétence\\ 387)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 23522\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 23522\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 387 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-387"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0050",
+   "titre": "Candidat : l'élément 520706 (carte 211295234) ouvre-t-il « Brasser de la bière forte » (compétence 390) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 211295234,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 23179,
+      "quantite": 1
+     },
+     {
+      "objet": 7055,
+      "quantite": 1
+     },
+     {
+      "objet": 1977,
+      "quantite": 1
+     },
+     {
+      "objet": 23482,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=520706 competence=390 case=339 recette=23733 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 520706\\ opened\\ with\\ skill\\ 390|\\[Atelier\\]\\ Élément\\ 520706\\ ouvert\\ avec\\ la\\ compétence\\ 390)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 23733\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 23733\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 390 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-390"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0051",
+   "titre": "Candidat : l'élément 520707 (carte 211295234) ouvre-t-il « Brasser de la bière forte » (compétence 390) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 211295234,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 23179,
+      "quantite": 1
+     },
+     {
+      "objet": 7055,
+      "quantite": 1
+     },
+     {
+      "objet": 1977,
+      "quantite": 1
+     },
+     {
+      "objet": 23482,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=520707 competence=390 case=283 recette=23733 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 520707\\ opened\\ with\\ skill\\ 390|\\[Atelier\\]\\ Élément\\ 520707\\ ouvert\\ avec\\ la\\ compétence\\ 390)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 23733\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 23733\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 390 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-390"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0052",
+   "titre": "Candidat : l'élément 502520 (carte 163055618) ouvre-t-il « Créer une rune d'harmonie » (compétence 399) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 163055618,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1536,
+      "quantite": 4
+     },
+     {
+      "objet": 1538,
+      "quantite": 4
+     },
+     {
+      "objet": 1535,
+      "quantite": 4
+     },
+     {
+      "objet": 1537,
+      "quantite": 4
+     },
+     {
+      "objet": 14635,
+      "quantite": 200
+     },
+     {
+      "objet": 21966,
+      "quantite": 2
+     },
+     {
+      "objet": 1478,
+      "quantite": 1
+     },
+     {
+      "objet": 26159,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=502520 competence=399 case=286 recette=25809 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 502520\\ opened\\ with\\ skill\\ 399|\\[Atelier\\]\\ Élément\\ 502520\\ ouvert\\ avec\\ la\\ compétence\\ 399)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 25809\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 25809\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 399 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-399"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0053",
+   "titre": "Candidat : l'élément 502521 (carte 163055618) ouvre-t-il « Créer une rune d'harmonie » (compétence 399) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 163055618,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1536,
+      "quantite": 4
+     },
+     {
+      "objet": 1538,
+      "quantite": 4
+     },
+     {
+      "objet": 1535,
+      "quantite": 4
+     },
+     {
+      "objet": 1537,
+      "quantite": 4
+     },
+     {
+      "objet": 14635,
+      "quantite": 200
+     },
+     {
+      "objet": 21966,
+      "quantite": 2
+     },
+     {
+      "objet": 1478,
+      "quantite": 1
+     },
+     {
+      "objet": 26159,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=502521 competence=399 case=344 recette=25809 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 502521\\ opened\\ with\\ skill\\ 399|\\[Atelier\\]\\ Élément\\ 502521\\ ouvert\\ avec\\ la\\ compétence\\ 399)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 25809\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 25809\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 399 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-399"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0054",
+   "titre": "Candidat : l'élément 502522 (carte 163055618) ouvre-t-il « Créer une rune d'harmonie » (compétence 399) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 163055618,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1536,
+      "quantite": 4
+     },
+     {
+      "objet": 1538,
+      "quantite": 4
+     },
+     {
+      "objet": 1535,
+      "quantite": 4
+     },
+     {
+      "objet": 1537,
+      "quantite": 4
+     },
+     {
+      "objet": 14635,
+      "quantite": 200
+     },
+     {
+      "objet": 21966,
+      "quantite": 2
+     },
+     {
+      "objet": 1478,
+      "quantite": 1
+     },
+     {
+      "objet": 26159,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=502522 competence=399 case=394 recette=25809 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 502522\\ opened\\ with\\ skill\\ 399|\\[Atelier\\]\\ Élément\\ 502522\\ ouvert\\ avec\\ la\\ compétence\\ 399)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 25809\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 25809\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 399 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-399"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0055",
+   "titre": "Candidat : l'élément 502523 (carte 163055618) ouvre-t-il « Créer une rune d'harmonie » (compétence 399) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 163055618,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1536,
+      "quantite": 4
+     },
+     {
+      "objet": 1538,
+      "quantite": 4
+     },
+     {
+      "objet": 1535,
+      "quantite": 4
+     },
+     {
+      "objet": 1537,
+      "quantite": 4
+     },
+     {
+      "objet": 14635,
+      "quantite": 200
+     },
+     {
+      "objet": 21966,
+      "quantite": 2
+     },
+     {
+      "objet": 1478,
+      "quantite": 1
+     },
+     {
+      "objet": 26159,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=502523 competence=399 case=438 recette=25809 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 502523\\ opened\\ with\\ skill\\ 399|\\[Atelier\\]\\ Élément\\ 502523\\ ouvert\\ avec\\ la\\ compétence\\ 399)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 25809\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 25809\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 399 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-399"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0056",
+   "titre": "Candidat : l'élément 502536 (carte 163055618) ouvre-t-il « Créer une rune d'harmonie » (compétence 399) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 163055618,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1536,
+      "quantite": 4
+     },
+     {
+      "objet": 1538,
+      "quantite": 4
+     },
+     {
+      "objet": 1535,
+      "quantite": 4
+     },
+     {
+      "objet": 1537,
+      "quantite": 4
+     },
+     {
+      "objet": 14635,
+      "quantite": 200
+     },
+     {
+      "objet": 21966,
+      "quantite": 2
+     },
+     {
+      "objet": 1478,
+      "quantite": 1
+     },
+     {
+      "objet": 26159,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=502536 competence=399 case=326 recette=25809 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 502536\\ opened\\ with\\ skill\\ 399|\\[Atelier\\]\\ Élément\\ 502536\\ ouvert\\ avec\\ la\\ compétence\\ 399)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 25809\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 25809\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 399 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-399"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0057",
+   "titre": "Candidat : l'élément 529540 (carte 224790533) ouvre-t-il « Tresser une corde » (compétence 413) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 224790533,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27748,
+      "quantite": 10
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=529540 competence=413 case=300 recette=27746 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 529540\\ opened\\ with\\ skill\\ 413|\\[Atelier\\]\\ Élément\\ 529540\\ ouvert\\ avec\\ la\\ compétence\\ 413)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 27746\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 27746\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 413 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-413"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0058",
+   "titre": "Candidat : l'élément 538608 (carte 224790533) ouvre-t-il « Tresser une corde » (compétence 413) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 224790533,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27748,
+      "quantite": 10
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=538608 competence=413 case=351 recette=27746 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 538608\\ opened\\ with\\ skill\\ 413|\\[Atelier\\]\\ Élément\\ 538608\\ ouvert\\ avec\\ la\\ compétence\\ 413)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 27746\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 27746\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 413 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-413"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0059",
+   "titre": "Candidat : l'élément 511638 (carte 183763982) ouvre-t-il « Forger le Ménologium » (compétence 417) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 183763982,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13367,
+      "quantite": 2
+     },
+     {
+      "objet": 19916,
+      "quantite": 1
+     },
+     {
+      "objet": 750,
+      "quantite": 6
+     },
+     {
+      "objet": 13988,
+      "quantite": 4
+     },
+     {
+      "objet": 29379,
+      "quantite": 24
+     },
+     {
+      "objet": 397,
+      "quantite": 3
+     },
+     {
+      "objet": 21217,
+      "quantite": 1
+     },
+     {
+      "objet": 29117,
+      "quantite": 12
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=511638 competence=417 case=173 recette=29110 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 511638\\ opened\\ with\\ skill\\ 417|\\[Atelier\\]\\ Élément\\ 511638\\ ouvert\\ avec\\ la\\ compétence\\ 417)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 29110\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 29110\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 417 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-417"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0060",
+   "titre": "Candidat : l'élément 511865 (carte 183763982) ouvre-t-il « Forger le Ménologium » (compétence 417) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 183763982,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13367,
+      "quantite": 2
+     },
+     {
+      "objet": 19916,
+      "quantite": 1
+     },
+     {
+      "objet": 750,
+      "quantite": 6
+     },
+     {
+      "objet": 13988,
+      "quantite": 4
+     },
+     {
+      "objet": 29379,
+      "quantite": 24
+     },
+     {
+      "objet": 397,
+      "quantite": 3
+     },
+     {
+      "objet": 21217,
+      "quantite": 1
+     },
+     {
+      "objet": 29117,
+      "quantite": 12
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=511865 competence=417 case=426 recette=29110 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 511865\\ opened\\ with\\ skill\\ 417|\\[Atelier\\]\\ Élément\\ 511865\\ ouvert\\ avec\\ la\\ compétence\\ 417)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 29110\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 29110\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 417 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-417"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0061",
+   "titre": "Candidat : l'élément 517209 (carte 183763982) ouvre-t-il « Forger le Ménologium » (compétence 417) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 183763982,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13367,
+      "quantite": 2
+     },
+     {
+      "objet": 19916,
+      "quantite": 1
+     },
+     {
+      "objet": 750,
+      "quantite": 6
+     },
+     {
+      "objet": 13988,
+      "quantite": 4
+     },
+     {
+      "objet": 29379,
+      "quantite": 24
+     },
+     {
+      "objet": 397,
+      "quantite": 3
+     },
+     {
+      "objet": 21217,
+      "quantite": 1
+     },
+     {
+      "objet": 29117,
+      "quantite": 12
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517209 competence=417 case=242 recette=29110 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517209\\ opened\\ with\\ skill\\ 417|\\[Atelier\\]\\ Élément\\ 517209\\ ouvert\\ avec\\ la\\ compétence\\ 417)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 29110\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 29110\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 417 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-417"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0062",
+   "titre": "Candidat : l'élément 517376 (carte 183763982) ouvre-t-il « Forger le Ménologium » (compétence 417) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 183763982,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13367,
+      "quantite": 2
+     },
+     {
+      "objet": 19916,
+      "quantite": 1
+     },
+     {
+      "objet": 750,
+      "quantite": 6
+     },
+     {
+      "objet": 13988,
+      "quantite": 4
+     },
+     {
+      "objet": 29379,
+      "quantite": 24
+     },
+     {
+      "objet": 397,
+      "quantite": 3
+     },
+     {
+      "objet": 21217,
+      "quantite": 1
+     },
+     {
+      "objet": 29117,
+      "quantite": 12
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517376 competence=417 case=309 recette=29110 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517376\\ opened\\ with\\ skill\\ 417|\\[Atelier\\]\\ Élément\\ 517376\\ ouvert\\ avec\\ la\\ compétence\\ 417)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 29110\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 29110\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 417 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-417"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0063",
+   "titre": "Candidat : l'élément 517491 (carte 200803328) ouvre-t-il « Assembler l'analyseur onirique » (compétence 419) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 200803328,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30070,
+      "quantite": 1
+     },
+     {
+      "objet": 30067,
+      "quantite": 1
+     },
+     {
+      "objet": 30068,
+      "quantite": 1
+     },
+     {
+      "objet": 30069,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517491 competence=419 case=162 recette=30059 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517491\\ opened\\ with\\ skill\\ 419|\\[Atelier\\]\\ Élément\\ 517491\\ ouvert\\ avec\\ la\\ compétence\\ 419)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 30059\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 30059\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 419 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-419"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0064",
+   "titre": "Candidat : l'élément 517494 (carte 200803328) ouvre-t-il « Assembler l'analyseur onirique » (compétence 419) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 200803328,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30070,
+      "quantite": 1
+     },
+     {
+      "objet": 30067,
+      "quantite": 1
+     },
+     {
+      "objet": 30068,
+      "quantite": 1
+     },
+     {
+      "objet": 30069,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517494 competence=419 case=485 recette=30059 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517494\\ opened\\ with\\ skill\\ 419|\\[Atelier\\]\\ Élément\\ 517494\\ ouvert\\ avec\\ la\\ compétence\\ 419)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 30059\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 30059\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 419 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-419"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0065",
+   "titre": "Candidat : l'élément 517497 (carte 200803328) ouvre-t-il « Assembler l'analyseur onirique » (compétence 419) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 200803328,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30070,
+      "quantite": 1
+     },
+     {
+      "objet": 30067,
+      "quantite": 1
+     },
+     {
+      "objet": 30068,
+      "quantite": 1
+     },
+     {
+      "objet": 30069,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517497 competence=419 case=123 recette=30059 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517497\\ opened\\ with\\ skill\\ 419|\\[Atelier\\]\\ Élément\\ 517497\\ ouvert\\ avec\\ la\\ compétence\\ 419)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 30059\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 30059\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 419 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-419"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0066",
+   "titre": "Candidat : l'élément 517681 (carte 200803328) ouvre-t-il « Assembler l'analyseur onirique » (compétence 419) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 200803328,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30070,
+      "quantite": 1
+     },
+     {
+      "objet": 30067,
+      "quantite": 1
+     },
+     {
+      "objet": 30068,
+      "quantite": 1
+     },
+     {
+      "objet": 30069,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=517681 competence=419 case=144 recette=30059 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 517681\\ opened\\ with\\ skill\\ 419|\\[Atelier\\]\\ Élément\\ 517681\\ ouvert\\ avec\\ la\\ compétence\\ 419)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 30059\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 30059\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 419 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-419"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0067",
+   "titre": "Candidat : l'élément 535726 (carte 200803328) ouvre-t-il « Assembler l'analyseur onirique » (compétence 419) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 200803328,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30070,
+      "quantite": 1
+     },
+     {
+      "objet": 30067,
+      "quantite": 1
+     },
+     {
+      "objet": 30068,
+      "quantite": 1
+     },
+     {
+      "objet": 30069,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=535726 competence=419 case=145 recette=30059 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 535726\\ opened\\ with\\ skill\\ 419|\\[Atelier\\]\\ Élément\\ 535726\\ ouvert\\ avec\\ la\\ compétence\\ 419)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 30059\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 30059\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 419 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-419"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0068",
+   "titre": "Candidat : l'élément 539095 (carte 235537153) ouvre-t-il « Fabriquer un outil de chasse Rhoarim » (compétence 431) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 235537153,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 31747,
+      "quantite": 3
+     },
+     {
+      "objet": 31754,
+      "quantite": 5
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539095 competence=431 case=132 recette=31609 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 539095\\ opened\\ with\\ skill\\ 431|\\[Atelier\\]\\ Élément\\ 539095\\ ouvert\\ avec\\ la\\ compétence\\ 431)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 31609\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 31609\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 431 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-431"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0069",
+   "titre": "Candidat : l'élément 539117 (carte 235537153) ouvre-t-il « Fabriquer un outil de chasse Rhoarim » (compétence 431) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 235537153,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 31747,
+      "quantite": 3
+     },
+     {
+      "objet": 31754,
+      "quantite": 5
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539117 competence=431 case=254 recette=31609 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 539117\\ opened\\ with\\ skill\\ 431|\\[Atelier\\]\\ Élément\\ 539117\\ ouvert\\ avec\\ la\\ compétence\\ 431)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 31609\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 31609\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 431 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-431"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0070",
+   "titre": "Candidat : l'élément 539058 (carte 234619137) ouvre-t-il « Cuisiner une recette du chasseur-mangeur » (compétence 432) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 234619137,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 31822,
+      "quantite": 1
+     },
+     {
+      "objet": 31829,
+      "quantite": 1
+     },
+     {
+      "objet": 31869,
+      "quantite": 1
+     },
+     {
+      "objet": 31830,
+      "quantite": 5
+     },
+     {
+      "objet": 31828,
+      "quantite": 2
+     },
+     {
+      "objet": 1730,
+      "quantite": 10
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539058 competence=432 case=196 recette=31870 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 539058\\ opened\\ with\\ skill\\ 432|\\[Atelier\\]\\ Élément\\ 539058\\ ouvert\\ avec\\ la\\ compétence\\ 432)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 31870\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 31870\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 432 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-432"
+   ]
+  },
+  {
+   "id": "etablis-candidats-0071",
+   "titre": "Candidat : l'élément 539169 (carte 234619137) ouvre-t-il « Cuisiner une recette du chasseur-mangeur » (compétence 432) ?",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 234619137,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 31822,
+      "quantite": 1
+     },
+     {
+      "objet": 31829,
+      "quantite": 1
+     },
+     {
+      "objet": 31869,
+      "quantite": 1
+     },
+     {
+      "objet": 31830,
+      "quantite": 5
+     },
+     {
+      "objet": 31828,
+      "quantite": 2
+     },
+     {
+      "objet": 1730,
+      "quantite": 10
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539169 competence=432 case=414 recette=31870 forcer=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Element\\ 539169\\ opened\\ with\\ skill\\ 432|\\[Atelier\\]\\ Élément\\ 539169\\ ouvert\\ avec\\ la\\ compétence\\ 432)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "si_echec": "a-voir",
+     "motif": "(?:\\[Workshop\\]\\ Crafted\\ 1\\ x\\ 31870\\ |\\[Atelier\\]\\ Fabriqué\\ 1\\ x\\ 31870\\ \\(recette)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Workshop] Element … opened with skill … (WorkshopHandler.OpenAsync) ; [Interactives] Uso desconocido sinon",
+   "source": "datos/etablis_quete.json « candidats » 432 (D1b-69, candidats.md)",
+   "graine": null,
+   "etiquettes": [
+    "candidat",
+    "competence-432"
+   ]
+  }
+ ]
+}

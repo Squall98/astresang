@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "categorie": "quete-arme-fatale",
+  "section": "base-quetes.objectifs",
+  "titre": "La vraie quête « L'arme fatale » (1939) jouée de bout en bout (D1b-92)",
+  "fabrique": {
+    "par": "à la main (D1b-92)",
+    "le": "2026-11-19",
+    "source": "datos/quests_3.6.10.10.json, content/quests/objectives.json, datos/objets_objectif_quete.json, datos/sorts_de_quetes.json, guide L'arme fatale",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "quete-arme-fatale-0001",
+      "titre": "Cliquer la pierre de [-10,-31] donne le Bloc de nécronyx brut et ferme l'objectif 13473",
+      "etant_donne": {
+        "personnage": "admin, niveau 200",
+        "carte": 186908932,
+        "monstres": [],
+        "objets": [],
+        "quete": "1939 à l'étape 2579 (commande admin de quête si 1938 n'est pas faite)"
+      },
+      "quand": [
+        "utiliser l'élément 511912 sur la carte 186908932"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Objectives FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1939",
+          "attendu": "contient 13473"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Misiones\\]|\\[Quêtes\\])",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Quests.QueteArmeFataleTests.La_pierre_de_moins10_moins31_donne_le_bloc_de_necronyx_brut",
+      "source": "guide L'arme fatale (« en [-10,-31] en cliquant sur la pierre ») ; texte 30122 de Gobanos ; seul élément de la carte",
+      "graine": null
+    },
+    {
+      "id": "quete-arme-fatale-0002",
+      "titre": "Parler à la Prêtresse de Sadida ferme l'objectif 13484 et donne la Poupée de nécronyx (19397)",
+      "etant_donne": {
+        "personnage": "admin, niveau 200",
+        "carte": 188220416,
+        "monstres": [],
+        "objets": [
+          "5 x 17995, 17992, 17994, 17991, 17993 ; 3 x 17988, 15691 ; 2 x 15414"
+        ],
+        "quete": "1939 à l'étape 2579, 13473 et 13474 faits"
+      },
+      "quand": [
+        "parler au PNJ 4208 sur la carte 188220416"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Objectives FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1939",
+          "attendu": "contient 13484"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Quests.QueteArmeFataleTests.La_poupee_se_finit_en_parlant_a_la_pretresse_de_sadida",
+      "source": "textes 30131-30136 de la Prêtresse ; guide (« Elle vous donnera une poupée »)",
+      "graine": null
+    },
+    {
+      "id": "quete-arme-fatale-0003",
+      "titre": "Utiliser un Sacrifice d'Armutins (19517) ferme l'objectif 13485 et l'objet disparaît ; hors quête, il reste dans le sac",
+      "etant_donne": {
+        "personnage": "admin, niveau 200",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          "1 x 19517"
+        ],
+        "quete": "1939 à l'étape 2579"
+      },
+      "quand": [
+        "utiliser l'objet 19517 depuis le sac"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Objectives FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1939",
+          "attendu": "contient 13485"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:cerrado\\ al\\ usar\\ un\\ objeto|validé\\ en\\ utilisant\\ un\\ objet)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit QueteArmeFataleTests.Un_sacrifice_ne_sert_que_si_son_objectif_attend et La_quete_qui_attend_un_objectif_est_celle_de_l_etape_en_cours",
+      "source": "effet 30 des objets 19517-19520 (valeur = objectif) ; description « En détruisant cet objet » ; guide",
+      "graine": null
+    },
+    {
+      "id": "quete-arme-fatale-0004",
+      "titre": "Finir la quête (parler au Dieu Sadida, 13491) apprend le sort Nécronyx (9348)",
+      "etant_donne": {
+        "personnage": "admin, niveau 200, Nécronyx pas encore connu",
+        "carte": 188220416,
+        "monstres": [],
+        "objets": [],
+        "quete": "1939 à l'étape 2579, tous les objectifs faits sauf 13491"
+      },
+      "quand": [
+        "parler au PNJ 4210 sur la carte 188220416"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Sorts appris] Nécronyx (9348) appris"
+        },
+        {
+          "type": "journal",
+          "contient": "Terminada la 1939"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit QueteArmeFataleTests.L_arme_fatale_apprend_necronyx_en_finissant",
+      "source": "guide (« vous obtenez alors le sort permanent Necronyx ») ; texte 30145 du Dieu Sadida",
+      "graine": null
+    }
+  ]
+}

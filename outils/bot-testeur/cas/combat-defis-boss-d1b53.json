@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "categorie": "combat-defis-boss",
+  "section": "base-combat.defis",
+  "titre": "Défis à script de boss : filtre de groupe et signaux du moteur (D1b-53, suite de D1a-63)",
+  "fabrique": {
+    "par": "developpement/D1b-53-defis-le-reste-filtre-de-groupe-signaux-du/essais/outils/fiche.py",
+    "le": "2026-11-17",
+    "source": "datos/defis_boss.json, ChallengeWatcher.Senales.cs, world.db Dungeons/DungeonRooms",
+    "fige": true,
+    "remplace": {
+      "combat-defis-boss-0002": "combat-defis-boss-0013 (Solo n'est plus imposé à deux)"
+    }
+  },
+  "cas": [
+    {
+      "id": "combat-defis-boss-0013",
+      "titre": "À deux contre Chadalid, « Solo » (1921) n'est plus imposé (remplace le cas 0002)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 152834048,
+        "monstres": [
+          4051
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat abandon=tour",
+        "salle boss=4051 jouer=non",
+        "fin-de-tour tours=1",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "«Solo»"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Solo_n_est_impose_qu_a_un_seul_personnage_et_les_invocations_ne_comptent_pas",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "groupe",
+        "solo"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "entrer à deux (groupe) dans la salle du boss",
+        "lancer le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "absent": [
+            "«Solo»"
+          ]
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-boss-0014",
+      "titre": "Halouine : « Bien plantados » (1267) rate quand le boss déplace le personnage",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 101193728,
+        "monstres": [
+          3306
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=3306 jouer=non",
+        "conduite fin=contact:ennemi:3306 frapper=0 tours=10",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Bien plantados» ROTO: .* desplazado \\((empuje|teletransporte|intercambio)\\) por )|(?:\\[Défis\\] « Rester planté là » ÉCHOUÉ : .* déplacé \\((poussée|téléportation|échange)\\) par )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Le_bus_SaltaPor_arrive_au_surveillant",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "deplacement"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "laisser le boss pousser, attirer ou téléporter le personnage",
+        "finir le tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Bien plantados» ROTO: .* desplazado \\((empuje|teletransporte|intercambio)\\) por )|(?:\\[Défis\\] « Rester planté là » ÉCHOUÉ : .* déplacé \\((poussée|téléportation|échange)\\) par )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduit_par": "D1a-76",
+      "quand_t1": [
+        "salle boss=3306 jouer=non",
+        "fin-de-tour tours=3",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : au 2e tour (03 h 53, personnage faible du 2e jeu, 1 080 PV) le combat est perdu avant que le boss pousse ; rejoué par le personnage admin (300 000 PV), 6 tours au lieu de 3. | tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=3306 jouer=non",
+        "fin-de-tour tours=6",
+        "abandon"
+      ],
+      "note_tour3": "1re passe : vivant 10 tours, mais Halouine reste loin et ne fait qu'attirer (sort 3361) ; la poussée est son coup au contact (3362) : le personnage finit chaque tour collé à lui, sans frapper",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3b.json"
+    },
+    {
+      "id": "combat-defis-boss-0015",
+      "titre": "Obsidiantre : pousser le boss fait rater « En su hipogeo » (1049)",
+      "etant_donne": {
+        "personnage": "admin:iop:1889",
+        "carte": 57148161,
+        "monstres": [
+          2924
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin:iop:150"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=1",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=12 glyphes=0 pousser=2",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «En su hipogeo» ROTO: .* desplazado \\(empuje\\) por )|(?:\\[Défis\\] « [^»]+ » ÉCHOUÉ : .* déplacé \\(poussée\\) par )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau (V250, D1b-109 : « poussée »)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_attires_ni_pousses_1049_la_teleportation_ne_compte_pas",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis-boss",
+        "defis-imposes",
+        "deplacement",
+        "equipe"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Poussée : Iop 13116 (Soplido, 2-8 cases, effet 5). Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "fiche_origine": "combat-defis-boss-d1b53.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 57148161,
+        "monstres": [
+          2924
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de poussée sur l'Obsidiantre",
+        "finir le tour"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_avant_d1b100": [
+        "variante sort=13116",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13116 fois=1 tours=4",
+        "abandon"
+      ],
+      "verdict_d1b100": "cas mal écrit (pas un défaut du serveur)",
+      "note_d1b100": "Soplido 13116 ne touche jamais la case visée : sa poussée (effet 5, 1 case) et ses dégâts (98) ont la zone « Q » 1/1 (les 4 cases autour de la case visée, sans elle). Lancé SUR l'Obsidiantre (combats 5, 7, 19 de D1a-80, case 298), il ne pousse ni ne blesse personne : le défi 1049 reste juste. Rejeu : IDENTIQUE (essais\rejeu-defis.log). Correction : Intimidation 13108 (poussée de 2 sur la cible, zone P, portée 1-2 en ligne, niveau 5). Si l'Obsidiantre est collé à un obstacle, il n'est pas déplacé : le défi ne doit pas tomber (rejouer ailleurs).",
+      "source_d1b100": "developpement\\D1b-100-statut-et-defis-de-boss\\BILAN.md",
+      "quand_t1": [
+        "equiper tenue=boss150",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "quand_t2": [
+        "equiper tenue=boss150",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=8",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide (Iop au niveau Oméga 1889, tenue boss200) : il mourait avant de pousser le boss",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13108",
+        "salle boss=2924 jouer=non",
+        "frapper cible=ennemi:2924 sort=13108 fois=1 tours=10",
+        "abandon"
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «En su hipogeo» ROTO: .* desplazado \\(empuje\\) por )|(?:\\[Défis\\] « À son hypogée » ÉCHOUÉ : .* déplacé \\(poussée\\) par )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note_tour4": "mode essai (D1a-83) : au 3e tour l'Iop Oméga mourait avant de pousser l'Obsidiantre ; V250 écrit « déplacé (poussée) » (D1b-109) ; 3e passe : défis déjà faits effacés de la copie (le .gagner d'un début de cas les avait inscrits), glyphes traversés (mode essai) ; 6e passe : pousser=2 (à la 3e passe, poussé contre un obstacle : « le choc ne lui enlève rien », pas de déplacement)",
+      "note_tour5": "rejoué tel quel (rejeux-t4f : pousser=2) après la correction du bot « marche arrêtée en chemin » (case d'après évitée 2 tours, mission bot du 4e tour)",
+      "id_copie": "t5-b0015",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json"
+    },
+    {
+      "id": "combat-defis-boss-0016",
+      "titre": "Tynril : retirer des PM fait rater « Acomodarse » (1039)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 89392130,
+        "monstres": [
+          1072
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de retrait de PM sur le Tynril",
+        "finir le tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Acomodarse» ROTO: .* quita \\d+ \\(característica 23\\))|(?:\\[Défis\\] « Prendre racine » ÉCHOUÉ : .* (?:quita|retire) \\d+ \\((?:característica|caractéristique) 23\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "retrait"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut)."
+    },
+    {
+      "id": "combat-defis-boss-0017",
+      "titre": "Bworker : retirer des PA fait rater « Pelea equitable » (1058)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 104333827,
+        "monstres": [
+          478
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer seul dans la salle du boss",
+        "lancer un sort de retrait de PA sur le Bworker",
+        "finir le tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pelea equitable» ROTO: .* quita \\d+ \\(característica 1\\))|(?:\\[Défis\\] « Baston équitable » ÉCHOUÉ : .* (?:quita|retire) \\d+ \\((?:característica|caractéristique) 1\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Ni_retrait_de_PM_ni_deplacement_1039",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "retrait"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut)."
+    },
+    {
+      "id": "combat-defis-boss-0018",
+      "titre": "Mob l'Éponge : une ronde sans la pousser fait rater « Pasar la esponja » (979)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 193725440,
+        "monstres": [
+          928
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer seul dans la salle du boss",
+        "jouer les rondes 2 et 3 sans pousser ni attirer Mob l'Éponge"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Pasar la esponja» ROTO: .* no ha sido empujado ni atraído en la ronda 2)|(?:\\[Défis\\] « Passer l'éponge » ÉCHOUÉ : .* n'a été ni poussé ni attiré à la ronde 2)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.L_eponge_doit_etre_poussee_a_chaque_ronde_979",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "deplacement",
+        "ronde"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut)."
+    },
+    {
+      "id": "combat-defis-boss-0019",
+      "titre": "Klime : entrer en état Pacifiste fait rater « Cuero duro de pelar » (1070)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 110363650,
+        "monstres": [
+          3384
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "salle boss=3384 jouer=non",
+        "fin-de-tour tours=3",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Cuero duro de pelar» ROTO: .* entra en el estado 218)|(?:\\[Défis\\] « Dur à cuir » ÉCHOUÉ : .* entre dans l'état 218)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Aucun_allie_Pacifiste_1070",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "etat"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "subir le sort du Klime qui pose l'état Pacifiste (218)",
+        "finir le tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Cuero duro de pelar» ROTO: .* entra en el estado 218)|(?:\\[Défis\\] « Dur à cuir » ÉCHOUÉ : .* entre dans l'état 218)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-boss-0020",
+      "titre": "XLII : la vague 2 arrive avec un monstre de la vague 1 debout, « ¡Es muy vago! » (1055) rate",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 143917569,
+        "monstres": [
+          3849
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=3849 jouer=non",
+        "fin-de-tour tours=12",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .* vague 2/",
+          "si_echec": "bot"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «¡Es muy vago!» ROTO: llega la oleada 2 con )|(?:\\[Défis\\] « C'est très vague ! » ÉCHOUÉ : arrivée de la vague 2 avec )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Vague_videe_avant_la_suivante_1055",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "vague"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "laisser un monstre debout jusqu'à l'arrivée de la vague suivante"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .* vague 2/"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «¡Es muy vago!» ROTO: llega la oleada 2 con )|(?:\\[Défis\\] « C'est très vague ! » ÉCHOUÉ : arrivée de la vague 2 avec )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduit_par": "D1a-76",
+      "quand_t1": [
+        "salle boss=3849 jouer=non",
+        "fin-de-tour tours=4",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : les vagues de XLII arrivent aux rondes 1, 6, 11 (journal du serveur, saisies.json) : 4 tours ne suffisaient pas pour voir la vague 2 ; 8 tours. | tour 2 D1a-82 lot 1 (22/11) : le personnage admin des bases V247 n'a que 2 016 PV (995 en vitalité) et commence parfois blessé (1 078 PV, 04 h 12 : tué au premier sort du boss) ; tenue de boss et soin avant le combat.",
+      "fiche_origine": "combat-defis-boss-d1b59.json",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "salle boss=3849 jouer=non",
+        "fin-de-tour tours=8",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide : il mourait avant l'arrivée de la vague 2",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3.json"
+    },
+    {
+      "id": "combat-defis-boss-0021",
+      "titre": "Tal Kasha : un ennemi ressuscité une 3e fois fait rater « Sistema piramidal » (1083)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 176164864,
+        "monstres": [
+          4744
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer seul dans la salle du boss",
+        "laisser Tal Kasha ressusciter trois fois le même ennemi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Sistema piramidal» ROTO: .* resucita por 3)|(?:\\[Défis\\] « Système pyramidal » ÉCHOUÉ : .* ressuscite pour la 3e fois)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisSignauxTests.Pas_plus_de_deux_resurrections_par_ennemi_1083",
+      "source": "D1b-53 : datos/defis_boss.json, ChallengeWatcher.Senales.cs, ChallengeHandler.LosQueSeImponen",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "resurrection"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut)."
+    }
+  ],
+  "corrections": [
+    {
+      "le": "2026-11-21",
+      "par": "D1a-79",
+      "quoi": "0016, 0017 : la console écrit « retire … (caractéristique N) » (ChallengeWatcher.Senales.cs) ; motif élargi (D1a-78, combat)"
+    }
+  ]
+}

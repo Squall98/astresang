@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "categorie": "combat-defis-boss",
+  "section": "base-combat.defis",
+  "titre": "Défis à script de boss imposés en salle du boss (succès, sans bonus)",
+  "fabrique": {
+    "par": "developpement\\D1a-63-defis-les-313-defis-a-script-de-boss\\essais\\outils\\fiche.py",
+    "le": "2026-11-17",
+    "source": "datos/defis_boss.json, ChallengeWatcher.Jefes.cs, world.db Dungeons/DungeonRooms",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "combat-defis-boss-0001",
+      "titre": "Seul contre Chadalid, le défi « Solo » (1921) est imposé et réussi",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 152834048,
+        "monstres": [
+          4051
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=4051 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] El sitio impone \\d+ reto\\(s\\) más en el combate #\\d+)|(?:\\[Défis\\] Le lieu impose \\d+ défi\\(s\\) de plus dans le combat #\\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Solo»\\ CUMPLIDO|\\[Défis\\]\\ «\\ Solo\\ »\\ RÉUSSI)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ Logro\\ «Solo»\\ conseguido|\\[Défis\\]\\ Succès\\ «\\ Solo\\ »\\ obtenu)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterChallenges WHERE CharacterId = :perso AND ChallengeId = 1921",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Solo_rate_a_deux_personnages",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "solo"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "entrer seul dans la salle du boss",
+        "gagner le combat"
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57)"
+    },
+    {
+      "id": "combat-defis-boss-0002",
+      "titre": "À deux contre Chadalid, « Solo » rate à la fin du combat",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 152834048,
+        "monstres": [
+          4051
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer à deux dans la salle du boss",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Solo» ROTO: 2 personajes, pedía 1 como mucho)|(?:\\[Défis\\] « Solo » ÉCHOUÉ : 2 personnages, il en fallait 1 au plus)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Solo_rate_a_deux_personnages",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "groupe"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Il faut deux personnages dans le combat (le bot n'en mène qu'un). Tant que ChallengeHandler ne passe pas le nombre de personnages à Challenges.Imposed, « Solo » est imposé aussi à deux."
+    },
+    {
+      "id": "combat-defis-boss-0003",
+      "titre": "Malefíscof achevé avant les autres monstres : « Escapar al físcof » (1017) rate",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 130286592,
+        "monstres": [
+          3652
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "chat texte=.objet 6894 1",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "combat monstre=3652 nombre=2 jouer=non",
+        "frapper cible=ennemi:3652 jusqua=mort tours=16",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Escapar al físcof» ROTO: .+ cae y aún quedan otros enemigos)|(?:\\[Défis\\] « Échapper au fisk » ÉCHOUÉ : .+ tombe alors qu'il reste d'autres ennemis)",
+          "si_echec": "bot",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Le_boss_tombe_le_dernier",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "achever Malefíscof alors qu'un autre monstre est debout"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Escapar al físcof» ROTO: .+ cae y aún quedan otros enemigos)|(?:\\[Défis\\] « Échapper au fisk » ÉCHOUÉ : .+ tombe alors qu'il reste d'autres ennemis)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57) ; défi « rate » : seulement si le joueur fait le geste qui le casse, sinon 🤖",
+      "quand_t1": [
+        "combat monstre=3652 nombre=2 jouer=fin"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : au 1er tour et au 2e (jouer=fin), combat perdu avant qu'un Malefíscof tombe ; tenue boss200, puis on achève un Malefíscof pendant que l'autre est debout, et on abandonne.",
+      "fiche_origine": "combat-defis-boss.json",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "combat monstre=3652 nombre=2 jouer=non",
+        "frapper cible=ennemi:3652 jusqua=mort tours=10",
+        "abandon"
+      ],
+      "note_tour3": "1re passe : vivant, Maléfiscof pas achevé : familier de MJ",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3b.json"
+    },
+    {
+      "id": "combat-defis-boss-0004",
+      "titre": "Le texte de « Escapar al físcof » montre le nom du boss à la place de {0}",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 130286592,
+        "monstres": [
+          3652
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer dans la salle du boss",
+        "survoler le défi imposé"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] El sitio impone \\d+ reto\\(s\\) más en el combate #\\d+)|(?:\\[Défis\\] Le lieu impose \\d+ défi\\(s\\) de plus dans le combat #\\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Malefíscof"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune : le client remplit {0} avec targetMonsterId de sa table ChallengeData (le serveur n'envoie que l'id du défi)",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "texte"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). Seul l'écran le dit : le serveur n'envoie aucun paramètre de texte dans le ldd du défi."
+    },
+    {
+      "id": "combat-defis-boss-0005",
+      "titre": "Le texte des défis « Dúo » montre le nombre de tours à la place de {1}",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 152834048,
+        "monstres": [
+          4051
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer à deux au plus dans une salle de boss qui impose un Dúo (ST<N)",
+        "survoler le défi imposé"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] El sitio impone \\d+ reto\\(s\\) más en el combate #\\d+)|(?:\\[Défis\\] Le lieu impose \\d+ défi\\(s\\) de plus dans le combat #\\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "turnos"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune : le nombre de tours n'est que dans le critère ST<N de la table du client",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss",
+        "texte"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut). À vérifier à l'œil : si « {1} » reste écrit tel quel, le client ne remplit pas ce paramètre seul (aucun champ de tours dans ChallengeData, seulement completionCriterion)."
+    },
+    {
+      "id": "combat-defis-boss-0006",
+      "titre": "Un monstre soigné dans la salle du Bouftou royal : « Un milubo en el corral » (980) rate",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 121374211,
+        "monstres": [
+          147
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "laisser un monstre soigner un autre monstre"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Un milubo en el corral» ROTO: .+ cura a .+)|(?:\\[Défis\\] « Un Mulou dans la Bergerie » ÉCHOUÉ : .+ soigne .+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Pas_de_soin_aux_ennemis_ni_aux_allies_selon_le_defi",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut)."
+    },
+    {
+      "id": "combat-defis-boss-0007",
+      "titre": "Frapper une invocation du Scarabosse doré : « Dorado, mi fa sol » (982) rate",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 94111746,
+        "monstres": [
+          797
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=797 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Dorado, mi fa sol» ROTO: .+ hace daño a la invocación .+)|(?:\\[Défis\\] « Dorée, mi fa sol » ÉCHOUÉ : .+ inflige des dégâts à l'invocation .+)",
+          "si_echec": "bot",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Invocations_ennemies_ni_touchees_ni_achevees_invocations_alliees_gardees",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "frapper une invocation ennemie"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Dorado, mi fa sol» ROTO: .+ hace daño a la invocación .+)|(?:\\[Défis\\] « Dorée, mi fa sol » ÉCHOUÉ : .+ inflige des dégâts à l'invocation .+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57) ; défi « rate » : seulement si le joueur fait le geste qui le casse, sinon 🤖"
+    },
+    {
+      "id": "combat-defis-boss-0008",
+      "titre": "Finir son tour hors de la ligne de tout ennemi chez le Chêne Mou : « Roblenlace » (1037) rate",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 149427200,
+        "monstres": [
+          257
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=257 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Roblenlace» ROTO: .+ acaba su turno donde no debe)|(?:\\[Défis\\] « Enchaînemou » ÉCHOUÉ : .+ finit son tour là où il ne faut pas)",
+          "si_echec": "bot",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Finir_son_tour_en_ligne_avec_un_ennemi",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "finir son tour sans aucun ennemi sur sa ligne ni sa colonne"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Roblenlace» ROTO: .+ acaba su turno donde no debe)|(?:\\[Défis\\] « Enchaînemou » ÉCHOUÉ : .+ finit son tour là où il ne faut pas)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57) ; défi « rate » : seulement si le joueur fait le geste qui le casse, sinon 🤖"
+    },
+    {
+      "id": "combat-defis-boss-0009",
+      "titre": "Un coup à distance chez Kanigroula : « Colmillo a colmillo » (1050) rate ; au corps à corps il tient",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 125831683,
+        "monstres": [
+          3556
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=3556 jouer=fin placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Colmillo a colmillo» ROTO: .+ pega a .+ a distancia)|(?:\\[Défis\\] « Crocs à crocs » ÉCHOUÉ : .+ pega a .+ a distancia)",
+          "si_echec": "bot",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Corps_a_corps_ou_distance_interdits",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "frapper un monstre au corps à corps",
+        "frapper un monstre à distance"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Colmillo a colmillo» ROTO: .+ pega a .+ a distancia)|(?:\\[Défis\\] « Crocs à crocs » ÉCHOUÉ : .+ pega a .+ a distancia)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57) ; défi « rate » : seulement si le joueur fait le geste qui le casse, sinon 🤖"
+    },
+    {
+      "id": "combat-defis-boss-0010",
+      "titre": "Achever un monstre avant que le Coffre des Forgerons soit sous la moitié de sa vie : « Abrefácil » (988) rate",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 87294465,
+        "monstres": [
+          252
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "achever un autre monstre avec le boss à plus de 50 % de vie"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Abrefácil» ROTO: .+ cae con .+ a más del 50 % de vida)|(?:\\[Défis\\] « Ouverture facile » ÉCHOUÉ : .+ tombe avec .+ à plus de 50 % de vie)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Achever_quand_le_coffre_est_sous_la_moitie_et_le_coffre_en_dernier",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut)."
+    },
+    {
+      "id": "combat-defis-boss-0011",
+      "titre": "Une illusion du Chafer Rōnin debout au début de son tour : « Desilusión » (983) rate",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 87033346,
+        "monstres": [
+          3238
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=3238 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Desilusión» ROTO: .+ empieza su turno con una ilusión en pie)|(?:\\[Défis\\] « Désillusion » ÉCHOUÉ : .+ commence son tour avec une illusion debout)",
+          "si_echec": "bot",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisBossTests.Pas_d_illusion_debout_au_tour_du_Chafer_Ronin",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "réglage defis.imposes = oui dans la copie (non par défaut).",
+      "quand_origine": [
+        "laisser une illusion du Chafer Rōnin en vie jusqu'à son tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Desilusión» ROTO: .+ empieza su turno con una ilusión en pie)|(?:\\[Défis\\] « Désillusion » ÉCHOUÉ : .+ commence son tour avec une illusion debout)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57) ; défi « rate » : seulement si le joueur fait le geste qui le casse, sinon 🤖"
+    },
+    {
+      "id": "combat-defis-boss-0012",
+      "titre": "Réglage defis.imposes à non (par défaut) : aucun défi de boss imposé",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 152834048,
+        "monstres": [
+          4051
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=4051 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "El sitio impone",
+            "Le lieu impose"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Par_defaut_un_hors_donjon_deux_en_donjon_quinze_secondes",
+      "source": "D1a-63 : datos/defis_boss.json, essais/classement-313.md",
+      "graine": null,
+      "etiquettes": [
+        "defis-boss"
+      ],
+      "note": "Réglage defis.imposes = non (par défaut).",
+      "quand_origine": [
+        "entrer dans la salle du boss et lancer le combat"
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57)"
+    }
+  ]
+}

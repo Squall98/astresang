@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "categorie": "inventaire-onglets-atelier",
+ "section": "jeu-de-base.confort",
+ "titre": "Les onglets d'inventaire restent après un atelier ou une commande d'artisan (D1b-85)",
+ "fabrique": {
+  "par": "à la main, étape D1b-85",
+  "le": "2026-11-19",
+  "source": "Handlers/WorkshopHandler.cs, Handlers/CommissionHandler.cs (hlm = ServiceBoites.ContenuPour)",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "inventaire-onglets-atelier-0001",
+   "titre": "Après avoir ouvert puis fermé un atelier, l'onglet « Runes » est toujours là",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Runes\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-fermer fenetre=PlayerInventory|TagEditor",
+    "teleport carte=54530069",
+    "utiliser element=520559 competence=164 case=298",
+    "ecran fenetre=SmithMagic attendre=5",
+    "ecran-fermer fenetre=SmithMagic",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\]\\ Element|\\[Atelier\\]\\ Élément)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+     "attendu": 1
+    },
+    {
+     "type": "message",
+     "contient": "onglet « Runes » visible dans l'inventaire"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresAtelierTests.Fermer_un_atelier_renvoie_les_onglets_et_pas_un_hlm_vide",
+   "source": "bilan D1b-27, « Reste à faire » ; bilan D1b-85",
+   "graine": null,
+   "etiquettes": [
+    "atelier",
+    "boites",
+    "souris-par-le-mod"
+   ],
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+    "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Runes\"",
+    "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+    "ecran-fermer fenetre=PlayerInventory|TagEditor",
+    "teleport carte=54530069",
+    "utiliser element=520559 competence=164 case=298",
+    "ecran fenetre=SmithMagic attendre=5",
+    "ecran-fermer fenetre=SmithMagic",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  },
+  {
+   "id": "inventaire-onglets-atelier-0002",
+   "titre": "Après une commande d'artisan (invitation puis fermeture), chacun garde ses propres onglets",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "deux personnages ont chacun une boîte",
+    "l'un invite l'autre à une commande d'artisan (forgemagie)",
+    "l'invité accepte",
+    "l'un des deux ferme la fenêtre",
+    "chacun ouvre son inventaire"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Commission]"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "message",
+     "contient": "les onglets de chacun visibles dans son inventaire"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresAtelierTests.Finir_une_commande_d_artisan_renvoie_a_chacun_ses_propres_onglets",
+   "source": "bilan D1b-27, « Reste à faire » ; bilan D1b-85",
+   "graine": null,
+   "note": "deux joueurs : le bot n'en mène qu'un ; à faire à deux (ESSAIS-BETA).",
+   "etiquettes": [
+    "boites",
+    "commande-artisan"
+   ]
+  }
+ ]
+}

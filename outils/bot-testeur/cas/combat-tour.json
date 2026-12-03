@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "categorie": "combat-tour",
+  "section": "combat",
+  "titre": "Fiche du personnage et jauge : les PA du combat (D1b-114, D1b-25)",
+  "fabrique": {
+    "par": "D1a-82 fiches-fin (essais/fiches-fin/reporter.py)",
+    "le": "2026-11-22",
+    "source": "cas des tours 4 a 8 de D1a-82, D1b-115, D1a-87",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "combat-tour-0004",
+      "titre": "Un niveau 100 voit 7 PA de base sur sa fiche hors combat, comme en combat",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "niveau": 100
+        },
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "desequiper tout=1",
+        "ecran-fermer fenetre=StatSheet",
+        "fermer-fenetres",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=StatSheet apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+          "attendu": 100
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Position <> 63",
+          "attendu": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "element": "lbl_stat*",
+          "dans": "ctr_stat",
+          "motif": "(?m)^PA\n7$",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterInformations",
+          "element": "lbl_pa",
+          "texte": "7",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TourDuJoueurTests.Les_PA_de_base_de_la_fiche_sont_ceux_du_combat",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 4 point 2",
+      "graine": null,
+      "quand_origine": [
+        "ouvrir la fiche de caractéristiques"
+      ],
+      "alors_origine": [
+        {
+          "type": "message",
+          "contient": "PA 7"
+        }
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour5-d1b25\\fiches\\t5-d1b25.json"
+    },
+    {
+      "id": "combat-tour-0004-invoc",
+      "titre": "La fiche hors combat d'un niveau 100 montre 1 invocation de base, comme le combat (D1b-114 : kub à 0, combat à 1)",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "niveau": 100
+        },
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "desequiper tout=1",
+        "ecran-fermer fenetre=StatSheet",
+        "fermer-fenetres",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=StatSheet apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "element": "lbl_stat*",
+          "dans": "ctr_stat",
+          "motif": "(?m)^Invocation\n1$",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "aucune : le kub envoie 0 de base (choix prudent de D1b-114), le combat compte 1",
+      "source": "D1b-114 BILAN, choix « Invocations (26) de la fiche laissées à 0 » ; D1a-82 TOUR5-D1B25.md",
+      "graine": null,
+      "quand_origine": [
+        "ouvrir la fiche de caractéristiques"
+      ],
+      "alors_origine": [
+        {
+          "type": "message",
+          "contient": "PA 7"
+        }
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour5-d1b25\\fiches\\t5-d1b25.json"
+    },
+    {
+      "id": "d115-combat-tour-0004-invoc",
+      "titre": "La fiche hors combat d'un niveau 100 montre 1 invocation de base, comme le combat (D1b-114 : kub à 0, combat à 1)",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "niveau": 100
+        },
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "desequiper tout=1",
+        "ecran-fermer fenetre=StatSheet",
+        "fermer-fenetres",
+        "ecran-cliquer fenetre=BannerMenu element=btn_carac puis=StatSheet apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "element": "lbl_stat*",
+          "dans": "ctr_stat",
+          "motif": "(?m)^Invocation\n1$",
+          "si_echec": "ko"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "StatSheet",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TourDuJoueurTests.Les_invocations_de_base_de_la_fiche_sont_celles_du_combat (D1b-115)",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 5 · D1b-25 point 1 ; cas d'origine combat-tour-0004-invoc",
+      "graine": null,
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    }
+  ]
+}

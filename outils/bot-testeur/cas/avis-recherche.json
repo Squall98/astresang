@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "categorie": "avis-recherche",
+  "section": "jeu-de-base.monde-vivant",
+  "titre": "Avis de recherche : prendre un avis, battre le recherché, le livrer, toucher la prime",
+  "fabrique": {
+    "par": "à la main (étape D1b-38)",
+    "le": "2026-11-19",
+    "source": "datos/avis_recherche.json (avis 34, Fouduglen l'Écureuil, monstre 463, Astrub)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "avis-recherche-0001",
+      "titre": ".avis liste montre l'avis 34 (niveau > 9) à un personnage de niveau 50",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".quete zero 34\"",
+        "chat texte=\".avis liste\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "n° 34"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Accroches] Un abonné"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AvisRechercheTests.La_liste_ne_montre_que_les_avis_a_portee_et_pas_ceux_deja_pris",
+      "source": "bilan D1b-38 ; quête 34 du catalogue (PL>9)",
+      "graine": null,
+      "etiquettes": [
+        "avis",
+        "commande"
+      ]
+    },
+    {
+      "id": "avis-recherche-0002",
+      "titre": ".avis prendre 34 donne la quête « On recherche Fouduglen l'Écureuil »",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".quete zero 34\"",
+        "chat texte=\".avis prendre 34\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Fouduglen"
+        },
+        {
+          "type": "journal",
+          "contient": "prend l'avis 34"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Completed FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 34",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [AvisRecherche] + CharacterQuests",
+      "source": "bilan D1b-38",
+      "graine": null,
+      "etiquettes": [
+        "avis",
+        "quete"
+      ]
+    },
+    {
+      "id": "avis-recherche-0005",
+      "titre": "Le recherché de l'avis 34, posé au démarrage, est signalé « dans les parages » quand on prend l'avis",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104002,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".quete zero 34\"",
+        "chat texte=\".avis prendre 34\"",
+        "chat texte=\".avis\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "On l'a vu dans les parages"
+        },
+        {
+          "type": "journal",
+          "contient": "prend l'avis 34"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "ServiceAvis (recherchés posés au démarrage, Apparitions ; « On l'a vu dans les parages » n'est dit que s'il est posé) ; journal « [AvisRecherche] Perso … prend l'avis 34 »",
+      "source": "bilan D1b-38",
+      "graine": null,
+      "etiquettes": [
+        "avis",
+        "apparition"
+      ],
+      "note": "D1a-77 (21/11/2026) : l'attendu lisait la ligne écrite au démarrage du serveur (« N avis, N liaison(s)… »), jamais pendant le cas ; remplacé par la ligne de prise de l'avis. « .quete zero 34 » d'abord, et cas joué juste après avis-recherche-0002 : après -0003/-0004 le recherché est battu et se cache (« retour dans N min »)"
+    },
+    {
+      "id": "avis-recherche-0003",
+      "titre": "Battre Fouduglen (463) avec l'avis 34 en main ferme « Localiser et neutraliser » (objectif 207)",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [
+          463
+        ],
+        "objets": [],
+        "quete": 34
+      },
+      "quand": [
+        "combat monstre=463 nombre=1 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT instr(Objectives, '207') > 0 FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 34",
+          "attendu": 1,
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Misiones\\]|\\[Quêtes\\])",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "liaison Beat (ReglesAvis.Liaisons, test Battre_le_recherche_ferme_la_capture…) + QuestWatcher ; CharacterQuests.Objectives",
+      "source": "bilan D1b-38 ; objectif 207 de la quête 34",
+      "graine": null,
+      "note": "Le format de CharacterQuests.Objectives est celui de QuestLog.Pack ; si la requête ne le lit pas, juger sur le cas 0004.",
+      "etiquettes": [
+        "avis",
+        "combat"
+      ]
+    },
+    {
+      "id": "avis-recherche-0004",
+      "titre": "Capturé, arriver à la milice d'Astrub [5,-19] livre le recherché : quête finie, prime (13052) reçue",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": 191104002,
+        "monstres": [
+          463
+        ],
+        "objets": [],
+        "quete": 34
+      },
+      "quand": [
+        "combat monstre=463 nombre=1 jouer=fin",
+        "teleport carte=192414730"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "la prime est à vous"
+        },
+        {
+          "type": "journal",
+          "contient": "livre Fouduglen l'Écureuil (avis 34)"
+        },
+        {
+          "type": "quete",
+          "quete": 34,
+          "finie": true
+        },
+        {
+          "type": "objet",
+          "objet": 13052,
+          "min": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "AvisRechercheTests.Un_avis_pris_puis_capture_puis_livre_va_jusqu_a_la_fin_de_la_quete ; journal [AvisRecherche] ; CharacterQuests.Completed",
+      "source": "bilan D1b-38 ; récompense 13052 x120 de l'étape 111",
+      "graine": null,
+      "etiquettes": [
+        "avis",
+        "prime"
+      ]
+    },
+    {
+      "id": "avis-recherche-0006",
+      "titre": "En jeu : trouver le recherché dans sa zone, le battre, le livrer, voir la prime dans l'inventaire",
+      "etant_donne": {
+        "personnage": "neuf:iop",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "prendre un avis (.avis liste puis .avis prendre <n°>)",
+        "chercher le recherché dans la zone donnée",
+        "le battre",
+        "aller à la milice indiquée"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "la prime est à vous"
+        },
+        {
+          "type": "journal",
+          "contient": "[AvisRecherche] Perso"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [AvisRecherche] (prend, neutralise, livre) + CharacterQuests",
+      "source": "preuve attendue de la fiche D1b-38",
+      "graine": null,
+      "etiquettes": [
+        "avis",
+        "parcours-complet"
+      ]
+    }
+  ],
+  "corrections": [
+    "D1a-77 (21/11/2026) : avis-recherche-0005 : attendu de journal pendant le cas, joué avant que le recherché soit battu"
+  ]
+}

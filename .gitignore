@@ -11,3 +11,11 @@ obj/
 *.db-shm
 logs/
 TestResults/
+__pycache__/
+*.pyc
+# outils : sorties locales, jamais dans git
+/versions/
+outils/integration/*.log
+outils/bot-testeur/rapports/
+outils/bot-testeur/journaux/
+outils/carte-du-monde/sortie/

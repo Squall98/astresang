@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "categorie": "inventaire-familiers",
+  "section": "personnage.familiers",
+  "titre": "Un familier ne s'empile jamais sur un autre (chacun sa ligne, son niveau et son XP)",
+  "fabrique": {
+    "par": "étape D1b-75 (à la main)",
+    "le": "2026-11-18",
+    "source": "Astresang/Familiers/EmpilageFamiliers.cs ; DatabaseManager.AddItemToInventory / AddItemsToInventory ; Forgemagic.Stacks ; Equipment.GrantAsync ; NpcHandler (achat)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "inventaire-familiers-0001",
+      "titre": "Un Chacha neuf donné au joueur qui a déjà un Chacha ancien arrive sur sa propre ligne, au niveau 0 ; l'ancien ne change pas",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.item 1728 1",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity > 1",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,0,0,0]%'",
+          "hausse": true
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Familier neuf 1728 \\(objet \\d+\\) du personnage \\d+ : niveau 0\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EmpilageFamiliersTests.Un_familier_neuf_ne_s_empile_pas_sur_un_ancien_identique_et_garde_son_niveau",
+      "source": "bilan D1b-68 (« Familiers empilés »), mission D1b-75",
+      "graine": null,
+      "note": "Si le compte d'essai avait une pile de Chacha d'avant D1b-75 (Quantity > 1), elle reste : la première assertion se lit alors « pas de nouvelle pile » (comparer avant/après)."
+    },
+    {
+      "id": "inventaire-familiers-0002",
+      "titre": "Deux Chacha donnés d'un coup arrivent sur deux lignes, chacun au niveau 0",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.item 1728 2",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity = 1 AND Effects LIKE '%[2821,0,0,0]%'",
+          "difference": 2
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EmpilageFamiliersTests.Deux_familiers_neufs_identiques_arrivent_sur_deux_lignes (butin et AddItemToInventory ; GrantAsync suit la même règle)",
+      "source": "mission D1b-75 (deux neufs identiques)",
+      "graine": null
+    },
+    {
+      "id": "inventaire-familiers-0003",
+      "titre": "Un familier monté (niveau 35) et un familier neuf du même modèle restent séparés, chacun avec son niveau",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=\".familiermj 35\"",
+        "desequiper objet=1728",
+        "chat texte=\".item 1728 1\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,35,0,0]%' AND Quantity = 1",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,0,0,0]%'",
+          "difference": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728",
+          "difference": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity > 1",
+          "attendu": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EmpilageFamiliersTests.Des_familiers_de_niveaux_differents_restent_separes_et_l_atelier_ne_les_empile_pas",
+      "source": "mission D1b-75 (déséquilibre de niveau)",
+      "graine": null,
+      "note": "D1a-77 (21/11/2026) : la clé « niveau » d'un objet de etant_donne n'est pas lue par le bot (le Chacha arrivait niveau 0) : le familier est monté par .familiermj 35, qui demande le familier porté. Équiper / déséquiper : phrase libre (🤖) tant que le bot n'a pas ce geste (à proposer à l'étape des gestes, D1a-76) | Avant : Préparer le familier niveau 35 en base (effets 2821/2819 écrits) : le bot n'a pas de geste pour monter un familier.",
+      "quand_origine": [
+        "équiper le Chacha 1728 dans la case du familier",
+        "chat texte=\".familiermj 35\"",
+        "déséquiper le Chacha (retour au sac)",
+        "chat texte=\".item 1728 1\"",
+        "attendre s=1"
+      ],
+      "alors_origine": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,35,0,0]%' AND Quantity = 1",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,0,0,0]%'",
+          "hausse": true
+        }
+      ],
+      "tour2": "équiper / déséquiper traduits (equiper position=familier recent=1, desequiper) ; attendu « 1 Chacha niveau 35 » (faux si un cas d'avant en a laissé un) remplacé par « hausse » + aucune pile de Chachas",
+      "alors_tour2": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,35,0,0]%' AND Quantity = 1",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,0,0,0]%'",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity > 1",
+          "attendu": 0
+        }
+      ],
+      "tour3": "le Chacha du niveau 0 donné à la préparation devient le niveau 35, le nouveau prend sa place : le compte des niveau 0 reste égal (1 → 1). Attendus : niveau 35 en hausse, niveau 0 inchangé, une ligne de Chacha de plus, aucune pile",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\inventaire-familiers.json"
+    },
+    {
+      "id": "inventaire-familiers-0004",
+      "titre": "Dans le sac, deux familiers identiques s'affichent comme deux objets séparés (infobulle : chacun son niveau)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.item 1728 2",
+        "ouvrir l'inventaire"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "deux cases Chacha dans le sac, sans « x2 »"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "EmpilageFamiliersTests.Deux_familiers_neufs_identiques_arrivent_sur_deux_lignes ; un iua par ligne (GrantAsync)",
+      "source": "mission D1b-75",
+      "graine": null
+    }
+  ],
+  "corrections": [
+    "D1a-77 (21/11/2026) : inventaire-familiers-0003 : familier niveau 35 fait par .familiermj (geste d'équipement à venir)"
+  ]
+}

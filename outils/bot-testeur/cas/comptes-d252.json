@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "categorie": "comptes-d252",
+  "section": "panel.comptes",
+  "titre": "D1b-252 : limite de personnages d'un compte joueur (sans création libre du staff)",
+  "fabrique": {
+    "par": "à la main (D1b-252)",
+    "le": "2026-11-29",
+    "source": "CharacterCreationHandler.cs, ReglagesFiches.cs (8 au départ, MA.24)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "comptes-d252-0001",
+      "titre": "Un compte joueur (rôle 1) crée ses personnages jusqu'à la limite de départ (8), le suivant est refusé",
+      "etant_donne": {
+        "personnage": "neuf",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "tout"
+        },
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "tout"
+        },
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "tout"
+        },
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "tout"
+        },
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "tout"
+        },
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "tout"
+        },
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "tout"
+        },
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "refus"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Personnages\\] Compte \\d+ : déjà 8 personnage\\(s\\) et le plafond est 8 \\(personnages\\.max_par_compte\\)\\. Refusé\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Characters WHERE AccountId = :compte",
+          "attendu": 8
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Personnages] (CharacterCreationHandler) + Characters.AccountId",
+      "source": "D1b-252 (bloc panel, la page d'avancement) : limite par compte d'un joueur",
+      "graine": null,
+      "etiquettes": [
+        "D1b-252"
+      ],
+      "note": "Compte Novice de la copie (rôle 1, pas de création libre). 8 = valeur de départ choisie (MA.24) ; l'officiel Dofus 3 en donne 5 par type de serveur, plus des places achetées (question dans QUESTIONS-NUIT)."
+    }
+  ]
+}

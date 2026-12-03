@@ -1,0 +1,1 @@
+{"reglages": {"reponse_s": 5, "base_s": 4, "apres_achat_s": 0.8, "apres_fermeture_s": 0.5, "position_sac": 63, "objet": "moins-cher", "lignes_notees": 60, "commande_objet": ".item {objet} {quantite}", "commande_kamas": ".kamas {n}"}, "textes": {}}

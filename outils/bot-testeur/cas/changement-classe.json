@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "categorie": "changement-classe",
+  "section": "systemes.changement-classe",
+  "titre": "Changement de classe : le moteur et .classe (D1b-295), les potions 850-854 et la fenêtre du jeu (D1b-296)",
+  "fabrique": {
+    "par": "à la main (étapes D1b-295 et D1b-296)",
+    "le": "2026-11-30",
+    "source": "Astresang/Identite/ChangementClasse",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "changement-classe-0001",
+      "titre": "Un Crâ niveau 200 passe Iop par .classe 8 : classe, sorts, capital rendu, journal [Classe]",
+      "etant_donne": {
+        "personnage": "admin:cra:200",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".classe 8\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Vitality + Wisdom + Strength + Intelligence + Chance + Agility FROM Characters WHERE Id = :perso",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT RemainingPoints FROM Characters WHERE Id = :perso",
+          "attendu": 995
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterSpellBar b, SpellVariants v, json_each(v.SpellIdsJson) j WHERE v.BreedId = 9 AND j.value = b.SpellId AND b.CharacterId = :perso",
+          "attendu": 0
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] .* : classe 9 -> 8, tête \\d+, capital rendu 995"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+        },
+        {
+          "type": "message",
+          "contient": "Iop"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.ChangementClasse.ChangementClasseTests + journal [Classe] + Characters.Breed",
+      "source": "étape D1b-295 (MoteurChangementClasse, ServiceChangementClasse)"
+    },
+    {
+      "id": "changement-classe-0002",
+      "titre": "Un Iop qui redemande Iop est refusé, rien ne change",
+      "etant_donne": {
+        "personnage": "admin:iop:200",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".classe iop\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Refusé pour .* : meme_classe"
+        },
+        {
+          "type": "message",
+          "contient": "déjà Iop"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Classe] Refusé + Characters.Breed",
+      "source": "étape D1b-295 (MoteurChangementClasse, refus meme_classe)"
+    },
+    {
+      "id": "changement-classe-0003",
+      "titre": "Une classe qui n'existe pas (19, celle des sorts communs) est refusée par la commande",
+      "etant_donne": {
+        "personnage": "admin:iop:200",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".classe 19\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "message",
+          "contient": "inconnue"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Characters.Breed inchangé ; CommandeClasse.Lire (test La_commande_refuse_le_reste)",
+      "source": "étape D1b-295 (CommandeClasse)"
+    },
+    {
+      "id": "changement-classe-0004",
+      "titre": "Au-dessus du palier (niveau 70, potion de changement de classe 40 : PL<41) la potion est refusée et reste",
+      "etant_donne": {
+        "personnage": "admin:cra:70",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 29132,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=29132",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Objets\\] .* : l'objet 29132 refusé \\(message 1/3\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29132",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 9
+        }
+      ],
+      "mode": "sans-jeu",
+      "etiquettes": [
+        "potion"
+      ],
+      "preuve_serveur": "journal [Objets] refusé (message 1/3 : niveau requis) + CharacterItems ; RemodelageTests.Au_dessus_du_palier_la_potion_est_refusee_et_reste",
+      "source": "étape D1b-296 (EffetsRemodelage, RoutesRemodelage, AppliquerRemodelage ; messages kkz/lwe/lvq de D1b-271)"
+    },
+    {
+      "id": "changement-classe-0005",
+      "titre": "Potion 29124 (palier 60) au niveau 40 : bue, retirée, fenêtre de classe ouverte (kkz 4) ; le choix Iop (lwe) change la classe",
+      "etant_donne": {
+        "personnage": "admin:cra:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 29124,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=29124",
+        "attendre s=2",
+        "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Potion 29124 \\(effet 854\\) bue par .* niveau 40"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29124",
+          "attendu": 0
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+          "attendu": 0
+        },
+        {
+          "type": "message",
+          "contient": "classe Iop"
+        }
+      ],
+      "mode": "sans-jeu",
+      "etiquettes": [
+        "potion"
+      ],
+      "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+      "source": "étape D1b-296 (EffetsRemodelage, RoutesRemodelage, AppliquerRemodelage ; messages kkz/lwe/lvq de D1b-271)"
+    },
+    {
+      "id": "changement-classe-0006",
+      "titre": "Sans potion en attente, la fenêtre validée (lwe) est refusée et rien ne change",
+      "etant_donne": {
+        "personnage": "admin:iop:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=lwe f1=9 f3=0",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Remodelage refusé pour .* : rien_en_attente"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "message",
+          "contient": "Aucune potion"
+        }
+      ],
+      "mode": "sans-jeu",
+      "etiquettes": [
+        "potion"
+      ],
+      "preuve_serveur": "journal [Classe] Remodelage refusé rien_en_attente + Characters.Breed",
+      "source": "étape D1b-296 (EffetsRemodelage, RoutesRemodelage, AppliquerRemodelage ; messages kkz/lwe/lvq de D1b-271)"
+    },
+    {
+      "id": "changement-classe-0007",
+      "titre": "Potion de changement de sexe (852) : relooking (kkz 3), le choix (lvq) change le sexe et le visage",
+      "etant_donne": {
+        "personnage": "admin:iop:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 10862,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=10862",
+        "attendre s=2",
+        "envoyer op=lvq f4=1",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Fenêtre 3 ouverte pour"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Remodelage de .* fait \\(sexe, visage\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Sex FROM Characters WHERE Id = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "etiquettes": [
+        "potion"
+      ],
+      "preuve_serveur": "journal [Classe] Fenêtre 3, Remodelage … fait (sexe, visage) + Characters.Sex",
+      "source": "étape D1b-296 (EffetsRemodelage, RoutesRemodelage, AppliquerRemodelage ; messages kkz/lwe/lvq de D1b-271)"
+    },
+    {
+      "id": "changement-classe-0008",
+      "titre": "Potion de changement de couleurs (851) : seules les couleurs changent (lvq), la classe reste",
+      "etant_donne": {
+        "personnage": "admin:iop:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 10861,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=10861",
+        "attendre s=2",
+        "envoyer op=lvq f2=16711680 f4=1",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Remodelage de .* fait \\(couleurs\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "etiquettes": [
+        "potion"
+      ],
+      "preuve_serveur": "journal [Classe] Remodelage … fait (couleurs) + Characters.Breed",
+      "source": "étape D1b-296 (EffetsRemodelage, RoutesRemodelage, AppliquerRemodelage ; messages kkz/lwe/lvq de D1b-271)"
+    },
+    {
+      "id": "changement-classe-0009",
+      "titre": "Une potion bue sans valider : la fenêtre se rouvre à la connexion suivante, puis le choix Crâ est appliqué",
+      "etant_donne": {
+        "personnage": "admin:iop:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 29131,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=29131",
+        "attendre s=2",
+        "deconnexion s=2",
+        "attendre s=3",
+        "envoyer op=lwe f1=9 f3=1",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] .* a un remodelage en attente .* fenêtre 4 rouverte"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 9
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "etiquettes": [
+        "potion"
+      ],
+      "preuve_serveur": "journal [Classe] fenêtre 4 rouverte + Characters.Breed",
+      "source": "étape D1b-296 (EffetsRemodelage, RoutesRemodelage, AppliquerRemodelage ; messages kkz/lwe/lvq de D1b-271)"
+    },
+    {
+      "id": "changement-classe-0010",
+      "titre": "Potion de changement de nom (850) : le nouveau nom (lvq) est écrit",
+      "etant_donne": {
+        "personnage": "admin:cra:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 10860,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=10860",
+        "attendre s=2",
+        "envoyer op=lvq f3=\"Essai-renomme\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Remodelage de .* fait \\(nom\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Name FROM Characters WHERE Id = :perso",
+          "attendu": "Essai-renomme"
+        }
+      ],
+      "mode": "sans-jeu",
+      "etiquettes": [
+        "potion"
+      ],
+      "preuve_serveur": "journal [Classe] Remodelage … fait (nom) + Characters.Name",
+      "source": "étape D1b-296 (EffetsRemodelage, RoutesRemodelage, AppliquerRemodelage ; messages kkz/lwe/lvq de D1b-271)"
+    },
+    {
+      "id": "changement-classe-0011",
+      "titre": "Avec le jeu : potion 29124 bue au niveau 40, la fenêtre de changement de classe s'ouvre (capture)",
+      "etant_donne": {
+        "personnage": "admin:sram:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 29124,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=29124",
+        "attendre s=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29124",
+          "attendu": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "etiquettes": [
+        "jeu"
+      ],
+      "preuve_serveur": "journal [Classe] Fenêtre 4 + CharacterItems ; capture du jeu",
+      "source": "étape D1b-296 (preuve avec le vrai jeu : fenêtre kkz 4 et nouvelle classe à l'écran)"
+    },
+    {
+      "id": "changement-classe-0012",
+      "titre": "Avec le jeu : le choix Iop (lwe) change la classe sans reconnexion (capture de la nouvelle classe)",
+      "etant_donne": {
+        "personnage": "admin:sram:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=lwe f1=8 f3=0",
+        "attendre s=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 4 -> 8"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "message",
+          "contient": "classe Iop"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "etiquettes": [
+        "jeu"
+      ],
+      "preuve_serveur": "journal [Classe] Remodelage … fait + Characters.Breed ; capture du jeu",
+      "source": "étape D1b-296 (preuve avec le vrai jeu : fenêtre kkz 4 et nouvelle classe à l'écran)"
+    },
+    {
+      "id": "changement-classe-0013",
+      "titre": "Avec le jeu : potion 29125 bue par l'Iop niveau 40, la fenêtre s'ouvre ; le choix se fait ensuite à la main dans la vraie fenêtre (clics)",
+      "etant_donne": {
+        "personnage": "admin:iop:40",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 29125,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=29125",
+        "attendre s=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "etiquettes": [
+        "jeu-clic"
+      ],
+      "note": "Suite à la main (D1b-296) : OK, une classe, JOUER dans la fenêtre du jeu ; le jeu envoie lui-même lwe.",
+      "preuve_serveur": "journal [Classe] Fenêtre 4 + RemodelagesEnAttente",
+      "source": "étape D1b-296 (preuve avec le vrai jeu, clic dans la fenêtre)"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "_note": "30/11 nuit : options des gestes de placement du joueur tactique, par boss (clé = modèle). Lues quand l'ordre de combat porte gestes_boss=1 (ex. « salle boss=4264 joueur=tactique gestes_boss=1 ») ; une option donnée par l'ordre passe avant. Sources : boss-30-11/pistes-guides.json (44 pistes) et essais/mecaniques-boss/famille-1..4. « options » vide = la piste ne se joue pas par un placement (voir « reste »). Rien n'est encore prouvé en jeu.",
+  "_mecanique": "30/11 nuit : « mecanique » = gestes de mécanique du joueur tactique (cible_d_abord, jamais, en_dernier, pas_si_etat, attendre_etat, sans_pousser, element_selon_etat, element_tour, element_des_morts, selon_mon_etat, loin_de, fin_contact, fin_hors_vue, distance…), lus SEULEMENT avec gestes_mecanique=1 (gestes_boss=1 ne les lit pas). Numéros : world.db et spellstates du client. Rien n'est prouvé en jeu.",
+  "boss": {
+    "1071": {
+      "nom": "Silf le Rasboul Majeur",
+      "options": {
+        "un_element": "1071"
+      },
+      "piste": "Hololole : garder un seul élément, jamais d'arme multiélément",
+      "reste": "l'amener à 14 PA (retrait de PA) n'est pas un geste de placement"
+    },
+    "7925": {
+      "nom": "Minotoror (expédition)",
+      "options": {
+        "en_ligne": "7925"
+      },
+      "piste": "chaque coup reçu en ligne lui retire 10 % de résistances",
+      "reste": "à plusieurs : un seul aligné, les autres hors ligne (hors_ligne= pour le second)"
+    },
+    "1045": {
+      "nom": "Kimbo",
+      "options": {},
+      "mecanique": {
+        "en_dernier": "1045,1088",
+        "loin_de": "1088:2",
+        "element_selon_etat": "1045:30:feu/air,1045:29:terre/eau"
+      },
+      "piste": "le Kimbo doit commencer son tour sur un glyphe pair/impair (états 29, 30)",
+      "reste": "amener le Kimbo sur le damier (poussée, Assaut) : pas de geste ; défaut du moteur (famille-1) : le Disciple 1088 ne reçoit jamais l'état, rien ne part tant qu'il n'est pas corrigé"
+    },
+    "423": {
+      "nom": "Kralamoure Géant",
+      "options": {},
+      "mecanique": {
+        "element_tour": "423:eau>feu>terre>air"
+      },
+      "piste": "un élément par tour dans l'ordre eau, feu, terre, air",
+      "reste": "le geste fixe l'élément du tour, pas un seul coup ; le Primaire qui gobe une invocation : pas de geste"
+    },
+    "226": {
+      "nom": "Moon",
+      "options": {
+        "attirer": "226"
+      },
+      "piste": "attirer chaque totem sur son glyphe par un coup de son élément, aligné",
+      "reste": "modèles des totems à relever pour attirer= ; état 5246 puis frapper dans l'élément"
+    },
+    "7802": {
+      "nom": "Moon (expédition)",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "7804,7805,7806,7807"
+      },
+      "piste": "4 totems sur leurs glyphes",
+      "reste": "défaut du moteur (totems jamais invoqués, famille-2) ; attirer chaque totem sur son glyphe (coup de son élément, en ligne) : pas de geste"
+    },
+    "943": {
+      "nom": "Sphincter Cell",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "939,940",
+        "jamais": "944,945,946,947"
+      },
+      "piste": "tortues au contact du boss",
+      "reste": "coller une tortue au Cell et les immobiliser (placer une invocation) : pas de geste ; l'élément suit le malus par l'apprentissage des dommages"
+    },
+    "7896": {
+      "nom": "Kewlitude",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "7897",
+        "pas_si_etat": "7896:5354,7896:5355"
+      },
+      "piste": "invocations en ligne à 2 PO, un seul coup",
+      "reste": "invocations en ligne à 2 PO : pas de geste ; états 5354/5355 Kewlitude supposés portés par le boss (à voir en jeu)"
+    },
+    "7872": {
+      "nom": "boss aux Pichons",
+      "options": {},
+      "piste": "frapper les Pichons, pas lui",
+      "reste": "epargner= et priorite= (déjà dans la campagne)"
+    },
+    "5319": {
+      "nom": "Dazak",
+      "options": {
+        "attirer": "5319",
+        "pousser": "5319"
+      },
+      "piste": "en rage (état 697), chaque poussée ou attirance lui retire 5 % ; préférer l'attirance (la poussée avec dommages lui redonne 10 %)",
+      "reste": "ne déplacer que pendant l'état 697 : à prouver"
+    },
+    "8041": {
+      "nom": "Autel",
+      "options": {},
+      "piste": "réactions saisonnières",
+      "reste": "pas de placement"
+    },
+    "7808": {
+      "nom": "Scarabosse (Scarafeuilles)",
+      "options": {},
+      "mecanique": {
+        "element_des_morts": "7808:7819=air,7808:7820=terre,7808:7821=eau,7808:7822=feu",
+        "jamais": "7818",
+        "cible_d_abord": "7817"
+      },
+      "piste": "frapper dans les éléments des Scarafeuilles tuées",
+      "reste": "défaut du moteur (Buff.cs:549, famille-4) : 100 % partout tant qu'il n'est pas corrigé ; ne tuer que 1 ou 2 couleurs : pas de geste"
+    },
+    "6256": {
+      "nom": "boss de l'îlot",
+      "options": {},
+      "piste": "placer une Bombombre à eau sur une case du bord",
+      "reste": "pas de placement du joueur"
+    },
+    "3849": {
+      "nom": "boss de l'Auroraire",
+      "options": {
+        "distance": "3849:loin"
+      },
+      "piste": "rester à plus de 3 PO",
+      "reste": "loin = 2 PO ou plus seulement"
+    },
+    "4263": {
+      "nom": "boss des 5 vagues",
+      "options": {},
+      "mecanique": {
+        "loin_de": "4263:6"
+      },
+      "piste": "le coincer à 6 cases d'un coin",
+      "reste": "invulnérable 20 tours (déjà géré) ; le coincer dans un coin, lui retirer des PM : pas de geste ; glyphes blancs : finir_glyphe=<sort> quand le numéro sera relevé"
+    },
+    "6478": {
+      "nom": "Reine Imagami",
+      "options": {},
+      "mecanique": {
+        "pas_si_etat": "6478:2114"
+      },
+      "piste": "seuils de vie, Roi allié",
+      "reste": "Roi allié et seuils : pas de geste ; état 2114 Lotus supposé sur la Reine"
+    },
+    "7842": {
+      "nom": "boss Craqueboulis",
+      "options": {
+        "pousser": "7842",
+        "element": "7842:air/terre"
+      },
+      "piste": "le pousser retire la Couche autour ; jamais en neutre ; air/terre conseillés",
+      "reste": "Craqueboulisation d'un allié : à plusieurs"
+    },
+    "3384": {
+      "nom": "boss Galuchat",
+      "options": {
+        "finir_glyphe": "1"
+      },
+      "piste": "dès le tour 2, finir son tour sur un glyphe blanc",
+      "reste": "pousser un allié sur lui (poussée indirecte) : à écrire ; restreindre aux sorts du glyphe blanc"
+    },
+    "4967": {
+      "nom": "boss des Brûlâmes",
+      "options": {},
+      "piste": "glyphe allié +400 %",
+      "reste": "phases de camp : pas encore"
+    },
+    "5955": {
+      "nom": "boss Traître",
+      "options": {
+        "finir_glyphe": "1"
+      },
+      "piste": "finir son tour sur un glyphe blanc (état Traître)",
+      "reste": "puis frapper un allié : à plusieurs"
+    },
+    "6026": {
+      "nom": "Corruption",
+      "options": {
+        "distance": "6026:loin",
+        "pousser": "6026"
+      },
+      "piste": "le garder à distance (poussée, retrait PM)",
+      "reste": "invocation à son contact pour le délock"
+    },
+    "4444": {
+      "nom": "Dantinéa",
+      "options": {},
+      "mecanique": {
+        "fin_contact": "4447",
+        "cible_d_abord": "4441"
+      },
+      "piste": "finir au contact de SON Grokillage, pas aligné",
+      "reste": "un Grokillage 4447 par personnage, même modèle : en groupe chacun va au plus proche, pas forcément au sien ; « pas aligné » avec les autres : pas de geste"
+    },
+    "7796": {
+      "nom": "boss Goinfrage",
+      "options": {
+        "distance": "7796:cac"
+      },
+      "piste": "invulnérable à distance : le frapper en mêlée puis repartir",
+      "reste": "tue au contact au début de son tour : finir loin (abri)"
+    },
+    "7827": {
+      "nom": "boss des runes (expédition)",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "7827",
+        "distance": "7827:loin"
+      },
+      "piste": "ne pas finir sur les runes",
+      "reste": "état de Carapace d'Ailes introuvable dans les états du client : pas_si_etat=7827:<état> à ajouter ; runes : glyphes ennemis déjà évités"
+    },
+    "7790": {
+      "nom": "boss des Mulous",
+      "options": {
+        "element": "7790:feu"
+      },
+      "piste": "frapper en feu, ne jamais finir au contact",
+      "reste": "tuer ses Mulous chaque tour"
+    },
+    "2864": {
+      "nom": "boss de Gloursomptueux",
+      "options": {
+        "distance": "2864:cac"
+      },
+      "piste": "le frapper au corps à corps déclenche l'Hydromel ; ne jamais le déplacer",
+      "reste": "1er coup petit sort (Flamiche) : pas encore"
+    },
+    "7219": {
+      "nom": "Nindécence",
+      "options": {},
+      "mecanique": {
+        "selon_mon_etat": "7219:3542:cac",
+        "sans_pousser": "7219"
+      },
+      "piste": "la tuer au tour 2",
+      "reste": "se renforcer au tour 1, la tuer au tour 2 : pas de geste ; état 3542 Clochecuivre supposé sur le joueur touché"
+    },
+    "3726": {
+      "nom": "Reine des Bonbombes",
+      "options": {},
+      "piste": "frapper quand il y a peu de Bonbombes",
+      "reste": "pas de placement"
+    },
+    "4264": {
+      "nom": "Ush",
+      "options": {
+        "alterner": "4264"
+      },
+      "piste": "Rouge = au contact, Noir = à distance ; chaque coup qui porte inverse l'état",
+      "reste": "ids des états Rouge et Noir à relever pour selon_etat= (plus sûr qu'alterner)"
+    },
+    "7781": {
+      "nom": "Blop Multicolore",
+      "options": {},
+      "mecanique": {
+        "element_des_morts": "7785:7781=air,7785:7782=feu,7785:7783=eau,7785:7784=terre",
+        "cible_d_abord": "7781,7782,7783,7784"
+      },
+      "piste": "tuer les Blops royaux puis frapper dans leurs éléments",
+      "reste": "boss Multicolore supposé 7785 ; Griotte feu, Indigo eau, Reinette terre (classiques), Coco air (vidéo) : à vérifier"
+    },
+    "3852": {
+      "nom": "Fraktale",
+      "options": {
+        "distance": "3852:loin"
+      },
+      "piste": "frapper de loin (renvoi à 2 PO)",
+      "reste": "l'Auroraire qui avance ou recule"
+    },
+    "3651": {
+      "nom": "Abîme",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "3651",
+        "sans_pousser": "0",
+        "loin_de": "3651:4:5:4"
+      },
+      "piste": "rester à plus de 3 cases au tour 5 puis tous les 4 tours ; ne pas pousser (glyphe rouge)",
+      "reste": "rester à moins de 8 PO, sortir le boss des glyphes du Phorrêveur : pas de geste"
+    },
+    "2936": {
+      "nom": "monstre de la salle 4",
+      "options": {
+        "hors_ligne": "2936"
+      },
+      "piste": "Djatte : eau en ligne 2-10 PO",
+      "reste": "le bloquer derrière les chariots"
+    },
+    "7835": {
+      "nom": "boss Frisette",
+      "options": {
+        "hors_ligne": "7835"
+      },
+      "piste": "Frisette : +20 % de dégâts par ennemi aligné",
+      "reste": "le tuer en un tour"
+    },
+    "2935": {
+      "nom": "Ouilleur / Marôdeur",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "2934",
+        "selon_etat": "2935:1491:loin,2935:5595:loin"
+      },
+      "piste": "ne pas frapper le Marôdeur au contact après sa Dérobade",
+      "reste": "Krape (sort 2390) n'est pas un état : « pas un allié sous Krape » sans geste ; Grolloum (Gelée blanche) : pas de geste ; Dérobade = états 1491 et 5595 supposés"
+    },
+    "5103": {
+      "nom": "Solar / Pyrozomb",
+      "options": {},
+      "mecanique": {
+        "attendre_etat": "5100:571",
+        "cible_d_abord": "5104"
+      },
+      "piste": "Nécronyx avant chaque mort",
+      "reste": "sort joueur 9348 Nécronyx (quête) : sans lui Solar n'est jamais frappé (évite la mort de l'équipe) ; « Nécronyx avant chaque mort » sur les autres : geste à écrire"
+    },
+    "8047": {
+      "nom": "boss à la Monture",
+      "options": {},
+      "piste": "tuer la Monture d'abord",
+      "reste": "pas de placement ; modèle de la Monture introuvable (absent des groupes du 8047 dans world.db) : cible_d_abord=<Monture> quand il sera relevé"
+    },
+    "4441": {
+      "nom": "Tryde",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "4440",
+        "fin_hors_vue": "4440"
+      },
+      "piste": "zone là où il était",
+      "reste": "Poulpée d'abord (famille-4, la piste dit l'inverse) ; toucher le Tryde à chaque tour et Pesanteur : pas de geste"
+    },
+    "7910": {
+      "nom": "escorte de Crocabulia",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "7912"
+      },
+      "piste": "boucliers, coquilles",
+      "reste": "débuffer les boucliers, tenir les Coquilles loin des monstres : pas de geste"
+    },
+    "6873": {
+      "nom": "Malzerb / Malterego",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "6864,6869",
+        "distance": "6864:cac"
+      },
+      "piste": "se placer près du Malzerb (IA fuyarde)",
+      "reste": "Hell Mina (élément imposé chaque tour) : pas de geste"
+    },
+    "6391": {
+      "nom": "Madura / Tsume-bozu",
+      "options": {},
+      "mecanique": {
+        "jamais": "6401",
+        "cible_d_abord": "6392,6389"
+      },
+      "piste": "Lanterne des Spiritueurs",
+      "reste": "Lanterne des Spiritueurs : pas de geste"
+    },
+    "681": {
+      "nom": "boss Lourdeur",
+      "options": {
+        "element": "681:feu/eau/air"
+      },
+      "piste": "98 % neutre et terre : frapper en feu, eau ou air",
+      "reste": "tuer d'abord la Poupée Affamée"
+    },
+    "7860": {
+      "nom": "Gloutonne",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "7861,7860,7862"
+      },
+      "piste": "tuer les 3 Gorgouilles avant le tour 10",
+      "reste": "chez nous elles meurent seules aux rondes 10-11 et le Dragon donne les bonus aux monstres (famille-4) : à voir côté serveur"
+    },
+    "7862": {
+      "nom": "Paresseuse",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "7861,7860,7862"
+      },
+      "piste": "75 % de résistance distance cumulable",
+      "reste": "même combat que la Gloutonne ; défaut serveur des rondes 10-11 à voir"
+    },
+    "5781": {
+      "nom": "Noximilien (gardien, anomalie 609)",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "5781"
+      },
+      "piste": "ramène les joueurs à leur case de début de ronde, invoque une Proto-Noxine (5783) par tour : frapper le boss d'abord, à distance",
+      "reste": "D1b-298c : chaque ronde (sort 12416/12419) il ramène les joueurs à leur case de départ ; il se tient à 16-20 cases des cases de placement : hors d'atteinte du joueur du bot",
+      "groupe": {
+        "allonge": "1",
+        "rapprocher": "5781"
+      }
+    },
+    "5662": {
+      "nom": "Champion de l'Aurore Pourpre (gardien, anomalie 622)",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "5662"
+      },
+      "piste": "devient invulnérable par moments : à deux, le frapper dès qu'il ne l'est plus",
+      "reste": "D1b-298c : son sort de départ 11957 le rend invulnérable (état 56) ; seuls ses alliés frappés (11959 -> 11960 -> 11961) le rendent vulnérable ; posé seul par le serveur (anomalies), il ne peut pas être battu"
+    },
+    "5687": {
+      "nom": "Percimol (gardien, anomalie 7)",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "5687"
+      },
+      "piste": "+3 PM et un bonus de dommages à chaque ronde (sort 12239) : le finir vite, à deux, à distance",
+      "reste": "D1b-298c",
+      "groupe": {
+        "allonge": "1",
+        "rapprocher": "5687"
+      }
+    },
+    "5682": {
+      "nom": "Gardien du Marché de Kelba (anomalie 824)",
+      "options": {},
+      "mecanique": {
+        "cible_d_abord": "5682"
+      },
+      "piste": "gagné seul une fois (30/11)",
+      "reste": "D1b-298c"
+    }
+  },
+  "_groupe": "1/12 après-midi : champ « groupe » de chaque boss, lu seulement avec gestes_groupe=1 sur l'ordre (tactique.py) : gestes du bot en groupe (allonge=1, rapprocher=<m>)."
+}

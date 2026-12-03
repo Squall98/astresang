@@ -1,0 +1,591 @@
+{
+  "schema": 1,
+  "categorie": "prereglages",
+  "section": "personnage.prereglages",
+  "titre": "Préréglages d'équipement : la fenêtre « Ensembles » de l'inventaire",
+  "fabrique": {
+    "par": "étape D1b-62 (à la main)",
+    "le": "2026-11-18",
+    "source": "ServicePrereglages.cs, client 3.6.10.11 lu par REA (essais\\manques.md)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "prereglages-0001",
+      "titre": "« Créer un nouvel ensemble » garde ce que le personnage porte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Ensemble \\(\\d+\\) » créé \\("
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « Essai A »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesTests.Deux_prereglages_se_gardent_se_renomment_et_se_suppriment ; journal [Préréglages] … créé",
+      "source": "bilan D1b-16 ; D1b-62 (igp)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "maj_d1b228": "Le journal vérifie la création sous le nom automatique et le renommage qui suit."
+    },
+    {
+      "id": "prereglages-0002",
+      "titre": "L'ensemble créé apparaît dans la liste sans se reconnecter",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "créer un ensemble « Essai B » comme au cas prereglages-0001",
+        "regarder la liste « Mes ensembles »"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai B » créé \\("
+        },
+        {
+          "type": "message",
+          "contient": "Essai B",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "PrereglagesFenetreTests.La_creation_pousse_igk_avec_l_ensemble_et_son_identifiant",
+      "source": "D1b-62 : igk lu dans eqq.bbfi",
+      "graine": null
+    },
+    {
+      "id": "prereglages-0003",
+      "titre": "« Équiper » sur un ensemble remet chaque objet à sa place et retire le reste",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "desequiper objet=6812 absent=ok",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P3 Sans\" apres_ms=3000",
+        "equiper objet=6812 position=auto recent=1",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P3 Avec\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"P3 Sans\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"P3 Sans\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Ensemble \\(\\d+\\) » créé \\("
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « P3 Sans »\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « P3 Avec »\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « P3 Sans » \\([1-9]\\d* déplacement\\(s\\)\\)\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Position <> 63",
+          "attendu": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Equiper_repond_ihq_reussi_ou_code_d_erreur ; journal des déplacements et position de la ceinture en base ; essai bot de D1b-16 (mêmes octets que l'équipement à la main)",
+      "source": "D1b-62 : OnEquipBuild / CharacterPresetTile.OnEquip → dfb → iio, réponse ihq (eqq.bbfn)",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran fenetre=CharacterPresets attendre=5",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai C\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran fenetre=CharacterPresets attendre=5",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai C\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] iio \\(id"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\("
+        }
+      ],
+      "tour2": "cas indépendant : l'ensemble sans la ceinture (« P3 Sans ») et celui avec (« P3 Avec ») sont créés dans le cas ; équiper « P3 Sans » doit retirer la ceinture (attendu base ajouté : « retire le reste »)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json",
+      "maj_d1b228": "Les motifs suivent la création, les renommages et le déplacement d’équipement journalisés par le serveur."
+    },
+    {
+      "id": "prereglages-0004",
+      "titre": "La corbeille supprime l'ensemble, en base et à l'écran",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai D\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai D\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai D\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} supprimé\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai D'",
+          "attendu": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Favori_et_icone_se_gardent_et_seulement_pour_ses_propres_ensembles (suppression) ; journal « supprimé »",
+      "source": "D1b-62 : OnDelete → dfm → iiy, réponse ihc (eqq.bbfm)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai D\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai D\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai D\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "prereglages-0005",
+      "titre": "Changer le nom dans la fiche renomme l'ensemble",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P5 Avant\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P5 Avant\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P5 Terre\" apres_ms=2000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « P5 Terre »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'P5 Terre'",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesTests.Le_renommage_trouve_l_uuid_et_le_nom_dans_les_deux_sens ; PrereglagesFenetreTests.Renommer_repond_igc_zero_si_fait",
+      "source": "D1b-41 (ihf) ; D1b-62 : OnTimeOut → dff → ihf, réponse igc (eqq.bbfq)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Terre\" apres_ms=2000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Terre\" apres_ms=2000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "attendre s=2"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « Terre »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Terre'",
+          "attendu": 1
+        }
+      ],
+      "tour2": "cas indépendant : l'ensemble à renommer (« P5 Avant ») est créé dans le cas, renommé « P5 Terre » (nom propre au cas)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0006",
+      "titre": "L'étoile marque l'ensemble favori, gardé après reconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P6 Terre\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"P6 Terre\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_favorite avec=\"P6 Terre\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} favori = True \\(gardé\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Favori FROM prereglages WHERE Personnage = :perso AND Nom = 'P6 Terre'",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Favori_et_icone_se_gardent_et_seulement_pour_ses_propres_ensembles ; PrereglagesFenetreTests.L_identifiant_de_l_ensemble_part_en_champ_10_et_le_favori_en_champ_8",
+      "source": "D1b-62 : CharacterPresetListUi.OnFavorite → dfk → ihw, réponse igv (eqq.bbft)",
+      "graine": null,
+      "quand_origine": [
+        "cliquer l'étoile de la tuile « Terre »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} favori = True \\(gardé\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Favori FROM prereglages WHERE Personnage = :perso AND Nom = 'Terre'",
+          "attendu": 1
+        }
+      ],
+      "tour2": "« cliquer l'étoile » traduit : survol de la tuile puis clic sur btn_favorite (fenetres-connues : visible au survol) ; ensemble créé dans le cas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0007",
+      "titre": "Choisir une icône dans la fiche la garde",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P7 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P7 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=btn_iconSelector puis=container-icons",
+        "ecran-cliquer fenetre=container-icons element=contextualGrid_item_3 apres_ms=2000",
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} icône \\d+ \\(gardée\\)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Favori_et_icone_se_gardent_et_seulement_pour_ses_propres_ensembles",
+      "source": "D1b-62 : OnIconChanged → dfg → iid, réponse iir (eqq.bbfs)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=btn_iconSelector puis=container-icons",
+        "ecran-cliquer fenetre=container-icons element=contextualGrid_item_3 apres_ms=2000",
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=btn_iconSelector puis=container-icons",
+        "ecran-cliquer fenetre=container-icons element=contextualGrid_item_3 apres_ms=2000",
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "tour2": "cas indépendant : ensemble « P7 Terre » créé dans le cas (avant : « Terre » laissé par prereglages-0005)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0008",
+      "titre": "À l'entrée en jeu, la liste des ensembles part avec leur identifiant",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "deconnexion s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : \\d+ préréglage\\(s\\) envoyé\\(s\\) \\(ihb\\)\\."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "PrereglagesTests.La_liste_est_une_table_uuid_vers_preregage ; PrereglagesFenetreTests.L_identifiant_de_l_ensemble_part_en_champ_10_et_le_favori_en_champ_8",
+      "source": "bilan D1b-16 (ihb à l'entrée) ; D1b-62 (f10)",
+      "graine": null,
+      "tour2": "déconnexion : sans jeu seulement → étiquette sans-jeu-seul (joué à la fin par le bot sans jeu) ; rien d'autre ne change",
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0009",
+      "titre": "Poser un objet dans un emplacement de la fiche ne rhabille pas le personnage",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer-fenetres",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P9 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P9 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=slot_3 puis=ItemList apres_ms=800",
+        "ecran-cliquer fenetre=ItemList element=itemSlot_itemTile dans=gd_items index=0 apres_ms=2000"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] ify \\(id"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "équipé ("
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Les_boutons_de_la_fenetre_ont_leur_message_et_ify_n_equipe_plus",
+      "source": "D1b-62 : ify vient de dfe ← CharacterPresetUi.OnObjectEquipped",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=inventaire element=btnEquipable apres_ms=800",
+        "ecran-glisser fenetre=inventaire element=itemSlot_itemTile dans=storageContent index=0 vers_fenetre=prereglages vers_element=slot_3 couvert=refuser apres_ms=2000"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=inventaire element=btnEquipable apres_ms=800",
+        "ecran-glisser fenetre=inventaire element=itemSlot_itemTile dans=storageContent index=0 vers_fenetre=prereglages vers_element=slot_3 couvert=refuser apres_ms=2000"
+      ],
+      "tour2": "cas indépendant : plus de popup « Modifications en cours » attendue de prereglages-0007 (2 premiers gestes retirés) ; ensemble « P9 Terre » créé dans le cas",
+      "quand_tour2": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P9 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P9 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=inventaire element=btnEquipable apres_ms=800",
+        "ecran-glisser fenetre=inventaire element=itemSlot_itemTile dans=storageContent index=0 vers_fenetre=prereglages vers_element=slot_3 couvert=refuser apres_ms=2000"
+      ],
+      "tour3": "la case du sac n'est pas trouvée « dans storageContent » (le mod ne remonte pas si haut ; chemin réel …/parentInventory/parentContent/grid/slot_0/itemSlot_outlineDark/itemSlot_itemTile) → dans=grid ; fenêtres laissées par d'autres fiches (HDV, banque, coffre) fermées au départ",
+      "quand_tour3": [
+        "fermer-fenetres",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P9 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P9 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=slot_3 puis=ItemList apres_ms=800",
+        "ecran-cliquer fenetre=ItemList element=itemSlot_itemTile dans=gd_items index=0 apres_ms=2000"
+      ],
+      "d1a85": "la fiche « Ensembles » couvre tout le sac (capture du mod) : un joueur ne glisse pas du sac ; il clique l'emplacement (slot_3, ceinture) et la fenêtre « Équiper » (ItemList, gd_items) propose les objets possibles ; un clic sur l'objet (6812 « Slip du Chef Bwork », seule ceinture du sac) envoie ify. Avant : la 1re case des équipements (une cape) glissée depuis sous la fiche",
+      "reporte_de": "<notes>\\D1a-85-mod-fenetres-de-quantite-et-cases-filtrees\\cas\\ecran-d1a85.json"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "categorie": "vulkania-anomalies",
+  "section": "systemes-v1.evenements",
+  "titre": "Vulkania (Grozilla et Grasmera : le Cratère Minus compte comme salle de boss) et Anomalies (une anomalie mène à son gardien)",
+  "fabrique": {
+    "par": "à la main (étape D1b-273, 30/11/2026)",
+    "le": "2026-11-30",
+    "source": "content/evenements/salles-de-boss.json ; content/anomalies/gardiens.json ; client 3.6.10.11 (monsters, mapsinformation, succès 5720-5770 et 8919)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "vulkania-anomalies-0001",
+      "titre": "Grozilla Somnambule (3295) dans le Cratère Minus : la carte compte comme salle de boss, le défi 272 « Crono » est imposé, vraie victoire (bot renforcé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 68420098,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".evenement ouvrir vulkania\"",
+        "teleport carte=74973185",
+        "chat texte=\".carac vitalite 20000\"",
+        "chat texte=\".carac resistance 20\"",
+        "chat texte=\".soigner\"",
+        "combat monstre=3295 nombre=1 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".evenement auto vulkania\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Défis] La carte 74973185 compte comme salle de boss (Cratère Minus (Vulkania))."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Défis\\] Le lieu impose \\d+ défi\\(s\\) de plus"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec .*Crono"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #-?\\d+ : victoire"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "VulkaniaEtAnomaliesTests.Contre_Grozilla_Somnambule_dans_le_cratere_le_defi_272_s_impose",
+      "source": "D1b-273 (preuve attendue) ; retos 272 « GM>0,3295,1&Gm=d »",
+      "graine": null,
+      "zone": 771,
+      "etiquettes": [
+        "vulkania",
+        "defis",
+        "bot-renforce"
+      ],
+      "bot_renforce": true,
+      "note": "Bot renforcé (DV.209) : vitalité 20000, résistance 20 %. Jamais .gagner (DV.197). Vulkania est ouvert le temps du cas (sinon le renvoi ramène à Madrestam), puis rendu au calendrier."
+    },
+    {
+      "id": "vulkania-anomalies-0002",
+      "titre": "L'anomalie 609 (vestige de Cuna de Alma) mène à l'atelier de Noximilien ; le gardien 5781 attend derrière le passage, ses 3 défis s'imposent, vraie victoire (bot renforcé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54162249,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".anomalie toutes\"",
+        "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+        "envoyer op=hjc f2=4 f3=609",
+        "attendre s=3",
+        "porte element=516905 case=290",
+        "chat texte=\".carac vitalite 20000\"",
+        "chat texte=\".carac resistance 20\"",
+        "chat texte=\".soigner\"",
+        "combat groupe=petit jouer=fin joueur=tactique",
+        "chat texte=\".anomalie auto\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "vers « Atelier de Noximilien », gardien 5781 en 196086786"
+        },
+        {
+          "type": "journal",
+          "motif": "Combat #-?\\d+ créé sur la carte 196086786"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #-?\\d+ : victoire"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "VulkaniaEtAnomaliesTests.Les_11_gardiens_et_les_16_anomalies_sont_relies + Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+      "source": "D1b-273 (preuve attendue) ; capture : hjc {f2:4, f3:609} -> 196085762 ; passage 516905 196085762 -> 196086786",
+      "graine": null,
+      "zone": 916,
+      "etiquettes": [
+        "anomalies",
+        "gardiens",
+        "defis",
+        "bot-renforce"
+      ],
+      "bot_renforce": true,
+      "note": "Bot renforcé (DV.209). Jamais .gagner (DV.197). Les Chronomorphes de l'entrée sont agressifs : s'ils attaquent au passage, le combat se joue aussi. Noximilien ramène les joueurs à leur case de début de ronde (sort 12416) et invoque une Proto-Noxine par tour : le joueur de combat du bot ne sait pas le jouer (30/11, 🤖 attendu ; voyage, passage et défis imposés prouvés). D1b-274 : la rotation des anomalies est coupée le temps du cas (.anomalie toutes) (l'anomalie choisie doit être ouverte), puis remise."
+    },
+    {
+      "id": "vulkania-anomalies-0003",
+      "titre": "L'anomalie 622 (Cavernes Gélifux) mène à l'Aurore Pourpre ; le Champion de l'Aurore Pourpre (5662) attend à l'entrée, ses 3 défis s'imposent, vraie victoire (bot renforcé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54162249,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".anomalie toutes\"",
+        "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+        "envoyer op=hjc f2=4 f3=622",
+        "attendre s=3",
+        "chat texte=\".carac vitalite 20000\"",
+        "chat texte=\".carac resistance 20\"",
+        "chat texte=\".soigner\"",
+        "combat groupe=petit jouer=fin joueur=tactique",
+        "chat texte=\".anomalie auto\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "vers « Aurore Pourpre », gardien 5662 en 196083714"
+        },
+        {
+          "type": "journal",
+          "motif": "Combat #-?\\d+ créé sur la carte 196083714"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #-?\\d+ : victoire"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "VulkaniaEtAnomaliesTests.Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+      "source": "D1b-273 ; content/anomalies/gardiens.json (622 -> aurore-pourpre, supposé) ; succès 5725 « Aurore Pourpre : Vaincre le Champion de l'Aurore Pourpre »",
+      "graine": null,
+      "zone": 916,
+      "etiquettes": [
+        "anomalies",
+        "gardiens",
+        "defis",
+        "bot-renforce"
+      ],
+      "bot_renforce": true,
+      "note": "Bot renforcé (DV.209). Jamais .gagner (DV.197). Lieu sans salle à part : le gardien est à l'entrée, sans Chronomorphes. 30/11 : 🤖, le Champion devient invulnérable (« tous les ennemis sont invulnérables ») et le bot tombe au tour 21 : mécanique du boss non jouée par le joueur de combat. D1b-274 : la rotation des anomalies est coupée le temps du cas (.anomalie toutes) (l'anomalie choisie doit être ouverte), puis remise."
+    },
+    {
+      "id": "vulkania-anomalies-0004",
+      "titre": "L'anomalie 7 mène à « Village des Flaqueux » ; le gardien 5687 attend à l'entrée, ses 3 défis s'imposent, vraie victoire (bot renforcé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54162249,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".anomalie toutes\"",
+        "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+        "envoyer op=hjc f2=4 f3=7",
+        "attendre s=3",
+        "chat texte=\".carac vitalite 20000\"",
+        "chat texte=\".carac resistance 20\"",
+        "chat texte=\".carac force 200\"",
+        "chat texte=\".carac intelligence 200\"",
+        "chat texte=\".carac chance 200\"",
+        "chat texte=\".carac agilite 200\"",
+        "chat texte=\".soigner\"",
+        "combat groupe=petit jouer=fin joueur=tactique",
+        "chat texte=\".anomalie auto\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "vers « Village des Flaqueux », gardien 5687 en 196083718"
+        },
+        {
+          "type": "journal",
+          "motif": "Combat #-?\\d+ créé sur la carte 196083718"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #-?\\d+ : victoire"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "VulkaniaEtAnomaliesTests.Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+      "source": "D1b-273 ; content/anomalies/gardiens.json (7 -> village-des-flaqueux, supposé)",
+      "graine": null,
+      "zone": 916,
+      "etiquettes": [
+        "anomalies",
+        "gardiens",
+        "defis",
+        "bot-renforce"
+      ],
+      "bot_renforce": true,
+      "note": "Bot renforcé (DV.209) : vitalité 20000, 200 dans chaque élément, résistance 20 %. Jamais .gagner (DV.197). 30/11 : 🤖, Percimol gagne +3 PM et un bonus à chaque ronde ; le bot le descend à 2882 PV puis ne l'atteint plus (10 min, combat annulé). D1b-274 : la rotation des anomalies est coupée le temps du cas (.anomalie toutes) (l'anomalie choisie doit être ouverte), puis remise."
+    },
+    {
+      "id": "vulkania-anomalies-0005",
+      "titre": "L'anomalie 824 mène à « Marché de Kelba » ; le gardien 5682 attend à l'entrée, ses 3 défis s'imposent, vraie victoire (bot renforcé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54162249,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".anomalie toutes\"",
+        "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+        "envoyer op=hjc f2=4 f3=824",
+        "attendre s=3",
+        "chat texte=\".carac vitalite 20000\"",
+        "chat texte=\".carac resistance 20\"",
+        "chat texte=\".carac force 200\"",
+        "chat texte=\".carac intelligence 200\"",
+        "chat texte=\".carac chance 200\"",
+        "chat texte=\".carac agilite 200\"",
+        "chat texte=\".soigner\"",
+        "combat groupe=petit jouer=fin joueur=tactique",
+        "chat texte=\".anomalie auto\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "vers « Marché de Kelba », gardien 5682 en 196085766"
+        },
+        {
+          "type": "journal",
+          "motif": "Combat #-?\\d+ créé sur la carte 196085766"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #-?\\d+ : victoire"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "VulkaniaEtAnomaliesTests.Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+      "source": "D1b-273 ; content/anomalies/gardiens.json (824 -> marche-de-kelba, supposé)",
+      "graine": null,
+      "zone": 916,
+      "etiquettes": [
+        "anomalies",
+        "gardiens",
+        "defis",
+        "bot-renforce"
+      ],
+      "bot_renforce": true,
+      "note": "Bot renforcé (DV.209) : vitalité 20000, 200 dans chaque élément, résistance 20 %. Jamais .gagner (DV.197). 30/11 : ✅ victoire en 30 s, défis 758 et 759 réussis. D1b-274 : la rotation des anomalies est coupée le temps du cas (.anomalie toutes) (l'anomalie choisie doit être ouverte), puis remise."
+    }
+  ]
+}

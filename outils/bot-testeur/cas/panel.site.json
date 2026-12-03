@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "categorie": "panel.site",
+  "section": "panel.site",
+  "titre": "D1a-82 : cas manquants des étapes à valider par le bot (panel.site)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves de a-valider-bot-21-11.json, bilans des étapes et de leurs reprises, code Astresang (lignes de journal, tables) relu le 21/11",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "panel.site-82-0001",
+      "titre": "Le lancement actuel du bot (jeton puis ticket) marche toujours : déconnexion et retour sans refus",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "deconnexion s=2",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Ticket invalide ou expiré",
+            "expiré : refusé"
+          ]
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT Etat FROM Accounts WHERE Id = :compte",
+          "attendu": "actif"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Nœud de jeu]/[Lancements] (GameNodeProxy, ClientLaunchRegistry) + Accounts.Etat",
+      "source": "D1a-82 : preuve de DP-15 (bilan DP-15/DP-38)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-15"
+      ],
+      "note": "« Launcher actuel intact » : le bot passe par l'ancien chemin (comptes.launcher_ancien_chemin). Le nouveau contrat (/api/lanceur/…) se joue par le client d'essai de DP-15, pas par le bot (aucun geste HTTP)."
+    },
+    {
+      "id": "panel.site-82-0002",
+      "titre": "Le message d'accueil changé par réglage s'affiche à l'entrée suivante",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=accueil.message valeur=\"Bienvenue sur la copie du bot (essai D1a-82).\"",
+        "attendre s=22",
+        "deconnexion s=2",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'accueil.message'",
+          "attendu": "Bienvenue sur la copie du bot (essai D1a-82)."
+        },
+        {
+          "type": "message",
+          "contient": "Bienvenue sur la copie du bot (essai D1a-82).",
+          "_d312": "D1b-312 : message d'accueil reçu en revenant après le redémarrage (plus la réponse « | … » de .reglage)"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "reglages.db Valeurs accueil.message + Admin/Entree/Accueil.cs (WorldEntry.Rebuilt) ; tests Admin/EntreeTests.cs",
+      "source": "D1a-82 : preuve de DP-32 (bilan DP-32/DP-46)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-32",
+        "sans-jeu-seul"
+      ],
+      "note": "Le panel change le même réglage (PUT reglages) ; ici par la commande .reglage. À suivre de panel.site-82-0004 (remise du texte de départ).",
+      "quand_origine": [
+        "chat texte=\".reglage accueil.message Bienvenue sur la copie du bot (essai D1a-82).\"",
+        "deconnexion s=2",
+        "attendre s=2"
+      ],
+      "alors_origine": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'accueil.message'",
+          "attendu": "Bienvenue sur la copie du bot (essai D1a-82)."
+        },
+        {
+          "type": "message",
+          "contient": "Bienvenue sur la copie du bot (essai D1a-82)."
+        }
+      ],
+      "tour2": "22 s avant la reconnexion (Accueil.PremiereFois : une même ligne une fois par 20 s et par compte) ; l'attendu « | Bienvenue … » ne prend que la ligne qui commence par le texte (la confirmation de .reglage commence par « accueil.message : »)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\panel.site.json"
+    },
+    {
+      "id": "panel.site-82-0003",
+      "titre": "À l'entrée en jeu, la ligne « Dernière connexion : … » remplace l'info du jeu (avec la ville si elle est connue)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "attendre s=22",
+        "deconnexion s=2",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Dernière connexion :"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Characters WHERE Id = :perso AND LastConnection IS NOT NULL AND LastConnection <> ''",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Dernière connexion du compte"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Admin/Entree/Accueil.cs (« Dernière connexion : {jour} à {heure}{lieu}. ») + Accounts.DerniereConnexion",
+      "source": "D1a-82 : preuve de DP-32 (bilan DP-32/DP-46)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-32",
+        "sans-jeu-seul"
+      ],
+      "note": "Depuis 127.0.0.1 la ville est vide (pas de lieu) : la ville « Paris » de la preuve demande une IP réelle (ESSAIS-BETA).",
+      "quand_origine": [
+        "deconnexion s=2",
+        "attendre s=2"
+      ],
+      "alors_origine": [
+        {
+          "type": "message",
+          "contient": "Dernière connexion :"
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT COUNT(*) FROM Accounts WHERE Id = :compte AND DerniereConnexion IS NOT NULL",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Dernière connexion du compte"
+          ]
+        }
+      ],
+      "tour2": "22 s avant la reconnexion (une fois par 20 s et par compte) ; Accounts.DerniereConnexion n'est écrite que par une connexion du site ou du launcher (ServiceComptes.cs:634), pas par le lancement du bot : la base lue est Characters.LastConnection, celle qu'Accueil lit",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\panel.site.json"
+    },
+    {
+      "id": "panel.site-82-0004",
+      "titre": "Remise du message d'accueil de départ",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=accueil.message valeur=\"Bienvenue ! Bon jeu à toutes et à tous.\" redemarrer=non",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT COUNT(*) FROM Valeurs WHERE Cle = 'accueil.message' AND Valeur <> 'Bienvenue ! Bon jeu à toutes et à tous.'",
+          "attendu": 0,
+          "_d312": "D1b-312 : reglage-base ne renvoie plus la réponse de .reglage ; preuve par la base reglages de la copie"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "reglages.db Valeurs accueil.message (ReglagesEntree.MessageDeDepart)",
+      "source": "D1a-82 : preuve de DP-32 (bilan DP-32/DP-46)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-32"
+      ],
+      "quand_origine": [
+        "chat texte=\".reglage accueil.message Bienvenue ! Bon jeu à toutes et à tous.\""
+      ],
+      "alors_origine": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'accueil.message'",
+          "attendu": "Bienvenue ! Bon jeu à toutes et à tous."
+        }
+      ],
+      "tour2": "une valeur égale au défaut n'est pas gardée en base (ligne retirée ; 1er tour : None) : l'attendu exige qu'aucune autre valeur ne reste, et la confirmation « -> (départ) »",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\panel.site.json"
+    },
+    {
+      "id": "panel.site-82-0005",
+      "titre": "Plafond de 1 avec le staff en jeu : le second compte est mis en file d'attente, puis passe quand le premier sort",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=ouverture.plafond valeur=1",
+        "lancement compte=neuf attendu=refus",
+        "reglage-base cle=ouverture.plafond valeur=10",
+        "lancement compte=neuf attendu=ok",
+        "reglage-base cle=ouverture.plafond valeur=0 redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Entrée\\] File d'attente : le compte \\d+ attend, 1/1\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Entrée\\] File d'attente : le compte \\d+ passe \\(\\d+ encore en attente\\)\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Entrée] File d'attente (Admin/Entree/FileAttente.cs) ; tests FileAttenteOuvertureTests, FileAttenteLauncherTests",
+      "source": "D1a-82 : preuve de DP-32 (bilan DP-32/DP-46)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-32"
+      ],
+      "note": "🤖 tant que le second bot ne sait pas attendre sa place (pas de geste « file ») ; le staff ne compte jamais dans la file. Le texte de la file dans le launcher reste en ESSAIS-BETA (DP-32, DP-46).",
+      "quand_origine": [
+        "chat texte=\".reglage ouverture.plafond 1\"",
+        "le second bot (--second, compte sans droit) demande à entrer : il est en file (1/1)",
+        "le premier se déconnecte ; le second redemande : il passe",
+        "chat texte=\".reglage ouverture.plafond 0\""
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Entrée\\] File d'attente : le compte \\d+ attend, 1/1\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Entrée\\] File d'attente : le compte \\d+ passe \\(\\d+ encore en attente\\)\\."
+        }
+      ],
+      "tour2": "geste lancement deux fois pour le compte neuf : en file (plafond 1, le staff en jeu compte), puis passe quand une place se libère (plafond relevé à 10 au lieu de la sortie du premier) ; plafond remis à 0",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\lancement-t2.json"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\panel.site.json avec les cas corrigés des tours suivants"
+}

@@ -1,0 +1,567 @@
+{
+ "schema": 1,
+ "categorie": "combat-moteur",
+ "section": "base-combat.moteur",
+ "titre": "Moteur de combat : combats à plusieurs contre des monstres",
+ "fabrique": {
+  "par": "developpement\\D1b-51-reprise-combat-combats-a-plusieurs\\essais\\outils\\fiche.py",
+  "le": "2026-11-17",
+  "source": "FightHandler.cs, CombatsGroupe.cs, bilans D1b-07 et D1b-51",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "combat-moteur-groupe-0001",
+   "titre": "À deux en groupe sur la même carte, B entre dans le combat que A lance",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat",
+    "combat groupe=petit jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Grupo\\] Combate #\\d+: entran con \\d+ \\d+\\.)|(?:\\[Groupe\\] Combat #\\d+ : entrent avec \\d+ \\d+\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "message",
+     "contient": "rejoint le combat",
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.Les_membres_libres_de_la_meme_carte_suivent_le_chef_dans_l_ordre_du_groupe ; banc Astresang Rejeu --autotest (combat n°11 « à 4 joueurs » et « un abandonne »)",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "rejoindre",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque le plus petit groupe de monstres de la carte"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0002",
+   "titre": "Un membre du groupe sur une autre carte n'entre pas dans le combat",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second geste=\"teleport carte=154010371\"",
+    "combat groupe=petit jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "absent": [
+      "[Grupo] Combate #",
+      "[Groupe] Combat #"
+     ],
+     "_d1a48": "absent : ancien et nouveau texte"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.Ni_ailleurs_ni_deja_en_combat_ni_deconnecte_ni_hors_du_jeu",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "rejoindre",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : A invite B en groupe, B accepte",
+    "B va sur une autre carte",
+    "A attaque un groupe de monstres"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0003",
+   "titre": "Réglage à 1 joueur : B reste dehors, A se bat seul",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "reglage-base cle=combats_groupe.max_joueurs valeur=1",
+    "groupe",
+    "second-combat",
+    "combat groupe=petit jouer=fin",
+    "reglage-base cle=combats_groupe.max_joueurs valeur=4 redemarrer=non"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "absent": [
+      "[Grupo] Combate #",
+      "[Groupe] Combat #"
+     ],
+     "_d1a48": "absent : ancien et nouveau texte"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.Quatre_joueurs_au_plus_chef_compris",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "rejoindre",
+    "reglage",
+    "duo"
+   ],
+   "quand_origine": [
+    "chat texte=\".reglage combats_groupe.max_joueurs 1\"",
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "remettre le réglage à 4 à la fin"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0004",
+   "titre": "Les deux se déclarent prêts : le combat part une seule fois",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat",
+    "combat groupe=petit jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\]\\ El\\ jugador\\ se\\ declara\\ listo\\ \\(kaq\\)\\.|\\[Combat\\]\\ Le\\ joueur\\ se\\ déclare\\ prêt\\ \\(kaq\\)\\.)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+: (victoria|derrota)\\.)|(?:\\[Combat\\] Fin du combat #\\d+ : (victoire|défaite)\\.)",
+     "si_echec": "bot",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.Deux_prets_en_meme_temps_ne_lancent_le_combat_qu_une_fois ; Astresang.Tests.Combat.CombatsGroupeTests.Un_pret_apres_le_depart_ne_relance_pas_le_combat",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "note": "Corrigé par D1b-51 : avant, deux « prêt » simultanés lançaient le combat deux fois.",
+   "etiquettes": [
+    "placement",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "A et B se déclarent prêts presque en même temps"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0005",
+   "titre": "Personne ne clique « prêt » : à la fin du délai, tous sont prêts et le combat part",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat pret_apres=60",
+    "combat groupe=petit jouer=non pret_apres=60",
+    "attendre s=50"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el tiempo de colocación del combate #\\d+\\.)|(?:\\[Combat\\] Fin du temps de placement du combat #\\d+\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "FightHandler.VencerLaColocacionAsync (D1b-07) ; banc Astresang Rejeu --autotest (combat n°11 « à 4 joueurs » et « un abandonne »)",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "placement",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "ni A ni B ne cliquent « prêt »",
+    "attendre s=50"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0006",
+   "titre": "À deux, l'ordre des tours alterne joueurs et monstres selon l'initiative",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat",
+    "combat groupe=grand jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\]\\ El\\ jugador\\ se\\ declara\\ listo\\ \\(kaq\\)\\.|\\[Combat\\]\\ Le\\ joueur\\ se\\ déclare\\ prêt\\ \\(kaq\\)\\.)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.A_quatre_contre_deux_monstres_les_tours_alternent_puis_les_joueurs_finissent",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "note": "Le bot ne lit pas encore la frise : l'ordre (joueur, monstre, joueur, monstre…) se regarde à l'écran.",
+   "etiquettes": [
+    "tours",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de 2 monstres ou plus",
+    "les deux se déclarent prêts",
+    "noter l'ordre des tours affiché (frise)"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0007",
+   "titre": "Victoire à deux : chacun a son écran, sa part d'XP (×1,1 partagé selon le niveau) et son tirage de butin",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat",
+    "combat groupe=petit jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Reparto: \\d+ de experiencia)|(?:\\[Combat\\] Répartition : \\d+ d'expérience \\(total)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "xp",
+     "hausse": true
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] El grupo #\\d+ desaparece del mapa \\d+\\.)|(?:\\[Combat\\] Le groupe #\\d+ disparaît de la carte \\d+\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.A_niveaux_egaux_chacun_a_le_coefficient_divise_par_le_nombre ; Astresang.Tests.Combat.CombatsGroupeTests.Le_partage_suit_le_niveau ; banc Astresang Rejeu --autotest (combat n°11 « à 4 joueurs » et « un abandonne »)",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "note": "La ligne « Reparto » doit apparaître une fois par joueur, « desaparece » une seule fois.",
+   "etiquettes": [
+    "gains",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "les deux jouent jusqu'à la victoire"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0008",
+   "titre": "B tombe, A gagne : B gagne aussi (XP et butin), comme sur l'officiel",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat passif=1",
+    "combat groupe=petit jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Reparto: \\d+ de experiencia)|(?:\\[Combat\\] Répartition : \\d+ d'expérience \\(total)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+: victoria\\.)|(?:\\[Combat\\] Fin du combat #\\d+ : victoire\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.Un_joueur_mort_d_un_camp_vainqueur_gagne_et_compte_pour_l_xp",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "gains",
+    "defaite-d-un-seul",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "B passe ses tours jusqu'à tomber",
+    "A gagne le combat"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0009",
+   "titre": "Les deux tombent : défaite pour tous les deux",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "A et B passent leurs tours jusqu'à tomber"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+: derrota\\.)|(?:\\[Combat\\] Fin du combat #\\d+ : défaite\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.Tous_les_joueurs_morts_personne_ne_gagne",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "defaite",
+    "duo"
+   ]
+  },
+  {
+   "id": "combat-moteur-groupe-0010",
+   "titre": "B quitte pendant le placement : il revient sur sa carte sans pénalité, A continue",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat abandon=placement",
+    "combat groupe=petit jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Grupo\\] \\d+ deja la colocación del combate #\\d+; los demás siguen\\.)|(?:\\[Groupe\\] \\d+ quitte le placement du combat #\\d+ ; les autres continuent\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "message",
+     "contient": "a quitté le combat",
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "FightHandler.SalirDeLaColocacionAsync ; Astresang.Tests.Combat.CombatsGroupeTests.Celui_qui_part_n_est_plus_dans_le_combat_ni_gagnant",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "quitter",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "B clique « abandonner » pendant le placement",
+    "A se déclare prêt et joue"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0011",
+   "titre": "B abandonne en plein combat : défaite pour lui seul, A continue et peut gagner",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "groupe",
+    "second-combat abandon=tour",
+    "combat groupe=petit jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Grupo\\] \\d+ se va del combate #\\d+; los demás siguen\\.)|(?:\\[Groupe\\] \\d+ quitte le combat #\\d+ ; les autres continuent\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Se acabó el combate #\\d+: (victoria|derrota)\\.)|(?:\\[Combat\\] Fin du combat #\\d+ : (victoire|défaite)\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.CombatsGroupeTests.On_part_seul_tant_qu_un_autre_joueur_du_camp_reste_debout ; Astresang.Tests.Combat.CombatsGroupeTests.La_part_d_xp_compte_les_joueurs_du_camp_restes_jusqu_au_bout ; banc Astresang Rejeu --autotest (combat n°11 « à 4 joueurs » et « un abandonne »)",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "etiquettes": [
+    "quitter",
+    "duo"
+   ],
+   "quand_origine": [
+    "scénario duo : B sur la carte de A, A invite B en groupe, B accepte",
+    "A attaque un groupe de monstres",
+    "les deux se déclarent prêts",
+    "B abandonne à son premier tour",
+    "A joue jusqu'au bout"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "combat-moteur-groupe-0012",
+   "titre": "Dans un kanojedo (salle d'entraînement), le combat reste en solo",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 2,
+    "groupe": true
+   },
+   "quand": [
+    "scénario duo : A et B en groupe dans la salle du kanojedo",
+    "A frappe le sac d'entraînement"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "absent": [
+      "[Grupo] Combate #",
+      "[Groupe] Combat #"
+     ],
+     "_d1a48": "absent : ancien et nouveau texte"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "FightHandler.MeterAlGrupo (Kanojedo.IsDojo, Dreams.IsDreamMap)",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "note": "Carte du kanojedo à choisir (Managers.Kanojedo) ; même règle pour une salle de songe.",
+   "etiquettes": [
+    "rejoindre",
+    "duo"
+   ]
+  },
+  {
+   "id": "combat-moteur-groupe-0013",
+   "titre": "À 4 vrais comptes en groupe : entrée des 3 membres, placement, tours, fin et départs vus à l'écran",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "joueurs": 4,
+    "groupe": true
+   },
+   "quand": [
+    "4 comptes en groupe sur une carte à monstres",
+    "le chef attaque",
+    "chacun se place et se déclare prêt ; jouer jusqu'à la victoire",
+    "refaire : un membre quitte en placement, puis un autre abandonne en plein combat"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Grupo\\] Combate #\\d+: entran con \\d+ \\d+, \\d+, \\d+\\.)|(?:\\[Groupe\\] Combat #\\d+ : entrent avec \\d+ \\d+, \\d+, \\d+\\.)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] Reparto: \\d+ de experiencia)|(?:\\[Combat\\] Répartition : \\d+ d'expérience \\(total)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "banc Astresang Rejeu --autotest (combat n°11 « à 4 joueurs » et « un abandonne ») ; Astresang.Tests.Combat.CombatsGroupeTests.Quatre_joueurs_au_plus_chef_compris",
+   "source": "bilan D1b-07 et reprise D1b-51",
+   "graine": null,
+   "note": "À juger par un humain : le client de chaque membre accepte l'entrée lancée par un autre, allure du joueur retiré de la liste en placement (aucun message dédié). Ligne D1b-07 de ESSAIS-BETA.md.",
+   "etiquettes": [
+    "quatre-joueurs"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+ "schema": 1,
+ "categorie": "succes-systemes",
+ "section": "monde.succes",
+ "titre": "Succès des systèmes ajoutés à la V1 : un par système, obtenu puis réclamé (étape D1b-297)",
+ "fabrique": {
+  "par": "developpement/D1b-297-succes-des-systemes-ajoutes/essais/fabriquer_fiche.py",
+  "le": "2026-11-30",
+  "source": "catalogue du client 3.6.10.11 + fiches montures, missions-guilde, alignement",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "succes-systemes-0001",
+   "titre": "Élevage : deux montures fécondes accouplées (.accoupler), le petit né donne « Faire naître 1 monture » (107)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104002,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId IN (107) ; DELETE FROM SuccesObtenus WHERE CharacterId = :perso AND AchievementId IN (107) ; DELETE FROM SuccesPaiements WHERE CharacterId = :perso AND AchievementId IN (107) ; DELETE FROM SuccesRegistre WHERE Personnage = :perso AND Succes IN (107)\"",
+    "base-ecrire base=world lignes=tout sql=\"DELETE FROM RidesCompteurs WHERE Personnage = :perso\"",
+    "rentrer",
+    "teleport carte=191104002",
+    "attendre s=2",
+    "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999982, :perso, 33, 33002, NULL, 0, 100, 0, 20000, 20000, 20000, '', 1, 0, 0, 'etable', :maintenant)\"",
+    "base-ecrire base=world lignes=1 sql=\"INSERT OR REPLACE INTO Rides (Id, Personnage, Modele, Objet, Nom, Sexe, Niveau, Xp, Amour, Maturite, Endurance, Capacites, Fertile, Senile, Reproductions, Lieu, Cree) VALUES (999983, :perso, 46, 33018, NULL, 1, 100, 0, 20000, 20000, 20000, '3824', 1, 0, 0, 'etable', :maintenant)\"",
+    "chat texte=\".accoupler 999982 999983\"",
+    "attendre s=2",
+    "teleport carte=153356288",
+    "attendre s=1",
+    "envoyer op=mga f1=107",
+    "attendre s=1",
+    "teleport carte=191104002"
+   ],
+   "alors": [
+    {
+     "type": "message",
+     "contient": "Naissance !"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 107"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 107"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Obtenu : 107 \\("
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 107 ; critère EB>0,0",
+   "graine": null,
+   "etiquettes": [
+    "montures",
+    "famille-EB"
+   ],
+   "cle": "107",
+   "actif": true
+  },
+  {
+   "id": "succes-systemes-0002",
+   "titre": "Missions de guilde : le Bouftou Royal battu fait la mission « Cour du Bouftou Royal », qui donne « Novice des missions de guilde (Donjon) » (9025)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 120063489,
+    "monstres": [
+     147
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId IN (9025) ; DELETE FROM SuccesObtenus WHERE CharacterId = :perso AND AchievementId IN (9025) ; DELETE FROM SuccesPaiements WHERE CharacterId = :perso AND AchievementId IN (9025) ; DELETE FROM SuccesRegistre WHERE Personnage = :perso AND Succes IN (9025)\"",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsParticipants WHERE Personnage = :perso"
+    },
+    "rentrer",
+    "teleport carte=120063489",
+    "attendre s=2",
+    "chat texte=\".objet 1575 1\"",
+    "chat texte=\".guilde créer EssaisMissions\"",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsJalons WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsProgres WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "UPDATE GuildeMissionsSemaine SET Points = 0 WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "sql": "UPDATE Guilds SET Experience = 0, Level = 1 WHERE Id = (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    "chat texte=\".missions\"",
+    "chat texte=\".missionsessai mission 1 2\"",
+    "chat texte=\".missionsessai points 4900\"",
+    "combat monstre=147 nombre=1 grade=1",
+    "attendre s=2",
+    "teleport carte=153356288",
+    "attendre s=1",
+    "envoyer op=mga f1=9025",
+    "attendre s=1",
+    "teleport carte=120063489"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : mission 2 « Cour du Bouftou Royal » faite"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 9025"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 9025"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Obtenu : 9025 \\("
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 9025 ; critère NC>1,0",
+   "graine": null,
+   "etiquettes": [
+    "missions-guilde",
+    "famille-NC"
+   ],
+   "cle": "9025",
+   "actif": true
+  },
+  {
+   "id": "succes-systemes-0003",
+   "titre": "Missions de guilde : 10 guildatons déjà remis au sac donnent « Aventurier de passage » (8999) à la connexion",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104002,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "base-ecrire base=world lignes=tout sql=\"DELETE FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId IN (8999) ; DELETE FROM SuccesObtenus WHERE CharacterId = :perso AND AchievementId IN (8999) ; DELETE FROM SuccesPaiements WHERE CharacterId = :perso AND AchievementId IN (8999) ; DELETE FROM SuccesRegistre WHERE Personnage = :perso AND Succes IN (8999)\"",
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM GuildeMissionsMembres WHERE Personnage = :perso ; INSERT INTO GuildeMissionsMembres (Guilde, Semaine, Personnage, Jetons, Remis) VALUES (0, '2026-W01', :perso, 10, 1)\"",
+    "rentrer",
+    "teleport carte=191104002",
+    "teleport carte=153356288",
+    "attendre s=1",
+    "envoyer op=mga f1=8999",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8999"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8999"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Obtenu : 8999 \\("
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 8999 ; critère NT>9",
+   "graine": null,
+   "etiquettes": [
+    "missions-guilde",
+    "famille-NT"
+   ],
+   "cle": "8999",
+   "actif": true
+  },
+  {
+   "id": "succes-systemes-0004",
+   "titre": "Ligues : un personnage classé en Bronze I (ligue 6) au Kolizéum obtient « Bronze » (7804) à la connexion",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104002,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "base-ecrire base=world lignes=tout sql=\"DELETE FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId IN (7804) ; DELETE FROM SuccesObtenus WHERE CharacterId = :perso AND AchievementId IN (7804) ; DELETE FROM SuccesPaiements WHERE CharacterId = :perso AND AchievementId IN (7804) ; DELETE FROM SuccesRegistre WHERE Personnage = :perso AND Succes IN (7804)\"",
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM ArenaRatings WHERE CharacterId = :perso ; INSERT INTO ArenaRatings (CharacterId, Mode, Season, Rating, League, Wins, Losses, Best, UpdatedAt) VALUES (:perso, 1, 72, 300, 6, 1, 0, 300, 1)\"",
+    "rentrer",
+    "teleport carte=191104002",
+    "teleport carte=153356288",
+    "attendre s=1",
+    "envoyer op=mga f1=7804",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 7804"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 7804"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Obtenu : 7804 \\("
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 7804 ; critère lB=6",
+   "graine": null,
+   "etiquettes": [
+    "ligues",
+    "famille-lB"
+   ],
+   "cle": "7804",
+   "actif": true
+  },
+  {
+   "id": "succes-systemes-0005",
+   "titre": "Songes infinis : 1000 bribes de rêve comptées (ET, Rêve II) donnent « Bribe d'un rêve » (8869) à la connexion",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104002,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "base-ecrire base=world lignes=tout sql=\"DELETE FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId IN (8869) ; DELETE FROM SuccesObtenus WHERE CharacterId = :perso AND AchievementId IN (8869) ; DELETE FROM SuccesPaiements WHERE CharacterId = :perso AND AchievementId IN (8869) ; DELETE FROM SuccesRegistre WHERE Personnage = :perso AND Succes IN (8869)\"",
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM SuccesCompteurs WHERE CharacterId = :perso AND Genre = 'ET' ; INSERT INTO SuccesCompteurs (CharacterId, Genre, Cle, Valeur) VALUES (:perso, 'ET', 2, 1000)\"",
+    "rentrer",
+    "teleport carte=191104002",
+    "teleport carte=153356288",
+    "attendre s=1",
+    "envoyer op=mga f1=8869",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8869"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8869"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Obtenu : 8869 \\("
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 8869 ; critère ET>1,999",
+   "graine": null,
+   "etiquettes": [
+    "songes",
+    "famille-ET"
+   ],
+   "cle": "8869",
+   "actif": true
+  },
+  {
+   "id": "succes-systemes-0006",
+   "titre": "Alignement : un Bontarien au niveau d'alignement 40 et au rang d'ordre 2 obtient « Garde à vous » (1203) et « À vos Ordres ! » (1213)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 213910530,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "base-ecrire base=world lignes=tout sql=\"DELETE FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId IN (1203, 1213) ; DELETE FROM SuccesObtenus WHERE CharacterId = :perso AND AchievementId IN (1203, 1213) ; DELETE FROM SuccesPaiements WHERE CharacterId = :perso AND AchievementId IN (1203, 1213) ; DELETE FROM SuccesRegistre WHERE Personnage = :perso AND Succes IN (1203, 1213)\"",
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterQuests WHERE CharacterId = :perso ; DELETE FROM CharacterAlignments WHERE CharacterId = :perso ; INSERT INTO CharacterAlignments (CharacterId, Side, Honor, Wings, ChangedAt) VALUES (:perso, 1, 0, 0, 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 55, 679, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 56, 680, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 57, 681, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 58, 682, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 59, 683, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 60, 684, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 61, 685, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 62, 686, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 63, 687, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 64, 688, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 65, 689, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 66, 691, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 67, 692, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 68, 693, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 69, 694, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 70, 695, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 71, 696, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 72, 697, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 73, 698, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 74, 699, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 75, 700, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 76, 701, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 77, 702, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 78, 703, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 79, 704, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 80, 705, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 81, 709, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 82, 710, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 83, 712, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 84, 713, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 85, 715, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 86, 716, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 87, 717, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 88, 718, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 89, 720, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 90, 721, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 91, 722, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 92, 723, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 93, 724, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 94, 725, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 257, 2290, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 258, 463, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 259, 915, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 260, 469, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 261, 919, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 262, 921, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 263, 923, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 264, 924, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 265, 477, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 266, 478, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 280, 497, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 281, 927, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 282, 500, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 283, 928, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 284, 929, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 285, 503, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 286, 932, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 289, 933, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 290, 509, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 291, 956, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 293, 2303, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 294, 514, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 295, 515, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 296, 936, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 298, 519, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 299, 952, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 302, 2305, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 303, 2309, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 304, 939, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 318, 546, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 321, 551, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 325, 559, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 326, 567, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 328, 967, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 333, 2307, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 334, 584, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 335, 966, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 337, 578, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 343, 994, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 433, 792, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 451, 969, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 456, 971, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 457, 974, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1715, 2351, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1717, 2354, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1719, 2356, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1721, 2358, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1723, 2360, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1728, 2365, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1729, 2366, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1730, 2367, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1885, 2525, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1887, 2527, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1889, 2529, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1891, 2531, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1893, 2533, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1895, 2535, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1897, 2537, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1899, 2539, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1901, 2541, '', 1) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 1903, 2554, '', 1)\"",
+    "rentrer",
+    "teleport carte=213910530",
+    "teleport carte=153356288",
+    "attendre s=1",
+    "envoyer op=mga f1=1203",
+    "attendre s=1",
+    "envoyer op=mga f1=1213",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 1203"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 1203"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Obtenu : 1203 \\("
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 1213"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 1213"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Obtenu : 1213 \\("
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 1203 ; critère Pa>9",
+   "graine": null,
+   "etiquettes": [
+    "alignement",
+    "famille-Pa"
+   ],
+   "cle": "1203",
+   "actif": true
+  }
+ ]
+}

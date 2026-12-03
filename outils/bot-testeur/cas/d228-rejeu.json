@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "categorie": "d228-rejeu",
+  "section": "socle.v1",
+  "titre": "D1b-228 : rejeu des combats perdus faute de vie (personnage renforcé, sans .gagner)",
+  "fabrique": {
+    "par": "faire-rejeu.py (D1b-228)",
+    "le": "2026-11-26",
+    "source": "base-donjons.jeu, quetes-vagues",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "d228-r-base-donjons.jeu-82-0002",
+      "titre": "Breuil du Vénérable (donjon 164) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 235147011,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "renforcer vitalite=40000",
+        "donjon id=164 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-31 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-31",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=164 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon de dimension sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier).",
+      "fiche_origine": "base-donjons.jeu",
+      "id_origine": "base-donjons.jeu-82-0002",
+      "note": "D1b-228 : vitalité renforcée (copie), sans secours .gagner, joueur tactique."
+    },
+    {
+      "id": "d228-r-base-donjons.jeu-82-0003",
+      "titre": "Cave du Toxoliath (donjon 82) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 136839168,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "renforcer vitalite=40000",
+        "donjon id=82",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=82 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "fiche_origine": "base-donjons.jeu",
+      "id_origine": "base-donjons.jeu-82-0003",
+      "note": "D1b-228 : vitalité renforcée (copie), sans secours .gagner, joueur tactique."
+    },
+    {
+      "id": "d228-r-base-donjons.jeu-82-0008",
+      "titre": "Horologium de XLII (donjon 86) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 144707846,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "renforcer vitalite=40000",
+        "donjon id=86 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=86 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon de dimension sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier).",
+      "fiche_origine": "base-donjons.jeu",
+      "id_origine": "base-donjons.jeu-82-0008",
+      "note": "D1b-228 : vitalité renforcée (copie), sans secours .gagner, joueur tactique."
+    },
+    {
+      "id": "d228-r-base-donjons.jeu-82-0021",
+      "titre": "Bworks (donjon 13) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 104071684,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "renforcer vitalite=40000",
+        "donjon id=13"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=13 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ],
+      "fiche_origine": "base-donjons.jeu",
+      "id_origine": "base-donjons.jeu-82-0021",
+      "note": "D1b-228 : vitalité renforcée (copie), sans secours .gagner, joueur tactique."
+    },
+    {
+      "id": "d228-r-base-donjons.jeu-82-0032",
+      "titre": "Atelier du Tanukouï San (donjon 126) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 205260802,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "renforcer vitalite=40000",
+        "donjon id=126"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "note": "D1b-228 : vitalité renforcée (copie), sans secours .gagner, joueur tactique.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=126 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ],
+      "fiche_origine": "base-donjons.jeu",
+      "id_origine": "base-donjons.jeu-82-0032"
+    },
+    {
+      "id": "d228-r-base-donjons.jeu-82-0044",
+      "titre": "Tour de Solar (donjon 109) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 183108098,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "renforcer vitalite=40000",
+        "donjon id=109"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=109 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ],
+      "fiche_origine": "base-donjons.jeu",
+      "id_origine": "base-donjons.jeu-82-0044",
+      "note": "D1b-228 : vitalité renforcée (copie), sans secours .gagner, joueur tactique."
+    },
+    {
+      "id": "d228-r-quetes-vagues-0003",
+      "titre": "Quarante rugissants : les 5 vagues arrivent aux rondes 1, 5, 9, 13 et 17, sans retard même quand les derniers de l'ordre meurent",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2534,
+          "etape": 3215
+        },
+        "personnage_t2": "admin:sacrieur:200"
+      },
+      "quand": [
+        "renforcer vitalite=40000",
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "teleport carte=234751491",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=18",
+        {
+          "geste": "chat",
+          "texte": ".gagner"
+        },
+        "attendre s=3",
+        "teleport carte=234751491",
+        "attendre s=2",
+        "parler pnj=7640"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "vague 2/5 à la ronde 5"
+        },
+        {
+          "type": "journal",
+          "contient": "vague 3/5 à la ronde 9"
+        },
+        {
+          "type": "journal",
+          "contient": "vague 4/5 à la ronde 13"
+        },
+        {
+          "type": "journal",
+          "contient": "vague 5/5 à la ronde 17"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : objectif\\(s\\) 19446 de la quête 2534"
+        },
+        {
+          "type": "quete",
+          "quete": 2534,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "RepriseQuetesAVaguesTests.Quarante_rugissants_ses_cinq_vagues_aux_rondes_1_5_9_13_17 et Les_derniers_de_l_ordre_morts_la_ronde_et_la_vague_ne_prennent_pas_de_retard ; banc --autotest-quetes --au-bout --donjon 2534 (essais/qru-avant-lu.txt : vagues aux rondes 5, 9, 13, 17)",
+      "source": "D1a-35 « Ce qui reste » (vague 5 à la ronde 20 en jeu) ; corrigé par D1a-29b, prouvé D1b-77",
+      "graine": null,
+      "etiquettes": [
+        "quete",
+        "vagues",
+        "calendrier",
+        "2534"
+      ],
+      "note": "D1b-228 : vitalité renforcée (copie), sans secours .gagner, joueur tactique.",
+      "quand_origine": [
+        "teleport carte=234751491",
+        "parler au PNJ 7770 (Commandant Rhoarim) et choisir la réponse 80567",
+        "finir"
+      ],
+      "traduit_par": "D1a-76",
+      "quand_t1": [
+        "teleport carte=234751491",
+        "parler pnj=7770 reponse=80567",
+        "finir"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : 1er tour : Sacrieur 200 battu à la vague 2 ; tenue boss200 et soin avant.",
+      "fiche_origine": "quetes-vagues",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "teleport carte=234751491",
+        "parler pnj=7770 reponse=80567",
+        "finir"
+      ],
+      "note_tour3": "personnage solide (Sacrieur au niveau Oméga) : il perdait le combat de 5 vagues",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "teleport carte=234751491",
+        "parler pnj=7770 reponse=80567",
+        "finir"
+      ],
+      "note_tour4": "mode essai (100 000 PV, 1 % des dégâts : les vagues ne sont pas vidées) : tenir 18 rondes (vagues 3 à 5 au journal), puis .gagner (V248 finit aussi les vagues) pour la quête ; 2e passe : .gagner tapé à la ronde 16 (vague 5 jamais vue) et objectif 19447 (parler à 7640) pas fait : 21 tours puis parler",
+      "note_tour4_bot": "tour 4 (mission bot) : rejoué tel quel (tour du joueur dans un combat de 30 combattants)",
+      "quand_t4": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "teleport carte=234751491",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=21",
+        {
+          "geste": "chat",
+          "texte": ".gagner"
+        },
+        "attendre s=3"
+      ],
+      "etant_donne_t4": {
+        "personnage": "admin:sacrieur:1889",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2534,
+          "etape": 3215
+        },
+        "personnage_t2": "admin:sacrieur:200"
+      },
+      "alors_t4": [
+        {
+          "type": "journal",
+          "contient": "vague 2/5 à la ronde 5"
+        },
+        {
+          "type": "journal",
+          "contient": "vague 3/5 à la ronde 9"
+        },
+        {
+          "type": "journal",
+          "contient": "vague 4/5 à la ronde 13"
+        },
+        {
+          "type": "journal",
+          "contient": "vague 5/5 à la ronde 17"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : objectif\\(s\\) 19446 de la quête 2534",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour5": "1re passe : vagues 2 à 5 aux rondes 5, 9, 13, 17 (✅) mais « Fin du combat #1009 : défaite » juste avant le .gagner (le mode essai donne 100 000 PV, les coups reçus restent entiers : mort vers la ronde 21) ; ici .gagner à la ronde 18, puis l'objectif 19447 (parler à 7640, présent sur la carte : dialogue 57870 vu à la 1re passe)",
+      "id_copie": "t5-qv-0003b",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat-b.json",
+      "id_origine": "quetes-vagues-0003"
+    },
+    {
+      "id": "d228-r-banque-coffre-0002",
+      "titre": "Deux dépôts de blés (10 puis 5) font une seule pile de 15 en banque",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 37
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "banque",
+        "deposer objet=289 quantite=10",
+        "deposer objet=289 quantite=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ : déposé \\d+ \\(5\\) → banque \\d+ \\(pile de \\d+\\)\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM BanqueObjets WHERE Compte = :compte AND Gid = 289 AND IFNULL(Effets, '') = '[]'",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+          "difference": -15
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueRestesTests.Deux_depots_partiels_de_ble_font_une_seule_pile_en_banque_et_le_sac_garde_le_bon_reste",
+      "source": "D1b-48 (piles identiques regroupées, réglage banque.regrouper_piles) ; D1b-67 notait « les piles ne fusionnent pas »",
+      "graine": null,
+      "note": "D1b-228 : fiche remise à jour après V312 (sac partagé entre cas, guildalogemme).",
+      "etiquettes": [
+        "banque",
+        "pile"
+      ],
+      "quand_origine": [
+        "parler au banquier, réponse « Je voudrais consulter mon coffre » (banque ouverte)",
+        "déposer 10 blés (kcr { f1: 10, f2: uid })",
+        "déposer 5 blés de la même pile (kcr { f1: 5, f2: uid })"
+      ],
+      "traduit_par": "D1a-76",
+      "fiche_origine": "banque-coffre",
+      "id_origine": "banque-coffre-0002"
+    },
+    {
+      "id": "d228-r-banque-coffre-0003",
+      "titre": "Chez le banquier, .coffre passe de la banque au coffre de guilde",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisBanquier\"",
+        "banque",
+        "chat texte=\".coffre\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ \\(ouvre\\) « EssaisBanquier » onglet 1"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Le_passage_chez_le_banquier_vaut_sur_sa_carte_seulement",
+      "source": "D1b-17 « Ce qui reste » ; D1b-73 (le client 3.6 n'a ni réponse « coffre de guilde » chez le banquier ni bouton dans la banque)",
+      "graine": null,
+      "note": "D1b-228 : fiche remise à jour après V312 (sac partagé entre cas, guildalogemme).",
+      "etiquettes": [
+        "coffre",
+        "banquier"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisBanquier\"",
+        "parler au banquier, réponse « Je voudrais consulter mon coffre » (banque ouverte)",
+        "chat texte=\".coffre\""
+      ],
+      "traduit_par": "D1a-76",
+      "fiche_origine": "banque-coffre",
+      "id_origine": "banque-coffre-0003"
+    }
+  ]
+}

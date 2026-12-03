@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "categorie": "combat-ia",
+  "section": "base-combat.ia",
+  "titre": "Combat : IA des monstres (choix de la cible, sorts armés, bonus de vie, déclencheurs D/DG/DT, rondes)",
+  "fabrique": {
+    "par": "à la main, étape D1a-59",
+    "le": "2026-11-17",
+    "source": "bilans D1a-29 et D1a-29b, tests Astresang.Tests/IA, bancs --autotest-quetes et --autotest-boss",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "ia-001",
+      "titre": "Un monstre frappe le plus proche de ses ennemis",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer en combat contre un seul monstre de corps à corps",
+        "se placer à 1 case de lui, une invocation alliée à 3 cases",
+        "fin de tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] -?\\d+ en \\d+ elige a \\d+; enemigos: \\d+ a 1"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests ; en jeu : D1a-29 essais\\serveur-essais-1-a-4.log (« -1 en 244 elige a 13825562 ; 13825562 a 1, -3 a 3 »)",
+      "source": "bilan D1a-29, tableau des essais en jeu",
+      "graine": null,
+      "etiquettes": [
+        "cible"
+      ]
+    },
+    {
+      "id": "ia-002",
+      "titre": "À distance égale, le monstre frappe l'invocation avant le personnage",
+      "etant_donne": {
+        "personnage": "admin:enutrof",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.objet 6894 1",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "variante sort=13328",
+        "combat monstre=101 nombre=1 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "deplacer vers=ennemi distance=3",
+        "invoquer sort=13328 distance=3 de=ennemi",
+        "fin-de-tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a -\\d+; enemigos: -\\d+ a 3 \\(invocado\\))|(?:\\[IA\\] -?\\d+ en \\d+ choisit -\\d+ ; ennemis : -\\d+ à 3 \\(invocation)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests.A_distance_egale_il_frappe_l_altere ; en jeu : D1a-29 (« -1 en 272 elige a -3 ; -3 a 3 (invocado) »)",
+      "source": "bilan D1a-29, cahier 6.2 (décision S10.13)",
+      "graine": null,
+      "etiquettes": [
+        "cible",
+        "combat-ecran"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "entrer en combat avec une invocation (ou un Altéré)",
+        "placer le personnage et l'invocation à 3 cases du monstre",
+        "fin de tour"
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t2": [
+        "variante sort=13328",
+        "combat monstre=101 nombre=1 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "deplacer vers=ennemi distance=3",
+        "invoquer sort=13328 distance=3 de=ennemi",
+        "fin-de-tour"
+      ],
+      "note_tour3": "le monstre commence collé à l'Enutrof (cases de placement voisines) et le tacle bloque la marche : familier de MJ 6894 (commande du staff .objet ; +600 agilité, donc fuite) pour se dégager ; rien ne change au choix de cible du monstre",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3.json"
+    },
+    {
+      "id": "ia-003",
+      "titre": "Rogne (état 4146) attire les coups : le monstre va vers celui qui la porte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "être Ouginak, lancer Rogne (sort 13803) sur soi",
+        "avoir une invocation plus près du monstre que soi",
+        "fin de tour"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a \\d+; enemigos: \\d+ a \\d+ \\(grupo 0\\))|(?:\\[IA\\] -?\\d+ en \\d+ choisit \\d+ ; ennemis : \\d+ à \\d+ \\(.*groupe 0\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests ; en jeu : D1a-29 (« -2 en 258 elige a 13825562 ; 13825562 a 2 (grupo 0), -3 a 1 (grupo 2) ») ; réglage ia.etats_provocation",
+      "source": "bilan D1a-29 (décision S10.17)",
+      "graine": null,
+      "etiquettes": [
+        "cible",
+        "reglage"
+      ]
+    },
+    {
+      "id": "ia-004",
+      "titre": "Un boss dont l'interrupteur est allumé vise le dresseur avant l'invocation",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.reglage ia.boss_visent_dresseur <numéro du boss>",
+        "entrer en combat contre ce boss avec une invocation plus proche de lui",
+        "fin de tour",
+        "chat texte=.reglage ia.boss_visent_dresseur"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a \\d+; enemigos: \\d+ a \\d+ \\(grupo 1\\))|(?:\\[IA\\] -?\\d+ en \\d+ choisit \\d+ ; ennemis : \\d+ à \\d+ \\(.*groupe 1\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests.L_interrupteur_est_eteint_au_depart ; en jeu : D1a-29 (« -2 en 245 elige a 13825562 ; 13825562 a 1 (grupo 1), -3 a 4 »)",
+      "source": "bilan D1a-29 (décision MA.18)",
+      "graine": null,
+      "etiquettes": [
+        "cible",
+        "reglage"
+      ]
+    },
+    {
+      "id": "ia-005",
+      "titre": "La ronde s'annonce (numéro du carrousel qui monte) même quand les derniers de l'ordre sont morts",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=972 nombre=3 grade=5 jouer=non soins=0",
+        "fin-de-tour tours=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Empieza la ronda [2-9]\\.)|(?:\\[Combat\\] Début de la ronde [2-9]\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.RepriseIaTests.La_ronde_passe_quand_les_derniers_de_l_ordre_sont_morts ; banc --autotest-quetes : 706 passages de ronde, 706 « Empieza la ronda », dont 26 avec le dernier de l'ordre mort (D1a-59 essais\\preuve-annonce-des-rondes.md)",
+      "source": "bilans D1a-29b (« annonce des rondes pas vue en jeu ») et D1a-35",
+      "graine": null,
+      "etiquettes": [
+        "rondes"
+      ],
+      "note": "À l'écran : le numéro de ronde du carrousel passe à la ronde suivante ; seul le jeu le montre (le bot en mode avec-jeu). D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). approché : la ronde 2 commence ; « tuer celui qui joue en dernier » n'est pas choisi par le bot",
+      "quand_origine": [
+        "entrer en combat contre au moins deux monstres",
+        "tuer celui qui joue en dernier dans l'ordre",
+        "finir la ronde (fin de tour jusqu'à ce que le personnage rejoue)"
+      ]
+    },
+    {
+      "id": "ia-006",
+      "titre": "Un bonus « +vitalité » posé puis tombé à sa fin rend la vie d'avant (maximum et vie du moment)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre un monstre qui donne de la vitalité à ses alliés (Quarante rugissants, Sacerdotisa rhoarim)",
+        "attendre la fin du bonus sans frapper l'allié"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] -?\\d+ pierde la vitalidad \\+\\d+ del hechizo \\d+: vida máxima \\d+ -> \\d+)|(?:\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort \\d+ : vie max \\d+ -> \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests Astresang.Tests.IA.RepriseIaTests.Un_bonus_de_vie_pose_puis_tombe_rend_la_vie_d_avant et ChoixDeCibleTests.Un_bonus_de_vie_fixe_monte_le_maximum_quand_il_se_pose ; banc --autotest-quetes (3 110 lignes « pierde la vitalidad »)",
+      "source": "bilan D1a-29 (« à la chute d'un bonus de vie, l'officiel retire la vie correspondante »)",
+      "graine": null,
+      "etiquettes": [
+        "vie"
+      ]
+    },
+    {
+      "id": "ia-007",
+      "titre": "Le monstre qui a donné un bonus de vitalité meurt : ses alliés perdent le bonus et la vie qu'il donnait",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": 2534,
+        "personnage_t2": "admin:sacrieur:200"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=3",
+        "frapper cible=ennemi:8188 jusqua=mort tours=14 attendre=8 glyphes=0",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] (-\\d+) lance 30909 sur [\\s\\S]*\\[Combat\\] \\1 n'a plus de vie\\.[^\\n]*(?:\\n[^\\n]*){0,20}?\\n[^\\n]*\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort 30909",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.RepriseIaTests.Le_bonus_de_vie_d_un_monstre_mort_quitte_ses_allies",
+      "source": "D1a-59 (manque trouvé en relisant : le maximum restait gonflé après la mort de celui qui avait posé le bonus)",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "vie"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "combattre la Sacerdotisa rhoarim et ses alliés (Quarante rugissants)",
+        "la laisser poser son bonus de vitalité sur un allié",
+        "la tuer"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] -?\\d+ pierde la vitalidad \\+\\d+ del hechizo \\d+)|(?:\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note": "Prêtresse Rhoarim = 8190 ; si elle n'a pas posé son bonus avant de tomber, 👀.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=2",
+        "frapper cible=ennemi:8190 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : à 04 h 20, combat des Quarante rugissants perdu avant la fin des tours (« pas en combat ») : personnage des bases V247 à 2 016 PV ; tenue boss200 et soin avant.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=2",
+        "frapper cible=ennemi:8190 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide (Sacrieur au niveau Oméga) : combat perdu avant la mort du donneur de vitalité",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=2",
+        "frapper cible=ennemi:8190 jusqua=mort tours=6",
+        "abandon"
+      ],
+      "note_tour4": "mode essai (dégâts entiers), familier (+2 PM) et approche refaite : au 3e tour, 0 coup sur la Prêtresse (arrivée à la vague 2, ronde 5, loin du joueur) ; 3e passe : défis déjà faits effacés de la copie (le .gagner d'un début de cas les avait inscrits), glyphes traversés (mode essai)",
+      "note_tour4_bot": "tour 4 (mission bot) : rejoué tel quel pour prouver que le bot voit son tour (fin de tour du jeu retenue pendant les gestes)",
+      "etant_donne_t4": {
+        "personnage": "admin:sacrieur:1889",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": 2534,
+        "personnage_t2": "admin:sacrieur:200"
+      },
+      "alors_t4": [
+        {
+          "type": "journal",
+          "motif": "Monstre ID 8190 \\(combattant ID (-\\d+)[\\s\\S]*\\[Combat\\] \\1 n'a plus de vie\\.[^\\n]*(?:\\n[^\\n]*){0,20}?\\n[^\\n]*\\[Combat\\] -?\\d+ perd la vitalité \\+\\d+ du sort 30909",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour5": "1re passe : la Prêtresse 8190 (-7) est morte (« -7 n'a plus de vie. », 10:19:37) sans perte de vitalité derrière, car ce n'est pas elle qui pose 30909 : au journal « [IA] -5 lance 30909 sur -5 » et « [IA] -6 lance 30909 sur -6 » (monstre 8188) ; on frappe un 8188 jusqu'à sa mort ; motif : celui qui a lancé 30909 meurt, puis, dans les 20 lignes, un allié perd la vitalité du sort 30909",
+      "quand_t4": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=3",
+        "frapper cible=ennemi:8190 jusqua=mort tours=14 attendre=8 glyphes=0",
+        "abandon"
+      ],
+      "id_copie": "t5-ia-007b",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat-b.json"
+    },
+    {
+      "id": "ia-008",
+      "titre": "Un désenvoûtement ôte le bonus de vitalité et la vie qu'il donnait",
+      "etant_donne": {
+        "personnage": "admin:iop",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        "variante sort=13120",
+        "combat monstre=365 nombre=1 grade=1 jouer=non soins=0 invoquer=0",
+        "desenvouter cible=moi sort=13120 par=365 tours=6",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] \\d+ pierde la vitalidad \\+\\d+ del hechizo \\d+)|(?:\\[Combat\\] \\d+ perd la vitalité \\+\\d+ du sort \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.RepriseIaTests.Un_bonus_de_vie_desenvoute_rend_le_maximum",
+      "source": "D1a-59",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "vie"
+      ],
+      "fiche_origine": "combat-ia.json",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (sort de vitalité de classe et désenvoûteur (effet 132 absent des sorts de classe) : à trouver) : 🤖 « geste inconnu » tant que la donnée manque.",
+      "quand_t2": [
+        "se donner un bonus de vitalité de classe",
+        "se faire désenvoûter (sort de désenvoûtement d'un monstre ou d'un allié)"
+      ],
+      "note_tour3": "geste desenvouter : le bonus de vitalité de classe = Vitalité de l'Iop (13120, % de vitalité posé en vitalité fixe) ; le Cuerbok perdu (365) frappe avec Grito Desestabilizador (624 : dégâts + désenvoûtement)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3.json"
+    },
+    {
+      "id": "ia-009",
+      "titre": "Le coup d'un poison déclenche DTB/DTE mais plus D ; un glyphe déclenche DG, un piège DT",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=12907",
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12907 cible=ennemi",
+        "fin-de-tour tours=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Origen del daño: \\d+ a -?\\d+ de \\d+, Poison)|(?:\\[Combat\\] Origine des dégâts : \\d+ à -?\\d+ de \\d+, Poison)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "tests Astresang.Tests.IA.RepriseIaTests.Un_poison_ne_declenche_plus_D, Un_coup_de_glyphe_declenche_DG_et_de_piege_DT, Le_coup_d_un_sort_declenche_toujours_D ; réglage combat.d_tous_les_degats (éteint)",
+      "source": "D1a-26, D1a-29 (question D/DG/DT), tranchée par D1a-59 sur les données du jeu",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs",
+        "reglage"
+      ],
+      "note": "Les lignes « Salta D » ne s'écrivent que si quelqu'un écoute D : le cas se prouve surtout par les tests. D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). poison de début de tour : Arsenic (12907) du Sram D1a-64 : « variante sort=12907 » ajouté en tête : effets-006 fait choisir Toxines (12933) au même Sram ; on remet Arsenic avant de le lancer.",
+      "quand_origine": [
+        "empoisonner un monstre (poison de début de tour)",
+        "attendre le début de son tour"
+      ],
+      "quand_avant_D1a64": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12907 cible=ennemi",
+        "fin-de-tour tours=1"
+      ]
+    },
+    {
+      "id": "ia-010",
+      "titre": "Un sort de boss sous déclencheur (armé) est lancé avant les coups",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre un boss de donjon dont un sort n'a que des lignes sous déclencheur (liste : D1a-29 essais\\autotest-boss-depuis-le-vrai-serveur.txt)",
+        "attendre 2 tours du boss"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ lanza \\d+ a -?\\d+)|(?:\\[IA\\] -?\\d+ lance \\d+ sur -?\\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.IA.ChoixDeCibleTests (sorts armés) ; banc --autotest-boss 137 sur 137 (D1a-59 essais\\boss-1.log)",
+      "source": "bilan D1a-29 (« 23 sorts de boss sur 26 qui ne partaient jamais partent maintenant »)",
+      "graine": null,
+      "etiquettes": [
+        "sorts"
+      ]
+    }
+  ]
+}

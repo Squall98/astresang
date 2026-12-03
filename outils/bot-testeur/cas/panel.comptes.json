@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "categorie": "panel.comptes",
+  "section": "panel.comptes",
+  "titre": "D1a-82 : cas manquants des étapes à valider par le bot (panel.comptes)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves de a-valider-bot-21-11.json, bilans des étapes et de leurs reprises, code Astresang (lignes de journal, tables) relu le 21/11",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "panel.comptes-82-0001",
+      "titre": "L'ancien compte d'essai entre en jeu comme avant (compte resté « actif » après les migrations)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT Etat FROM Accounts WHERE Id = :compte",
+          "attendu": "actif"
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT COUNT(*) FROM AstresangMigrations WHERE Name = 'comptes-1-colonnes'",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "auth.db Accounts.Etat + AstresangMigrations (MigrationsComptes.cs) ; tests Comptes/ComptesTests.cs",
+      "source": "D1a-82 : preuve de DP-07 (bilan DP-07/DP-34)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-07"
+      ],
+      "note": "Le bot entre avec le compte d'essai déjà en place (ancien chemin) : la preuve est qu'il arrive en jeu et que son compte reste actif."
+    },
+    {
+      "id": "panel.comptes-82-0002",
+      "titre": "Un compte créé par les routes du site (inscrit, vérifié) entre en jeu",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "compte-mdp",
+          "nom": "Inscrit",
+          "par": "site"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Inscrit",
+          "route": "/site/v1/inscription",
+          "login": "{login}",
+          "motDePasse": "{mdp}",
+          "email": "{email}",
+          "pseudo": "{nom}",
+          "code": 200
+        },
+        {
+          "geste": "lien-email",
+          "compte": "Inscrit",
+          "garder": "lien"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Inscrit",
+          "route": "/site/v1/email/verifier",
+          "jeton": "{lien}",
+          "code": 200
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Inscrit",
+          "route": "connexion",
+          "identifiant": "{login}",
+          "motDePasse": "{mdp}"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Inscrit",
+          "route": "ticket"
+        }
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT Etat FROM Accounts WHERE Nickname = 'Inscrit'",
+          "attendu": "actif"
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT COUNT(*) FROM Accounts WHERE Nickname = 'Inscrit' AND CreeLe IS NOT NULL AND EmailVerifieLe IS NOT NULL",
+          "attendu": 1
+        },
+        {
+          "type": "http",
+          "route": "ticket",
+          "code": 200,
+          "contient": "\"hash\""
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "auth.db Accounts (Etat, CreeLe, EmailVerifieLe) + EmailsEnvoyes de la copie",
+      "source": "D1a-82 : preuve de DP-07 ; tour 8 (clé de service, DV.136)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-07",
+        "tour8"
+      ],
+      "note_tour8": "inscription et vérification de l'email par les routes du site (/site/v1/inscription, /site/v1/email/verifier) avec la clé de service ; jeton du lien lu dans la boîte de test de la copie ; puis connexion et ticket du launcher",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour8\\fiches\\tour8-cle.json"
+    },
+    {
+      "id": "panel.comptes-82-0003",
+      "titre": "Avec la limite à 1, un nouveau personnage est refusé (motif « trop de personnages »)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=personnages.creation_libre_niveau valeur=0 redemarrer=non",
+        "reglage-base cle=personnages.max_par_compte valeur=1",
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "refus"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Personnages\\] Compte \\d+ : déjà \\d+ personnage\\(s\\) et le plafond est 1 \\(personnages\\.max_par_compte\\)\\. Refusé\\."
+        },
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'personnages.max_par_compte'",
+          "attendu": "1"
+        },
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'personnages.creation_libre_niveau'",
+          "attendu": "0"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Personnages] (CharacterCreationHandler) + reglages.db Valeurs ; tests Admin/SixiemePersonnageTests.cs",
+      "source": "D1a-82 : preuve de DP-11 (bilan DP-11/DP-35)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-11"
+      ],
+      "note": "À rejouer avec un compte joueur soumis au plafond de personnages : CreationLibre exempte le compte fondateur du bot depuis V318.",
+      "quand_t2": [
+        "chat texte=\".reglage personnages.max_par_compte 1\"",
+        "créer un personnage sur le compte d'essai (message de création du jeu, ou personnage admin:<classe absente du compte>)"
+      ],
+      "note_tour3": "geste creer-personnage (kvz du jeu, sans jeu), refus attendu",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot3\\fiches\\lanceur-t3.json",
+      "maj_d1b228": "Le cas est désactivé car le compte fondateur du bot est exempté du plafond depuis la V318.",
+      "maj_d1b252": "Réactivé (D1b-252) : la création libre du staff (D1b-204) est coupée le temps du cas par personnages.creation_libre_niveau 0, le compte du bot suit alors la limite comme un joueur ; 0004 la remet à 5."
+    },
+    {
+      "id": "panel.comptes-82-0004",
+      "titre": "Limite remise à 8 : le même personnage se crée et le compte en a un de plus",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=personnages.max_par_compte valeur=8",
+        {
+          "geste": "creer-personnage",
+          "classe": "cra",
+          "attendu": "ok"
+        },
+        "reglage-base cle=personnages.creation_libre_niveau valeur=5 redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Personnages\\] Créé .+ \\(id \\d+\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM Characters WHERE AccountId = :compte",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT COUNT(*) FROM Valeurs WHERE Cle = 'personnages.max_par_compte' AND Valeur = '8'",
+          "attendu": 1,
+          "_t4": "1/12 : réglage posé par reglage-base (le bot n'a plus .reglage) : preuve par la base de la copie"
+        },
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT COUNT(*) FROM Valeurs WHERE Cle = 'personnages.creation_libre_niveau' AND Valeur = '5'",
+          "attendu": 1,
+          "_t4": "1/12 : réglage posé par reglage-base (le bot n'a plus .reglage) : preuve par la base de la copie"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Personnages] Créé + Characters.AccountId ; tests Admin/SixiemePersonnageTests.cs",
+      "source": "D1a-82 : preuve de DP-11 (bilan DP-11/DP-35)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-11"
+      ],
+      "note": "Remet la valeur de départ (8). Le personnage créé reste sur la copie (rien n'est effacé).",
+      "quand_t2": [
+        "chat texte=\".reglage personnages.max_par_compte 8\"",
+        "créer un personnage sur le compte d'essai (comme panel.comptes-82-0003)"
+      ],
+      "note_tour3": "geste creer-personnage (kvz du jeu, sans jeu), création attendue ; le bot revient ensuite sur son personnage",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot3\\fiches\\lanceur-t3.json",
+      "maj_d1b252": "Remet aussi personnages.creation_libre_niveau à 5 (valeur de départ) après la création."
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\panel.comptes.json avec les cas corrigés des tours suivants"
+}

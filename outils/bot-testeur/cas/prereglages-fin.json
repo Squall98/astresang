@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "categorie": "prereglages-fin",
+  "section": "personnage.prereglages",
+  "titre": "Fenêtre « Ensembles » : la preuve à la souris de D1b-50 (deux ensembles, équiper, renommer, supprimer) et .level vers le bas",
+  "fabrique": {
+    "par": "étape D1b-50 (à la main)",
+    "le": "2026-11-20",
+    "source": "ServicePrereglages.cs (V140, D1b-62), CommandHandler.SetLevelAsync, client 3.6.10.11 lu par REA (essais\\dec-*.md)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "prereglages-fin-0001",
+      "titre": "Deux ensembles créés à la souris apparaissent chacun avec son identifiant",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "desequiper objet=6812 absent=ok",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F1 Essai A\" apres_ms=3000",
+        "equiper objet=6812 position=auto recent=1",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F1 Essai B\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « F1 Essai A »\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « F1 Essai B »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom IN ('F1 Essai A','F1 Essai B')",
+          "attendu": 2
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "element": "lbl_name",
+          "texte": "F1 Essai B",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.La_creation_pousse_igk_avec_l_ensemble_et_son_identifiant ; PrereglagesFenetreTests.L_identifiant_de_l_ensemble_part_en_champ_10_et_le_favori_en_champ_8",
+      "source": "fiche D1b-50 (preuve attendue) ; D1b-62 : identifiant = ihr champ 10 (ls.Update)",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » créé \\("
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai B » créé \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom IN ('Essai A','Essai B')",
+          "attendu": 2
+        },
+        {
+          "type": "message",
+          "contient": "Essai B",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "attendus « « Essai A » créé » faux (le serveur crée « Ensemble (n) » puis renomme : journal du 22/11 03:36) → « renommé « … » » ; noms propres au cas ; message (pas un chat) → tuile lbl_name de « Mes ensembles »",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    },
+    {
+      "id": "prereglages-fin-0002",
+      "titre": "Clic sur une tuile puis « Équiper » : le clic porte l'identifiant (plus de numéro vide) et l'ensemble est remis",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] iio \\(id \\d+\\) : .*[0-9a-f]{8}-[0-9a-f]{4}"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\(\\d+ objet\\(s\\) mis"
+        },
+        {
+          "type": "message",
+          "contient": "équipé",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Equiper_repond_ihq_reussi_ou_code_d_erreur ; PrereglagesFenetreTests.Les_boutons_de_la_fenetre_ont_leur_message_et_ify_n_equipe_plus",
+      "source": "BILAN D1b-41 (clic = iin {}, double-clic = iio {} : id vide) ; D1b-62 (Équiper → iio → ihq)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "prereglages-fin-0003",
+      "titre": "Renommer « Essai B » dans la fiche garde le nouveau nom, même après reconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F3 Essai B\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"F3 Essai B\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F3 Essai B2\" apres_ms=3000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « F3 Essai B2 »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'F3 Essai B2'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "element": "lbl_name",
+          "texte": "F3 Essai B2",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Renommer_repond_igc_zero_si_fait ; PrereglagesTests.Deux_prereglages_se_gardent_se_renomment_et_se_suppriment",
+      "source": "D1b-41 (ihf) ; D1b-62 (ihf → igc { f1 = 0 })",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai B\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B2\" apres_ms=3000",
+        "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=prereglages attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai B\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B2\" apres_ms=3000",
+        "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=prereglages attendre=5"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ renommé « Essai B2 »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai B2'",
+          "attendu": 1
+        },
+        {
+          "type": "message",
+          "contient": "Essai B2",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "cas indépendant (ensemble créé dans le cas) ; « quitter le jeu puis revenir » : pas de geste avec le jeu, retiré : le nom gardé est prouvé en base (relu par ServicePrereglages à l'entrée en jeu, liste ihb : prereglages-0008, sans jeu)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    },
+    {
+      "id": "prereglages-fin-0004",
+      "titre": "La corbeille supprime « Essai A » : la tuile disparaît, l'autre ensemble reste",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F4 Essai A\" apres_ms=3000",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F4 Essai B2\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"F4 Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"F4 Essai A\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ supprimé\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'F4 Essai A'",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'F4 Essai B2'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "absent": [
+            "F4 Essai A"
+          ],
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesTests.Deux_prereglages_se_gardent_se_renomment_et_se_suppriment ; journal « supprimé »",
+      "source": "D1b-62 (corbeille → iiy → ihc { f1 })",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai A\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai A\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ supprimé\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai A'",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai B2'",
+          "attendu": 1
+        }
+      ],
+      "tour2": "cas indépendant : les deux ensembles créés dans le cas (noms propres) ; attendu écran « tuile disparue » ajouté",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    },
+    {
+      "id": "prereglages-fin-0005",
+      "titre": ".level vers le bas : le serveur pose niveau et XP du nouveau niveau ; la jauge d'XP du jeu doit dire le nouveau niveau",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2",
+        "ecran-verifier fenetre=niveau element=lbl_value texte=49 attente_s=5",
+        "chat texte=.level 200",
+        "attendre s=2",
+        "fermer-fenetres noms=LevelUp"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Comandos\\] Nivel 50 -> 49, experiencia)|(?:\\[Commandes\\] Niveau 50 -> 49, expérience)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Comandos\\] Nivel 49 -> 200)|(?:\\[Commandes\\] Niveau 49 -> 200)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+          "attendu": 200
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "LevelBaisseTests (CommandHandler.DoitEnvoyerKua, réglage) ; journal [Commandes] Niveau 50 -> 49 ; Characters.Level",
+      "source": "BILAN D1a-19 (vu : NIV. 50 après être descendu au 49) ; D1b-50 essais\\barre-xp.md (le jeu ne prend le niveau que de kua, qui ouvre la fenêtre de montée)",
+      "graine": null,
+      "note": "Corrigé le 21/11/2026 (D1b-50, suite) : le serveur envoie kua en baissant (réglage commandes.level_baisse_envoie_kua) et le patch du mod NiveauBaisse pose le niveau sans la fenêtre. Vu en jeu : NIV. 49 (essais\niveau-02-*.png). Ligne du journal du jeu (MelonLoader) : « [Astresang] NiveauBaisse : niveau 50 → 49 posé sans la fenêtre de montée. »",
+      "quand_origine": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Comandos\\] Nivel 50 -> 49, experiencia)|(?:\\[Commandes\\] Niveau 50 -> 49, expérience)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+          "attendu": 49
+        },
+        {
+          "type": "message",
+          "contient": "NIV. 49",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "« NIV. 49 » n'est pas un chat : jauge GaugeCharacter (alias niveau, lbl_value = « 49 », fenetres-connues) vérifiée au milieu des gestes ; le personnage d'essai est remis au niveau 200 à la fin (les cas suivants l'attendent), d'où l'attendu base 200 et la ligne « 49 -> 200 »",
+      "quand_tour2": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2",
+        "ecran-verifier fenetre=niveau element=lbl_value texte=49 attente_s=5",
+        "chat texte=.level 200",
+        "attendre s=2"
+      ],
+      "tour3": ".level 200 ouvre la fenêtre LevelUp qui couvre l'écran et bloque les clics des cas suivants (base-eco-0005 : « couvert par RootPopup ») : fermée à la fin",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "categorie": "combat-boss",
+  "section": "base-monstres.boss",
+  "titre": "Boss (3) : tacle d'après l'officiel, déclencheurs DS / DV / DI, une ligne une fois par coup",
+  "fabrique": {
+    "par": "à la main, étape D1a-68",
+    "le": "2026-11-17",
+    "source": "code de l'atelier D1a-68, devblog Ankama « tacle déterministe », textes du client 3.6.10.11 (fr.bin), world.db SpellLevels",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "boss-0010",
+      "titre": "Quitter le contact d'un monstre agile coûte des PA et des PM (tacle partiel)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=457 nombre=2 grade=5 jouer=fin soins=0"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] \\d+ queda placado por -?\\d+(, -?\\d+)*: pierde \\d+ PA y \\d+ PM)|(?:\\[Combat\\] \\d+ est taclé par -?\\d+(, -?\\d+)* : perd \\d+ PA et \\d+ PM,)",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests Astresang.Tests.Combat.Effets.DeclencheursDesBossTests.On_leaving_costs_points_and_fires_CT_and_T et TacleEtDeclencheursRepriseTests.A_total_tackle_starts_where_the_devblog_says ; banc --autotest-boss 137/137 IDENTIQUE",
+      "source": "bilan D1a-26 (tacle), devblog « tacle déterministe » : part gardée (fuite + 2) / (2 × (tacle + 2)) ; Shin Larva 457 : agilité 280, tacle 28",
+      "graine": null,
+      "etiquettes": [
+        "tacle"
+      ],
+      "note": "Le tacle n'arrive que si le joueur du bot quitte une case au contact du monstre ; un personnage admin à forte fuite peut ne rien perdre : a-voir, pas ko."
+    },
+    {
+      "id": "boss-0011",
+      "titre": "Un tacle total retire tous les PM, le personnage ne bouge pas et le jeu ne reste pas bloqué",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "entrer en combat contre un monstre à fort tacle",
+        "se placer au contact",
+        "cliquer une case de fuite avec peu de fuite"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:queda placado por .*le quedan \\d+ y 0\\.)|(?:est taclé par .*il lui reste \\d+ et 0\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "tests TacleEtDeclencheursRepriseTests.A_total_tackle_starts_where_the_devblog_says (tacle 70 contre 6 PM et 10 de fuite : 6 PM perdus) et DeclencheursDesBossTests.A_buff_of_tackle_counts (aucun pas)",
+      "source": "devblog « tacle déterministe » : tacle total à partir de PM × (fuite + 2) − 2 ; ESSAIS-BETA (lignes D1a-41 et D1a-68)",
+      "graine": null,
+      "etiquettes": [
+        "tacle"
+      ],
+      "note": "Seul un humain voit si le client attend encore après une marche refusée."
+    },
+    {
+      "id": "boss-0012",
+      "titre": "Un personnage invisible n'est pas taclé, et un ennemi invisible ne tacle pas",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=457 jouer=non placement=pres",
+        "deplacer vers=ennemi",
+        "sort sort=12913 cible=moi",
+        "deplacer loin=ennemi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "\\[Combate\\] \\d+ queda placado por",
+            "\\[Combat\\] \\d+ est taclé par"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests TacleEtDeclencheursRepriseTests.The_invisible_always_get_away, An_invisible_enemy_does_not_tackle, Two_enemies_one_of_them_invisible_tackle_as_one",
+      "source": "devblog « tacle déterministe » : « les invisibles seront désormais insensibles au tacle »",
+      "graine": null,
+      "etiquettes": [
+        "tacle",
+        "invisibilite"
+      ],
+      "quand_humain": [
+        "entrer en combat",
+        "se placer au contact du monstre",
+        "devenir invisible (sort d'invisibilité du Sram)",
+        "quitter le contact"
+      ],
+      "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+    },
+    {
+      "id": "boss-0013",
+      "titre": "Un vol de vie sur un monstre déclenche DV (dommages de vol de vie)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=100",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0 invocs=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "chat texte=\".annuler\"",
+        "chat texte=\".essai non\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Salta DV sobre -?\\d+\\.)|(?:\\[Combat\\] Déclenchement de DV sur -?\\d+\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test TacleEtDeclencheursRepriseTests.A_life_steal_fires_DV_and_a_plain_blow_does_not",
+      "source": "bilan D1a-59 (« DS, DV jamais tirés ») ; world.db : 80 lignes listent DV (60 sorts)",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs"
+      ],
+      "note": "Geste en phrase : le bot le reprendra quand il saura choisir un sort de vol de vie de sa barre. DV = vol de vie est déduit des données (pas de texte du client) : à revoir si un boss réagit mal.",
+      "quand_origine": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non",
+        "lancer un sort de vol de vie (effet 91 à 95) sur le monstre",
+        "finir"
+      ],
+      "note_tour4_bot": "tour 4 (mission bot) : phrase traduite comme boss-0014 (sort 12728, vol de vie) ; 2e passe : le personnage d'essai (tout en vitalité) ne finissait pas le combat en 600 s : mode essai à dégâts entiers et capital dans les éléments ; invocs=0 : la Shin Larve invoque sans fin et le joueur de combat frappait d'abord les invocations ; 3e passe : un vol de vie puis .annuler (le combat ne finissait pas en 600 s)",
+      "quand_t4a": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "finir"
+      ],
+      "quand_t4b": [
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0 invocs=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "finir",
+        "chat texte=\".essai non\""
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-bot\\fiches\\t4-final.json"
+    },
+    {
+      "id": "boss-0014",
+      "titre": "Une ligne qui écoute D et DV ne part qu'une fois sur un vol de vie",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0",
+        "frapper sort=12728 fois=1 tours=3",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Salta DV sobre -?\\d+\\.)|(?:\\[Combat\\] Déclenchement de DV sur -?\\d+\\.)",
+          "nombre": 1,
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests TacleEtDeclencheursRepriseTests.A_row_that_lists_D_and_DV_goes_off_once_on_a_life_steal (1 bonus, contre-épreuve sans la garde : 2) et The_next_blow_fires_the_row_again",
+      "source": "mesure essais\\mesure-lignes-multiples.txt : 97 lignes listent deux sortes d'un même coup",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs"
+      ],
+      "note": "Pas de geste du bot pour poser un sort sur un monstre : prouvé par les tests.",
+      "note_tour2": "tour 2 : même mécanique que base-monstres.boss-82-0015 (✅ au 1er tour) : gestes repris de ce cas",
+      "quand_t2": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "finir"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; au 2e tour le monstre mourait au premier coup (combat fini en 1 ronde) : avec 1 % des dégâts il vit et sa ligne D/DV peut partir",
+      "id_copie": "t3-b0014",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    }
+  ]
+}

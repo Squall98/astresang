@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "categorie": "aiguillage-banque",
+  "section": "base-eco.banque-echange",
+  "titre": "Premiers messages simultanés au démarrage (aiguillage) et phrase de la banque sortie du code",
+  "fabrique": {
+    "par": "à la main (D1b-71)",
+    "le": "2026-11-18",
+    "source": "Astresang/Commun/Aiguillage.cs (RegistreRoutes), Astresang/Banque (TextesBanque, datos/textes_banque.json), tests AiguillageDecouverteTests",
+    "fige": false
+  },
+  "cas": [
+    {
+      "id": "aiguillage-banque-0001",
+      "titre": "Juste après le démarrage du serveur, deux joueurs qui envoient leur premier message aiguillé en même temps sont tous deux servis",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "redemarrer-serveur minutes=0 second=1",
+        "a-deux geste=\"envoyer op=knm attendre=kqg\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Aiguillage\\] \\d+ message\\(s\\) aiguillé\\(s\\)",
+          "nombre": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Lecture des routes ratée",
+            "a planté"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AiguillageDecouverteTests.Un_second_message_pendant_la_decouverte_attend_au_lieu_de_partir_inconnu et Seize_premiers_messages_simultanes_sont_tous_traites_et_la_lecture_faite_une_fois",
+      "source": "bilans D1b-67 et D1b-68 (« Ce qui reste » : course dans Aiguillage.Decouvrir) ; D1b-71",
+      "graine": null,
+      "note": "Ne se joue utilement qu'au premier message après un démarrage : le redémarrage du serveur n'est pas un geste du bot (🤖 tant qu'il ne sait pas). La ligne « [Aiguillage] N message(s) aiguillé(s) » s'écrit une seule fois, quand toutes les routes sont inscrites. Tout message aiguillé convient (liste d'amis, HDV, banque…) ; chacun des deux reçoit sa réponse.",
+      "journal_depuis_origine": "preparation",
+      "quand_origine": [
+        "serveur de la copie tout juste redémarré, aucun message de jeu encore reçu",
+        "les deux joueurs ouvrent en même temps leur liste d'amis (message aiguillé par ModuleSocial, DemandeAmis)"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "[Aiguillage]",
+          "nombre_max": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Lecture des routes ratée",
+            "a planté"
+          ]
+        }
+      ],
+      "tour2": "redémarrage par redemarrer-serveur (les deux bots) puis a-deux : les deux envoient knm (DemandeAmis) en même temps, chacun attend sa liste kqg ; journal lu pendant le cas seulement (le démarrage y est)",
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\aiguillage-banque.json"
+    },
+    {
+      "id": "aiguillage-banque-0002",
+      "titre": "Un joueur sans assez de kamas pour ouvrir son coffre lit la phrase du fichier textes_banque.json dans sa langue",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 1
+          },
+          {
+            "objet": 2414,
+            "quantite": 1
+          },
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=banque.prix_par_objet valeur=1",
+        "chat texte=\".kamas 100000\"",
+        "banque",
+        "deposer objet=289 quantite=1",
+        "deposer objet=2414 quantite=1",
+        "deposer objet=1575 quantite=1",
+        "fermer",
+        "reglage-base cle=banque.prix_par_objet valeur=1000000",
+        "parler pnj=100 reponse=64367",
+        "attendre s=1",
+        "reglage-base cle=banque.prix_par_objet valeur=1 redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ : \\d{7,} kamas pour ouvrir, pas assez\\.",
+          "nombre": 1
+        },
+        {
+          "type": "message",
+          "contient": "Ouvrir votre coffre coûte"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AiguillageDecouverteTests.Les_phrases_de_la_banque_viennent_du_fichier_et_ont_un_repli",
+      "source": "bilan D1b-67 (« Textes de la banque encore dans le code ») ; Banque.OuvrirAsync",
+      "graine": null,
+      "note": "Geste « parler au banquier » pas encore dans le bot (🤖). Prix d'ouverture : banque.prix_par_objet (1 kama par objet différent). Changer la phrase : datos/textes_banque.json, clé ouverture.pas_assez ({0} = prix).",
+      "quand_origine": [
+        "le compte a au moins un objet en banque et le personnage 0 kama (sac et banque)",
+        "parler au banquier, choisir « consulter son coffre »"
+      ],
+      "etant_donne_origine": {
+        "personnage": "neuf",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "tour2": "un neuf ne se téléporte pas : compte d'essai, 1 Blé mis en banque, kamas du sac à 0 (.kamas, GameState.Kamas = celui de la session), kamas de la banque à 0 (base-ecrire, StockBanque.Kamas relu en base), puis le banquier 100 et sa réponse « consulter » (64367, Banque.Banquiers) ; kamas du sac rendus à la fin",
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "quand_tour2": [
+        "banque",
+        "deposer objet=289 quantite=1",
+        "fermer",
+        "chat texte=\".kamas -2000000000\"",
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE BanqueKamas SET Kamas = 0 WHERE Compte = :compte",
+          "lignes": "tout"
+        },
+        "parler pnj=100 reponse=64367",
+        "attendre s=1",
+        "chat texte=\".kamas 100000000\""
+      ],
+      "alors_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ : \\d+ kamas pour ouvrir, pas assez\\.",
+          "nombre": 1
+        },
+        {
+          "type": "message",
+          "contient": "Ouvrir votre coffre coûte"
+        }
+      ],
+      "tour3": "le 1er essai a vidé les kamas du personnage d'essai (Kamas 1000708 -> 0) puis s'est arrêté avant de les rendre : tous les cas suivants sans kamas. Nouvelle façon, sans toucher aux kamas : 3 objets différents mis en banque, prix d'ouverture porté à 1 000 000 par objet (réglage banque.prix_par_objet, relu à chaque ouverture : Banque.PrixParObjet) puis remis à 1 ; parler ne s'arrête pas si la banque reste fermée",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\aiguillage-banque.json"
+    }
+  ]
+}

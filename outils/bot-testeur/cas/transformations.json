@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "categorie": "transformations",
+  "section": "systemes-v1.transformations",
+  "titre": "Potions de transformation : apparence hors combat (197, 149), paroles (146), fin après N combats (811) ou à l'échéance (2833) (D1b-288)",
+  "fabrique": {"par": "à la main (étape D1b-288)", "le": "2026-11-30", "source": "world.db ItemTemplates/ItemEffects (1722, 17811, 8594, 12588), MonsterTemplates (47, 4391), Astresang/Transformations", "fige": true},
+  "cas": [
+    {
+      "id": "transformations-0001",
+      "titre": "Transformation abraknyde (1722) : le personnage devient l'Abraknyde 47, puis redevient lui-même après 1 combat",
+      "etant_donne": {"personnage": "admin:iop:50", "carte": null, "monstres": [], "objets": [{"objet": 1722, "quantite": 1}], "quete": null},
+      "quand": ["utiliser-objet objet=1722", "attendre s=2", "combat monstre=31 nombre=1 grade=1", "attendre s=3"],
+      "alors": [
+        {"type": "journal", "contient": "se transforme : monstre 47 ; 1 combat(s) restant(s)"},
+        {"type": "journal", "contient": "(après 1 combat(s)) : monstre 47"},
+        {"type": "base", "requete": "SELECT COUNT(*) FROM Transformations WHERE Personnage = :perso", "attendu": 0},
+        {"type": "base", "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1722", "attendu": 0, "si_echec": "a-voir"}
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Transformations.ServiceTransformationsTests.Transforme_sauvegarde_et_finit_apres_un_combat",
+      "source": "world.db 1722 (197, 47, 5, 2) sans 811 : réglage transformations.combats_par_defaut = 1",
+      "graine": null,
+      "etiquettes": ["transformations", "197", "fin-combats"]
+    },
+    {
+      "id": "transformations-0002",
+      "titre": "Potion 17811 (811 = 3 combats) : après un combat, il en reste 2 et l'apparence reste",
+      "etant_donne": {"personnage": "admin:iop:50", "carte": null, "monstres": [], "objets": [{"objet": 17811, "quantite": 1}], "quete": null},
+      "quand": ["utiliser-objet objet=17811", "attendre s=2", "combat monstre=31 nombre=1 grade=1", "attendre s=3"],
+      "alors": [
+        {"type": "journal", "contient": "se transforme : monstre 4391 ; 3 combat(s) restant(s)"},
+        {"type": "journal", "contient": "un combat de moins, 2 combat(s) restant(s)"},
+        {"type": "base", "requete": "SELECT Combats FROM Transformations WHERE Personnage = :perso", "attendu": 2}
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Transformations.ServiceTransformationsTests.Trois_combats_pour_17811",
+      "source": "world.db 17811 (197, 4391, 1, 0) + (811, 0, 0, 3)",
+      "graine": null,
+      "etiquettes": ["transformations", "197", "811"]
+    },
+    {
+      "id": "transformations-0003",
+      "titre": "Potion du prince Wey (8594) : parler wabbit (146), effets 205 notés ; le chat change de r en w (apparence 2913 absente du catalogue des apparences : pas d'os, rien ne se voit)",
+      "etant_donne": {"personnage": "admin:iop:50", "carte": null, "monstres": [], "objets": [{"objet": 8594, "quantite": 1}], "quete": null},
+      "quand": ["utiliser-objet objet=8594", "attendre s=2", "chat texte=\"bonjour rare\"", "attendre s=2"],
+      "alors": [
+        {"type": "journal", "contient": "paroles 102, 205 [2,4,11,12,14,33,38]"},
+        {"type": "journal", "contient": "bonjouw wawe"},
+        {"type": "base", "requete": "SELECT Paroles FROM Transformations WHERE Personnage = :perso", "attendu": 102}
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Transformations.ServiceTransformationsTests.Les_effets_d_un_meme_usage_s_ajoutent_et_une_nouvelle_potion_remplace",
+      "source": "world.db 8594 (146 102, 205 ×7, 149 2913)",
+      "graine": null,
+      "etiquettes": ["transformations", "146", "149", "205"]
+    },
+    {
+      "id": "transformations-0004",
+      "titre": "Effet de mmmmmmm (12588) : 146 parler 204 pendant 1440 min (2833), sans limite de combats",
+      "etant_donne": {"personnage": "admin:iop:50", "carte": null, "monstres": [], "objets": [{"objet": 12588, "quantite": 1}], "quete": null},
+      "quand": ["utiliser-objet objet=12588", "attendre s=2", "chat texte=\"bonjour toi\"", "attendre s=2"],
+      "alors": [
+        {"type": "journal", "contient": "paroles 204 ; sans limite de combats, échéance"},
+        {"type": "journal", "contient": "Hmmmmmm Mmm"},
+        {"type": "base", "requete": "SELECT Combats FROM Transformations WHERE Personnage = :perso", "attendu": -1}
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Transformations.ServiceTransformationsTests.Les_paroles_durent_jusqu_a_l_echeance",
+      "source": "world.db 12588 (2833, 0, 0, 1440) + (146, 0, 0, 204)",
+      "graine": null,
+      "etiquettes": ["transformations", "146", "2833"]
+    },
+    {
+      "id": "transformations-0005",
+      "titre": "Transformation abraknyde (1722), sans combat : l'apparence de l'Abraknyde reste sur la carte (capture avec le jeu)",
+      "etant_donne": {"personnage": "admin:iop:50", "carte": null, "monstres": [], "objets": [{"objet": 1722, "quantite": 1}], "quete": null},
+      "quand": ["utiliser-objet objet=1722", "attendre s=3"],
+      "alors": [
+        {"type": "journal", "contient": "se transforme : monstre 47 ; 1 combat(s) restant(s)"},
+        {"type": "base", "requete": "SELECT Monstre FROM Transformations WHERE Personnage = :perso", "attendu": 47}
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Transformations.AspectTransformationTests.Un_nombre_seul_est_l_os",
+      "source": "world.db 1722 (197, 47, 5, 2) ; MonsterTemplates 47 = {279}",
+      "graine": null,
+      "etiquettes": ["transformations", "197", "capture"]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+ "schema": 1,
+ "categorie": "quetes-bout",
+ "section": "monde.quetes-donneurs",
+ "titre": "Cinq quêtes jusqu'au bout (D1b-172)",
+ "fabrique": {
+  "par": "D1b-172 à la main depuis cas/quetes-donneurs.json",
+  "fige": true
+ },
+ "note": "D1b-172 : 5 quêtes prises chez leur donneur et finies (aller voir, objets rapportés créés par .item). Mode sans-jeu : jouées aussi avec le jeu. 1462 et 893 essayées d'abord : pas prises (le donneur ouvre sur une autre phrase), remplacées par 1567 et 132.",
+ "cas": [
+  {
+   "id": "quetes-bout-00001",
+   "titre": "584 : prise chez 1280, objet 11106 rapporté",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 1
+    },
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterQuests WHERE CharacterId = :perso ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 582, 1167, '', 1)\"",
+    "rentrer",
+    "teleport carte=54165306",
+    "parler pnj=1280 reponses=premiere",
+    "fermer",
+    "chat .item 11106 1",
+    "parler pnj=1280",
+    "fermer"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Quêtes] Quête 584 terminée."
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 584 AND Completed = 1"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Quêtes] Quête X terminée + CharacterQuests.Completed",
+   "source": "quests_3.6.10.10.json 584 (givers)",
+   "graine": null,
+   "etiquettes": [
+    "jusqu-au-bout"
+   ],
+   "aide": [
+    "staff : .teleport",
+    "staff : .level au niveau demandé par le cas (capital en vitalité)",
+    "copie des bases : prérequis de la quête posés (quêtes d'avant, objectifs, succès)",
+    "D1b-172 : parle au donneur comme un joueur (réponse proposée, revu jusqu'à 3 fois)",
+    "D1b-172 : objets à rapporter créés par .item (staff)"
+   ],
+   "cle": "584",
+   "zone": 615
+  },
+  {
+   "id": "quetes-bout-00002",
+   "titre": "1994 Les deux font l'impair : prise chez 1088, voir 735 puis 734 (récompense XP, kamas, objets)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 30
+    },
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterQuests WHERE CharacterId = :perso\"",
+    "rentrer",
+    "teleport carte=191104002",
+    "parler pnj=1088 reponses=36685,36680",
+    "fermer",
+    "teleport carte=188743684",
+    "parler pnj=735",
+    "fermer",
+    "teleport carte=188746757",
+    "parler pnj=734",
+    "fermer"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Quêtes] Quête 1994 terminée."
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1994 AND Completed = 1"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Quêtes] Quête X terminée + CharacterQuests.Completed",
+   "source": "quests_3.6.10.10.json 1994 (givers)",
+   "graine": null,
+   "etiquettes": [
+    "jusqu-au-bout"
+   ],
+   "aide": [
+    "staff : .teleport",
+    "staff : .level au niveau demandé par le cas (capital en vitalité)",
+    "copie des bases : prérequis de la quête posés (quêtes d'avant, objectifs, succès)"
+   ],
+   "cle": "1994",
+   "zone": 95
+  },
+  {
+   "id": "quetes-bout-00003",
+   "titre": "1567 Nostalgie, quand tu nous tiens : prise chez 2338, voir 2443",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 100
+    },
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterQuests WHERE CharacterId = :perso\"",
+    "rentrer",
+    "teleport carte=130024963",
+    "parler pnj=2338 reponses=premiere",
+    "fermer",
+    "parler pnj=2338 reponses=premiere",
+    "fermer",
+    "parler pnj=2338 reponses=premiere",
+    "fermer",
+    "teleport carte=76287498",
+    "parler pnj=2443",
+    "fermer"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Quêtes] Quête 1567 terminée."
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1567 AND Completed = 1"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Quêtes] Quête X terminée + CharacterQuests.Completed",
+   "source": "quests_3.6.10.10.json 1567 (givers)",
+   "graine": null,
+   "etiquettes": [
+    "jusqu-au-bout"
+   ],
+   "aide": [
+    "staff : .teleport",
+    "staff : .level au niveau demandé par le cas (capital en vitalité)",
+    "copie des bases : prérequis de la quête posés (quêtes d'avant, objectifs, succès)",
+    "D1b-172 : parle au donneur comme un joueur (réponse proposée, revu jusqu'à 3 fois)"
+   ],
+   "cle": "1567",
+   "zone": 525
+  },
+  {
+   "id": "quetes-bout-00004",
+   "titre": "132 Gros œuvre au château d'Allister : 4 étapes, objets rapportés à 739, récompense XP, kamas et objets",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 30
+    },
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterQuests WHERE CharacterId = :perso\"",
+    "rentrer",
+    "teleport carte=68421126",
+    "parler pnj=739 reponses=premiere",
+    "fermer",
+    "parler pnj=739 reponses=premiere",
+    "fermer",
+    "chat .item 16489 12",
+    "parler pnj=739",
+    "fermer",
+    "chat .item 450 3",
+    "parler pnj=739",
+    "fermer",
+    "chat .item 289 12",
+    "parler pnj=739",
+    "fermer",
+    "chat .item 17168 10",
+    "parler pnj=739",
+    "fermer"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Quêtes] Quête 132 terminée."
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 132 AND Completed = 1"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Quêtes] Quête X terminée + CharacterQuests.Completed",
+   "source": "quests_3.6.10.10.json 132 (givers)",
+   "graine": null,
+   "etiquettes": [
+    "jusqu-au-bout"
+   ],
+   "aide": [
+    "staff : .teleport",
+    "staff : .level au niveau demandé par le cas (capital en vitalité)",
+    "copie des bases : prérequis de la quête posés (quêtes d'avant, objectifs, succès)",
+    "D1b-172 : parle au donneur comme un joueur (réponse proposée, revu jusqu'à 3 fois)",
+    "D1b-172 : objets à rapporter créés par .item (staff)"
+   ],
+   "cle": "132",
+   "zone": 1
+  },
+  {
+   "id": "quetes-bout-00005",
+   "titre": "136 Comment mettre un requin en bière : 3 étapes, objets rapportés à 744, récompense XP et kamas",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 30
+    },
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterQuests WHERE CharacterId = :perso\"",
+    "rentrer",
+    "teleport carte=68420614",
+    "parler pnj=744 reponses=premiere",
+    "fermer",
+    "chat .item 351 3",
+    "parler pnj=744",
+    "fermer",
+    "chat .item 1895 1",
+    "chat .item 2044 1",
+    "chat .item 2086 1",
+    "chat .item 16840 1",
+    "chat .item 6857 1",
+    "parler pnj=744",
+    "fermer",
+    "chat .item 311 10",
+    "parler pnj=744",
+    "fermer"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Quêtes] Quête 136 terminée."
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 136 AND Completed = 1"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Quêtes] Quête X terminée + CharacterQuests.Completed",
+   "source": "quests_3.6.10.10.json 136 (givers)",
+   "graine": null,
+   "etiquettes": [
+    "jusqu-au-bout"
+   ],
+   "aide": [
+    "staff : .teleport",
+    "staff : .level au niveau demandé par le cas (capital en vitalité)",
+    "copie des bases : prérequis de la quête posés (quêtes d'avant, objectifs, succès)",
+    "D1b-172 : parle au donneur comme un joueur (réponse proposée, revu jusqu'à 3 fois)",
+    "D1b-172 : objets à rapporter créés par .item (staff)"
+   ],
+   "cle": "136",
+   "zone": 1
+  }
+ ]
+}

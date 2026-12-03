@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "categorie": "bestiaire-zones",
+  "section": "jeu-de-base.confort",
+  "titre": "Bestiaire : sous-zones du monstre dans sa fiche (mod du client, D1b-23)",
+  "fabrique": {"par": "à la main, étape D1b-23", "le": "2026-11-19", "source": "mod AstresangFix\\Astresang\\BestiaireZones.cs ; client 3.6.10.11 (BestiaryTabUI.BindBestiaryItem, essais\\rea) ; base de référence chercher.py", "fige": true},
+  "cas": [
+    {
+      "id": "bestiaire-zones-0001",
+      "titre": "Le survol de la loupe du Bouftou (101) liste ses 4 sous-zones et leur région",
+      "etant_donne": {"personnage": "admin", "carte": null, "monstres": [], "objets": [], "quete": null},
+      "quand": ["ouvrir l'Encyclopédie, onglet Bestiaire", "rechercher « Bouftou »", "survoler la loupe de la ligne Bouftou niv. 22 à 30"],
+      "alors": [
+        {"type": "message", "contient": "Coin des Bouftous (Amakna)"},
+        {"type": "message", "contient": "Tainéla (Astrub)"},
+        {"type": "message", "contient": "Cour du Bouftou Royal (Astrub)"},
+        {"type": "message", "contient": "Coin des Boos (Amakna)"}
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune (mod du client, rien côté serveur) ; capture essais\\02-bouftou-101-zones.png ; chercher.py ou 101",
+      "source": "MonsterData.subareas du client ; base de référence Base-Dofus-3.7 (#101 : 5, 30, 82, 179)",
+      "graine": null,
+      "etiquettes": ["bestiaire", "mod"]
+    },
+    {
+      "id": "bestiaire-zones-0002",
+      "titre": "Piou Bleu (491) : les 12 sous-zones sont écrites, sans ligne « … (+N) »",
+      "etant_donne": {"personnage": "admin", "carte": null, "monstres": [], "objets": [], "quete": null},
+      "quand": ["Bestiaire, territoire « Cité d'Astrub »", "survoler la loupe de Piou Bleu"],
+      "alors": [
+        {"type": "message", "contient": "Sufokia (Baie de Sufokia)"},
+        {"type": "message", "contient": "Milifutaie (Amakna)"},
+        {"type": "message", "contient": "L'Enclume (Brâkmar)"}
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune (mod du client) ; capture essais\\01-piou-bleu-zones.png ; réglage ZonesMax = 12",
+      "source": "chercher.py ou 491 (12 sous-zones)",
+      "graine": null,
+      "etiquettes": ["bestiaire", "mod", "reglage"]
+    },
+    {
+      "id": "bestiaire-zones-0003",
+      "titre": "Un monstre sans sous-zone (Bouftou invocation, 36) n'a pas de loupe : le jeu la cache, le mod ne fait rien",
+      "etant_donne": {"personnage": "admin", "carte": null, "monstres": [], "objets": [], "quete": null},
+      "quand": ["Bestiaire, rechercher « Bouftou »", "regarder la ligne Bouftou niv. 1 à 6 (Invocations de monstre)"],
+      "alors": [
+        {"type": "message", "contient": "Bouftou", "note": "la ligne niv. 1 à 6 n'a pas de loupe (rien à survoler) ; la ligne niv. 22 à 30 en a une"}
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune (mod du client) ; capture essais\\02-bouftou-101-zones.png (ligne du dessus, sans loupe)",
+      "source": "BindBestiaryItem : bouton caché si subareas.Count == 0 (essais\\rea\\BindBestiaryItem.md, lignes 440-449)",
+      "graine": null,
+      "etiquettes": ["bestiaire", "mod"]
+    }
+  ]
+}

@@ -1,0 +1,2290 @@
+{
+ "schema": 1,
+ "categorie": "d299-propres",
+ "section": "objets.utilisables",
+ "titre": "D1b-299 : 36 objets d'alteration rejoues sans alteration en cours",
+ "fabrique": {
+  "par": "D1b-299 (essais/tri-575.json, mêmes ids que la fiche D1a-90)",
+  "le": "2026-12-01",
+  "source": "world.db ItemTemplates/ItemEffects (2892), fiche D1a-90 utilisables.json",
+  "fige": true
+ },
+ "note": "Mêmes ids que D1a-90 (utilisables-NNNNN) : les verdicts remplacent ceux de D1b-257/260 sur la page d'avancement. Attendu : l'objet part (-1), l'altération est en base, le journal le dit.",
+ "cas": [
+  {
+   "id": "utilisables-01040",
+   "titre": "L'objet 29710 part et pose l'altération 487",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29710,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29710"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29710",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 487",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 29710 utilisé par \\d+ : altération 487 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 29710 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-94",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "29710"
+  },
+  {
+   "id": "utilisables-02247",
+   "titre": "L'objet 30470 part et pose l'altération 549",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30470,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30470"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30470",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 549",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30470 utilisé par \\d+ : altération 549 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30470 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30470"
+  },
+  {
+   "id": "utilisables-02248",
+   "titre": "L'objet 30471 part et pose l'altération 550",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30471,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30471"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30471",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 550",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30471 utilisé par \\d+ : altération 550 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30471 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30471"
+  },
+  {
+   "id": "utilisables-02249",
+   "titre": "L'objet 30472 part et pose l'altération 551",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30472,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30472"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30472",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 551",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30472 utilisé par \\d+ : altération 551 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30472 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30472"
+  },
+  {
+   "id": "utilisables-02250",
+   "titre": "L'objet 30473 part et pose l'altération 552",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30473,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30473"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30473",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 552",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30473 utilisé par \\d+ : altération 552 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30473 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30473"
+  },
+  {
+   "id": "utilisables-02251",
+   "titre": "L'objet 30474 part et pose l'altération 553",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30474,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30474"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30474",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 553",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30474 utilisé par \\d+ : altération 553 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30474 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30474"
+  },
+  {
+   "id": "utilisables-02252",
+   "titre": "L'objet 30475 part et pose l'altération 554",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30475,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30475"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30475",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 554",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30475 utilisé par \\d+ : altération 554 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30475 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30475"
+  },
+  {
+   "id": "utilisables-02253",
+   "titre": "L'objet 30476 part et pose l'altération 555",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30476,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30476"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30476",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 555",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30476 utilisé par \\d+ : altération 555 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30476 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30476"
+  },
+  {
+   "id": "utilisables-02254",
+   "titre": "L'objet 30477 part et pose l'altération 556",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30477,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30477"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30477",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 556",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30477 utilisé par \\d+ : altération 556 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30477 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30477"
+  },
+  {
+   "id": "utilisables-02255",
+   "titre": "L'objet 30478 part et pose l'altération 557",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30478,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30478"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30478",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 557",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30478 utilisé par \\d+ : altération 557 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30478 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30478"
+  },
+  {
+   "id": "utilisables-02256",
+   "titre": "L'objet 30479 part et pose l'altération 558",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30479,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30479"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30479",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 558",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30479 utilisé par \\d+ : altération 558 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30479 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30479"
+  },
+  {
+   "id": "utilisables-02257",
+   "titre": "L'objet 30480 part et pose l'altération 559",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30480,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30480"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30480",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 559",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30480 utilisé par \\d+ : altération 559 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30480 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30480"
+  },
+  {
+   "id": "utilisables-02258",
+   "titre": "L'objet 30481 part et pose l'altération 560",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30481,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30481"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30481",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 560",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30481 utilisé par \\d+ : altération 560 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30481 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30481"
+  },
+  {
+   "id": "utilisables-02259",
+   "titre": "L'objet 30482 part et pose l'altération 561",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30482,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30482"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30482",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 561",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30482 utilisé par \\d+ : altération 561 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30482 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30482"
+  },
+  {
+   "id": "utilisables-02260",
+   "titre": "L'objet 30483 part et pose l'altération 562",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30483,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30483"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30483",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 562",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30483 utilisé par \\d+ : altération 562 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30483 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30483"
+  },
+  {
+   "id": "utilisables-02261",
+   "titre": "L'objet 30484 part et pose l'altération 563",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30484,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30484"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30484",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 563",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30484 utilisé par \\d+ : altération 563 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30484 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30484"
+  },
+  {
+   "id": "utilisables-02262",
+   "titre": "L'objet 30485 part et pose l'altération 564",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30485,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30485"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30485",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 564",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30485 utilisé par \\d+ : altération 564 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30485 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30485"
+  },
+  {
+   "id": "utilisables-02263",
+   "titre": "L'objet 30486 part et pose l'altération 565",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30486,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30486"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30486",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 565",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30486 utilisé par \\d+ : altération 565 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30486 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30486"
+  },
+  {
+   "id": "utilisables-00858",
+   "titre": "L'objet 30825 part et pose l'altération 624",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30825,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30825"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30825",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 624",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 30825 utilisé par \\d+ : altération 624 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 30825 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-79",
+    "premiere-heure",
+    "effet-2892",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30825"
+  },
+  {
+   "id": "utilisables-02264",
+   "titre": "L'objet 34356 part et pose l'altération 555",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34356,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34356"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34356",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 555",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34356 utilisé par \\d+ : altération 555 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34356 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34356"
+  },
+  {
+   "id": "utilisables-02265",
+   "titre": "L'objet 34357 part et pose l'altération 556",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34357,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34357"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34357",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 556",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34357 utilisé par \\d+ : altération 556 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34357 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34357"
+  },
+  {
+   "id": "utilisables-02266",
+   "titre": "L'objet 34358 part et pose l'altération 554",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34358,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34358"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34358",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 554",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34358 utilisé par \\d+ : altération 554 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34358 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34358"
+  },
+  {
+   "id": "utilisables-02267",
+   "titre": "L'objet 34359 part et pose l'altération 564",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34359,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34359"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34359",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 564",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34359 utilisé par \\d+ : altération 564 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34359 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34359"
+  },
+  {
+   "id": "utilisables-02268",
+   "titre": "L'objet 34360 part et pose l'altération 565",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34360,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34360"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34360",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 565",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34360 utilisé par \\d+ : altération 565 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34360 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34360"
+  },
+  {
+   "id": "utilisables-02269",
+   "titre": "L'objet 34361 part et pose l'altération 563",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34361,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34361"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34361",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 563",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34361 utilisé par \\d+ : altération 563 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34361 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34361"
+  },
+  {
+   "id": "utilisables-02270",
+   "titre": "L'objet 34362 part et pose l'altération 549",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34362,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34362"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34362",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 549",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34362 utilisé par \\d+ : altération 549 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34362 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34362"
+  },
+  {
+   "id": "utilisables-02271",
+   "titre": "L'objet 34363 part et pose l'altération 550",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34363,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34363"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34363",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 550",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34363 utilisé par \\d+ : altération 550 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34363 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34363"
+  },
+  {
+   "id": "utilisables-02272",
+   "titre": "L'objet 34364 part et pose l'altération 548",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34364,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34364"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34364",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 548",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34364 utilisé par \\d+ : altération 548 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34364 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34364"
+  },
+  {
+   "id": "utilisables-02273",
+   "titre": "L'objet 34365 part et pose l'altération 558",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34365,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34365"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34365",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 558",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34365 utilisé par \\d+ : altération 558 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34365 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34365"
+  },
+  {
+   "id": "utilisables-02274",
+   "titre": "L'objet 34366 part et pose l'altération 559",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34366,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34366"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34366",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 559",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34366 utilisé par \\d+ : altération 559 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34366 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34366"
+  },
+  {
+   "id": "utilisables-02275",
+   "titre": "L'objet 34367 part et pose l'altération 557",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34367,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34367"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34367",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 557",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34367 utilisé par \\d+ : altération 557 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34367 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34367"
+  },
+  {
+   "id": "utilisables-02276",
+   "titre": "L'objet 34368 part et pose l'altération 552",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34368,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34368"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34368",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 552",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34368 utilisé par \\d+ : altération 552 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34368 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34368"
+  },
+  {
+   "id": "utilisables-02277",
+   "titre": "L'objet 34369 part et pose l'altération 553",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34369,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34369"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34369",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 553",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34369 utilisé par \\d+ : altération 553 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34369 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34369"
+  },
+  {
+   "id": "utilisables-02278",
+   "titre": "L'objet 34370 part et pose l'altération 551",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34370,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34370"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34370",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 551",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34370 utilisé par \\d+ : altération 551 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34370 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34370"
+  },
+  {
+   "id": "utilisables-02279",
+   "titre": "L'objet 34371 part et pose l'altération 561",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34371,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34371"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34371",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 561",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34371 utilisé par \\d+ : altération 561 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34371 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34371"
+  },
+  {
+   "id": "utilisables-02280",
+   "titre": "L'objet 34372 part et pose l'altération 562",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34372,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34372"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34372",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 562",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34372 utilisé par \\d+ : altération 562 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34372 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34372"
+  },
+  {
+   "id": "utilisables-02281",
+   "titre": "L'objet 34373 part et pose l'altération 560",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34373,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=34373"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34373",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 560",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Alterations\\] Objet 34373 utilisé par \\d+ : altération 560 posée\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + CharacterAlterations + journal [Alterations] posée (D1b-287) ; test ObjetsAlterationsDuJeuTests (D1b-299)",
+   "source": "world.db ItemTemplates 34373 (indicateur utilisable)",
+   "graine": null,
+   "etiquettes": [
+    "type-302",
+    "premiere-heure",
+    "effet-2892",
+    "effet-983",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34373"
+  }
+ ]
+}

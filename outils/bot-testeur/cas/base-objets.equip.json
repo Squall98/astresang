@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "categorie": "base-objets.equip",
+  "section": "base-objets.equip",
+  "titre": "Objets : tenues, préréglages, objets à utiliser (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "bilans D1b-05, D1b-06, D1b-11, D1b-16, D1b-49 et reprises ; Astresang/Tenues, Astresang/Prereglages, Handlers/ItemUseHandler.cs, Astresang/Objets",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-objets.equip-82-0001",
+      "titre": "Une tenue créée reste en base après une reconnexion (gardée)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=lwk f1=1 f2=1 f4=\"Tenue D1a-82\" apres_s=1",
+        "reconnecter"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tenue « Tenue D1a-82 » créée \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso AND Nom = 'Tenue D1a-82'",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Tenues] … créée (ServiceTenues.CreerAsync) + table tenues après reconnexion",
+      "source": "D1a-82 : preuve de D1b-05 (bilan D1b-05/D1b-60)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-05"
+      ],
+      "note": "Message lwk { f1: 1, f2: icône, f4: nom } relevé par D1b-05. « Vue par un 2e compte » : le bot ne lit pas l'aspect d'un autre personnage (cas humains tenues-0010, tenues-0013)."
+    },
+    {
+      "id": "base-objets.equip-82-0002",
+      "titre": "Trois tenues : passer de l'une à l'autre trois fois, chaque passage noté par le serveur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=tenues.maximum valeur=50",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-fermer fenetre=CosmeticUi",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick index=0 double=1 apres_ms=1500",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick index=1 double=1 apres_ms=1500",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick index=0 double=1 apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »",
+          "nombre": 3
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) >= 3 FROM tenues WHERE Personnage = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "element": "itemTile_circleTick",
+          "dans": "ctr_slots",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Trois_tenues_et_passage_de_l_une_a_l_autre ; journal [Tenues] … porte",
+      "source": "D1a-82 : preuve de D1b-06 (bilan D1b-06/D1b-60)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-06"
+      ],
+      "note": "Le 2e compte qui voit le changement : cas humain tenues-0010 (aspect sur la carte, non relevé par le mod).",
+      "quand_origine": [
+        "ouvrir Cosmétique (bouton de la barre de droite)",
+        "ecran fenetre=CosmeticUi attendre=5",
+        "cliquer « + » (btn_newBuild) deux fois : 3 tenues au moins",
+        "double-cliquer la 2e tenue, puis la 3e, puis la 1re (le jeu envoie lyy à chaque fois)"
+      ],
+      "tour2": "phrases traduites en gestes d'écran (comme tenues-0001/0002 de la fiche souris) : deux « + », puis trois doubles clics sur une tuile non portée (sans=itemTile_circleTick) ; réglage tenues.maximum remis à 50 au départ (tenues-0009 le met à 1)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-objets.equip.json"
+    },
+    {
+      "id": "base-objets.equip-82-0003",
+      "titre": "Deux ensembles : équiper l'un puis l'autre change les objets portés à chaque fois",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          },
+          {
+            "objet": 2411,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "Coiffe et Cape du Bouftou"
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "desequiper objet=2414 absent=ok",
+        "desequiper objet=2411 absent=ok",
+        "equiper objet=2414 position=auto recent=1",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"E3 Essai A\" apres_ms=3000",
+        "desequiper objet=2414",
+        "equiper objet=2411 position=auto recent=1",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"E3 Essai B\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"E3 Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"E3 Essai A\" apres_ms=1500",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"E3 Essai B\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"E3 Essai B\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « E3 Essai A » équipé \\("
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « E3 Essai B » équipé \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 2411 AND Position <> 63",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 2414 AND Position <> 63",
+          "attendu": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Chat",
+          "element": "content",
+          "contient": "Ensemble E3 Essai B activé",
+          "attente_s": 5,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PrereglagesTests ; journal [Préréglages] … équipé ; CharacterItems.Position",
+      "source": "D1a-82 : preuve de D1b-16 (bilan D1b-16/D1b-62)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-16"
+      ],
+      "note": "« Caractéristiques justes » : la fenêtre montre encore des chiffres d'exemple (ihi vide, hors zone de D1b-62) ; la fiche du personnage n'a pas de nom de fenêtre relevé.",
+      "quand_origine": [
+        "equiper objet=2414 position=auto",
+        "ouvrir l'inventaire, « MES ENSEMBLES » : créer « Essai A » (coiffe portée)",
+        "desequiper objet=2414",
+        "equiper objet=2411 position=auto",
+        "créer « Essai B » (cape portée)",
+        "« VOIR TOUT », survoler « Essai A », cliquer « Équiper »",
+        "survoler « Essai B », cliquer « Équiper »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\("
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai B » équipé \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 2411 AND Position <> 63",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 2414 AND Position = 63",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Chat",
+          "element": "content",
+          "contient": "Ensemble Essai B activé",
+          "attente_s": 5,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "ensembles créés dans le cas par les gestes d'écran (noms propres au cas « E3 Essai A/B », pas de collision avec les autres fiches) ; objets portés remis à zéro au départ ; attendu « coiffe au sac » jugé sur « aucune coiffe portée » (d'autres coiffes peuvent rester au sac)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-objets.equip.json"
+    },
+    {
+      "id": "base-objets.equip-82-0004",
+      "titre": "Le pain rend des points de vie à un personnage blessé et part du sac",
+      "etant_donne": {
+        "personnage": "admin:iop:5",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 468,
+            "quantite": 5
+          }
+        ],
+        "quete": null,
+        "note": "personnage bas niveau : le combat le blesse"
+      },
+      "quand": [
+        "combat groupe=petit jouer=fin",
+        "utiliser-objet objet=468"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Objets\\] .+ utilise 468 : rend des points de vie \\d+"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 468",
+          "difference": -1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Objets] … utilise 468 (ItemUseHandler, effet 110) ; CharacterItems",
+      "source": "D1a-82 : preuve de D1b-11 (bilan D1b-11/D1b-61)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-11"
+      ],
+      "note": "Vie pleine après le combat : refusé (« [Objets] … refusé »), noté 👀 ; refaire avec un groupe plus fort."
+    },
+    {
+      "id": "base-objets.equip-82-0005",
+      "titre": "La Potion de Rappel ramène au point de sauvegarde",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 548,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=548",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Objets\\] .+ utilise 548 : ramène au point de sauvegarde"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT CASE WHEN MapId = CarteSauvegarde THEN 1 ELSE 0 END FROM Characters WHERE Id = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Objets] … utilise 548 (effet 600) ; Characters.MapId = CarteSauvegarde",
+      "source": "D1a-82 : preuve de D1b-11 (bilan D1b-11/D1b-61)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-11"
+      ]
+    },
+    {
+      "id": "base-objets.equip-82-0006",
+      "titre": "La potion de cité de Bonta téléporte à Bonta (Cœur immaculé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6965,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=6965",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Objets\\] .+ utilise 6965 : téléporte"
+        },
+        {
+          "type": "carte",
+          "egal": 217318404
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 217318404
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Objets] … utilise 6965 (effet 826, objets_usage.json) ; Characters.MapId",
+      "source": "D1a-82 : preuve de D1b-49 (bilan D1b-49/D1b-61)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-49"
+      ]
+    },
+    {
+      "id": "base-objets.equip-82-0007",
+      "titre": "Un sac de blé ouvert donne 50 blés et part du sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 7941,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=7941"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Objets\\] .+ utilise 7941 : donne des objets \\(sac\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": 50
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 7941",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Objets] (effet 209) ; CharacterItems",
+      "source": "D1a-82 : preuve de D1b-49 (bilan D1b-49/D1b-61)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-49"
+      ]
+    },
+    {
+      "id": "base-objets.equip-82-0008",
+      "titre": "« Utiliser plusieurs » sur une pile de 3 sacs : 3 usages sur 3, 150 blés",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 7941,
+            "quantite": 3
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=ivs f1=uid:7941 f2=3 apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Objets] Utiliser plusieurs : 3 sur 3."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": 150
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Objets] Utiliser plusieurs (ItemUseHandler, message ivs { f1 uid, f2 quantité } mesuré par D1b-49)",
+      "source": "D1a-82 : preuve de D1b-49 (bilan D1b-49/D1b-61)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-49"
+      ]
+    },
+    {
+      "id": "base-objets.equip-82-0009",
+      "titre": "À la souris : clic droit sur une pile de sacs › Utilisation multiple › Max › Valider",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 7941,
+            "quantite": 3
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnConsumables apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=itemSlot_itemTile avec=3 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=multiple apres_ms=1200",
+        "ecran fenetre=popup attendre=3",
+        "ecran-cliquer fenetre=popup element=btnMax apres_ms=500",
+        "ecran-cliquer fenetre=popup element=btnOk apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Objets] Utiliser plusieurs : 3 sur 3."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": 150
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Objets] Utiliser plusieurs",
+      "source": "D1a-82 : preuve de D1b-49 (bilan D1b-49/D1b-61)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-49"
+      ],
+      "quand_origine": [
+        "inventaire",
+        "ecran fenetre=PlayerInventory attendre=5",
+        "clic droit sur la pile de 3 sacs de blé › « Utilisation multiple » › Max › Valider"
+      ],
+      "tour2": "geste « inventaire » (vraie souris) remplacé par ecran-ouvrir ; clic droit et menu traduits ; la fenêtre de quantité (Max, Valider) n'est pas relevée : phrase gardée (🤖) jusqu'au relevé",
+      "tour3": "relevé après « Utilisation multiple » (geste-base-objets.equip-82-0009-5-apres.json et le relevé ecran suivant) : aucune fenêtre de quantité nommée, seulement blockClick (RootPopup/VisualElement, plein écran) : la fenêtre ouverte n'est pas relevée par le mod ; noms toujours inconnus",
+      "quand_tour3": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnConsumables apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=itemSlot_itemTile avec=3 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=multiple apres_ms=1200",
+        "ecran fenetre=* attendre=2",
+        "cliquer « Max » puis « Valider » dans la fenêtre de quantité (noms à relever : relevé geste-base-objets.equip-82-0009-*-apres.json du clic « Utilisation multiple »)"
+      ],
+      "d1a85": "mod V? : la boîte de quantité (TemplateContainer sans nom › blockClick + popup WindowFigma) est relevée comme fenêtre « popup » : btnMin, inputQty, btnMax, btnOk",
+      "reporte_de": "<notes>\\D1a-85-mod-fenetres-de-quantite-et-cases-filtrees\\cas\\ecran-d1a85.json"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\base-objets.equip.json avec les cas corrigés des tours suivants"
+}

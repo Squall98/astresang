@@ -1,0 +1,135 @@
+{
+ "_lisez_moi": "Réglages et textes de gestes_lanceur.py (D1a-82, 3e tour du lot 3, 22/11/2026) : compte-mdp, lanceur, relancer-jeu, entrer-en-jeu, creer-personnage, attendu http. Le code garde une valeur de repli pour chaque clé. Tour 8 (22/11/2026) : clé de service (cle.*), compte-mdp par=site et role=, lien-email, lanceur pkce=1 / extraire= / garder=champ:cle / {Compte.cle} / {moi}.",
+ "reglages": {
+  "ateliers": [
+   "\\ateliers\\"
+  ],
+  "delai_s": 10,
+  "prefixe": "/api/lanceur/",
+  "routes_avec_cle": [
+   "/site/",
+   "/admin/"
+  ],
+  "_routes_avec_cle": "routes derrière la clé de service du serveur : jouées seulement si le bot a reçu la clé en variable d'environnement (cle.variable, par la variable d\'environnement <variable>), sur le port de l'API d'administration (HAAPI + cle.port_admin_plus) ; sinon 🤖 (D1a-82 tour 8, DV.136)",
+  "garder_defaut": "jeton,defi,hash,instancia",
+  "routes_a_code": [
+   "connexion",
+   "site/echanger",
+   "/site/v1/connexion",
+   "/admin/v1/session"
+  ],
+  "route_code": "connexion/code",
+  "code_email_motif": "\\b(\\d{6})\\b",
+  "attente_email_s": 0.5,
+  "pause_entre_s": 0.3,
+  "compte": {
+   "nom": "Lanceur",
+   "ancien_chemin": "auto",
+   "commande_ancien_chemin": ".reglage comptes.launcher_ancien_chemin true",
+   "commandes_ancien_chemin": [".reglage comptes.launcher_ancien_chemin true", ".reglage comptes.creation_launcher true"],
+   "route_creer": "/api/crear-cuenta",
+   "requete_id": "SELECT Id FROM Accounts WHERE Nickname = ?",
+   "suffixe_login": "",
+   "login_max": 20,
+   "octets_mdp": 15,
+   "octets_appareil": 16,
+   "email": "{login}@essai.invalid",
+   "prefixe_perso": "Lanceur",
+   "verifier_sql": [
+    "UPDATE Accounts SET EmailVerifieLe = COALESCE(EmailVerifieLe, strftime('%Y-%m-%dT%H:%M:%fZ','now')), Etat = 'actif', CompteTest = 1, Email = COALESCE(NULLIF(Email, ''), :email), EmailCanonique = COALESCE(NULLIF(EmailCanonique, ''), :email) WHERE Id = :id"
+   ],
+   "role_sql": "UPDATE Accounts SET Role = :role WHERE Id = :id"
+  },
+  "relance": {
+   "attente_ecran_s": 60,
+   "instance_hash": 1
+  },
+  "entrer": {
+   "par": "clic",
+   "attente_apres_clic_s": 40,
+   "serveur_clic": [
+    {
+     "fenetre": "ServerSelection",
+     "element": "btn_play",
+     "attente_s": 10
+    },
+    {
+     "fenetre": "CharacterSelection",
+     "element": "btn_play",
+     "attente_s": 30
+    }
+   ],
+   "_serveur_clic": "clics joués par le mod, dans l'ordre, jusqu'à être en jeu : « JOUER » du choix du serveur (relevé 22/11 : ServerSelection/…/btn_play), puis celui du choix du personnage"
+  },
+  "creer": {
+   "classe": 8,
+   "prefixe": "Neuf",
+   "attente_s": 15
+  },
+  "cle": {
+   "variable": "ASTRESANG_CLE_SERVICE",
+   "en_tete": "X-Astresang-Cle",
+   "port_admin_plus": 1,
+   "sessions": [
+    [
+     "/site/",
+     "site",
+     "X-Astresang-Session"
+    ],
+    [
+     "/admin/",
+     "staff",
+     "X-Astresang-Staff"
+    ]
+   ],
+   "masquer": [
+    "site",
+    "staff",
+    "verificateur",
+    "code_site",
+    "lien"
+   ],
+   "_lisez_moi": "la clé n'est jamais écrite ni journalisée ; sessions : [préfixe de route, clé du compte du bot, en-tête] ; masquer : valeurs des comptes remplacées par <nom> dans les messages et le journal du bot"
+  },
+  "routes_code": {
+   "/site/v1/connexion": "/site/v1/connexion/code",
+   "/admin/v1/session": "/admin/v1/session/code"
+  },
+  "lien_email": {
+   "motif": "jeton=([A-Za-z0-9_\\-]+)",
+   "essais": 10
+  }
+ },
+ "textes": {
+  "pas_une_copie": "refus : {f} n'est pas une copie d'atelier",
+  "compte_deja": "compte {n} : déjà créé (id {i})",
+  "reglage_ancien": "ancien chemin du launcher allumé : {r}",
+  "compte_refuse": "compte-mdp : création refusée par le serveur ({c} {t})",
+  "compte_absent": "compte-mdp : {n} absent de la copie après la création",
+  "compte_cree": "compte {n} créé (id {i}) par la route du serveur",
+  "route_avec_cle": "lanceur : {r} est derrière la clé de service du serveur et le bot ne l'a pas reçue (la variable d\'environnement ASTRESANG_CLE_SERVICE) : pas jouée",
+  "http_ligne": "http {m} {r} {c} {t}",
+  "sans_route": "lanceur : route= manquante",
+  "sans_compte": "lanceur : compte « {c} » pas créé (geste compte-mdp d'abord)",
+  "code_introuvable": "lanceur : code de connexion pas trouvé dans la boîte de test",
+  "code_inattendu": "lanceur {r} : code {c} (attendu {v})",
+  "http_absent": "aucune réponse http pour « {r} » (route jouée par le bot ?)",
+  "http_detail": "http {r} : {c} {t}",
+  "relance_sans_jeu": "relancer-jeu : avec le jeu lancé par le bot seulement",
+  "relance_refusee": "relancer-jeu : lancement refusé ({e})",
+  "relance_pas_en_jeu": "relancer-jeu : pas en jeu après la relance",
+  "relance_ecran": "jeu relancé (connexion automatique {a}), {s} s sur l'écran de choix",
+  "clic_serveur_rate": "entrer-en-jeu : clic raté ({e})",
+  "entree_par_relance": "entrée par relance du jeu (le clic sur le serveur n'a pas pris)",
+  "entree_par_clic": "entrée en jeu par le clic sur le serveur",
+  "revenu": "jeu relancé pour revenir en jeu : {o}",
+  "creer_avec_jeu": "creer-personnage : mode sans jeu seulement",
+  "perso_cree": "personnage {n} créé ({a} → {b} sur le compte)",
+  "perso_refuse": "création de {n} refusée ({m})",
+  "pas_revenu": "creer-personnage : pas revenu sur le personnage {p}",
+  "creation_inattendue": "{t} (attendu : {v})",
+  "compte_prepare": "compte {n} préparé (à créer par les routes du site)",
+  "lien_trouve": "lien-email : trouvé dans l'email de {n} (compte {i})",
+  "lien_introuvable": "lien-email : rien de trouvé dans les emails de {n}"
+ }
+}

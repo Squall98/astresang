@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "categorie": "forge",
+  "section": "base-objets.forge",
+  "titre": "Forge lisible : « Fusionner tout », cases et vue avancée de la fenêtre (D1b-64)",
+  "fabrique": {
+    "par": "à la main, étape D1b-64",
+    "le": "2026-11-18",
+    "source": "Astresang/Forge/FusionTout.cs, WorkshopHandler.MergeSlottedAsync, VueForge.cs, mod ForgeLisible",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "forge-0001",
+      "titre": "Sur la table de forgemagie, « Fusionner tout » demande un nombre de runes au serveur (kdx), qui le note",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=10 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=10 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "si_echec": "a-voir",
+          "motif": "(?:\\[Workshop\\]\\ Magus\\ table:\\ kdx\\ asks|\\[Atelier\\]\\ Table\\ de\\ forgemagie\\ :)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Merge\\ all\\ 1519|\\[Atelier\\]\\ Tout\\ fusionner\\ 1519)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Workshop] Magus table: kdx asks n rune(s) (merge all) ; si absent, le jeu envoie autre chose pour ce bouton : à capturer (doute noté au bilan D1b-64)",
+      "source": "bilan D1b-64 (manques.md, doute « ce que le jeu envoie »)",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=10 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=10 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      }
+    },
+    {
+      "id": "forge-0002",
+      "titre": "« Fusionner tout » s'arrête quand la ligne atteint son maximum (ligne partie en dessous)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 100
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE CharacterItems SET Effects = replace(Effects, '[118,35,0,0]', '[118,25,0,0]') WHERE CharacterId = :perso AND Uid = (SELECT MAX(Uid) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Position = 63)",
+          "lignes": "1"
+        },
+        "deconnexion s=2",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1519 x\\d+: \\d+ laid, \\d+ entered, stopped: maximum atteint)|(?:\\[Atelier\\] Tout fusionner 1519 x\\d+ : \\d+ posée\\(s\\), \\d+ entrée\\(s\\), arrêt : maximum atteint)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Forge : « Fusionner tout » :"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_s_arrete_au_maximum_de_la_ligne",
+      "source": "MoteurForge.FusionnerTout (atelier, cahier 6.6) ; réglage forge.fusion_tout_arret_max",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod",
+        "sans-jeu-seul"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant) ; c'est la cause probable de l'absence de « maximum atteint » : FusionTout.Arret ne s'arrête au maximum que si la ligne Force partait sous son maximum (35), faux pour une ceinture déjà forgée",
+      "quand_tour2": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "tour3": "fiche fausse, pas un défaut du jeu : .item donne l'objet avec le jet maximum de son modèle (Equipment.GrantAsync : TryGetItemTemplateEffects ; base de l'atelier : chaque ceinture 6812 neuve a [118,35,0,0] et j=118:35, Force 21 à 35) ; la ligne Force part donc AU maximum, et FusionTout.Arret ne dit « maximum atteint » que si elle partait dessous (partiSousLeMax, FusionTout.cs:43 ; « une ligne déjà au maximum continue en over »). Préparation : Force de la ceinture du cas mise à 25 en base, puis reconnexion pour que le serveur relise le sac (inventaire gardé en mémoire) : sans jeu",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0003",
+      "titre": "« Fusionner tout » s'arrête dès qu'une ligne baisse quand la case « S'arrêter si une ligne baisse » est cochée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1545,
+            "quantite": 30
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret oui\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=30 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1545 x\\d+: \\d+ laid, \\d+ entered, stopped: (arrêt : .+ a baissé|maximum atteint))|(?:\\[Atelier\\] Tout fusionner 1545 x\\d+ : \\d+ posée\\(s\\), \\d+ entrée\\(s\\), arrêt : (?!arrêt)(.+ a baissé|maximum atteint))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Forge : « Fusionner tout » :"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_s_arrete_si_une_ligne_baisse_quand_la_case_est_cochee",
+      "source": "bilan D1b-25 (case gardée par ForgeServeur.Cocher, pas branchée) ; FusionTout.Arret",
+      "graine": null,
+      "note": "Hasard du serveur : l'arrêt vient d'une baisse ou du maximum ; la ligne de journal dit lequel.",
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret oui\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=30 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret oui\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=30 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0004",
+      "titre": "Case décochée : « Fusionner tout » continue après une ligne qui baisse",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 5
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=5 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=5 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1519 x\\d+: \\d+ laid)|(?:\\[Atelier\\] Tout fusionner 1519 x\\d+ : \\d+ posée\\(s\\),)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "a baissé."
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_continue_si_la_case_est_decochee",
+      "source": "FusionTout.Arret (arretSiBaisse faux)",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=5 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=5 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=5 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=5 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0005",
+      "titre": "Une rune refusée arrête « Fusionner tout » sans être dépensée (rune Ra sous le niveau 60 du métier)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 50,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1551,
+            "quantite": 3
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=3 f2=uid:1551 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=3 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "1551 (?:refused on|refusée sur) 6812 ?: .*60"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1551 x\\d+: 0 laid, 0 entered, stopped: rune bloquée)|(?:\\[Atelier\\] Tout fusionner 1551 x\\d+ : 0 posée\\(s\\), 0 entrée\\(s\\), arrêt : rune bloquée)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1551",
+          "difference": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_s_arrete_sur_une_rune_refusee_sans_la_depenser",
+      "source": "MoteurForge.EtatRune (niveau Ra 60) ; FusionTout.Arret",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=3 f2=uid:1551 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=3 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=3 f2=uid:1551 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=3 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "1551 (?:refused on|refusée sur) 6812 ?: .*60"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1551 x\\d+: 0 laid, 0 entered, stopped: rune bloquée)|(?:\\[Atelier\\] Tout fusionner 1551 x\\d+ : 0 posée\\(s\\), 0 entrée\\(s\\), arrêt : rune bloquée)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1551",
+          "attendu": 3
+        }
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant) ; attendu « 3 runes Ra » → « difference 0 » (aucune rune dépensée)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0006",
+      "titre": "« Fusionner tout » avec des runes Ga PA s'arrête dès que l'exo est posée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1557,
+            "quantite": 40
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=40 f2=uid:1557 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=40 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1557 x\\d+: \\d+ laid, 1 entered, stopped: (exo posée|rune bloquée))|(?:\\[Atelier\\] Tout fusionner 1557 x\\d+ : \\d+ posée\\(s\\), 1 entrée\\(s\\), arrêt : (exo posée|rune bloquée))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Une_ligne_deja_au_maximum_continue_en_over_et_une_exo_posee_arrete",
+      "source": "FusionTout.Arret (exo posée) ; garantie au 30e essai (forge.exo_garantie)",
+      "graine": null,
+      "note": "« rune bloquée » si la limite des 101 refuse l'exo avant qu'elle passe (objet déjà chargé en over).",
+      "etiquettes": [
+        "exo",
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=40 f2=uid:1557 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=40 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=40 f2=uid:1557 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=40 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0007",
+      "titre": "La fenêtre montre les cases « S'arrêter si une ligne baisse » et « Poids », et le mode avancé montre les poids",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 14239,
+            "quantite": 2
+          },
+          {
+            "objet": 17273,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ouvrir la table des cordomages (élément 520559, case 298)",
+        "poser la ceinture 6812",
+        "cliquer la case « Poids »",
+        "cliquer la case « S'arrêter si une ligne baisse »"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Forge] Fenêtre : le mod de"
+        },
+        {
+          "type": "message",
+          "contient": "Stabilisant ×2",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.La_vue_avancee_donne_les_poids_le_stabilisant_et_les_orbes_et_le_mod_les_ecrit et La_case_poids_se_coche_sans_toucher_aux_autres",
+      "source": "bilan D1b-26 (« Ce qui reste » : poids avancés, stabilisant et orbe) ; VueForge.Outils",
+      "graine": null,
+      "note": "À l'écran : « 75 % · 3 » sous les runes, « 1/pt » après le nom, ligne « Stabilisant ×2 : … · Orbe ×1 : … (dans la case de la rune) ». Ligne ESSAIS-BETA (D1b-64).",
+      "etiquettes": [
+        "fenetre"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "le": "2026-11-21",
+      "par": "D1a-79",
+      "quoi": "motifs [Atelier] : la console écrit « arrêt : » (une seule fois depuis D1b-98) ; refus Ra en français (D1a-78)"
+    }
+  ]
+}

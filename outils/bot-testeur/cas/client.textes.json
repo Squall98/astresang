@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "categorie": "client.textes",
+  "section": "client.textes",
+  "titre": "D1a-82 : cas manquants des étapes à valider par le bot (client.textes)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves de a-valider-bot-21-11.json, bilans des étapes et de leurs reprises, code Astresang (lignes de journal, tables) relu le 21/11",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "client.textes-82-0001",
+      "titre": "Le nom du serveur changé par réglage s'affiche au choix du serveur après relance du jeu, sans recompiler",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=identite.officiel.nom valeur=\"Astropia Essai\"",
+        {
+          "geste": "relancer-jeu",
+          "connexion_auto": 0,
+          "rester_s": 30
+        },
+        "ecran fenetre=ServerSelection attendre=20"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT Valeur FROM Valeurs WHERE Cle = 'identite.officiel.nom'",
+          "attendu": "Astropia Essai"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "ServerSelection",
+          "source": "ocr",
+          "contient": "ASTROPIA ESSAI",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "ServerSelection",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "reglages.db Valeurs identite.officiel.nom (IdentiteServie) ; captures D1a-72 03-nom-change-sans-recompiler.png",
+      "source": "D1a-82 : preuve de D1a-21 (bilan D1a-21/D1a-72)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-21"
+      ],
+      "note": "Le jeu l'écrit en capitales (« ASTROPIA ESSAI », capture de D1a-72). 🤖 tant que le bot ne sait pas relancer le jeu et s'arrêter au choix du serveur. Suivi de client.textes-82-0002.",
+      "quand_t2": [
+        "chat texte=\".reglage identite.officiel.nom Astropia Essai\"",
+        "relancer le jeu et rester sur l'écran de choix du serveur",
+        "ecran fenetre=* attendre=10"
+      ],
+      "note_tour3": "geste relancer-jeu connexion_auto=0 : le jeu reste sur le choix du serveur ; relevé et OCR de l'écran, puis entrer-en-jeu et nom remis ; jugé sur la fenêtre ServerSelection, jeu laissé sur le choix du serveur jusqu'à la fin du cas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot3\\fiches\\jeu-t3.json"
+    },
+    {
+      "id": "client.textes-82-0002",
+      "titre": "Remise du nom de départ « Astropia »",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=identite.officiel.nom valeur=Astropia redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT COALESCE((SELECT Valeur FROM Valeurs WHERE Cle = 'identite.officiel.nom'), 'Astropia')",
+          "attendu": "Astropia"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "reglages.db Valeurs (valeur de départ de ReglagesIdentite)",
+      "source": "D1a-82 : preuve de D1a-21 (bilan D1a-21/D1a-72)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-21"
+      ],
+      "maj_d1b228": "La requête reconnaît la valeur par défaut lorsque le serveur omet la ligne correspondante."
+    },
+    {
+      "id": "client.textes-82-0003",
+      "titre": ".shop mène à la salle des marchands où Gerda, armurière, est posée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".shop\"",
+        "attendre s=3",
+        "ecran fenetre=* attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "carte",
+          "egal": 146803712
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Teleport\\] Al mapa 146803712|\\[Téléportation\\] Vers la carte 146803712)"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Téléportation] (CommandHandler.ShopAsync, datos/vendedores_astresang.json sala_beta 146803712)",
+      "source": "D1a-82 : preuve de D1a-21 (bilan D1a-21/D1a-72)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-21"
+      ],
+      "note": "Le nom « Gerda, armurière (niv. 100 à 200) » ne s'affiche qu'au survol du PNJ : capture gardée (👀)."
+    },
+    {
+      "id": "client.textes-82-0004",
+      "titre": "Les textes de l'identité sont chargés et une astuce s'affiche à l'écran de chargement",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=191106048",
+        "ecran fenetre=* attendre=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "[Identité]"
+          ]
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Identité] (IdentiteServie : textes absents) ; datos/identite/textes.json",
+      "source": "D1a-82 : preuve de D1a-21 (bilan D1a-21/D1a-72)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-21"
+      ],
+      "note": "L'astuce est écrite par le mod (journal du jeu « Astuce : … »), pas par le serveur : le bot garde la capture (👀). Le titre « Astresang » et l'icône de la fenêtre : relevé EtatFenetresTitre du mod, pas un attendu du bot."
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\client.textes.json avec les cas corrigés des tours suivants"
+}

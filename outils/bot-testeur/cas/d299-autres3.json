@@ -1,0 +1,1005 @@
+{
+ "schema": 1,
+ "categorie": "d299-autres3",
+ "section": "objets.utilisables",
+ "titre": "D1b-299 : 19 objets utilisables rejoues",
+ "cas": [
+  {
+   "id": "utilisables-00067",
+   "titre": "Potion de classe (objet 28361)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28361,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 20, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=28361",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 28361 \\(effet 854\\) bue par .* niveau 20"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28361",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00070",
+   "titre": "Potion de classe (objet 29124)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29124,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29124",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29124 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29124",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00071",
+   "titre": "Potion de classe (objet 29125)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29125,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29125",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29125 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29125",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00072",
+   "titre": "Potion de classe (objet 29126)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29126,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29126",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29126 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29126",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00073",
+   "titre": "Potion de classe (objet 29127)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29127,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29127",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29127 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29127",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00074",
+   "titre": "Potion de classe (objet 29128)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29128,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29128",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29128 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29128",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00075",
+   "titre": "Potion de classe (objet 29129)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29129,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29129",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29129 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29129",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00076",
+   "titre": "Potion de classe (objet 29130)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29130,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29130",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29130 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29130",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00077",
+   "titre": "Potion de classe (objet 29131)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29131,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29131",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29131 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29131",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00078",
+   "titre": "Potion de classe (objet 29132)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29132,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29132",
+    "attendre s=2",
+    "envoyer op=lwe f1=8 f3=0 f5=\"Essai-cra\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Potion 29132 \\(effet 854\\) bue par .* niveau 40"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 4 ouverte pour"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29132",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(classe\\) : classe 9 -> 8"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] \\d+ sorts envoyés, dont [1-9]\\d* sorts de la classe 8"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    },
+    {
+     "type": "message",
+     "contient": "classe Iop"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Potion … bue, Fenêtre 4, Remodelage … fait + Characters.Breed + RemodelagesEnAttente vide ; RemodelageTests",
+   "source": "D1b-299 d'apres changement-classe-0005"
+  },
+  {
+   "id": "utilisables-00008",
+   "titre": "Potion de nom (objet 10860)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10860,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=10860",
+    "attendre s=2",
+    "envoyer op=lvq f3=\"Essai-renomme\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(nom\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Name FROM Characters WHERE Id = :perso",
+     "attendu": "Essai-renomme"
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Remodelage … fait (nom) + Characters.Name",
+   "source": "D1b-299 d'apres changement-classe-0010"
+  },
+  {
+   "id": "utilisables-00009",
+   "titre": "Potion de couleurs (objet 10861)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10861,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=10861",
+    "attendre s=2",
+    "envoyer op=lvq f2=16711680 f4=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(couleurs\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Remodelage … fait (couleurs) + Characters.Breed",
+   "source": "D1b-299 d'apres changement-classe-0008"
+  },
+  {
+   "id": "utilisables-00063",
+   "titre": "Potion de couleurs (objet 27454)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27454,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=27454",
+    "attendre s=2",
+    "envoyer op=lvq f2=16711680 f4=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(couleurs\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Remodelage … fait (couleurs) + Characters.Breed",
+   "source": "D1b-299 d'apres changement-classe-0008"
+  },
+  {
+   "id": "utilisables-00064",
+   "titre": "Potion de couleurs (objet 27724)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27724,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=27724",
+    "attendre s=2",
+    "envoyer op=lvq f2=16711680 f4=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(couleurs\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Breed FROM Characters WHERE Id = :perso",
+     "attendu": 8
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Remodelage … fait (couleurs) + Characters.Breed",
+   "source": "D1b-299 d'apres changement-classe-0008"
+  },
+  {
+   "id": "utilisables-00010",
+   "titre": "Potion de sexe (objet 10862)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10862,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=10862",
+    "attendre s=2",
+    "envoyer op=lvq f4=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 3 ouverte pour"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(sexe, visage\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Sex FROM Characters WHERE Id = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Fenêtre 3, Remodelage … fait (sexe, visage) + Characters.Sex",
+   "source": "D1b-299 d'apres changement-classe-0007"
+  },
+  {
+   "id": "utilisables-00059",
+   "titre": "Potion de sexe (objet 25754)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 25754,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"UPDATE Characters SET Breed = 9, Sex = 0, Level = 40, Name = 'Essaizero' WHERE Id = :perso\"",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM RemodelagesEnAttente WHERE CharacterId = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=25754",
+    "attendre s=2",
+    "envoyer op=lvq f4=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Fenêtre 3 ouverte pour"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Classe\\] Remodelage de .* fait \\(sexe, visage\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT Sex FROM Characters WHERE Id = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM RemodelagesEnAttente WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "etiquettes": [
+    "d299",
+    "rejeu"
+   ],
+   "preuve_serveur": "journal [Classe] Fenêtre 3, Remodelage … fait (sexe, visage) + Characters.Sex",
+   "source": "D1b-299 d'apres changement-classe-0007"
+  }
+ ]
+}

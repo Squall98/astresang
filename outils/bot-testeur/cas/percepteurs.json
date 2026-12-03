@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "categorie": "percepteurs",
+  "section": "base-social.percepteurs",
+  "titre": "Percepteurs : attaque, défense pendant le placement, pilote, protection, récolte avec XP de guilde",
+  "fabrique": {
+    "par": "à la main (D1b-74)",
+    "le": "2026-11-19",
+    "source": "Astresang/Percepteurs (AttaquesPercepteurs, ServicePercepteurs, MagasinPercepteurs), FightHandler (pilote, RejoindreLePlacementAsync) ; tests PercepteursTests, AttaquesPercepteursTests, PercepteursRepriseTests ; banc Astresang Rejeu --autotest (combats 13 et 15)",
+    "fige": false
+  },
+  "cas": [
+    {
+      "id": "percepteurs-0009",
+      "titre": "Préparation : un personnage d'une autre guilde (EssaisPerco) pose un percepteur sur la carte 191105026 (avant percepteurs-0001 et -0002)",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde créer EssaisPerco\"",
+        "chat texte=\".percepteurmj poser\""
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs WHERE Carte = 191105026",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "table percepteurs ; journal « [Percepteurs] … pose le percepteur » (ServicePercepteurs.PoserAsync, sans potion pour le staff)",
+      "source": "recette D1b-28 (percepteurs-0002/0003 : aucun percepteur posé sur la carte) ; RoutesPercepteurs (.percepteurmj poser)",
+      "graine": null,
+      "etiquettes": [
+        "preparation"
+      ],
+      "note": "D1a-77 (21/11/2026) : cas de préparation. Le percepteur doit être d'une autre guilde que l'attaquant (« admin ») : un 2e personnage du compte d'essai (admin:sram) le pose. Déjà posé (combat perdu avant) : la pose est refusée et le percepteur reste, l'attendu tient. Changer de personnage = se reconnecter : sans jeu seulement."
+    },
+    {
+      "id": "percepteurs-0001",
+      "titre": "Un personnage sous le niveau 50 ne peut pas attaquer un percepteur",
+      "etant_donne": {
+        "personnage": "admin:eniripsa:20",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteur attaquer\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Il faut être niveau 50 pour attaquer un percepteur."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ n'attaque pas le percepteur \\d+ sur 191105026 : NiveauTropBas\\."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.AttaquesPercepteursTests.Chaque_regle_d_attaque_refuse ; PercepteursRepriseTests.Les_refus_d_attaque_se_lisent_dans_le_fichier_avec_leurs_valeurs",
+      "source": "bilan D1b-19 (refus niveau vu au bot) ; D1b-74 (texte lu dans datos/textes_percepteurs.json)",
+      "graine": null,
+      "note": "D1a-77 (21/11/2026) : personnage niveau 20 du compte d'essai (admin:eniripsa:20) au lieu d'un neuf : un neuf ne se téléporte pas (🤖, il reste à Incarnam) ; le refus ne dépend que du niveau (RegleAttaque.NiveauTropBas) | Avant : D1a-77 (21/11/2026) : le percepteur est posé juste avant par percepteurs-0009 | Avant : Il faut un percepteur posé sur la carte d'Astrub 191105026 (préparation du scénario percepteur, preparer_essai.py de D1b-19)."
+    },
+    {
+      "id": "percepteurs-0002",
+      "titre": "Attaquer un percepteur ouvre un combat contre lui après l'attente de la défense",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [
+          3859
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteur attaquer\"",
+        "attendre s=50",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Attaque lancée"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ attaque\\(nt\\) le percepteur \\d+ "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : percepteur \\d+ \\(niveau \\d+\\) contre 1 attaquant\\(s\\), 0 défenseur\\(s\\)\\."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "banc Astresang Rejeu --autotest (combats 13 et 15, percepteur) ; AttaquesPercepteursTests",
+      "source": "bilan D1b-19 (scénario percepteur du bot : victoire et défaite)",
+      "graine": null,
+      "note": "D1a-77 (21/11/2026) : le percepteur est posé juste avant (percepteurs-0009 / -0010, personnage admin:sram, guilde EssaisPerco) ; mode sans-jeu car la pose demande un 2e personnage (avec le jeu : le poser à la main avant) | Avant : Le scénario « percepteur » du bot (scenarios.py) fait déjà ces gestes ; personnage de niveau 50 au moins, d'une autre guilde que le percepteur."
+    },
+    {
+      "id": "percepteurs-0010",
+      "titre": "Préparation : un personnage d'une autre guilde (EssaisPerco) pose un percepteur sur la carte 191105026 (de nouveau avant percepteurs-0003 : celui de -0002 a été vaincu)",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde créer EssaisPerco\"",
+        "chat texte=\".percepteurmj poser\""
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs WHERE Carte = 191105026",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "table percepteurs ; journal « [Percepteurs] … pose le percepteur » (ServicePercepteurs.PoserAsync, sans potion pour le staff)",
+      "source": "recette D1b-28 (percepteurs-0002/0003 : aucun percepteur posé sur la carte) ; RoutesPercepteurs (.percepteurmj poser)",
+      "graine": null,
+      "etiquettes": [
+        "preparation"
+      ],
+      "note": "D1a-77 (21/11/2026) : cas de préparation. Le percepteur doit être d'une autre guilde que l'attaquant (« admin ») : un 2e personnage du compte d'essai (admin:sram) le pose. Déjà posé (combat perdu avant) : la pose est refusée et le percepteur reste, l'attendu tient. Changer de personnage = se reconnecter : sans jeu seulement."
+    },
+    {
+      "id": "percepteurs-0003",
+      "titre": "Sans défenseur, l'ordinateur joue le percepteur (personne ne le pilote)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [
+          3859
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteur attaquer\"",
+        "attendre s=50",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : percepteur \\d+ "
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "pilote -1 (monstre 3859)"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.PercepteursRepriseTests.Le_premier_defenseur_jouable_pilote_sinon_l_ordinateur ; Seul_le_percepteur_d_un_combat_de_percepteur_a_un_pilote",
+      "source": "D1b-74 (pilote du percepteur)",
+      "graine": null,
+      "note": "D1a-77 (21/11/2026) : le percepteur est posé juste avant (percepteurs-0009 / -0010, personnage admin:sram, guilde EssaisPerco) ; mode sans-jeu car la pose demande un 2e personnage (avec le jeu : le poser à la main avant)"
+    },
+    {
+      "id": "percepteurs-0004",
+      "titre": "Vaincus par le percepteur, les attaquants ne peuvent plus l'attaquer pendant 60 min",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [
+          3859
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".percepteurmj retirer\"",
+        "second geste=\"teleport carte=191105026\"",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "second geste=\"chat texte=.item 1575 1\"",
+        "second geste=\"chat texte=.guilde créer EssaisPercoB4\"",
+        "second geste=\"chat texte=.percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "chat texte=.level 200",
+        "chat texte=.percepteur attaquer",
+        "attendre s=50",
+        "abandon",
+        "ecran-verifier fenetre=FightResult element=lbl_result texte=DÉFAITE attente_s=5 si_echec=a-voir",
+        "attendre s=3",
+        "chat texte=.percepteur attaquer",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : le percepteur \\d+ \\(guilde .*\\) est défendu"
+        },
+        {
+          "type": "message",
+          "contient": "Vous avez perdu contre ce percepteur il y a moins de 60 min."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs_protections WHERE Perso = :perso AND Percepteur IN (SELECT Id FROM percepteurs WHERE Carte = 191105026)",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.AttaquesPercepteursTests.Vaincu_il_disparait_et_ses_attaquants_se_partagent_tout_puis_defendu_il_reste ; table percepteurs_protections",
+      "source": "bilan D1b-19 (défaite au bot) ; D1b-74 (protection gardée en base)",
+      "graine": null,
+      "quand_origine": [
+        "chat texte=.level 200",
+        "chat texte=.percepteur attaquer",
+        "attendre s=50",
+        "abandon",
+        "ecran-verifier fenetre=FightResult element=lbl_result texte=DÉFAITE attente_s=5 si_echec=a-voir",
+        "attendre s=3",
+        "chat texte=.percepteur attaquer"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : le percepteur \\d+ \\(guilde .*\\) est défendu"
+        },
+        {
+          "type": "message",
+          "contient": "Vous avez perdu contre ce percepteur il y a moins de 60 min."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs_protections WHERE Perso = :perso",
+          "attendu": 1
+        }
+      ],
+      "tour2": "Le percepteur d'une autre guilde est posé dans le cas par le second (EssaisPercoB4) ; protection comptée pour CE percepteur.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\percepteurs.json"
+    },
+    {
+      "id": "percepteurs-0005",
+      "titre": "La protection après une défaite tient après un redémarrage du serveur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".percepteurmj retirer\"",
+        "second geste=\"teleport carte=191105026\"",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "second geste=\"chat texte=.item 1575 1\"",
+        "second geste=\"chat texte=.guilde créer EssaisPercoB5\"",
+        "second geste=\"chat texte=.percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "base-ecrire base=world sql=\"INSERT OR REPLACE INTO percepteurs_protections (Perso, Percepteur, Defaite) SELECT :perso, Id, CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM percepteurs WHERE Carte = 191105026\"",
+        "redemarrer-serveur second=1",
+        "chat texte=\".percepteur attaquer\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Vous avez perdu contre ce percepteur il y a moins de 60 min."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ n'attaque pas le percepteur \\d+ sur 191105026 : Protege\\."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.PercepteursRepriseTests.Une_defaite_reste_protegee_apres_un_redemarrage",
+      "source": "bilan D1b-19, « Ce qui reste » (protection en mémoire) ; D1b-74",
+      "graine": null,
+      "note": "Le serveur relit percepteurs_protections une fois après son démarrage (AttaquesPercepteurs.RelireProtections :108-118 ; Defaite en ms Unix comme MagasinPercepteurs.NoterProtection :312-315). Le percepteur est relu de world.db.",
+      "quand_origine": [
+        "après le cas percepteurs-0004, redémarrer le serveur de la copie",
+        "chat texte=\".percepteur attaquer\""
+      ],
+      "tour2": "Indépendant de 0004 : percepteur posé par le second, défaite écrite dans percepteurs_protections, redémarrage (redemarrer-serveur), attaque refusée.",
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\percepteurs.json"
+    },
+    {
+      "id": "percepteurs-0006",
+      "titre": "Un membre de la guilde entre dans le combat du percepteur pendant le placement",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [
+          3859
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "un joueur d'une autre guilde attaque le percepteur",
+        "après les 45 s d'attente, pendant le placement, un membre de la guilde du percepteur tape .percepteur defendre (d'où qu'il soit)"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Vous rejoignez la défense du percepteur"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ entre dans le placement du combat #\\d+ pour défendre le percepteur \\d+\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] \\d+ entre dans le placement du combat #\\d+ \\(rouge\\)\\."
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.PercepteursRepriseTests.Un_defenseur_qui_arrive_en_placement_prend_une_case_rouge_libre ; Les_refus_de_defense",
+      "source": "bilan D1b-19, « Ce qui reste » (rejoindre la défense pendant le placement) ; D1b-74",
+      "graine": null,
+      "note": "Deux comptes de guildes différentes : ligne D1b-74 de developpement\\ESSAIS-BETA.md (le défenseur doit apparaître chez l'attaquant, sur une case rouge)."
+    },
+    {
+      "id": "percepteurs-0007",
+      "titre": "Le premier défenseur pilote le percepteur à son tour",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [
+          3859
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "un joueur attaque le percepteur",
+        "un membre de sa guilde tape .percepteur defendre pendant l'attente",
+        "au tour du percepteur, le défenseur déplace le percepteur et lance un de ses sorts"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Vous pilotez le percepteur"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : \\d+ pilote -?\\d+ \\(monstre 3859\\)\\."
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.PercepteursRepriseTests.Le_pilote_peut_jouer_le_monstre_et_personne_d_autre ; Le_pilote_recoit_les_sorts_du_percepteur_a_leur_grade",
+      "source": "bilan D1b-19, « Ce qui reste » (pilotage par le premier défenseur) ; D1b-74",
+      "graine": null,
+      "note": "Même chemin que le Pantin de Dramak (D1a-38, vu à l'écran). Deux comptes : ligne D1b-74 de ESSAIS-BETA. Réglage percepteurs.combat_pilote = non pour revenir à l'ordinateur."
+    },
+    {
+      "id": "percepteurs-0008",
+      "titre": "Récolter un percepteur verse son XP à la guilde (part d'XP allumée)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteurmj retirer\"",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisPercoXp\"",
+        "chat texte=\".percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "reglage-base cle=percepteurs.part_xp_pourcent valeur=10 redemarrer=non",
+        "reglage-base cle=guilde_xp.ecart_niveau valeur=non",
+        "chat texte=\".xpguilde 90\"",
+        "combat monstre=489 nombre=1 grade=1",
+        "combat monstre=489 nombre=1 grade=1",
+        "chat texte=\".percepteur recolter\"",
+        "attendre s=2",
+        "chat texte=\".xpguilde 0\"",
+        "reglage-base cle=percepteurs.part_xp_pourcent valeur=defaut redemarrer=non",
+        "reglage-base cle=guilde_xp.ecart_niveau valeur=defaut redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ récolte le percepteur \\d+ : .+ \\d+ XP \\(\\d+ versée\\(s\\) à la guilde\\)\\."
+        },
+        {
+          "type": "message",
+          "contient": "La guilde reçoit"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.XpPercepteurGuildeTests.L_xp_du_percepteur_va_a_sa_guilde_a_la_recolte",
+      "source": "bilan D1b-18, « Ce qui reste » (XP notée sur le percepteur, à verser à la guilde) ; D1b-74",
+      "graine": null,
+      "note": "Au départ (émulateur d'origine), la part d'XP est 0 : rien n'est versé et le message n'a pas la phrase d'XP.",
+      "quand_origine": [
+        "combat groupe=petit",
+        "parler au percepteur (clic droit « récolter » : geste à créer)",
+        "ecran-verifier fenetre=percepteur si_echec=a-voir",
+        "fermer",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "etiquettes": [],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "tour2": "Sa guilde pose son percepteur ; part d'XP allumée (.reglage, lue à chaque combat) ; combat .monstre ; récolte par .percepteur recolter (au lieu du clic droit).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\percepteurs.json",
+      "maj_d1b235": "D1b-235 (29/11) : depuis D1b-221, le percepteur prend sa part sur l'XP que le joueur DONNE à sa guilde (Dofus 2.x), plus sur toute l'XP du combat : sans .xpguilde, il ne gagne rien et « La guilde reçoit » ne vient jamais (KO de D1b-228). Ajout de .xpguilde 90 et de 2 combats. Copie d'avant : percepteurs.avant-20261129-d1b235.json."
+    }
+  ],
+  "corrections": [
+    "D1a-77 (21/11/2026) : cas de préparation percepteurs-0009 et -0010 (pose par un 2e personnage d'une autre guilde) ; -0002/-0003 en sans-jeu",
+    "D1a-77 (21/11/2026) : percepteurs-0001 joué par un niveau 20 du compte d'essai"
+  ]
+}

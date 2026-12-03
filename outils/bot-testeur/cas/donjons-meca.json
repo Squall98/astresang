@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "categorie": "donjons-meca",
+  "section": "base-donjons.jeu",
+  "titre": "Donjons à mécanique en jeu : Lotus d'Orukam et d'Imagiro, Bonbombes, Nimpatience, Bras, Malter",
+  "fabrique": {
+    "par": "essais\fabriquer_fiche.py, étape D1b-58",
+    "le": "2026-11-18",
+    "source": "bilans D1a-38, D1a-39, D1a-40, D1b-44, D1b-57 ; bancs D1b-58 (essais\banc-*-apres1.txt)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "donjons-meca-0001",
+      "titre": "À Orukam, un monstre à 10 % passe en Lotus et invoque son homologue (6491 à 6495)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 211551232,
+        "monstres": [
+          6469
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=211551232",
+        "combat groupe=grand jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:invoca la plantilla|invoque le modèle) 649[1-5]\\b"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "MecaniquesDonjonsTests.Le_Lotus_d_Orukam_appelle_l_homologue_du_lanceur ; banc --autotest-donjons --donjon 133 : gagné ronde 13",
+      "source": "D1b-57 manques n° 3 ; D1b-58 (CasterQualifies, *F alternatifs)",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "orukam",
+        "lotus"
+      ],
+      "note": "Remplace donjons-jeu-0007 (D1b-57), retiré tant que le bug moteur existait.",
+      "note_tour2": "tour 2 : le serveur écrit maintenant « invoque le modèle N » (FightHandler.cs:4686) au lieu de « invoca la plantilla N » ; personnage solide",
+      "alors_t2": [
+        {
+          "type": "journal",
+          "motif": "(?:invoca la plantilla|invoque le modèle) 649\b"
+        }
+      ],
+      "note_tour3": "tour 3 : le motif d'avant finissait par « \\b » écrit en JSON (un caractère retour arrière, pas une limite de mot) : il ne pouvait rien trouver ; au 2e tour le journal montrait pourtant les homologues invoqués (6492, 6495, 6493 à Orukam ; 6485, 6486, 6488 à Imagiro). Motif corrigé sur les modèles du titre.",
+      "quand_t3": [
+        "teleport carte=211551232",
+        "combat groupe=grand jouer=fin"
+      ],
+      "note_tour4": "V255 (D1b-111) : le combat ne se fige plus à la ronde 3 (glyphes du Roi Imagami activés sans séquence propre) ; mêmes gestes et même motif qu'au 3e tour",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-lot2\\fiches\\donjons-t4.json"
+    },
+    {
+      "id": "donjons-meca-0002",
+      "titre": "À Imagiro, un monstre à 10 % passe en Lotus et invoque son homologue (6484 à 6488)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 211813376,
+        "monstres": [
+          6475
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=211813376",
+        "combat groupe=grand jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:invoca la plantilla|invoque le modèle) 648[4-8]\\b"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "MecaniquesDonjonsTests.Plusieurs_etoile_F_sont_des_alternatives ; banc --autotest-donjons --donjon 134 : gagné ronde 13",
+      "source": "D1b-57 manques n° 3 ; D1b-58",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "imagiro",
+        "lotus"
+      ],
+      "note_tour2": "tour 2 : le serveur écrit maintenant « invoque le modèle N » (FightHandler.cs:4686) au lieu de « invoca la plantilla N » ; personnage solide",
+      "alors_t2": [
+        {
+          "type": "journal",
+          "motif": "(?:invoca la plantilla|invoque le modèle) 648\b"
+        }
+      ],
+      "note_tour3": "tour 3 : le motif d'avant finissait par « \\b » écrit en JSON (un caractère retour arrière, pas une limite de mot) : il ne pouvait rien trouver ; au 2e tour le journal montrait pourtant les homologues invoqués (6492, 6495, 6493 à Orukam ; 6485, 6486, 6488 à Imagiro). Motif corrigé sur les modèles du titre.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-tour3.json"
+    },
+    {
+      "id": "donjons-meca-0003",
+      "titre": "Au Trône de la Cour Sombre, une Bonbombe seule n'éclate pas à la fin de son premier tour : elle éclate à la fin du second, quand le joueur en a deux",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 137102336,
+        "monstres": [
+          3726
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=137102336",
+        "combat groupe=grand jouer=non",
+        "fin-de-tour tours=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:invoca la plantilla 3725)|(?:invoque le modèle 3725)",
+          "_d1a48": "l'ancien texte ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "MecaniquesDonjonsTests.La_Bonbombe_n_eclate_pas_a_la_fin_de_son_premier_tour ; banc --autotest-donjons --donjon 83 : bombe morte à la ronde 2, plus de mort du joueur à la ronde 1",
+      "source": "D1b-57 manques n° 4 ; sort 4690 (141 sous TE, délai 1) ; guide RVO-20",
+      "graine": null,
+      "etiquettes": [
+        "vagues",
+        "cour-sombre",
+        "bonbombe"
+      ],
+      "note": "Remplace donjons-jeu-0008 (D1b-57). Le joueur doit voir sa 1re bombe rester en place un tour entier ; une bombe rouge tue en ligne à 10 PO, une bleue (touchée en diagonale) soigne.",
+      "quand_humain": [
+        "teleport carte=137102336",
+        "combat groupe=grand jouer=non",
+        "fin-de-tour tours=1"
+      ],
+      "humain_reste": "la bombe qui reste en place un tour, à l'œil",
+      "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+    },
+    {
+      "id": "donjons-meca-0004",
+      "titre": "Au Bastion des Marteaux-Aigris, Barbéryl prend +20 % de dommages finaux à chaque palier de Nimpatience",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 225185792,
+        "monstres": [
+          7219
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=225185792",
+        "combat groupe=grand jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:efecto\\ 1171,\\ característica\\ 107\\ \\+20|effet\\ 1171,\\ caractéristique\\ 107\\ \\+20)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang Rejeu --bilan-ia 7219 : dommages finaux 120 %, 140 %, 160 % (essais\nimp-avant, nimp-principal)",
+      "source": "D1b-44 (reste : bonus par palier) ; sort 24051 (EON3537..3541 → 24053)",
+      "graine": null,
+      "etiquettes": [
+        "marteaux-aigris",
+        "nimpatience"
+      ]
+    },
+    {
+      "id": "donjons-meca-0005",
+      "titre": "À Kabahal, le joueur resté sur une rune de Bras prend le contrôle du Bras à son tour, et le Bras revient à Kabahal quand l'effet tombe",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 215486464,
+        "monstres": [
+          6654
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=215486464",
+        "combat groupe=grand jouer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Ritual de Kabaal"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "ControleTests (5 tests, D1b-44)",
+      "source": "D1b-44 ; ESSAIS-BETA ligne D1b-44 Kabahal",
+      "graine": null,
+      "etiquettes": [
+        "kabahal",
+        "controle"
+      ]
+    },
+    {
+      "id": "donjons-meca-0006",
+      "titre": "Au Tertre du long sommeil, le Malter devient invisible au début du combat",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 220729857,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=220729857",
+        "combat groupe=grand jouer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:efecto\\ 150|effet\\ 150)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal du serveur (ligne 150 posée) ; le dessin à l'écran n'est pas prouvable sans le jeu",
+      "source": "D1b-44 ; ESSAIS-BETA ligne D1b-44 Malter",
+      "graine": null,
+      "etiquettes": [
+        "tertre",
+        "invisibilite"
+      ],
+      "humain_reste": "le Malter invisible à l'écran",
+      "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+    },
+    {
+      "id": "donjons-meca-0007",
+      "titre": "Au Théâtre de Dramak, après avoir parlé au gardien et accepté, sa fenêtre de dialogue se ferme",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 118226944,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=118226944"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Dramak"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "le serveur envoie la fermeture du dialogue (D1a-38) ; fenêtre restée ouverte vue seulement avec le bot à la place du jeu",
+      "source": "D1a-38 (fenêtre du gardien restée ouverte)",
+      "graine": null,
+      "etiquettes": [
+        "dramak",
+        "gardien",
+        "dialogue"
+      ],
+      "note": "Un humain parle au gardien à la souris et regarde si la fenêtre se ferme."
+    }
+  ]
+}

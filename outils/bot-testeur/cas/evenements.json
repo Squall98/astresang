@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "categorie": "evenements",
+  "section": "systemes-v1.evenements",
+  "titre": "Événements du jeu : Vulkania (ouverture, accès par le capitaine, fermeture, renvoi) et quêtes WE des saisons d'Osavora",
+  "fabrique": {
+    "par": "à la main (étape D1b-272, 30/11/2026)",
+    "le": "2026-11-30",
+    "source": "datos/evenements_du_jeu.json ; client 3.6.10.11 (calendarevents 15 Vulkania, worldevents 228-230 et 252-255) ; content/npcs/dialogues.json (PNJ 1452, cartes 68420098 et 76287498)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "evenements-0001",
+      "titre": "« .evenement ouvrir vulkania » : le journal dit « [Événements] Vulkania commence » et le jeu l'annonce",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 68420098,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".evenement auto vulkania\"",
+        "chat texte=\".evenement ouvrir vulkania\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Événements] Vulkania commence (forcé par le staff)."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EvenementsDuJeuTests.Ouvrir_et_fermer_se_disent_au_journal_en_jeu_et_ramenent_les_joueurs + journal [Événements]",
+      "source": "D1b-272 (ETAPE.md, preuve attendue)",
+      "graine": null,
+      "zone": 1,
+      "etiquettes": [
+        "vulkania",
+        "staff"
+      ],
+      "note": "Le réglage evenements.jeu.forces vaut ensuite « vulkania=ouvert » ; le journal fait foi."
+    },
+    {
+      "id": "evenements-0002",
+      "titre": "Vulkania ouvert : le capitaine Jeanne Heuway (PNJ 1452) de Madrestam [8,-5] emmène au port de l'archipel",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 68420098,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".evenement ouvrir vulkania\"",
+        "parler pnj=1452 reponse=9097"
+      ],
+      "alors": [
+        {
+          "type": "carte",
+          "egal": 76287498
+        },
+        {
+          "type": "journal",
+          "contient": "[PNJ] Réponse 9097 : mène à la carte 76287498."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 76287498
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EvenementsDuJeuTests.Le_capitaine_emmene_de_madrestam_a_vulkania_et_ramene + journal [PNJ]",
+      "source": "content/npcs/dialogues.json (1452 / 68420098, réponse 9097) ; client : message 8990 du PNJ 1452",
+      "graine": null,
+      "zone": 1,
+      "etiquettes": [
+        "vulkania",
+        "acces"
+      ]
+    },
+    {
+      "id": "evenements-0003",
+      "titre": "Sur l'archipel, « .evenement fermer vulkania » : fin dite au journal, le joueur est ramené à Madrestam",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 76287498,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".evenement ouvrir vulkania\"",
+        "teleport carte=76287498",
+        "chat texte=\".evenement fermer vulkania\"",
+        "attendre s=6"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Événements] Vulkania se termine (forcé par le staff)."
+        },
+        {
+          "type": "journal",
+          "contient": "ramené(e) de Vulkania (fermé) : carte 76287498 -> 68420098"
+        },
+        {
+          "type": "carte",
+          "egal": 68420098
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 68420098
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EvenementsDuJeuTests.Ouvrir_et_fermer_se_disent_au_journal_en_jeu_et_ramenent_les_joueurs + journal [Événements]",
+      "source": "D1b-272 (renvoi à la fermeture)",
+      "graine": null,
+      "zone": 762,
+      "etiquettes": [
+        "vulkania",
+        "renvoi"
+      ]
+    },
+    {
+      "id": "evenements-0004",
+      "titre": "Vulkania fermé : le capitaine ne fait pas passer, le refus est au journal et le joueur reste à Madrestam",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 68420098,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".evenement fermer vulkania\"",
+        "parler pnj=1452 reponse=9097"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "refusé (événement « vulkania » fermé)"
+        },
+        {
+          "type": "carte",
+          "egal": 68420098
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 68420098
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EvenementsDuJeuTests.La_zone_de_vulkania_est_fermee_hors_dates_sauf_pour_qui_est_deja_dedans + journal [Zones]",
+      "source": "D1b-272 (GardeZones : zone de l'événement fermé)",
+      "graine": null,
+      "zone": 1,
+      "etiquettes": [
+        "vulkania",
+        "fermeture"
+      ]
+    },
+    {
+      "id": "evenements-0005",
+      "titre": "Retour au calendrier : « .evenement auto vulkania » (fermé hors juillet-août)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 68420098,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".evenement ouvrir vulkania\"",
+        "chat texte=\".evenement auto vulkania\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Événements] Vulkania se termine (calendrier « 07-01..08-31 »)."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EvenementsDuJeuTests.Vulkania_suit_son_calendrier_et_le_staff_le_force",
+      "source": "datos/evenements_du_jeu.json (calendrier 07-01..08-31, supposé d'après le message 8989)",
+      "graine": null,
+      "zone": 1,
+      "etiquettes": [
+        "vulkania",
+        "calendrier"
+      ],
+      "note": "Vrai hors juillet-août seulement ; en juillet-août le journal ne dit rien (il reste ouvert)."
+    },
+    {
+      "id": "evenements-0006",
+      "titre": "Quête WE 2525 (Saison de la Chasse) : refusée saison fermée, donnée saison ouverte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 235405824,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterQuests WHERE CharacterId = :perso AND QuestId IN (2515, 2525) ; INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 2515, 0, '', 1)\"",
+        "reconnecter",
+        "chat texte=\".evenement fermer osavora_chasse\"",
+        "chat texte=\".evenement fermer osavora_naissance\"",
+        "chat texte=\".evenement fermer osavora_repos\"",
+        "chat texte=\".quete donner 2525\"",
+        "attendre s=1",
+        "chat texte=\".evenement ouvrir osavora_chasse\"",
+        "chat texte=\".quete donner 2525\"",
+        "attendre s=1",
+        "chat texte=\".quete zero 2525\"",
+        "chat texte=\".evenement auto osavora_chasse\"",
+        "chat texte=\".evenement auto osavora_naissance\"",
+        "chat texte=\".evenement auto osavora_repos\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "La quête 2525 est refusée : sa condition n'est pas remplie (PL>179&Qf=2515&(WE=229|WE=254)"
+        },
+        {
+          "type": "journal",
+          "contient": "[Événements] Saison de la Chasse (Osavora) commence (forcé par le staff)."
+        },
+        {
+          "type": "journal",
+          "contient": "Début de la quête 2525"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "EvenementsDuJeuTests.Une_quete_WE_ne_se_prend_que_si_sa_saison_est_ouverte + EvenementsDuJeuTests.Les_saisons_d_osavora_tournent_et_jugent_les_quetes_2525_a_2528",
+      "source": "datos/quests_3.6.10.10.json (quête 2525 : PL>179&Qf=2515&(WE=229|WE=254)&(DD>7,31745|PO!31745), donneur 7704 carte 235405824)",
+      "graine": null,
+      "etiquettes": [
+        "osavora",
+        "WE",
+        "quetes"
+      ],
+      "note": "D1b-273 : la quête 2515 est posée finie par base-ecrire (sa propre condition demande la 1484), puis « reconnecter » pour que la session relise ses quêtes. Le PNJ 7704 ne propose pas la quête 2525 par son dialogue (marques « 0 quête(s) à proposer », même saison ouverte et 2515 finie) : la porte de saison est donc prouvée par « .quete donner », et l'offre par le PNJ est notée pour les lots des quêtes."
+    }
+  ]
+}

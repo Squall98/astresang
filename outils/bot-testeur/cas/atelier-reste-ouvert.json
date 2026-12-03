@@ -1,0 +1,389 @@
+{
+ "schema": 1,
+ "categorie": "atelier-reste-ouvert",
+ "section": "base-metiers.metiers",
+ "titre": "L'atelier ne se referme plus sur les recettes (étape D1b-117)",
+ "cas": [
+  {
+   "id": "atelier-ouvert-frakacia",
+   "titre": "Carte de Frakacia : l'atelier ouvert sur une fenêtre encore affichée reste ouvert, la recette se fait par l'interface",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 128452097,
+    "quete": null,
+    "objets": [
+     {
+      "objet": 15379,
+      "quantite": 1
+     },
+     {
+      "objet": 15380,
+      "quantite": 1
+     },
+     {
+      "objet": 15381,
+      "quantite": 1
+     },
+     {
+      "objet": 32194,
+      "quantite": 1
+     }
+    ]
+   },
+   "quand": [
+    "utiliser element=485495 competence=275",
+    "attendre s=1",
+    "envoyer op=iwo f1=495495 f2=485495 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    "envoyer op=iwo f1=495495 f2=485495 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-taper",
+     "fenetre": "Craft",
+     "element": "inp_recipeName",
+     "saisie": "Frakacia",
+     "apres_ms": 1200
+    },
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "lbl_name",
+     "dans": "lv_recipe",
+     "contient": "[15378]",
+     "apres_ms": 1500
+    },
+    "attendre s=2",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "apres_ms": 2000
+    },
+    "attendre s=5",
+    "ecran fenetre=Craft attendre=3"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Atelier] Recette 15378 : "
+    },
+    {
+     "type": "journal",
+     "contient": "[Atelier] Fabriqué 1 x 15378 "
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "visible": true,
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Atelier] Fabriqué ; Latest.log AtelierResteOuvert ; test AtelierResteOuvertTests",
+   "source": "INV-003 / INV-028, bilan D1b-103 ligne 78 ; cause lue dans le client (D1b-117, essais/rea)",
+   "graine": null
+  },
+  {
+   "id": "atelier-ouvert-montre-retard",
+   "titre": "Montre en retard : l'atelier ouvert sur une fenêtre encore affichée reste ouvert, la recette se fait par l'interface",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 145228299,
+    "quete": null,
+    "objets": [
+     {
+      "objet": 15728,
+      "quantite": 1
+     },
+     {
+      "objet": 15729,
+      "quantite": 1
+     }
+    ]
+   },
+   "quand": [
+    "utiliser element=486769 competence=278",
+    "attendre s=1",
+    "envoyer op=iwo f1=496770 f2=486769 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    "envoyer op=iwo f1=496769 f2=486769 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-taper",
+     "fenetre": "Craft",
+     "element": "inp_recipeName",
+     "saisie": "Montre en retard",
+     "apres_ms": 1200
+    },
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "lbl_name",
+     "dans": "lv_recipe",
+     "contient": "[15909]",
+     "apres_ms": 1500
+    },
+    "attendre s=2",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "apres_ms": 2000
+    },
+    "attendre s=5",
+    "ecran fenetre=Craft attendre=3"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Atelier] Recette 15909 : "
+    },
+    {
+     "type": "journal",
+     "contient": "[Atelier] Fabriqué 1 x 15909 "
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "visible": true,
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Atelier] Fabriqué ; Latest.log AtelierResteOuvert ; test AtelierResteOuvertTests",
+   "source": "INV-003 / INV-028, bilan D1b-103 ligne 78 ; cause lue dans le client (D1b-117, essais/rea)",
+   "graine": null
+  },
+  {
+   "id": "atelier-ouvert-montre-avance",
+   "titre": "Montre en avance : l'atelier ouvert sur une fenêtre encore affichée reste ouvert, la recette se fait par l'interface",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 145228299,
+    "quete": null,
+    "objets": [
+     {
+      "objet": 15730,
+      "quantite": 1
+     },
+     {
+      "objet": 15731,
+      "quantite": 1
+     }
+    ]
+   },
+   "quand": [
+    "utiliser element=486769 competence=278",
+    "attendre s=1",
+    "envoyer op=iwo f1=496770 f2=486769 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    "envoyer op=iwo f1=496769 f2=486769 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-taper",
+     "fenetre": "Craft",
+     "element": "inp_recipeName",
+     "saisie": "Montre en avance",
+     "apres_ms": 1200
+    },
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "lbl_name",
+     "dans": "lv_recipe",
+     "contient": "[15910]",
+     "apres_ms": 1500
+    },
+    "attendre s=2",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "apres_ms": 2000
+    },
+    "attendre s=5",
+    "ecran fenetre=Craft attendre=3"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Atelier] Recette 15910 : "
+    },
+    {
+     "type": "journal",
+     "contient": "[Atelier] Fabriqué 1 x 15910 "
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "visible": true,
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Atelier] Fabriqué ; Latest.log AtelierResteOuvert ; test AtelierResteOuvertTests",
+   "source": "INV-003 / INV-028, bilan D1b-103 ligne 78 ; cause lue dans le client (D1b-117, essais/rea)",
+   "graine": null
+  },
+  {
+   "id": "atelier-ouvert-idole",
+   "titre": "Idole Nékinéko : l'atelier ouvert sur une fenêtre encore affichée reste ouvert, la recette se fait par l'interface",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 88083220,
+    "quete": null,
+    "objets": [
+     {
+      "objet": 8315,
+      "quantite": 10
+     },
+     {
+      "objet": 8769,
+      "quantite": 3
+     },
+     {
+      "objet": 12744,
+      "quantite": 5
+     },
+     {
+      "objet": 15167,
+      "quantite": 10
+     },
+     {
+      "objet": 15457,
+      "quantite": 1
+     }
+    ]
+   },
+   "quand": [
+    "utiliser element=532236 competence=415",
+    "attendre s=1",
+    "envoyer op=iwo f1=542236 f2=532236 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    "envoyer op=iwo f1=542236 f2=532236 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-taper",
+     "fenetre": "Craft",
+     "element": "inp_recipeName",
+     "saisie": "kinéko",
+     "apres_ms": 1200
+    },
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "lbl_name",
+     "dans": "lv_recipe",
+     "contient": "[28432]",
+     "apres_ms": 1500
+    },
+    "attendre s=2",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "apres_ms": 2000
+    },
+    "attendre s=5",
+    "ecran fenetre=Craft attendre=3"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Atelier] Recette 28432 : "
+    },
+    {
+     "type": "journal",
+     "contient": "[Atelier] Fabriqué 1 x 28432 "
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "visible": true,
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Atelier] Fabriqué ; Latest.log AtelierResteOuvert ; test AtelierResteOuvertTests",
+   "source": "INV-003 / INV-028, bilan D1b-103 ligne 78 ; cause lue dans le client (D1b-117, essais/rea)",
+   "graine": null
+  },
+  {
+   "id": "atelier-ouvert-explosifs",
+   "titre": "Explosifs temporels paradoxaux : l'atelier ouvert sur une fenêtre encore affichée reste ouvert, la recette se fait par l'interface",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 145228299,
+    "quete": null,
+    "objets": [
+     {
+      "objet": 15719,
+      "quantite": 1
+     }
+    ]
+   },
+   "quand": [
+    "utiliser element=486769 competence=280",
+    "attendre s=1",
+    "envoyer op=iwo f1=496770 f2=486769 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    "envoyer op=iwo f1=496771 f2=486769 attendre=kgq apres_s=1.5",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-taper",
+     "fenetre": "Craft",
+     "element": "inp_recipeName",
+     "saisie": "Explosifs",
+     "apres_ms": 1200
+    },
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "lbl_name",
+     "dans": "lv_recipe",
+     "contient": "[15946]",
+     "apres_ms": 1500
+    },
+    "attendre s=2",
+    "ecran fenetre=Craft attendre=3",
+    {
+     "geste": "ecran-cliquer",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "apres_ms": 2000
+    },
+    "attendre s=5",
+    "ecran fenetre=Craft attendre=3"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Atelier] Recette 15946 : "
+    },
+    {
+     "type": "journal",
+     "contient": "[Atelier] Fabriqué 1 x 15946 "
+    },
+    {
+     "type": "ecran",
+     "fenetre": "Craft",
+     "element": "btn_craft",
+     "visible": true,
+     "capture": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Atelier] Fabriqué ; Latest.log AtelierResteOuvert ; test AtelierResteOuvertTests",
+   "source": "INV-003 / INV-028, bilan D1b-103 ligne 78 ; cause lue dans le client (D1b-117, essais/rea)",
+   "graine": null
+  }
+ ]
+}

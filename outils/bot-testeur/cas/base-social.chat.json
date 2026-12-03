@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "categorie": "base-social.chat",
+  "section": "base-social.chat",
+  "titre": "Chat (canaux), amis, attitudes et émoticônes — reprise D1b-30, D1b-31, D1b-32 (étape D1b-72)",
+  "fabrique": {
+    "par": "à la main (D1b-72)",
+    "le": "2026-11-18",
+    "source": "bilans D1b-30, D1b-31, D1b-32 ; code de l'atelier D1b-72 ; essais\\rea",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-social.chat-0001",
+      "titre": "Sans groupe, une ligne du canal groupe ne part pas et le joueur lit pourquoi",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=ktm f2=\"personne ne m'entend\" f3=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "personne (SansGroupe)"
+        },
+        {
+          "type": "message",
+          "contient": "Vous ne faites partie d'aucun groupe."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.CanauxChatHandlerTests.Sans_groupe_la_ligne_ne_part_pas_et_l_auteur_lit_pourquoi",
+      "source": "bilan D1b-30 (D1b-30-03), ChatHandler.HandleChannelMessageAsync",
+      "graine": null,
+      "note": "Le geste « brut » (ligne forgée) n'est pas encore un geste du bot : à jouer par une ligne de chat écrite dans l'onglet Groupe tant qu'il n'existe pas.",
+      "quand_origine": [
+        "brut ktm f2=\"personne ne m'entend\" f3=4"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "base-social.chat-0002",
+      "titre": "Le canal alliance refuse la ligne (pas d'alliances sur le serveur)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=ktm f2=\"allo l'alliance\" f3=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "personne (SansAlliance)"
+        },
+        {
+          "type": "message",
+          "contient": "Vous ne faites partie d'aucune alliance."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.CanauxDuJeuTests + journal [Chat] channel 3",
+      "source": "bilan D1b-30, CanauxDuJeu.Destinataires (Alliance)",
+      "graine": null,
+      "quand_origine": [
+        "brut ktm f2=\"allo l'alliance\" f3=3"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "base-social.chat-0003",
+      "titre": "À deux : une ligne de groupe arrive au membre du groupe, même sur une autre carte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second geste=\"teleport carte=154010371\"",
+        "envoyer op=ktm f2=\"on se retrouve au zaap\" f3=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Chat\\] channel 4: on se retrouve au zaap\\s+\\(oído por 1 más\\))|(?:\\[Chat\\] canal 4 : on se retrouve au zaap\\s+\\(entendu par 1 autre\\(s\\)\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "on se retrouve au zaap",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.CanauxChatHandlerTests.Une_ligne_de_groupe_arrive_au_membre_pas_a_celui_qui_est_dehors",
+      "source": "bilan D1b-30 (« Pas à deux comptes ») ; ESSAIS-BETA",
+      "graine": null,
+      "etiquettes": [
+        "a-deux"
+      ],
+      "quand_origine": [
+        "le second bot (--second) est invité dans le groupe du premier et accepte",
+        "le second bot se téléporte sur une autre carte",
+        "le premier écrit « on se retrouve au zaap » dans l'onglet Groupe"
+      ],
+      "traduit_par": "D1a-76",
+      "tour2": "Gestes inchangés : l'attendu message lit maintenant le chat (écho kti au premier) ; la preuve du membre servi reste le journal « entendu par 1 autre(s) ».",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0004",
+      "titre": "À deux : une ligne de commerce n'arrive pas au joueur qui a décoché le canal commerce (ktn)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second-etat",
+        "second geste=\"teleport carte=154010883\"",
+        "second geste='envoyer op=ktm f2=\"bonjour depuis le second\" f3=0'",
+        "second geste='envoyer op=ktm f2=\"vends bottes du bouftou\" f3=5'",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Chat] Canaux du client (ktn) : coupés [5,6,9,11,15]"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] (?:canal|channel) 5 : pas envoyée à \\d+ joueur\\(s\\) qui l'ont coupé \\(ktn\\)\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.CanauxChatHandlerTests.D1b72_le_commerce_ne_va_pas_a_qui_l_a_coupe ; OngletsChatTests.D1b72_le_sens_lu_dans_le_client_f1_coupes_f2_actifs",
+      "source": "D1b-72 : essais\\rea\\ktn.c (hav.bngo, hbc.bnjc), entry.json (ktq de l'officiel)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "second-etat",
+        "second geste=\"teleport carte=154010883\"",
+        "second geste='envoyer op=ktm f2=\"bonjour depuis le second\" f3=0'",
+        "second geste='envoyer op=ktm f2=\"vends bottes du bouftou\" f3=5'",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "[Chat] Canaux du client (ktn) : coupés [5,6,9,11,15]"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] channel 5 : pas envoyée à \\d+ joueur\\(s\\) qui l'ont coupé \\(ktn\\)\\."
+        }
+      ],
+      "tour2": "journal_depuis=demarrage (le jeu envoie ktn à sa connexion, avant le cas) ; motif « canal 5 » (le serveur écrit « canal ») ; le second tourne maintenant.",
+      "journal_depuis": "demarrage",
+      "journal_libre": true,
+      "tour2_b": "journal_libre : avec journal_depuis=demarrage, le contrôle d'erreurs lisait aussi le démarrage (erreur Zaap de 03:40:56, 👀 sans rapport).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0005",
+      "titre": "À deux : un ami est prévenu de la connexion de l'autre (« X est en ligne »)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"envoyer op=kon f2=1\"",
+        "second geste=\"envoyer op=kon f2=1\"",
+        "contact genre=ami par=deux",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] .+ entre en jeu : 1 ami\\(s\\) prévenu\\(s\\)\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Genre = 1 AND (Compte = :compte OR Cible = :compte)",
+          "attendu": 2
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.SocialTests.Deux_contacts_qui_s_ajoutent_deviennent_amis ; captures D1b-31 essais\\04",
+      "source": "bilan D1b-31",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "les deux comptes se sont ajoutés en contact (amis réciproques) : geste à créer (koq a un champ imbriqué, que « envoyer » ne sait pas écrire)",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "tour2": "« amis réciproques » → contact genre=ami par=deux (traduction de D1a-80, jouée ✅) ; le second repartage d'abord son statut (kon f2=1, deux fois) au cas où base-social.chat-0006 l'aurait laissé masqué.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0006",
+      "titre": "À deux : « masquer mon statut » coché, l'ami ne reçoit plus l'avis de connexion et voit le joueur hors ligne",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "contact genre=ami par=deux",
+        "second geste=\"envoyer op=kon\"",
+        "second geste=\"envoyer op=kon\"",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=2",
+        "ecran-cliquer fenetre=BannerMenu element=btn_bannerBtnsPlus apres_ms=800",
+        "ecran-cliquer fenetre=BannerMenu element=btn_friend puis=FriendsUI"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Compte \\d+ : statut masqué \\(kon\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Compte <> :compte AND Cible = 0 AND Genre = 3",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.SocialTests.D1b72_masquer_son_statut_le_cache_aux_amis_et_se_garde_en_base",
+      "source": "D1b-72 : essais\\rea\\amis.c (FriendsUI <.ctor>b__71_4, chk_hideStatus), social.c (fhf.bezo)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "souris-par-le-mod"
+      ],
+      "note": "Ce qui compte en plus : le premier bot ne lit pas « … est en ligne » (à voir à son écran ou dans son trafic : pas de lqn 143).",
+      "quand_origine": [
+        "les deux comptes sont amis : geste à créer (comme base-social.chat-0005)",
+        "second geste=\"envoyer op=kon\"",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=2",
+        "ecran-cliquer fenetre=BannerMenu element=btn_bannerBtnsPlus apres_ms=800",
+        "ecran-cliquer fenetre=BannerMenu element=btn_friend puis=FriendsUI"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Compte \\d+ : statut masqué \\(kon\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Compte = :compte AND Cible = 0 AND Genre = 3",
+          "attendu": 1
+        }
+      ],
+      "tour2": "« amis » → contact genre=ami par=deux ; kon ×2 ; l'attendu base visait le compte du premier, c'est le second qui masque son statut.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0007",
+      "titre": "À deux : un joueur bloqué ne peut plus envoyer de message privé",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM ContactsSociaux WHERE Compte = :compte_second AND Cible = :compte AND Genre = 2\" lignes=tout",
+        "contact genre=ennemi par=second",
+        "envoyer op=ktb f1=\"coucou\" f5=second-nom",
+        "attendre s=1",
+        "base-ecrire base=world sql=\"DELETE FROM ContactsSociaux WHERE Compte = :compte_second AND Cible = :compte AND Genre = 2\" lignes=tout"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Message privé de .+ refusé : .+ l'ignore\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Compte \\d+ bloque le compte \\d+ \\(ennemi\\)\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.SocialTests.Ignore_ou_bloque_refuse_les_messages_et_les_invitations",
+      "source": "bilan D1b-31 (captures 03, 06)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux"
+      ],
+      "quand_origine": [
+        "le second bloque le premier (onglet « bloqués »)",
+        "le premier écrit un message privé au second"
+      ],
+      "tour2": "Phrases → contact genre=ennemi par=second (kok) puis message privé ktb vers le second (traduction de D1a-80 : refus ✅).",
+      "note": "Le serveur relit ContactsSociaux à chaque question (MagasinSocial.Existe) : la ligne effacée débloque tout de suite.",
+      "alors_origine_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Message privé de .+ refusé : .+ l'ignore\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Cible = :compte AND Genre = 2",
+          "attendu": 1
+        }
+      ],
+      "tour2_b": "Le blocage est défait à la fin (et au début, au cas où) par base-ecrire dans ContactsSociaux : il cassait les invitations des cas suivants. L'attendu base (jugé après les gestes) devient le journal du blocage.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0008",
+      "titre": "À deux : le joueur qui arrive sur la carte voit l'autre assis (attitude tenue)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"teleport carte=154010371\"",
+        "envoyer op=khl f1=1",
+        "second geste=\"teleport carte=154010883\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Attitudes\\] .+ arrive sur 154010883 : 1 attitude\\(s\\) tenue\\(s\\) montrée\\(s\\)\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AttitudesTenuesTests.Qui_arrive_voit_le_joueur_assis_et_plus_rien_une_fois_qu_il_a_marche",
+      "source": "bilan D1b-32 (« Ce qui reste ») ; référence externe persistantAnimName",
+      "graine": null,
+      "etiquettes": [
+        "a-deux"
+      ],
+      "note": "Carte : n'importe quelle carte de ville sans combat ; 154010883 = Astrub (à remplacer si le bot préfère une autre).",
+      "quand_origine": [
+        "le premier bot joue « S'asseoir » (khl f1=1) sans bouger",
+        "le second bot arrive sur la même carte (teleport carte=154010883)"
+      ],
+      "traduit_par": "D1a-76",
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Attitudes\\] .+ arrive sur 154010883 : 1 attitude\\(s\\) tenue\\(s\\) montrée\\(s\\)\\."
+        },
+        {
+          "type": "message",
+          "contient": "AnimEmoteSit_Statique",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "Attendu message retiré : « AnimEmoteSit_Statique » va au second qui arrive, pas au premier ; la preuve est le journal [Attitudes].",
+      "tour2_b": "Le second était déjà sur 154010883 (cas d'avant) : « vu par 2 joueur(s) » au moment de s'asseoir et sa téléportation ne faisait rien. Il part d'abord sur une autre carte.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0009",
+      "titre": "À deux : une émoticône est vue par l'autre joueur de la carte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"teleport carte=154010883\"",
+        "envoyer op=hov f2=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Emoticones\\] .+ montre l'émoticône 1, vue par 2 joueur\\(s\\)\\.)|(?:\\[Émoticônes\\] .+ montre l'émoticône 1, vue par 2 joueur\\(s\\)\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AttitudesTenuesTests.L_emoticone_est_vue_par_la_carte_pas_par_les_autres_cartes",
+      "source": "D1b-72 : essais\\rea\\smiley.c (erj.bbso, ern.dgq, ern.bbtf)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux"
+      ],
+      "quand_origine": [
+        "les deux bots sont sur la même carte",
+        "le premier choisit une émoticône (hov f2=1)"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "base-social.chat-0010",
+      "titre": "La bulle d'émoticône s'affiche au-dessus de la tête du joueur (et chez l'autre)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "choisir une émoticône dans la barre du chat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Emoticones\\] .+ montre l'émoticône \\d+)|(?:\\[Émoticônes\\] .+ montre l'émoticône \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [Emoticones] ; AttitudesTenuesTests.L_emoticone_se_lit_et_se_renvoie_avec_la_forme_lue_dans_le_client",
+      "source": "D1b-72 (ESSAIS-BETA)",
+      "graine": null
+    },
+    {
+      "id": "base-social.chat-0011",
+      "titre": "Une aura (attitude sans animation) se voit sur le joueur et chez qui arrive après",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "apprendre une aura (.emoteessai ou parchemin)",
+        "la jouer",
+        "un second joueur arrive sur la carte"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Attitudes\\] .+ joue « Aura"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "AttitudesTenuesTests.Le_catalogue_dit_quelles_attitudes_se_tiennent_et_dans_quelle_pose (aura = tenue, khh sans nom d'animation)",
+      "source": "bilan D1b-32 (29 attitudes sans animation) ; D1b-72 manques.md n° 7",
+      "graine": null
+    },
+    {
+      "id": "base-social.chat-82-0001",
+      "titre": "Une ligne de guilde n'arrive pas à un joueur hors de la guilde, puis arrive quand il en est membre",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisCanal82\"",
+        "second geste=\"teleport carte=154010883\"",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "attendre s=1",
+        "envoyer op=ktm f2=\"essai guilde seul\" f3=2",
+        "attendre s=1",
+        "chat texte=\".guilde inviter Essaiun\"",
+        "attendre s=1",
+        "second geste=\"envoyer op=jiz f1=1\"",
+        "attendre s=1",
+        "envoyer op=ktm f2=\"essai guilde a deux\" f3=2",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?m)\\[Chat\\] canal 2 : essai guilde seul\\r?$"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] canal 2 : essai guilde a deux\\s+\\(entendu par 1 autre\\(s\\)\\)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Chat] canal 2 (ChatHandler, CanauxDuJeu.Guilde) ; tests D1b-30",
+      "source": "D1a-82 : preuve de D1b-30 (bilan D1b-30/D1b-72)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-30"
+      ],
+      "note": "Le second hors guilde est sur la même carte : la première ligne ne doit être entendue par personne. (nom du personnage du second bot dans la copie : Essaiun ; celui du premier : Essaizero ; écrits en clair : aucune valeur de nom dans un texte de chat)",
+      "quand_origine": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisCanal82\"",
+        "second geste=\"teleport carte=154010883\"",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "envoyer op=ktm f2=\"essai guilde seul\" f3=2",
+        "inviter le second dans la guilde (.guilde inviter <nom du second>) ; il accepte",
+        "envoyer op=ktm f2=\"essai guilde a deux\" f3=2"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] canal 2 (de .+ : personne|: essai guilde seul$)"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] canal 2 : essai guilde a deux\\s+\\(entendu par 1 autre\\(s\\)\\)"
+        }
+      ],
+      "tour2": "Invitation = .guilde inviter <nom> puis réponse jiz { f1: 1 } du second ; motif 1 corrigé (« $ » = fin du journal entier).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat-d1a82.json"
+    },
+    {
+      "id": "base-social.chat-82-0003",
+      "titre": "Un joueur ignoré ne peut plus envoyer de message privé",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"attendre s=1\"",
+        "second-etat",
+        "second geste=\"envoyer op=kpa f1.4.1=Essaizero\"",
+        "attendre s=1",
+        "envoyer op=ktb f1=\"coucou\" f5=second-nom",
+        "attendre s=1",
+        "second geste=\"deconnexion s=2\" verdict=ignorer"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Compte \\d+ ignore le compte \\d+ pour la session\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Message privé de .+ refusé : .+ l'ignore\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Social] ignore / refusé (ServiceSocial)",
+      "source": "D1a-82 : preuve de D1b-31 (bilan D1b-31/D1b-72)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-31"
+      ],
+      "quand_origine": [
+        "a-deux geste=\"attendre s=1\"",
+        "le premier ignore le second pour la session (clic droit › Ignorer : kpa)",
+        "le second envoie un message privé au premier"
+      ],
+      "tour2": "Ignorer = kpa { f1 lgf { f4 { f1 nom } } } ; message privé du second = ktb f1 texte, f5 nom du premier.",
+      "note": "(nom du personnage du second bot dans la copie : Essaiun ; celui du premier : Essaizero ; écrits en clair : aucune valeur de nom dans un texte de chat)",
+      "tour2_b": "Rôles inversés : c'est le second qui ignore le premier, puis il se déconnecte et revient (la sortie oublie ses ignorés de la session) : rien ne reste pour les cas suivants.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat-d1a82.json"
+    },
+    {
+      "id": "base-social.chat-82-0006",
+      "titre": "Un succès réclamé débloque une attitude (succès 1678 → « S'agenouiller »)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"INSERT INTO CharacterAchievements (CharacterId, AchievementId, Claimed) VALUES (:perso, 1678, 0) ON CONFLICT(CharacterId, AchievementId) DO UPDATE SET Claimed = 0\"",
+        "deconnexion s=2",
+        "envoyer op=mga f1=1678",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Attitudes\\] .+ : attitude\\(s\\) .+ gagnée\\(s\\) par le personnage \\d+\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 1678",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Attitudes] gagnée(s) (Attitudes.cs, GainsAttitudes) ; CharacterAchievements",
+      "source": "D1a-82 : preuve de D1b-32 (bilan D1b-32/D1b-72)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-32",
+        "sans-jeu-seul"
+      ],
+      "quand_origine": [
+        "faire gagner le succès 1678 (chaîne de quêtes 1958 à 1962 : .quete donner / finir)",
+        "réclamer le succès (mga)"
+      ],
+      "tour2": "Succès posé dans la copie (base-ecrire, non réclamé), reconnexion pour qu'il soit relu (Achievements.LoadFrom à l'entrée), puis réclamation mga { f1: 1678 }.",
+      "note": "Les succès ne sont lus en base qu'à l'entrée en jeu (Managers/Achievements.cs:110-125, LoadFrom) : d'où la reconnexion (sans jeu seulement). La chaîne 1958-1962 n'est pas rejouée : le cas prouve l'attitude donnée par le succès réclamé. Si le moteur sans jeu réclame seul à l'entrée (mga -1), l'attitude part à ce moment, toujours pendant le cas.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat-d1a82.json"
+    }
+  ]
+}

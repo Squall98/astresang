@@ -1,0 +1,37 @@
+{
+  "_lisez_moi": "Étape D1a-81 : réglages et textes des gestes d'écran joués par le mod du jeu (gestes_ecran.py ; patch du mod AstresangFix\\Astresang\\EtatFenetresActions.cs). « ouvrir » : comment ouvrir chaque fenêtre par les boutons du jeu (noms relevés en jeu, developpement\\D1a-78-…\\essais\\fenetres-connues.md) ; « depuis » = la fenêtre à ouvrir d'abord. Les alias des fenêtres sont ceux de reglages.json › ecran.alias.",
+  "reglages": {
+    "reponse_s": 8,
+    "par_geste_s": 2,
+    "ouvrir_ms": 5000,
+    "pas_s": 0.1,
+    "apres_clic_ms": 400,
+    "apres_saisie_ms": 400,
+    "apres_glisser_ms": 600,
+    "releve_avant": true,
+    "garder_releves": true,
+    "dossier_preuves": "ecran",
+    "verdict_rate": "bot",
+    "alias": {},
+    "ouvrir": {
+      "PlayerInventory": [{"par": {"fenetre": "BannerMenu", "element": "btn_bag"}}],
+      "CosmeticUi": [{"par": {"fenetre": "BannerMenu", "element": "btn_cosmetic"}}],
+      "CharacterPresets": [{"depuis": "PlayerInventory"}, {"par": {"fenetre": "PlayerInventory", "element": "btn_action"}}],
+      "CharacterPresetList": [{"depuis": "CharacterPresets"}, {"par": {"fenetre": "CharacterPresets", "element": "btn_action"}}],
+      "OutfitList": [{"depuis": "CosmeticUi"}, {"par": {"fenetre": "CosmeticUi", "element": "btn_action"}}],
+      "Appearance": [{"depuis": "CosmeticUi"}, {"par": {"fenetre": "CosmeticUi", "element": "btnAppearance"}}]
+    }
+  },
+  "textes": {
+    "sans_jeu": "{q} : geste d'écran, avec le jeu seulement",
+    "muet": "{q} : le mod du jeu n'a pas répondu ({j})",
+    "trace": "écran (mod) : {g} {e} : {v}{d}",
+    "bon": "bon",
+    "rate": "raté",
+    "pas_joue": "pas joué",
+    "geste_rate": "{q} : {g} raté : {d}",
+    "ouvrir_inconnu": "ecran-ouvrir : pas de chemin pour ouvrir {f} (gestes_ecran.json « ouvrir »)",
+    "taper_sans_texte": "ecran-taper : saisie=\"…\" manque",
+    "glisser_sans_vers": "ecran-glisser : vers_element=… manque"
+  }
+}

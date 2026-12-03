@@ -1,0 +1,406 @@
+{
+ "schema": 1,
+ "categorie": "quetes-vagues",
+ "section": "base-monde.quetes",
+ "titre": "Quêtes à vagues : prise chez le donneur, calendrier des vagues, fins de combat",
+ "fabrique": {
+  "par": "essais\fabriquer_fiche.py, étape D1b-77",
+  "le": "2026-11-19",
+  "source": "bilans D1a-35, D1a-35b, D1b-43 ; datos/meca-donjon/quetes (prise.json, complements.json) ; bancs D1b-77",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "quetes-vagues-0001",
+   "titre": "Une petite démangeaison se prend chez le Capitaine Blair par « Proposer votre aide pour améliorer la situation »",
+   "etant_donne": {
+    "personnage": "admin:sacrieur:200",
+    "carte": 234751491,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=234751491",
+    "parler pnj=7640 reponse=80534"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Vagues] Quête 2529 prise chez son donneur 7640 (réponse 80534)."
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2529",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "RepriseQuetesAVaguesTests.Une_petite_demangeaison_se_prend_par_la_reponse_que_cite_le_guide",
+   "source": "D1b-43 « Ce qui reste » (libellé à côté) ; corrigé D1b-77 d'après le guide",
+   "graine": null,
+   "etiquettes": [
+    "quete",
+    "prise",
+    "2529"
+   ],
+   "note": "Le geste « parler/repondre » n'existe pas encore dans le bot : le scénario « quete prendre=7640@234751491 » de ordre.py le fait.",
+   "quand_origine": [
+    "teleport carte=234751491",
+    "parler au PNJ 7640 (Capitaine Blair) et choisir la réponse 80534"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "quetes-vagues-0002",
+   "titre": "L'épopée du moine pèlerin se prend chez la Prêtresse éméchée par « Remercier la prêtresse et aller à la rencontre de ce moine »",
+   "etant_donne": {
+    "personnage": "admin:sacrieur:200",
+    "carte": 211293184,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=211293184",
+    "parler pnj=5954 reponse=56921"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Vagues] Quête 2158 prise chez son donneur 5954 (réponse 56921)."
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2158",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "RepriseQuetesAVaguesTests.Le_moine_pelerin_se_prend_en_remerciant_la_pretresse",
+   "source": "D1b-77 (réponse choisie par D1b-43 sur le mot « pret » de « prêtresse »)",
+   "graine": null,
+   "etiquettes": [
+    "quete",
+    "prise",
+    "2158"
+   ],
+   "quand_origine": [
+    "teleport carte=211293184",
+    "parler au PNJ 5954 (Prêtresse éméchée) et choisir la réponse 56921"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "quetes-vagues-0003",
+   "titre": "Quarante rugissants : les 5 vagues arrivent aux rondes 1, 5, 9, 13 et 17, sans retard même quand les derniers de l'ordre meurent",
+   "etant_donne": {
+    "personnage": "admin:1889",
+    "carte": 234751491,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 2534,
+     "etape": 3215
+    },
+    "personnage_t2": "admin:sacrieur:200"
+   },
+   "quand": [
+    "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+    {
+     "geste": "reglage-base",
+     "cle": "essai.ouvert",
+     "valeur": "true",
+     "redemarrer": "non"
+    },
+    {
+     "geste": "reglage-base",
+     "cle": "essai.degats_pourcent",
+     "valeur": "1"
+    },
+    {
+     "geste": "chat",
+     "texte": ".essai oui"
+    },
+    "attendre s=1",
+    "teleport carte=234751491",
+    "parler pnj=7770 reponse=80567",
+    "fin-de-tour tours=16",
+    {
+     "geste": "chat",
+     "texte": ".gagner"
+    },
+    "attendre s=3",
+    "teleport carte=234751491",
+    "attendre s=2",
+    "parler pnj=7640"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "vague 2/5 à la ronde 5"
+    },
+    {
+     "type": "journal",
+     "contient": "vague 3/5 à la ronde 9"
+    },
+    {
+     "type": "journal",
+     "contient": "vague 4/5 à la ronde 13"
+    },
+    {
+     "type": "journal",
+     "contient": "vague 5/5 à la ronde 17"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Vagues\\] .+ gagné : objectif\\(s\\) 19446 de la quête 2534"
+    },
+    {
+     "type": "quete",
+     "quete": 2534,
+     "finie": true,
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "RepriseQuetesAVaguesTests.Quarante_rugissants_ses_cinq_vagues_aux_rondes_1_5_9_13_17 et Les_derniers_de_l_ordre_morts_la_ronde_et_la_vague_ne_prennent_pas_de_retard ; banc --autotest-quetes --au-bout --donjon 2534 (essais/qru-avant-lu.txt : vagues aux rondes 5, 9, 13, 17)",
+   "source": "D1a-35 « Ce qui reste » (vague 5 à la ronde 20 en jeu) ; corrigé par D1a-29b, prouvé D1b-77",
+   "graine": null,
+   "etiquettes": [
+    "quete",
+    "vagues",
+    "calendrier",
+    "2534"
+   ],
+   "note": "Une vague peut arriver plus tôt si le camp rouge est vidé avant sa ronde (sinon le combat finirait gagné) : l'attendu « ronde 17 » suppose un joueur qui ne vide pas chaque vague. D1b-233 (29/11) : .gagner au début du tour du joueur de la ronde 17, la 5e vague déjà posée (à la 18, le joueur mourait sous 40 monstres).",
+   "quand_origine": [
+    "teleport carte=234751491",
+    "parler au PNJ 7770 (Commandant Rhoarim) et choisir la réponse 80567",
+    "finir"
+   ],
+   "traduit_par": "D1a-76",
+   "quand_t1": [
+    "teleport carte=234751491",
+    "parler pnj=7770 reponse=80567",
+    "finir"
+   ],
+   "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : 1er tour : Sacrieur 200 battu à la vague 2 ; tenue boss200 et soin avant.",
+   "fiche_origine": "quetes-vagues.json",
+   "quand_t2": [
+    "equiper tenue=boss200",
+    "chat texte=.soigner",
+    "attendre s=1",
+    "teleport carte=234751491",
+    "parler pnj=7770 reponse=80567",
+    "finir"
+   ],
+   "note_tour3": "personnage solide (Sacrieur au niveau Oméga) : il perdait le combat de 5 vagues",
+   "quand_t3": [
+    "equiper tenue=boss200",
+    "chat texte=.soigner",
+    "attendre s=1",
+    "teleport carte=234751491",
+    "parler pnj=7770 reponse=80567",
+    "finir"
+   ],
+   "note_tour4": "mode essai (100 000 PV, 1 % des dégâts : les vagues ne sont pas vidées) : tenir 18 rondes (vagues 3 à 5 au journal), puis .gagner (V248 finit aussi les vagues) pour la quête ; 2e passe : .gagner tapé à la ronde 16 (vague 5 jamais vue) et objectif 19447 (parler à 7640) pas fait : 21 tours puis parler",
+   "note_tour4_bot": "tour 4 (mission bot) : rejoué tel quel (tour du joueur dans un combat de 30 combattants)",
+   "quand_t4": [
+    "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+    {
+     "geste": "chat",
+     "texte": ".reglage essai.ouvert true"
+    },
+    {
+     "geste": "chat",
+     "texte": ".reglage essai.degats_pourcent 1"
+    },
+    {
+     "geste": "chat",
+     "texte": ".essai oui"
+    },
+    "attendre s=1",
+    "teleport carte=234751491",
+    "parler pnj=7770 reponse=80567",
+    "fin-de-tour tours=21",
+    {
+     "geste": "chat",
+     "texte": ".gagner"
+    },
+    "attendre s=3"
+   ],
+   "etant_donne_t4": {
+    "personnage": "admin:sacrieur:1889",
+    "carte": 234751491,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 2534,
+     "etape": 3215
+    },
+    "personnage_t2": "admin:sacrieur:200"
+   },
+   "alors_t4": [
+    {
+     "type": "journal",
+     "contient": "vague 2/5 à la ronde 5"
+    },
+    {
+     "type": "journal",
+     "contient": "vague 3/5 à la ronde 9"
+    },
+    {
+     "type": "journal",
+     "contient": "vague 4/5 à la ronde 13"
+    },
+    {
+     "type": "journal",
+     "contient": "vague 5/5 à la ronde 17"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Vagues\\] .+ gagné : objectif\\(s\\) 19446 de la quête 2534",
+     "si_echec": "a-voir"
+    }
+   ],
+   "note_tour5": "1re passe : vagues 2 à 5 aux rondes 5, 9, 13, 17 (✅) mais « Fin du combat #1009 : défaite » juste avant le .gagner (le mode essai donne 100 000 PV, les coups reçus restent entiers : mort vers la ronde 21) ; ici .gagner à la ronde 18, puis l'objectif 19447 (parler à 7640, présent sur la carte : dialogue 57870 vu à la 1re passe)",
+   "id_copie": "t5-qv-0003b",
+   "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat-b.json"
+  },
+  {
+   "id": "quetes-vagues-0004",
+   "titre": "L'épopée du moine pèlerin : le combat est gagné de lui-même au début de la ronde 11 (fin du sutra de Zangzang)",
+   "etant_donne": {
+    "personnage": "admin:cra:1889",
+    "carte": 210765573,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 2158
+    }
+   },
+   "quand": [
+    "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+    "reglage-base cle=essai.degats_pourcent valeur=100",
+    "chat texte=\".essai oui\"",
+    "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+    "attendre s=1",
+    "equiper tenue=boss200",
+    "chat texte=\".objet 6894 1\"",
+    "equiper objet=6894 position=familier refus=a-voir",
+    "parler pnj=6064 reponse=57232",
+    "finir",
+    "chat texte=\".essai non\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Vagues\\] .+ : lancé par la quête 2158, "
+    },
+    {
+     "type": "journal",
+     "contient": "gagné de lui-même à la ronde 11"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2158\\.|l'objectif attend encore)",
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "banc --autotest-quetes --au-bout --donjon 2158 (essais/emp-avant.txt : gagné à la ronde 11)",
+   "source": "D1a-35b (victoire_ronde 11) ; revu D1b-77",
+   "graine": null,
+   "etiquettes": [
+    "quete",
+    "vagues",
+    "fin",
+    "2158",
+    "sans-jeu-seul"
+   ],
+   "note": "Zangzang mort avant = défaite (mort_defaite) : le joueur doit le protéger. Carte : celle de complements.json (2158/EMP-C1).",
+   "quand_origine": [
+    "parler à Zangzang sur la carte du combat EMP-C1 (voir complements.json) et choisir la réponse du combat",
+    "finir"
+   ],
+   "alors_origine": [
+    {
+     "type": "journal",
+     "contient": "gagné de lui-même à la ronde 11"
+    }
+   ],
+   "tour2": "Zangzang = PNJ 6064 (EMP-C1, carte 210765573 de la fiche), réponse 57232 (la seule offerte, vue en jeu le 31/10, D1a-35b) ; tenue boss200 + .soigner ; combat joué par le joueur de combat (pas de .gagner : c'est la ronde 11 qui est jugée) ; si Zangzang meurt avant, défaite = 🤖 ; mission bot : renforcer vitalite=20000 (personnage d essai trop faible, combats perdus), joué sans jeu",
+   "tour2_jeu": "joué le 22/11 04:25 : combat #1015 perdu à la ronde 4 (défaite, retour sur 154010371) : personnage trop faible (🤖, geste « renforcer » demandé) ; fiche inchangée",
+   "quand_t2": [
+    "renforcer vitalite=20000",
+    "equiper tenue=boss200",
+    "chat texte=.soigner",
+    "attendre s=1",
+    "parler pnj=6064 reponse=57232",
+    "finir"
+   ],
+   "note_tour3": "mode essai du staff : le joueur passe ses tours (Zangzang protégé par les PV du mode ? non : seul le joueur a les PV) ; c'est la ronde 11 qui est jugée",
+   "quand_t3": [
+    {
+     "geste": "chat",
+     "texte": ".reglage essai.ouvert true"
+    },
+    {
+     "geste": "chat",
+     "texte": ".essai oui"
+    },
+    "parler pnj=6064 reponse=57232",
+    "fin-de-tour tours=12",
+    "chat texte=\".essai non\""
+   ],
+   "note_tour4_bot": "tour 4 (mission bot) : l'allié Zangzang mourait vers la ronde 4-5 (le mode essai ne protège que le joueur) ; ici Crâ 1889 en tenue boss200 avec dégâts entiers (essai.degats_pourcent 100) et le joueur de combat (finir) qui vide les vagues avant qu'elles atteignent l'allié ; 2e passe : capital du personnage hors vitalité (geste capital ; le mode essai donne déjà 100 000 PV)",
+   "quand_t4a": [
+    "chat texte=\".reglage essai.ouvert true\"",
+    "chat texte=\".reglage essai.degats_pourcent 100\"",
+    "chat texte=\".essai oui\"",
+    "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+    "attendre s=1",
+    "equiper tenue=boss200",
+    "chat texte=\".objet 6894 1\"",
+    "equiper objet=6894 position=familier refus=a-voir",
+    "parler pnj=6064 reponse=57232",
+    "finir",
+    "chat texte=\".essai non\""
+   ],
+   "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-bot\\fiches\\t4-final.json"
+  },
+  {
+   "id": "quetes-vagues-0005",
+   "titre": "Avis de tempête à 4 joueurs : les monstres ont plus de PV que seul (1 500 seul, 7 000 à 4 d'après le guide)",
+   "etant_donne": {
+    "personnage": "admin:sacrieur:200",
+    "carte": 0,
+    "monstres": [],
+    "objets": [],
+    "quete": {
+     "quete": 2119
+    }
+   },
+   "quand": [
+    "à quatre joueurs en groupe ayant la quête, lancer le combat AVT-C1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Vagues]"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "VaguesQuetesTests.Les_pv_d_avis_de_tempete_suivent_le_nombre_de_joueurs",
+   "source": "D1a-35b « Aucune preuve à plusieurs »",
+   "graine": null,
+   "etiquettes": [
+    "quete",
+    "vagues",
+    "groupe",
+    "2119"
+   ]
+  }
+ ]
+}

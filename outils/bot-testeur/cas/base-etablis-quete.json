@@ -1,0 +1,534 @@
+{
+  "schema": 1,
+  "categorie": "base-etablis-quete",
+  "section": "base-metiers.metiers",
+  "titre": "Établis de quête trouvés dans les données du client (étape D1b-69)",
+  "fabrique": {
+    "par": "developpement/D1b-69-.../essais/faire_cas.py",
+    "le": "2026-11-18",
+    "source": "essais/etablis-trouves.json",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-etablis-quete-0001",
+      "titre": "Au démarrage, les compétences de recettes sans établi sont toutes listées dans le catalogue (aucune NON listée)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Ateliers\\] (\\d+) compétences de recette sans atelier \\(\\d+ recettes\\), \\1 listées dans etablis_quete\\.json\\."
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "NON listées",
+            "NOT listed"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu",
+      "source": "datos/etablis_quete.json (D1b-69)",
+      "graine": null,
+      "quand_origine": [
+        "démarrer le serveur"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshops\\]\\ 58\\ recipe\\ skills\\ have\\ no\\ station\\ \\(368\\ recipes\\),\\ 58\\ listed\\ in\\ etablis_quete\\.json\\.|\\[Ateliers\\]\\ 58\\ compétences\\ de\\ recette\\ sans\\ atelier\\ \\(368\\ recettes\\),\\ 58\\ listées\\ dans\\ etablis_quete\\.json\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "journal_depuis": "demarrage",
+      "tour2": "« démarrer le serveur » : journal lu depuis le démarrage ; 58/368 périmés (V247 : 24/30) : même nombre exigé des deux côtés",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-etablis-quete.json"
+    },
+    {
+      "id": "base-etablis-quete-0002",
+      "titre": "L'établi de « Tisser un voile » (élément 480598, carte 111673344) ouvre la fenêtre de fabrication avec la compétence 234",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 111673344,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=111673344",
+        "utiliser element=480598 competence=234"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 480598\\ opened\\ with\\ skill\\ 234|\\[Atelier\\]\\ Élément\\ 480598\\ ouvert\\ avec\\ la\\ compétence\\ 234)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 7303 de la quête 1326 (carte 111673344) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0003",
+      "titre": "L'établi de « Fabriquer des semelles » (élément 484125, carte 99356682) ouvre la fenêtre de fabrication avec la compétence 246",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 99356682,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=99356682",
+        "utiliser element=484125 competence=246"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 484125\\ opened\\ with\\ skill\\ 246|\\[Atelier\\]\\ Élément\\ 484125\\ ouvert\\ avec\\ la\\ compétence\\ 246)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 8125 de la quête 1464 (carte 99356682) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0004",
+      "titre": "L'établi de « Assembler un grattoir avec Mulic Bere » (élément 521470, carte 214435844) ouvre la fenêtre de fabrication avec la compétence 332",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 214435844,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=214435844",
+        "utiliser element=521470 competence=332"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 521470\\ opened\\ with\\ skill\\ 332|\\[Atelier\\]\\ Élément\\ 521470\\ ouvert\\ avec\\ la\\ compétence\\ 332)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 10266 de la quête 309 (carte 214435844) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0005",
+      "titre": "L'établi de « Assembler un knout avec Mulic Bere » (élément 521470, carte 214435844) ouvre la fenêtre de fabrication avec la compétence 337",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 214435844,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=214435844",
+        "utiliser element=521470 competence=337"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 521470\\ opened\\ with\\ skill\\ 337|\\[Atelier\\]\\ Élément\\ 521470\\ ouvert\\ avec\\ la\\ compétence\\ 337)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 2896 de la quête 320 (carte 214435844) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0006",
+      "titre": "L'établi de « Atelier de Natacha Manka » (élément 509207, carte 158336514) ouvre la fenêtre de fabrication avec la compétence 349",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 158336514,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=158336514",
+        "utiliser element=509207 competence=349"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 509207\\ opened\\ with\\ skill\\ 349|\\[Atelier\\]\\ Élément\\ 509207\\ ouvert\\ avec\\ la\\ compétence\\ 349)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 11379 de la quête 1774 (carte 158336514) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0007",
+      "titre": "L'établi de « Œufs frais » (élément 509216, carte 155975694) ouvre la fenêtre de fabrication avec la compétence 350",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 155975694,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=155975694",
+        "utiliser element=509216 competence=350"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 509216\\ opened\\ with\\ skill\\ 350|\\[Atelier\\]\\ Élément\\ 509216\\ ouvert\\ avec\\ la\\ compétence\\ 350)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 11405 de la quête 1776 (carte 155975694) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0008",
+      "titre": "L'établi de « Atelier de fortune » (élément 511904, carte 186385924) ouvre la fenêtre de fabrication avec la compétence 358",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 186385924,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=186385924",
+        "utiliser element=511904 competence=358"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 511904\\ opened\\ with\\ skill\\ 358|\\[Atelier\\]\\ Élément\\ 511904\\ ouvert\\ avec\\ la\\ compétence\\ 358)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 13493 de la quête 1942 (carte 186385924) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0009",
+      "titre": "L'établi de « Fabriquer une ration de docilité » (élément 538505, carte 197132288) ouvre la fenêtre de fabrication avec la compétence 373",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 197132288,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=197132288",
+        "utiliser element=538505 competence=373"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 538505\\ opened\\ with\\ skill\\ 373|\\[Atelier\\]\\ Élément\\ 538505\\ ouvert\\ avec\\ la\\ compétence\\ 373)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 14974 de la quête 2077 (carte 197132288) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0010",
+      "titre": "L'établi de « Cuisiner » (élément 517682, carte 95687169) ouvre la fenêtre de fabrication avec la compétence 377",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 95687169,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=95687169",
+        "utiliser element=517682 competence=377"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 517682\\ opened\\ with\\ skill\\ 377|\\[Atelier\\]\\ Élément\\ 517682\\ ouvert\\ avec\\ la\\ compétence\\ 377)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 15617 de la quête 2107 (carte 95687169) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0011",
+      "titre": "L'établi de « Atelier de fortune » (élément 517687, carte 84541960) ouvre la fenêtre de fabrication avec la compétence 378",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 84541960,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=84541960",
+        "utiliser element=517687 competence=378"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 517687\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517687\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 15653 de la quête 2108 (carte 84541960) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0012",
+      "titre": "L'établi de « Atelier de fortune » (élément 517689, carte 126617600) ouvre la fenêtre de fabrication avec la compétence 378",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 126617600,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=126617600",
+        "utiliser element=517689 competence=378"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 517689\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517689\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 15663 de la quête 2108 (carte 126617600) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0013",
+      "titre": "L'établi de « Atelier de fortune » (élément 517688, carte 183109639) ouvre la fenêtre de fabrication avec la compétence 378",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 183109639,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=183109639",
+        "utiliser element=517688 competence=378"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 517688\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517688\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 15658 de la quête 2108 (carte 183109639) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0014",
+      "titre": "L'établi de « Atelier de fortune » (élément 517690, carte 192413704) ouvre la fenêtre de fabrication avec la compétence 378",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 192413704,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=192413704",
+        "utiliser element=517690 competence=378"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 517690\\ opened\\ with\\ skill\\ 378|\\[Atelier\\]\\ Élément\\ 517690\\ ouvert\\ avec\\ la\\ compétence\\ 378)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 15644 de la quête 2108 (carte 192413704) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0015",
+      "titre": "L'établi de « Cuisiner des Wanchiaos » (élément 519864, carte 207624196) ouvre la fenêtre de fabrication avec la compétence 388",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 207624196,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=207624196",
+        "utiliser element=519864 competence=388"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 519864\\ opened\\ with\\ skill\\ 388|\\[Atelier\\]\\ Élément\\ 519864\\ ouvert\\ avec\\ la\\ compétence\\ 388)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 16548 de la quête 2154 (carte 207624196) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0016",
+      "titre": "L'établi de « Préparer du Rikipik » (élément 520772, carte 211294210) ouvre la fenêtre de fabrication avec la compétence 394",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 211294210,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=211294210",
+        "utiliser element=520772 competence=394"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 520772\\ opened\\ with\\ skill\\ 394|\\[Atelier\\]\\ Élément\\ 520772\\ ouvert\\ avec\\ la\\ compétence\\ 394)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 17145 de la quête 2205 (carte 211294210) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0017",
+      "titre": "L'établi de « Créer de l'ambre enchanté » (élément 524200, carte 221249536) ouvre la fenêtre de fabrication avec la compétence 401",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 221249536,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=221249536",
+        "utiliser element=524200 competence=401"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 524200\\ opened\\ with\\ skill\\ 401|\\[Atelier\\]\\ Élément\\ 524200\\ ouvert\\ avec\\ la\\ compétence\\ 401)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 18578 de la quête 2444 (carte 221249536) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    },
+    {
+      "id": "base-etablis-quete-0018",
+      "titre": "L'établi de « Fabriquer une fleur de Cendrepierre » (élément 529578, carte 227279878) ouvre la fenêtre de fabrication avec la compétence 412",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 227279878,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "teleport carte=227279878",
+        "utiliser element=529578 competence=412"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element\\ 529578\\ opened\\ with\\ skill\\ 412|\\[Atelier\\]\\ Élément\\ 529578\\ ouvert\\ avec\\ la\\ compétence\\ 412)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu + journal [Workshop]",
+      "source": "client 3.6.10.11 : objectif 18775 de la quête 2477 (carte 227279878) ; datos/etablis_quete.json « etablis »",
+      "graine": null,
+      "note": "Geste « utiliser » pas encore connu du bot : clic sur l'élément (iwo) avec la compétence. La recette n'apparaît que si le personnage a les ingrédients."
+    }
+  ]
+}

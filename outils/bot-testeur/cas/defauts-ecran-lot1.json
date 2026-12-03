@@ -1,0 +1,195 @@
+{
+ "categorie": "defauts-ecran-lot1",
+ "section": "D1b-98",
+ "cas": [
+  {
+   "id": "banque-coffre-0005",
+   "titre": "Le meneur renomme l'onglet 1 (clic droit sur l'onglet) : le nouveau nom s'affiche et reste en base",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1575,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "fermer",
+    "chat texte=\".guilde quitter\"",
+    "chat texte=\".guilde créer EssaisNom\"",
+    "chat texte=\".coffre 1\"",
+    "ecran fenetre=GuildChest attendre=5",
+    "envoyer op=jlp f1=\"Ressources\" f2=1 f4=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Coffre de guilde\\] .+ modifie l'onglet 1 : « Ressources »"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT o.Nom FROM CoffreGuildeOnglets o JOIN Guilds g ON g.Id = o.Guilde WHERE g.Name = 'EssaisNom' AND o.Onglet = 1",
+     "attendu": "Ressources"
+    },
+    {
+     "type": "ecran",
+     "fenetre": "GuildChest",
+     "element": "header_titleLabel",
+     "dans": "guildChestWindow",
+     "texte": "Ressources",
+     "attente_s": 5
+    },
+    {
+     "type": "ecran",
+     "fenetre": "*",
+     "contient": "Onglet 1 du coffre modifié.",
+     "si_echec": "ko",
+     "attente_s": 5
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests (renommage avec et sans droit, nom trop long)",
+   "source": "D1b-98 (défaut 5) ; repris de D1a-78 hdv-forge-banque-familiers",
+   "graine": null,
+   "note": "À voir à l'écran : l'onglet 1 s'appelle « Ressources ». si le journal dit « modifie l'onglet » avec un autre numéro ou une icône bizarre, l'ordre f2/f4 de jlp est inversé (ESSAIS-BETA D1b-73)",
+   "etiquettes": [
+    "coffre",
+    "jlp"
+   ],
+   "quand_origine": [
+    "chat texte=\".guilde créer EssaisNom\"",
+    "chat texte=\".coffre 1\"",
+    "clic droit sur l'onglet 1 › Modifier, nom « Ressources », Valider (jlp)"
+   ],
+   "fiche_origine": "banque-coffre.json",
+   "note_ecran": "jlp envoyé par le bot (f4 = icône 1, choix prudent) : prouve l'affichage du nom ; l'ordre f2/f4 du vrai menu (Modifier › Valider) reste à voir par un clic réel (ESSAIS-BETA D1b-73)."
+  },
+  {
+   "id": "forge-0003",
+   "titre": "« Fusionner tout » s'arrête dès qu'une ligne baisse quand la case « S'arrêter si une ligne baisse » est cochée",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54530069,
+    "metiers": 200,
+    "objets": [
+     {
+      "objet": 6812,
+      "quantite": 1
+     },
+     {
+      "objet": 1545,
+      "quantite": 30
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "fermer",
+    "fermer-fenetres",
+    "utiliser element=520559 competence=164",
+    "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+    "ecran fenetre=SmithMagic attendre=5",
+    "chat texte=\".forge arret oui\"",
+    "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+    "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+    "ecran fenetre=SmithMagic",
+    "envoyer op=kdx f1=30 apres_s=1",
+    "envoyer op=kep f1=1 f2=1 apres_s=4",
+    "envoyer op=kla apres_s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Workshop\\] Merge all 1545 x\\d+: \\d+ laid, \\d+ entered, stopped: (arrêt : .+ a baissé|maximum atteint))|(?:\\[Atelier\\] Tout fusionner 1545 x\\d+ : \\d+ posée\\(s\\), \\d+ entrée\\(s\\), arrêt : (?!arrêt)(.+ a baissé|maximum atteint))",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "message",
+     "contient": "Forge : « Fusionner tout » :"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_s_arrete_si_une_ligne_baisse_quand_la_case_est_cochee",
+   "source": "bilan D1b-25 (case gardée par ForgeServeur.Cocher, pas branchée) ; FusionTout.Arret",
+   "graine": null,
+   "note": "Hasard du serveur : l'arrêt vient d'une baisse ou du maximum ; la ligne de journal dit lequel.",
+   "etiquettes": [
+    "fusionner-tout",
+    "souris-par-le-mod"
+   ],
+   "quand_origine": [
+    "fermer",
+    "utiliser element=520559 competence=164",
+    "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+    "ecran fenetre=SmithMagic attendre=5",
+    "chat texte=\".forge arret oui\"",
+    "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+    "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+    "ecran fenetre=SmithMagic",
+    "envoyer op=kdx f1=30 apres_s=1",
+    "envoyer op=kep f1=1 f2=1 apres_s=4"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+   },
+   "quand_tour1": [
+    "fermer",
+    "utiliser element=520559 competence=164",
+    "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+    "ecran fenetre=SmithMagic attendre=5",
+    "chat texte=\".forge arret oui\"",
+    "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+    "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+    "ecran fenetre=SmithMagic",
+    "envoyer op=kdx f1=30 apres_s=1",
+    "envoyer op=kep f1=1 f2=1 apres_s=4"
+   ],
+   "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant)",
+   "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+  },
+  {
+   "id": "piles-0001",
+   "titre": "Deux .item du même objet font une seule pile dans le sac",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".item 289 5\"",
+    "attendre s=2",
+    "chat texte=\".item 289 5\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+     "attendu": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+     "attendu": 10
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "CharacterItems (une ligne, 10) ; test DefautsVusEcranTests",
+   "source": "D1b-98 (défaut 6) ; D1a-78 : 16 piles de Blé"
+  }
+ ],
+ "schema": 1,
+ "titre": "Défauts vus à l'écran par le bot, lot 1 (D1b-98)",
+ "fabrique": {
+  "par": "D1b-98 (à la main)",
+  "reporte_par": "developpement\\D1a-79-bot-report-des-fiches-ecran-et-defauts-du\\essais\\scripts\reporter.py",
+  "reporte_le": "2026-11-21"
+ }
+}

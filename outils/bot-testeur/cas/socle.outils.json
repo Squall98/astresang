@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "categorie": "socle.outils",
+  "section": "socle.outils",
+  "titre": "Outils de combat du staff (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves des étapes (a-valider-bot-21-11.json), leurs BILAN.md et ceux de leurs reprises ; lignes de journal relevées dans <racine du serveur>",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "socle.outils-82-0001",
+      "titre": "Le staff fait gagner son propre combat par .gagner : fin normale avec l'XP",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          31
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=31 nombre=2 grade=1 jouer=non",
+        "chat texte=\".gagner\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "staff.fight.won sur le combat"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Staff] (FightStaff.Noter « staff.fight.won ») + Characters.Experience ; tests FightStaffTests",
+      "source": "D1a-82 : preuve de D1a-15 (bilan D1a-15 « D1a-15-02 »)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-15"
+      ]
+    },
+    {
+      "id": "socle.outils-82-0002",
+      "titre": "Le staff annule son propre combat par .annuler : ni XP ni kamas gagnés, retour sur la carte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          31
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=31 nombre=2 grade=1 jouer=non",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "staff.fight.cancelled sur le combat"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Experience FROM Characters WHERE Id = :perso",
+          "difference": 0
+        },
+        {
+          "type": "kamas",
+          "difference": 0
+        },
+        {
+          "type": "carte",
+          "egal": 153879300
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Staff] (« staff.fight.cancelled ») + Characters.Experience / Kamas / MapId",
+      "source": "D1a-82 : preuve de D1a-15 (bilan D1a-15 « D1a-15-02 »)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-15"
+      ],
+      "quand_t2": [
+        "combat monstre=31 nombre=2 grade=1 jouer=non",
+        "chat texte=\".annuler\""
+      ],
+      "note_tour3": "rejoué tel quel : l'annulation par le staff est vue par le bot depuis la mission « bot » (campagne.g_chat)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3.json"
+    },
+    {
+      "id": "socle.outils-82-0003",
+      "titre": "Un second personnage du staff observe le combat du bot jusqu'à la fin et rentre chez lui",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          31
+        ],
+        "objets": [],
+        "quete": null,
+        "second": "compte du second avec le rôle modérateur ou plus"
+      },
+      "quand": [
+        "combat monstre=31 nombre=2 grade=1 jouer=non",
+        "second geste=\"chat texte=.observer <nom du personnage du bot>\"",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] .+ regarde le combat #\\d+ depuis "
+        },
+        {
+          "type": "journal",
+          "contient": "arrête de regarder (fin)"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Staff] (FightHandler « regarde le combat # », FightStaff.RentrerAsync)",
+      "source": "D1a-82 : preuve de D1a-15 (bilan D1a-15 « D1a-15-03 », D1a-74)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-15"
+      ],
+      "note": "Le nom du premier bot n'est pas encore une valeur du geste « second » : phrase à reprendre (🤖 tant qu'elle n'est pas jouable). Les captures à deux jeux restent les cas humains combat-spectateur-0001/0002."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+ "schema": 1,
+ "categorie": "avis-preuves-d1b",
+ "section": "jeu-de-base.monde-vivant",
+ "titre": "Avis de recherche : prendre un avis, battre le recherché, le livrer, toucher la prime",
+ "fabrique": {
+  "par": "à la main (étape D1b-38)",
+  "le": "2026-11-19",
+  "source": "datos/avis_recherche.json (avis 34, Fouduglen l'Écureuil, monstre 463, Astrub)",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "avis-preuves-0001",
+   "titre": "Capturé, arriver à la milice d'Astrub [5,-19] livre le recherché : quête finie, prime (13052) reçue",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104002,
+    "monstres": [
+     463
+    ],
+    "objets": [],
+    "quete": 34
+   },
+   "quand": [
+    "teleport carte=191104002",
+    "chat texte=\".quete zero 34\"",
+    "chat texte=\".avis liste\"",
+    "chat texte=\".avis prendre 34\"",
+    "combat monstre=463 nombre=1 jouer=fin",
+    "teleport carte=192414730"
+   ],
+   "alors": [
+    {
+     "type": "message",
+     "contient": "la prime est à vous"
+    },
+    {
+     "type": "journal",
+     "contient": "livre Fouduglen l'Écureuil (avis 34)"
+    },
+    {
+     "type": "quete",
+     "quete": 34,
+     "finie": true
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13052",
+     "hausse": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "AvisRechercheTests.Un_avis_pris_puis_capture_puis_livre_va_jusqu_a_la_fin_de_la_quete ; journal [AvisRecherche] ; CharacterQuests.Completed",
+   "source": "bilan D1b-38 ; récompense 13052 x120 de l'étape 111",
+   "graine": null,
+   "etiquettes": [
+    "avis",
+    "prime"
+   ],
+   "note": "D1a-77 (21/11/2026) : la prime 13052 arrive en base après le délai d'écoute du bot (itn manqué) : l'attendu « objet » devient une requête en base, relancée jusqu'à campagne.base_attente_s"
+  }
+ ],
+ "corrections": [
+  "D1a-77 (21/11/2026) : avis-preuves-0001 : prime vérifiée en base"
+ ]
+}

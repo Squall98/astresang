@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "categorie": "combat-tacle-d1b158",
+ "section": "base-combat.moteur",
+ "titre": "Mort en marche avec tacle : le combat continue au tour suivant (D1b-143b point 4, V280)",
+ "fabrique": {"par": "à la main, étape D1b-158", "le": "2026-11-23", "source": "Astresang.Tests RelectureV264Tests.Mourir_sur_un_piege_avant_le_tacle_ouvre_un_seul_tour_suivant", "fige": false},
+ "cas": [
+  {
+   "id": "combat-tacle-d1b158-0001",
+   "titre": "Un Sram au contact d'un monstre (tacle) marche sur son propre piège et meurt pendant la marche : son tour passe au suivant, le combat continue (allié vivant)",
+   "etant_donne": {"personnage": "admin:sram:200", "carte": 153879300, "monstres": [2336], "objets": [], "quete": null},
+   "quand": [
+    "reglage-base cle=essai.pv valeur=20 redemarrer=non",
+    "reglage-base cle=essai.degats_pourcent valeur=100",
+    "chat texte=\".essai oui\"",
+    "capital agilite=350 vitalite=reste",
+    "variante sort=12916",
+    "groupe",
+    "second-combat",
+    "combat monstre=2336 nombre=1 grade=1 jouer=non",
+    "placer case=300",
+    "placer qui=ennemi case=287",
+    "sort sort=12916 cible=case:315",
+    "deplacer case=315",
+    "attendre s=4",
+    "chat texte=\".essai non\""
+   ],
+   "alors": [
+    {"type": "journal", "contient": "est taclé par"},
+    {"type": "journal", "motif": "marche sur le glyphe [0-9]+ de [0-9]+ : lance le sort 12970"},
+    {"type": "journal", "contient": "n'a plus de vie"},
+    {"type": "journal", "contient": "Début de la ronde 2"},
+    {"type": "journal", "motif": "Tour de -?[0-9]+ [(](monstre|joueur)[)]"},
+    {"type": "journal", "motif": "Fin du combat #[0-9]+ : victoire"}
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Combat.Effets.RelectureV264Tests.Mourir_sur_un_piege_avant_le_tacle_ouvre_un_seul_tour_suivant + journal [Combat]",
+   "source": "D1b-143b point 4, intégré en V280 ; bilan V280 « mort en marche avec tacle pas rejouée »",
+   "graine": null,
+   "journal_libre": true,
+   "etiquettes": ["tacle", "piege", "mort-en-marche", "groupe"],
+   "note": "Aides d'essai : mode essai du staff (essai.pv 20, 100 % des dégâts) pour que le piège (12916 → 12970, 33-37 feu sur a,A) tue ; agilité 350 (capital du personnage niveau 200) pour passer le tacle sans perdre tous ses PM ; .placer pose le Sram en 300 et le monstre en 287 (au contact : tacle) ; piège en 315, marche 300 → 315 (arène : carte de combat 153889792). Le second bot (niveau 200, il joue) garde le combat ouvert après la mort et le gagne. À la fin : .essai non (cas suivant) et .annuler."
+  }
+ ]
+}

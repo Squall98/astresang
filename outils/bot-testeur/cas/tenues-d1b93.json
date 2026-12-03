@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "categorie": "tenues",
+  "section": "base-objets.equip",
+  "titre": "Tenues : les têtes 600 et plus passent sur la carte (suite de la fiche D1b-79, cas 0015 et plus)",
+  "fabrique": {
+    "par": "étape D1b-93 (à la main)",
+    "le": "2026-11-19",
+    "source": "Managers/HeadTable.IsValidFor, Astresang/Tenues (ServiceTenues.TeteValide, TeteACopier), datos/heads.json (têtes 600 à 637, creation = 0)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "tenues-0015",
+      "titre": "Une tête 600 et plus de sa classe et de son sexe, choisie dans Visages puis sauvegardée, passe sur la carte",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "classe": "sacrieur",
+          "sexe": 0
+        },
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "envoyer",
+          "op": "lwl",
+          "f1": 620,
+          "attendre": "lye"
+        },
+        {
+          "geste": "envoyer",
+          "op": "lxs",
+          "attendre": "lyu"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tête \\d+ → 620 sur la carte"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT HeadId FROM Characters WHERE Id = :perso",
+          "attendu": 620
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "tests xUnit Astresang.Tests.Astresang.TenuesTests.Une_tete_600_et_plus_de_sa_classe_et_de_son_sexe_passe_sur_la_carte et Porter_une_tenue_avec_une_tete_600_la_met_sur_la_carte",
+      "source": "étape D1b-93 (reste de D1b-79) ; heads.json : chaque tête 600+ porte sa classe et son sexe",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "choisir la tête 620 (tête hors création du Sacrieur garçon) : case de la tête 620 à relever",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris traduites en gestes ecran-* (la tête 620 reste à relever)"
+      },
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "choisir la tête 620 (tête hors création du Sacrieur garçon) : case de la tête 620 à relever",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin Sacrieur garçon (classe 11, sexe 0)",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "tour2": "personnage en forme objet (admin, classe 11, sexe 0) ; la case de la tête 620 n'est pas relevée à l'écran : le bot envoie ce que AppearanceFacesTab.AddHead envoie (lwl f1=620, réponse lye) puis Sauvegarder (lxs, réponse lyu) ; sans jeu (changer de personnage)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\tenues-d1b93.json"
+    },
+    {
+      "id": "tenues-0016",
+      "titre": "Une tête 600 et plus d'une autre classe ou d'un autre sexe reste refusée sur la carte",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "classe": "sacrieur",
+          "sexe": 0
+        },
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "envoyer",
+          "op": "lyy",
+          "f1": "aucune",
+          "attendre": "lxo"
+        },
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "INSERT OR REPLACE INTO tenues (Uuid, Personnage, Nom, Prendes, Titre, Ornement, ModifieeLe, Rang, Icone, Tete, Attente) VALUES ('essai-t2-0016', :perso, 'Essai 0016', '', 0, 0, :maintenant, 99, 0, 621, 0)",
+          "lignes": "1"
+        },
+        {
+          "geste": "envoyer",
+          "op": "lyy",
+          "f1": "essai-t2-0016",
+          "attendre": "lxo"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tête (632|621) refusée sur la carte"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT HeadId NOT IN (621, 632) FROM Characters WHERE Id = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "tests xUnit TenuesTests.Toutes_les_tetes_600_et_plus_ne_vont_qu_a_leur_classe_et_leur_sexe et Porter_une_tenue_avec_une_tete_600_la_met_sur_la_carte",
+      "source": "étape D1b-93 ; même règle que les têtes de création (D1b-79)",
+      "graine": null,
+      "quand_origine": [
+        "porter une tenue dont la tête est 632 (Huppermage garçon) ou 621 (Sacrieur fille)"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin Sacrieur garçon (classe 11, sexe 0)",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "tour2": "personnage en forme objet ; base-ecrire pose une tenue à tête 621 (Sacrieur fille) relue par MagasinTenues.Une ; lyy la porte (AppearanceHandler.SendStateAsync → PorterSiAutreAsync → AppliquerTete refuse)",
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\tenues-d1b93.json"
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{
+  "schema": 1,
+  "categorie": "donjons-acces",
+  "section": "base-donjons.acces",
+  "titre": "Entrer dans un donjon à plusieurs : appel du groupe, clefs, défaite en groupe, recherche de donjon",
+  "fabrique": {
+    "par": "à la main, étape D1b-56",
+    "le": "2026-11-17",
+    "source": "bilans D1b-08, D1b-21, D1b-56 ; DungeonHandler.cs, AppelDuGroupe.cs, ServiceRechercheDonjon.cs",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "donjons-acces-0001",
+      "titre": "L'appel du groupe chez le gardien propose à l'autre membre de venir (accord demandé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "former un groupe à deux bots (scénario duo quoi=groupe), le second ailleurs sur une carte libre",
+        "parler pnj=2907",
+        "repondre « Teletransportar a los miembros del grupo »"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim):\\ Essaizero\\ propone\\ venir\\ a\\ 1\\ miembro\\(s\\)\\ del\\ grupo\\.|(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim)\\ :\\ Essaizero\\ propose\\ de\\ faire\\ venir\\ 1\\ membre\\(s\\)\\ du\\ groupe\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Proposition envoyée à 1 membre(s)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "RepriseDonjonsTests.Une_proposition_se_prend_une_fois_dans_le_delai ; journal [Mazmorra] … propone venir",
+      "source": "bilan D1b-08 (Ce qui reste : fenêtre « accepter ») ; D1b-56 AppelDuGroupe",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "groupe"
+      ],
+      "note": "Le nom du personnage dans le journal dépend du compte d'essai du bot (Essaizero dans D1b-08).",
+      "maj_d1b228": "Le motif accepte le nom français du donjon 90 et conserve le nom historique utilisé à l’accès direct."
+    },
+    {
+      "id": "donjons-acces-0002",
+      "titre": "Le membre qui répond .venir oui arrive devant l'entrée du donjon",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "après donjons-acces-0001, sur le second bot : chat texte=\".venir oui\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:acepta\\ y\\ llega\\ a\\ la\\ entrada|accepte\\ et\\ arrive\\ à\\ l'entrée)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 153881600
+        },
+        {
+          "type": "message",
+          "contient": "Te voici devant l'entrée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "AppelDuGroupe.RepondreAsync ; journal [Mazmorra] … acepta y llega a la entrada",
+      "source": "D1b-56",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "groupe"
+      ]
+    },
+    {
+      "id": "donjons-acces-0003",
+      "titre": "Le membre qui répond .venir non reste où il est et le chef le lit",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "après un nouvel appel (5 min plus tard ou réglage donjon.appel_groupe_minutes à 0), sur le second bot : chat texte=\".venir non\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "rechaza venir a la entrada"
+        },
+        {
+          "type": "message",
+          "contient": "Tu restes où tu es."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Mazmorra] … rechaza venir a la entrada",
+      "source": "D1b-56",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "groupe"
+      ]
+    },
+    {
+      "id": "donjons-acces-0004",
+      "titre": "Sans proposition en cours, .venir oui ne téléporte pas",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".venir oui\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Aucune proposition de ton groupe en attente"
+        },
+        {
+          "type": "carte",
+          "egal": 153881600
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 153881600
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "RepriseDonjonsTests.Une_proposition_expiree_ne_fait_venir_personne",
+      "source": "D1b-56",
+      "graine": null
+    },
+    {
+      "id": "donjons-acces-0005",
+      "titre": "Chacun entre avec sa propre clef : la clef de chacun est dépensée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"parler pnj=2907\"",
+        "chacun : repondre « Darle la llave y entrar »"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim):\\ se\\ gasta\\ el\\ objeto\\ 8545\\.|(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim)\\ :\\ l'objet\\ 8545\\ est\\ consommé\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:Entra\\ en\\ (?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim),\\ sala\\ 1\\ de\\ 5\\.|Entre\\ dans\\ (?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim),\\ salle\\ 1\\ sur\\ 5\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "bilan D1b-08 (essais\\serveur-essai-groupe.log) ; ClefsEnGroupeTests",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "clefs"
+      ],
+      "maj_d1b228": "Le motif accepte le nom français du donjon 90 et conserve le nom historique utilisé à l’accès direct."
+    },
+    {
+      "id": "donjons-acces-0006",
+      "titre": "Défaite à deux en salle 2 : chacun revient à l'entrée et garde sa salle",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "entrer à deux (donjons-acces-0005)",
+        "gagner la salle 1 à deux",
+        "combat en salle 2 à deux",
+        "abandon (les deux)"
+      ],
+      "alors": [
+        {
+          "type": "carte",
+          "egal": 153881600
+        },
+        {
+          "type": "base",
+          "requete": "SELECT count(*) FROM DonjonProgression WHERE DungeonId = 90 AND CharacterId = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "ClefsEnGroupeTests (salles de chacun après une défaite à trois) ; bilan D1b-08 combat #1003",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "defaite"
+      ]
+    },
+    {
+      "id": "donjons-acces-0007",
+      "titre": "Après la défaite, chacun reprend à sa salle sans nouvelle clef",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "après donjons-acces-0006 : a-deux geste=\"parler pnj=2907\"",
+        "chacun : repondre « Retomar … donde la dejaste »"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim):\\ se\\ retoma\\ en\\ la\\ sala\\ 2\\ de\\ 5,\\ sin\\ llave\\.|(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim)\\ :\\ reprise\\ à\\ la\\ salle\\ 2\\ sur\\ 5,\\ sans\\ clef\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "bilan D1b-08 (« se retoma en la sala 2 de 5, sin llave » ×2)",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "defaite"
+      ],
+      "maj_d1b228": "Le motif accepte le nom français du donjon 90 et conserve le nom historique utilisé à l’accès direct."
+    },
+    {
+      "id": "donjons-acces-0008",
+      "titre": "Le boss mort, la salle atteinte de chacun s'efface",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "finir le donjon à deux (salles 2 à 5)"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim):\\ jefe\\ vencido,\\ la\\ sala\\ alcanzada\\ se\\ borra\\.|(?:Cripta\\ de\\ Chadalid|Crypte\\ de\\ Kardorim)\\ :\\ boss\\ vaincu,\\ la\\ salle\\ atteinte\\ est\\ effacée\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT count(*) FROM DonjonProgression WHERE DungeonId = 90 AND CharacterId = :perso",
+          "attendu": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "DungeonHandler.NoterLaVictoire ; bilan D1b-08",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "boss"
+      ],
+      "maj_d1b228": "Le motif accepte le nom français du donjon 90 et conserve le nom historique utilisé à l’accès direct."
+    },
+    {
+      "id": "donjons-acces-0009",
+      "titre": "Recherche de donjon sans clef ni trousseau : refusée avec la raison",
+      "etant_donne": {
+        "personnage": "neuf",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".recherche 90 duo\""
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "il faut la clef du donjon"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Recherche de donjon] "
+          ]
+        },
+        {
+          "type": "base",
+          "requete": "SELECT count(*) FROM DonjonProgression WHERE CharacterId = :perso",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "DungeonHandler.AccesPourLaFile ; bilan D1b-21",
+      "source": "bilan D1b-21",
+      "graine": null,
+      "note": "Un personnage neuf est niveau 1 : la raison peut être le niveau (« au plus 20 niveaux sous le donjon ») avant la clef ; les deux sont un refus juste."
+    },
+    {
+      "id": "donjons-acces-0010",
+      "titre": "Deux joueurs en Duo : groupe trouvé, les deux acceptent, groupe formé et entrée en salle 1",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"chat texte=.item 8545\"",
+        "a-deux geste=\"chat texte=.recherche 90 duo\"",
+        "attendre s=2",
+        "a-deux geste=\"chat texte=.recherche oui\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Recherche de donjon\\] Grupo #\\d+ para (?:Cripta de Chadalid|Crypte de Kardorim) \\(2 jugadores\\))|(?:\\[Recherche de donjon\\] Groupe #\\d+ pour (?:Cripta de Chadalid|Crypte de Kardorim) \\(2 joueurs\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Recherche de donjon\\] Grupo #\\d+ entra en (?:Cripta de Chadalid|Crypte de Kardorim))|(?:\\[Recherche de donjon\\] Groupe #\\d+ entre dans (?:Cripta de Chadalid|Crypte de Kardorim))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:por\\ la\\ búsqueda\\ de\\ mazmorra,\\ sala\\ 1\\ de\\ 5|\\ par\\ la\\ recherche\\ de\\ donjon,\\ salle\\ 1\\ sur\\ 5)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "RechercheDonjonTests.Deux_joueurs_en_Duo_forment_un_groupe_et_partent_quand_les_deux_acceptent ; bilan D1b-21",
+      "source": "bilan D1b-21",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "recherche"
+      ],
+      "maj_d1b228": "Le motif accepte le nom français du donjon 90 et conserve le nom historique utilisé à l’accès direct."
+    },
+    {
+      "id": "donjons-acces-0011",
+      "titre": "Un refus bloque 10 minutes et l'autre reste en file à sa place",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"chat texte=.recherche 90 duo\"",
+        "attendre s=2",
+        "second bot : chat texte=\".recherche non\"",
+        "premier bot : chat texte=\".recherche\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Grupo #\\d+ anulado \\(Refus\\))|(?: Groupe #\\d+ annulé \\(Refus\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Tu restes dans la file, à ta place"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "RechercheDonjonTests.Un_refus_bloque_dix_minutes_et_l_autre_reste_en_file_a_sa_place",
+      "source": "bilan D1b-21",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "recherche"
+      ]
+    },
+    {
+      "id": "donjons-acces-0012",
+      "titre": "Avec la fenêtre officielle, le popup « groupe trouvé » se ferme à l'entrée dans le donjon",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "réglage recherche_donjon.fenetre = oui",
+        "les deux bots cochent la Crypte dans la fenêtre « Recherche de groupe › Donjons »",
+        "chacun clique « Prêt à entrer »"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Grupo #\\d+ entra en (?:Cripta de Chadalid|Crypte de Kardorim))|(?: Groupe #\\d+ entre dans (?:Cripta de Chadalid|Crypte de Kardorim))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Bonne exploration"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "RepriseDonjonsTests.L_entree_porte_le_donjon_dans_le_premier_choix (kjl) ; à l'écran : le popup disparaît",
+      "source": "bilan D1b-21 (popup resté ouvert) ; D1b-56 (kjl lu dans fgr.beqf)",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "recherche",
+        "fenetre"
+      ],
+      "maj_d1b228": "Le motif accepte le nom français du donjon 90 et conserve le nom historique utilisé à l’accès direct."
+    },
+    {
+      "id": "donjons-acces-0013",
+      "titre": "Avec la fenêtre officielle, un refus ferme le popup chez l'autre joueur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "réglage recherche_donjon.fenetre = oui",
+        "groupe trouvé à deux",
+        "l'un clique « Quitter la file »"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Grupo #\\d+ anulado \\(Refus\\))|(?: Groupe #\\d+ annulé \\(Refus\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "RepriseDonjonsTests.Apres_un_refus_le_popup_se_ferme_chez_tous_et_seul_le_fautif_sort_de_la_file (kjv, kje)",
+      "source": "D1b-56 (kjv lu dans fgr.eoo, kje dans fgr.bepw)",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "recherche",
+        "fenetre"
+      ]
+    },
+    {
+      "id": "donjons-acces-0014",
+      "titre": "À trois vrais comptes : appel du groupe accepté par deux, défaite en salle 2, chacun reprend",
+      "etant_donne": {
+        "personnage": "trois vrais comptes en groupe",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "le chef appelle le groupe chez le gardien",
+        "les deux autres tapent .venir oui",
+        "chacun entre avec sa clef",
+        "perdre ensemble en salle 2",
+        "chacun reprend chez le gardien"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "propone venir a 2 miembro(s)"
+        },
+        {
+          "type": "journal",
+          "nombre": 3,
+          "motif": "(?:se\\ retoma\\ en\\ la\\ sala\\ 2\\ de\\ 5,\\ sin\\ llave\\.|\\ :\\ reprise\\ à\\ la\\ salle\\ 2\\ sur\\ 5,\\ sans\\ clef\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "ClefsEnGroupeTests ; RepriseDonjonsTests",
+      "source": "ESSAIS-BETA (D1b-08, D1b-56)",
+      "graine": null,
+      "etiquettes": [
+        "trois-joueurs"
+      ]
+    }
+  ]
+}

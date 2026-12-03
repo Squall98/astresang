@@ -1,0 +1,144 @@
+{
+ "schema": 1,
+ "categorie": "succes-recompenses",
+ "section": "monde.succes",
+ "titre": "Succès : XP et kamas des récompenses (affiché = donné)",
+ "fabrique": {
+  "par": "à la main, étape D1b-78",
+  "le": "2026-11-19",
+  "source": "bilans D1b-40 et D1b-78",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "succes-recompenses-0001",
+   "titre": "« Le repos du dragon » (568) gagné et réclamé au niveau 50 paie 315 000 XP et 10 440 kamas, comme la fenêtre Succès l'affiche",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "classe": "iop",
+     "niveau": 50,
+     "recreer": true
+    },
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=.quete donner 954",
+    "chat texte=.quete finir 954",
+    "envoyer op=mga f1=568"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Logros\\]\\ Conseguido\\ el\\ 568|\\[Succès\\]\\ Obtenu\\ :\\ 568)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Logros\\]\\ El\\ 568\\ paga\\ 315000\\ de\\ experiencia\\ y\\ 10440\\ kamas\\ \\(nivel\\ 50,\\ bonus\\ de\\ experiencia\\ 5\\ %,\\ parte\\ 100\\ %\\)|\\[Succès\\]\\ Le\\ 568\\ rapporte\\ 315000\\ d'expérience\\ et\\ 10440\\ kamas\\ \\(niveau\\ 50,\\ bonus\\ d'expérience\\ 5\\ %,\\ part\\ 100\\ %\\))",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "kamas",
+     "difference": 10440
+    },
+    {
+     "type": "xp",
+     "hausse": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Content.AchievementBonusTests.Le_repos_du_dragon_au_niveau_50_paie_ce_que_la_fenetre_affiche ; journal [Logros]",
+   "source": "bilan D1b-40 (capture 01-succes-recompenses-affichees.png : 315 000 XP / 10 440 kamas affichés) ; bilan D1b-78 (hox f2 − 100 = +5 %)",
+   "graine": null,
+   "note": "Le bonus vient du hox de l'entrée en jeu (content/world/entry.json, f2 = 105) : si ce fichier passe f2 à 100, attendre 300000 au lieu de 315000.",
+   "quand_origine": [
+    "chat texte=.quete donner 954",
+    "chat texte=.quete finir 954",
+    "réclamer la récompense du succès 568 (message mga {1: 568}, ou mga -1 que le jeu envoie à l'entrée en jeu)"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "succes-recompenses-0002",
+   "titre": "Les kamas d'un succès ne prennent pas le bonus d'XP : 10 440 kamas pour « Le repos du dragon » au niveau 50",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "classe": "iop",
+     "niveau": 50,
+     "recreer": true
+    },
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=.quete donner 954",
+    "chat texte=.quete finir 954",
+    "envoyer op=mga f1=568"
+   ],
+   "alors": [
+    {
+     "type": "kamas",
+     "difference": 10440
+    },
+    {
+     "type": "journal",
+     "motif": "(?:El 568 paga [0-9]+ de experiencia y 10440 kamas)|(?: Le 568 rapporte [0-9]+ d'expérience et 10440 kamas)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Content.AchievementBonusTests.Le_bonus_s_applique_a_l_xp_comme_dans_lg_nza_et_pas_aux_kamas",
+   "source": "REA lg.nzd (pas de bonus passé aux kamas), bilan D1b-78",
+   "graine": null,
+   "quand_origine": [
+    "chat texte=.quete donner 954",
+    "chat texte=.quete finir 954",
+    "réclamer la récompense du succès 568 (mga)"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "succes-recompenses-0003",
+   "titre": "La fenêtre Succès affiche la même XP que celle reçue (315 000 au niveau 50 pour « Le repos du dragon »)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "classe": "iop",
+     "niveau": 50,
+     "recreer": true
+    },
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=.quete donner 954",
+    "chat texte=.quete finir 954",
+    "ouvrir la fenêtre Succès par le lien du chat, lire la récompense de 568, puis la réclamer"
+   ],
+   "alors": [
+    {
+     "type": "message",
+     "contient": "315 000 XP affichés dans la fenêtre (à lire à l'écran)"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:El\\ 568\\ paga\\ 315000\\ de\\ experiencia|\\ Le\\ 568\\ rapporte\\ 315000\\ d'expérience\\ et)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "journal [Logros] + test AchievementBonusTests",
+   "source": "bilan D1b-40 (écart vu à l'écran), bilan D1b-78",
+   "graine": null
+  }
+ ]
+}

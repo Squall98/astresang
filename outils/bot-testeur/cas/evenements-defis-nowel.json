@@ -1,0 +1,413 @@
+{
+ "schema": 1,
+ "categorie": "evenements-defis",
+ "section": "systemes-v1.evenements",
+ "titre": "Les 52 succès de défis des événements (Vulkania 20, Anomalies 32) + 5742 : vraie victoire du bot renforcé, succès obtenu en base (étape D1b-275)",
+ "fabrique": {
+  "par": "developpement/D1b-275-preuve-des-52-defis-des-evenements/essais/fabriquer_defis.py",
+  "le": "2026-12-01",
+  "source": "D1b-236 verdicts-succes-d1b236.json ; datos/retos_3.6.10.10.json",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "evenements-defis-c00-remise",
+   "titre": "Remise à zéro : les succès de défis et les défis faits sont retirés de la copie des bases",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".niveau 200\"",
+    "sortir s=0.5",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "lignes": "0",
+     "apres_s": 0.05,
+     "sql": "DELETE FROM CharacterChallenges ; DELETE FROM SuccesCompteurs WHERE Genre IN ('EH', 'Ef') ; DELETE FROM CharacterAchievements WHERE AchievementId IN (449, 2006) ; DELETE FROM SuccesPaiements WHERE AchievementId IN (449, 2006) ; DELETE FROM SuccesObtenus WHERE AchievementId IN (449, 2006)"
+    },
+    "rentrer",
+    "teleport carte=154010374"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 0,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId IN (449, 2006)"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "base",
+   "source": "D1b-275",
+   "graine": null,
+   "etiquettes": [
+    "remise"
+   ],
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c16-3215",
+   "titre": "Grincheux de Nowel : 3215 (3215) : combat joué jusqu'au bout par le bot renforcé, défis imposés (), vraie victoire",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 54153538,
+    "monstres": [
+     3215
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".soigner\"",
+    "teleport carte=54153538",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac force 400\"",
+    "chat texte=\".carac intelligence 400\"",
+    "chat texte=\".carac chance 400\"",
+    "chat texte=\".carac agilite 400\"",
+    "chat texte=\".soigner\"",
+    "combat monstre=3215 nombre=1 grade=0 jouer=fin joueur=tactique immobile=1 defis=choisir:2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal Fin du combat : victoire",
+   "source": "achievements_3.6.10.10.json 449 (Ef>3215) ; D1b-302 BILAN",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "nowel"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 1500 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=3215 allonge=1. Repaire de Nowel non posé : monstre posé par le staff. Passe 2 : admin:cra, 400 par élément, défi 2 choisi (Ef = défi réussi contre le monstre).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c16-3216",
+   "titre": "Grincheux de Nowel : 3216 (3216) : combat joué jusqu'au bout par le bot renforcé, défis imposés (), vraie victoire",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 54153538,
+    "monstres": [
+     3216
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".soigner\"",
+    "teleport carte=54153538",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac force 400\"",
+    "chat texte=\".carac intelligence 400\"",
+    "chat texte=\".carac chance 400\"",
+    "chat texte=\".carac agilite 400\"",
+    "chat texte=\".soigner\"",
+    "combat monstre=3216 nombre=1 grade=0 jouer=fin joueur=tactique immobile=1 defis=choisir:2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal Fin du combat : victoire",
+   "source": "achievements_3.6.10.10.json 449 (Ef>3216) ; D1b-302 BILAN",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "nowel"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 1500 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=3216 allonge=1. Repaire de Nowel non posé : monstre posé par le staff. Passe 2 : admin:cra, 400 par élément, défi 2 choisi (Ef = défi réussi contre le monstre).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c16-3217",
+   "titre": "Grincheux de Nowel : 3217 (3217) : combat joué jusqu'au bout par le bot renforcé, défis imposés (), vraie victoire",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 54153538,
+    "monstres": [
+     3217
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".soigner\"",
+    "teleport carte=54153538",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac force 400\"",
+    "chat texte=\".carac intelligence 400\"",
+    "chat texte=\".carac chance 400\"",
+    "chat texte=\".carac agilite 400\"",
+    "chat texte=\".soigner\"",
+    "combat monstre=3217 nombre=1 grade=0 jouer=fin joueur=tactique immobile=1 defis=choisir:2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal Fin du combat : victoire",
+   "source": "achievements_3.6.10.10.json 449 (Ef>3217) ; D1b-302 BILAN",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "nowel"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 1500 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=3217 allonge=1. Repaire de Nowel non posé : monstre posé par le staff. Passe 2 : admin:cra, 400 par élément, défi 2 choisi (Ef = défi réussi contre le monstre).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c16-3218",
+   "titre": "Grincheux de Nowel : 3218 (3218) : combat joué jusqu'au bout par le bot renforcé, défis imposés (), vraie victoire",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 54153538,
+    "monstres": [
+     3218
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".soigner\"",
+    "teleport carte=54153538",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac force 400\"",
+    "chat texte=\".carac intelligence 400\"",
+    "chat texte=\".carac chance 400\"",
+    "chat texte=\".carac agilite 400\"",
+    "chat texte=\".soigner\"",
+    "combat monstre=3218 nombre=1 grade=0 jouer=fin joueur=tactique immobile=1 defis=choisir:2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal Fin du combat : victoire",
+   "source": "achievements_3.6.10.10.json 449 (Ef>3218) ; D1b-302 BILAN",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "nowel"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 1500 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=3218 allonge=1. Repaire de Nowel non posé : monstre posé par le staff. Passe 2 : admin:cra, 400 par élément, défi 2 choisi (Ef = défi réussi contre le monstre).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c16-s00449",
+   "titre": "Succès 449 (Grincheux de Nowel, boss 3215/3216/3217/3218) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=449",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 449"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 449"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 449 rapporte \\d+ d'expérience et \\d+ kamas"
+    },
+    {
+     "type": "base",
+     "hausse": true,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27734"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 449 ; cas d'avancement succes-01286",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "449",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c17-2819",
+   "titre": "Minoboule et 5476 : 2819 (2819) : combat joué jusqu'au bout par le bot renforcé, défis imposés (), vraie victoire",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 54153538,
+    "monstres": [
+     2819
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".soigner\"",
+    "teleport carte=54153538",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac force 1500\"",
+    "chat texte=\".carac intelligence 1500\"",
+    "chat texte=\".carac chance 1500\"",
+    "chat texte=\".carac agilite 1500\"",
+    "chat texte=\".soigner\"",
+    "combat monstre=2819 nombre=1 grade=0 jouer=fin joueur=tactique immobile=1 defis=choisir:2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal Fin du combat : victoire",
+   "source": "achievements_3.6.10.10.json 2006 (Ef>2819) ; D1b-302 BILAN",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "nowel"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 1500 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=2819 allonge=1. Groupe posé en MapMobs. Passe 2 : admin:cra, 1500 par élément, défi 2 choisi (Ef = défi réussi contre le monstre).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c17-5476",
+   "titre": "Minoboule et 5476 : 5476 (5476) : combat joué jusqu'au bout par le bot renforcé, défis imposés (), vraie victoire",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 54153538,
+    "monstres": [
+     5476
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".soigner\"",
+    "teleport carte=54153538",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac force 1500\"",
+    "chat texte=\".carac intelligence 1500\"",
+    "chat texte=\".carac chance 1500\"",
+    "chat texte=\".carac agilite 1500\"",
+    "chat texte=\".soigner\"",
+    "combat monstre=5476 nombre=1 grade=0 jouer=fin joueur=tactique immobile=1 defis=choisir:2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal Fin du combat : victoire",
+   "source": "achievements_3.6.10.10.json 2006 (Ef>5476) ; D1b-302 BILAN",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "nowel"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 1500 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5476 allonge=1. Repaire de Nowel non posé : monstre posé par le staff. Passe 2 : admin:cra, 1500 par élément, défi 2 choisi (Ef = défi réussi contre le monstre).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c17-s02006",
+   "titre": "Succès 2006 (Minoboule et 5476, boss 2819/5476) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=2006",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 2006"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 2006"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 2006 rapporte \\d+ d'expérience et \\d+ kamas"
+    },
+    {
+     "type": "base",
+     "hausse": true,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27735"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 2006 ; cas d'avancement succes-01321",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "2006",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  }
+ ]
+}

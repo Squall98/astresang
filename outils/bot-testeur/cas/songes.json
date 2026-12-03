@@ -1,0 +1,448 @@
+{
+ "schema": 1,
+ "categorie": "songes",
+ "section": "systemes.songes",
+ "titre": "Songes infinis : bribes de rêve, compteurs, épreuves, reflets, Marché onirique et érosion",
+ "fabrique": {
+  "par": "à la main (étape D1b-283)",
+  "le": "2026-11-30",
+  "source": "tables infinitedream* du client 3.6.10.11 (Astresang\\datos\\songes_3.6.10.11.json), InfoMessage 1709",
+  "fige": true
+ },
+ "note": "Écrite par D1b-283 sans pouvoir la jouer ; gestes du puits et de l'intensité codés par D1b-284 (30/11) : `utiliser … ouvert=iyj garder=1` ouvre la fenêtre du puits (le bot écoute tout code d'ouverture), `envoyer op=ixf f1.3=<intensité> [f1.1=\"<graine>\"] attendre=izg` commence le songe. Le songe se gagne par .reve (salle finale) puis .gagner. Copie d'avant : songes.avant-20261130-d1b284.json. D1b-285 (30/11) : songes-0008 (rêve à deux, second bot `--second`) et songes-0009 (classement) ; copie d'avant : songes.avant-20261130-d1b285.json.",
+ "cas": [
+  {
+   "id": "songes-0001",
+   "titre": "Une Fin du rêve gagnée en Rêve II verse 50 Bribes de rêve (objet 32080), le message 1709 et les compteurs ET/EY/EW/EZ",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539616 competence=184 case=370 ouvert=iyj garder=1",
+    "envoyer op=ixf f1.3=2 attendre=izg",
+    "chat texte=.reve",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Songes] Songe de"
+    },
+    {
+     "type": "journal",
+     "contient": "fini en intensité 2 : 50 bribe(s) de rêve (objet 32080) au sac"
+    },
+    {
+     "type": "journal",
+     "contient": "ET(2)+50"
+    },
+    {
+     "type": "journal",
+     "contient": "[Songes] Le rêve de"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity),0) >= 50 FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32080",
+     "attendu": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterDreams WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.BribesEtEpreuvesTests.Un_songe_accompli_verse_ses_bribes_et_previent_le_jeu + journal [Songes] … fini + CharacterItems 32080",
+   "source": "InfiniteDreamIntensities (intensité 2 : dreamFragments 50), InfoMessages 1709 (texte 1150056)",
+   "graine": null,
+   "etiquettes": [
+    "songes",
+    "bribes",
+    "D1b-283"
+   ],
+   "quand_origine": [
+    "cliquer le puits des Songes (élément 539616, compétence 184, case 370) et choisir l'intensité Rêve II (ixf f1 { f3: 2 })",
+    "chat texte=.reve",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ]
+  },
+  {
+   "id": "songes-0002",
+   "titre": "Le compteur des bribes est posé dans la base des succès du personnage",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539616 competence=184 case=370 ouvert=iyj garder=1",
+    "envoyer op=ixf f1.3=2 attendre=izg",
+    "chat texte=.reve",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "ET(2)+50"
+    },
+    {
+     "type": "journal",
+     "contient": "EZ(2)+50"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.BribesEtEpreuvesTests.Un_songe_parfait_compte_sous_les_quatre_compteurs ; table des compteurs des succès (MagasinSucces)",
+   "source": "succès 8869-8903 (ET/EY/EW/EZ, critères à brancher par D1b-297)",
+   "graine": null,
+   "note": "La table des compteurs des succès est celle de MagasinSucces ; requête à préciser par D1b-297. D1b-284 : rejoue le songe de songes-0001 (le journal attendu est celui du cas).",
+   "etiquettes": [
+    "songes",
+    "compteurs",
+    "D1b-283"
+   ],
+   "quand_origine": [
+    "après songes-0001 : rien de plus"
+   ]
+  },
+  {
+   "id": "songes-0003",
+   "titre": "Une défaite qui dépense le Sable de Draconiros ôte les compteurs « immortel » (EY, EZ) de la fin du songe",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539616 competence=184 case=370 ouvert=iyj garder=1",
+    "envoyer op=ixf f1.3=1 attendre=izg",
+    "chat texte=.reve 1",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "abandon",
+    "attendre s=5",
+    "chat texte=.reve",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "sable oui"
+    },
+    {
+     "type": "journal",
+     "contient": "ET(1)+25"
+    },
+    {
+     "type": "journal",
+     "contient": "EW(1)+25"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.BribesEtEpreuvesTests.Le_sable_depense_compte_dans_la_fin_du_songe",
+   "source": "succès 8870, 8898 (« sans utiliser de Sable de Draconiros »)",
+   "graine": null,
+   "etiquettes": [
+    "songes",
+    "compteurs",
+    "D1b-283"
+   ],
+   "quand_origine": [
+    "cliquer le puits des Songes et choisir l'intensité Rêve I (ixf f1 { f3: 1 })",
+    "chat texte=.reve 1",
+    "combat groupe=petit jouer=non",
+    "abandon",
+    "chat texte=.reve",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ]
+  },
+  {
+   "id": "songes-0004",
+   "titre": "Une épreuve (graine FONSOCAC) gagnée en Paradoxe III compte sous EJ 9016",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539616 competence=184 case=370 ouvert=iyj garder=1",
+    "envoyer op=ixf f1.1=\"FONSOCAC\" f1.3=6 attendre=izg",
+    "chat texte=.reve",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "commence l'épreuve FONSOCAC (8)"
+    },
+    {
+     "type": "journal",
+     "contient": "EJ(9016)+1"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.BribesEtEpreuvesTests.Une_epreuve_gagnee_a_son_intensite_compte_sous_EJ",
+   "source": "InfiniteDreamTrials (id 8, achievementId 9016, achievementIntensity 6)",
+   "graine": null,
+   "note": "Où le jeu met la graine dans l'ixf n'est pas mesuré (déduit du .proto) ; les effets de l'épreuve (armes -1 PA…) ne sont pas codés.",
+   "etiquettes": [
+    "songes",
+    "epreuves",
+    "D1b-283"
+   ],
+   "quand_origine": [
+    "cliquer le puits des Songes, saisir la graine FONSOCAC et l'intensité Paradoxe III (ixf f1 { f1: \"FONSOCAC\", f3: 6 })",
+    "chat texte=.reve",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ]
+  },
+  {
+   "id": "songes-0005",
+   "titre": "Une salle de combat gagnée en Rêve II verse ses Reflets oniriques (objet 32079)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539616 competence=184 case=370 ouvert=iyj garder=1",
+    "envoyer op=ixf f1.3=2 attendre=izg",
+    "chat texte=.reve 1",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "reflet(s) onirique(s) (objet 32079) au sac"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity),0) >= 3 FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32079",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.RefletsEtMarcheTests.Une_salle_de_combat_gagnee_verse_ses_reflets",
+   "source": "guide du jeu 3.3 (reflets dans les salles à toutes les intensités) ; nombre supposé, content/songes/reflets.json",
+   "graine": null,
+   "etiquettes": [
+    "songes",
+    "reflets",
+    "D1b-284"
+   ]
+  },
+  {
+   "id": "songes-0006",
+   "titre": "Gobribe, au Marché onirique, vend un Reflet onirique contre une Bribe de rêve",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238683394,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "boutique pnj=8000 action=11 acheter=1 objet=32079"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity),0) >= 1 FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32079",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.RefletsEtMarcheTests.Gobribe_vend_reflets_et_fragments_en_bribes",
+   "source": "devblog du Puits des Songes infinis, partie 2 (Gobribe, Marché onirique) ; prix supposé (1 bribe)",
+   "graine": null,
+   "etiquettes": [
+    "songes",
+    "marche",
+    "D1b-284"
+   ]
+  },
+  {
+   "id": "songes-0007",
+   "titre": "L'érosion des joueurs de la Fin du rêve se lit au journal, gardée d'une vague à l'autre",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "utiliser element=539616 competence=184 case=370 ouvert=iyj garder=1",
+    "envoyer op=ixf f1.3=4 attendre=izg",
+    "chat texte=.reve",
+    "attendre s=3",
+    "combat groupe=petit jouer=non",
+    "fin-de-tour tours=2",
+    "chat texte=.gagner",
+    "attendre s=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Songes] Érosion de"
+    },
+    {
+     "type": "journal",
+     "contient": "gardée d'une vague à l'autre"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.RefletsEtMarcheTests.L_erosion_des_joueurs_se_lit_au_journal",
+   "source": "guide du jeu 3.3 : à la Fin du rêve, l'érosion reste entre les vagues",
+   "graine": null,
+   "etiquettes": [
+    "songes",
+    "erosion",
+    "D1b-284"
+   ]
+  },
+  {
+   "id": "songes-0008",
+   "titre": "Rêve à deux : le second bot, invité au début du rêve, accepte (ixk), suit le propriétaire jusqu'à la Fin du rêve, et les deux reçoivent leurs bribes et une ligne au classement",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "base-ecrire base=world sql=\"DELETE FROM CharacterItems WHERE Gid = 32080 AND CharacterId IN (:perso, :perso_second)\" si_vide=ok",
+    "groupe",
+    "utiliser element=539616 competence=184 case=370 ouvert=iyj garder=1",
+    "envoyer op=ixf f1.3=1 attendre=izg",
+    "attendre s=2",
+    "second geste=\"envoyer op=ixk f1=1 attendre=izg\"",
+    "attendre s=3",
+    "chat texte=.reve",
+    "attendre s=4",
+    "second-combat passif=1",
+    "combat groupe=petit jouer=non",
+    "chat texte=.gagner",
+    "attendre s=6"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "dans son rêve (début du rêve)"
+    },
+    {
+     "type": "journal",
+     "contient": "rejoint le rêve de"
+    },
+    {
+     "type": "journal",
+     "contient": "suit le rêve de"
+    },
+    {
+     "type": "journal",
+     "contient": "2 rêveurs"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity),0) >= 25 FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32080",
+     "attendu": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity),0) >= 25 FROM CharacterItems WHERE CharacterId = (SELECT Id FROM Characters WHERE Name = 'Essaiun') AND Gid = 32080",
+     "attendu": 1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM LadderSonges WHERE CharacterId IN (:perso, (SELECT Id FROM Characters WHERE Name = 'Essaiun'))",
+     "attendu": 2
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.RevesAPlusieursTests (invitation, rêveurs au f5, bribes à chacun) ; journal [Songes] … rejoint le rêve de … ; CharacterItems 32080 des deux ; LadderSonges",
+   "source": "client 3.6.10.11 : iwt (InfiniteDreamTrackingUi.InviteGroup), iyd et ixk (ffl.bebx, becm/becn/beco), notification BREACH_INVITATION (texte 774367), InfoMessages 580-623",
+   "graine": null,
+   "etiquettes": [
+    "songes",
+    "a-plusieurs",
+    "classement",
+    "D1b-285"
+   ],
+   "garder_groupe": false
+  },
+  {
+   "id": "songes-0009",
+   "titre": "Le classement des Songes : la liste (iql → iqj) et la ligne du joueur (iqq → iqr)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 238551040,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=iql f1=0 attendre=iqj",
+    "envoyer op=iqq f3=0 attendre=iqr",
+    "envoyer op=iqk f1=0 f2=\"a\" attendre=iqm"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Songes] Classement envoyé à"
+    },
+    {
+     "type": "journal",
+     "contient": "[Songes] Classement : recherche"
+    },
+    {
+     "type": "journal",
+     "contient": "e (intensité"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.World.Songes.RevesAPlusieursTests.La_ligne_iqn_suit_les_numeros_lus_dans_le_client, La_base_du_classement_ne_garde_que_mieux",
+   "source": "client 3.6.10.11 : egd.xkr (iql/iqk puis iqq), egf.xln (iqj), egf.xlo (iqr f2), bo.mot (ligne iqn)",
+   "graine": null,
+   "note": "Après songes-0008 : le joueur y a sa ligne.",
+   "etiquettes": [
+    "songes",
+    "classement",
+    "D1b-285"
+   ]
+  }
+ ]
+}

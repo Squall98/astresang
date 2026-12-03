@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "categorie": "anomalies-rotation",
+  "section": "systemes-v1.evenements",
+  "titre": "Anomalies : rotation par calendrier (6 ouvertes, une nouvelle toutes les 20 min), message lzi, butin d'anomalie (fragment 26870)",
+  "fabrique": {
+    "par": "à la main (étape D1b-274, 30/11/2026)",
+    "le": "2026-11-30",
+    "source": "Managers/Anomalies.cs (RotationAnomalies, ButinsAnomalies) ; client 3.6.10.11 (monsters.globalDrops, alterations 50-52, spellstates 3383-3385)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "anomalies-rotation-0001",
+      "titre": "L'heure des anomalies avancée de 20 minutes : une anomalie se ferme, une autre s'ouvre, le message lzi arrive au joueur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54162249,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".anomalie auto\"",
+        "attendre s=1",
+        "envoyer op=ktm f2=\".anomalie avancer 20\" f3=0 attendre=lzi",
+        "chat texte=\".anomalie\"",
+        "chat texte=\".anomalie auto\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Anomalies\\] Ouverte : « .+ » \\(sous-zone \\d+\\) jusqu'à "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Anomalies\\] Fermée : sous-zone \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Anomalies\\] Rotation : 1 ouverte\\(s\\), 1 fermée\\(s\\) ; 2 message\\(s\\) lzi envoyé\\(s\\) à [1-9]\\d* joueur\\(s\\)"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "AnomaliesRotationEtButinsTests.La_liste_change_a_chaque_tranche_de_vingt_minutes_une_part_une_arrive + Le_message_lzi_porte_la_sous_zone_l_etat_et_la_fin",
+      "source": "D1b-274 (preuve attendue) ; lzi = AnomalySubareaInformationEvent (docs/opcodes-v1-systemes.md)",
+      "graine": null,
+      "zone": 916,
+      "etiquettes": [
+        "anomalies",
+        "rotation",
+        "lzi"
+      ],
+      "note": "Avancer de 20 min franchit toujours une tranche (durée 120 ÷ 6 ouvertes). « attendre=lzi » : le bot doit recevoir le message, sinon ❌."
+    },
+    {
+      "id": "anomalies-rotation-0002",
+      "titre": "Les 16 anomalies ouvertes, élixir uchronique mineur : dix combats contre 8 Araknes (52) dans la Campagne d Amakna (sous-zone 485, anomalie ouverte) : la ligne du Fragment d anomalie est tirée et le fragment tombe au sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 88084245,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".anomalie toutes\"",
+        "chat texte=\".anomalie elixir 1\"",
+        "chat texte=\".carac vitalite 20000\"",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "combat monstre=52 nombre=8 grade=0 jouer=fin joueur=tactique",
+        "chat texte=\".soigner\"",
+        "chat texte=\".anomalie elixir 0\"",
+        "chat texte=\".anomalie auto\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Anomalies] Élixir uchronique du personnage"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Butin\\] Monstre 52 .* 26870:[0-9.,]+%c"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #-?\\d+ : victoire"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 26870",
+          "hausse": true
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "AnomaliesRotationEtButinsTests.Le_fragment_tombe_sous_anomalie_ouverte_avec_l_elixir_mineur_seulement",
+      "source": "D1b-274 (preuve attendue) ; globalDrops 26870 « (HA=50|HS=3383)&Az=1&Pm!28049666 » 1 à 20 %",
+      "graine": null,
+      "zone": 485,
+      "etiquettes": [
+        "anomalies",
+        "butin",
+        "bot-renforce"
+      ],
+      "bot_renforce": true,
+      "note": "Bot renforcé (DV.209), jamais .gagner (DV.197). Taux réels du serveur : 1 % × 1,5 (taux) × 2,2 (bonus d anomalie 120 %) = 3,3 % par Arakne, 80 tirages : environ 93 % de chances d avoir au moins un fragment (un 👀/❌ sur l objet seul se rejoue ; la ligne tirée au journal prouve la condition). 30/11 soir : l'attendu « objet » restait à 0 même quand le fragment tombe (le bot ne compte pas les objets du butin de fin de combat, sans jeu) : remplacé par une requête en base (hausse du nombre de fragments au sac). La prospection n'entre pas dans cette ligne (3,3 % fixe)."
+    },
+    {
+      "id": "anomalies-rotation-0003",
+      "titre": "Avec l'élixir uchronique mineur, un Chronomorphe acharné (5887) battu dans les anomalies (sous-zone 916) donne un Fragment d'anomalie (taux de butin ×100 le temps du cas)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 196085762,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".anomalie elixir 1\"",
+        "reglage-base cle=taux.butin valeur=100",
+        "chat texte=\".carac vitalite 20000\"",
+        "chat texte=\".carac resistance 20\"",
+        "chat texte=\".soigner\"",
+        "combat monstre=5887 nombre=1 grade=0 jouer=fin joueur=tactique",
+        "reglage-base cle=taux.butin valeur=1.5",
+        "chat texte=\".anomalie elixir 0\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Anomalies] Élixir uchronique du personnage"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Butin\\] Monstre 5887 .* 26870:100%c"
+        },
+        {
+          "type": "journal",
+          "motif": "Fin du combat #-?\\d+ : victoire"
+        },
+        {
+          "type": "objet",
+          "objet": 26870,
+          "min": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "AnomaliesRotationEtButinsTests.Le_fragment_tombe_sous_anomalie_ouverte_avec_l_elixir_mineur_seulement",
+      "source": "D1b-274 (preuve attendue) ; globalDrops 26870 « (HA=50|HS=3383)&Az=1&Pm!28049666 » 1 à 20 %",
+      "graine": null,
+      "zone": 916,
+      "etiquettes": [
+        "anomalies",
+        "butin",
+        "bot-renforce"
+      ],
+      "bot_renforce": true,
+      "note": "Bot renforcé (DV.209), jamais .gagner (DV.197). Taux de butin ×100 (plafond 100 %) pour que la ligne de 1 % tombe à coup sûr, puis remis à 1,5.",
+      "actif": false,
+      "retire": "30/11 : Chronomorphe trop fort pour le personnage d essai (6 584 PV, effet 1048 chaque tour) ; remplacé par le cas 0002 (Arakne de la Campagne d Amakna)."
+    }
+  ]
+}

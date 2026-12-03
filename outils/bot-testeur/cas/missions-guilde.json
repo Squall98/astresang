@@ -1,0 +1,504 @@
+{
+ "schema": 1,
+ "categorie": "missions-guilde",
+ "section": "systemes-v1.missions-guilde",
+ "titre": "Missions de guilde : réserve de la semaine, relance, palier, remise à zéro du mardi (D1b-280) ; objectifs en combat, jalons, XP de guilde, onglet Missions (D1b-281) ; récompenses et missions liées : anomalie, songe, reconnaissances au coffre (D1b-282)",
+ "fabrique": {
+  "par": "à la main (D1b-280)",
+  "le": "2026-11-30",
+  "source": "Astresang/MissionsGuilde ; datos/missions_guilde.json ; tests Astresang.Tests.MissionsGuilde ; D1b-281 (ObjectifsMissionsGuilde, FenetreMissionsGuilde) ; D1b-282 (AccrochesMissionsGuilde, RecompensesMissionsGuilde, .missionsessai anomalie|songe)",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "missions-guilde-0001",
+   "titre": "Un meneur de guilde ouvre la réserve : 12 missions tirées pour la semaine, journal [Missions]",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1575,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsSemaine WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsReserve WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsRelancees WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsChoix WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    "chat texte=\".guilde créer EssaisMissions\"",
+    "chat texte=\".missions\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : semaine du \\d{4}-\\d\\d-\\d\\d ouverte, palier 1, 12 missions tirées"
+    },
+    {
+     "type": "journal",
+     "contient": "ouvre la réserve de la guilde"
+    },
+    {
+     "type": "message",
+     "contient": "Missions de la semaine du"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildeMissionsReserve r JOIN GuildMembers m ON m.GuildId = r.Guilde WHERE m.CharacterId = :perso AND r.Semaine = (SELECT MAX(Semaine) FROM GuildeMissionsSemaine s WHERE s.Guilde = m.GuildId)",
+     "attendu": 12
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.MissionsGuilde.SemaineMissionsGuildeTests.Une_guilde_a_sa_reserve_de_12_missions_et_la_garde_toute_la_semaine ; journal [Missions]",
+   "source": "D1b-280 (fiche : bot en guilde, ouvre l'onglet, tire la réserve)",
+   "graine": null,
+   "note": "L'onglet Missions de la fenêtre passe par les messages GuildMission* (D1b-271) ; en attendant, .missions fait la même demande."
+  },
+  {
+   "id": "missions-guilde-0002",
+   "titre": "Le meneur relance la place 1 : 50 kamas de guilde au palier 1, une relance comptée",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "sql": "UPDATE Guilds SET GuildKamas = 1000 WHERE Id = (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    "chat texte=\".missions relancer 1\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : place 1 relancée .*, 50 kamas de guilde"
+    },
+    {
+     "type": "message",
+     "contient": "Place 1 relancée"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT g.GuildKamas FROM Guilds g JOIN GuildMembers m ON m.GuildId = g.Id WHERE m.CharacterId = :perso",
+     "attendu": 950
+    },
+    {
+     "type": "base",
+     "requete": "SELECT s.Relances FROM GuildeMissionsSemaine s JOIN GuildMembers m ON m.GuildId = s.Guilde WHERE m.CharacterId = :perso ORDER BY s.Semaine DESC LIMIT 1",
+     "attendu": 1
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.MissionsGuilde.SemaineMissionsGuildeTests.La_relance_coute_les_kamas_de_guilde_du_palier_et_garde_rang_et_categorie",
+   "source": "D1b-280",
+   "graine": null
+  },
+  {
+   "id": "missions-guilde-0003",
+   "titre": "Palier 3 choisi, puis l'horloge avance d'une semaine : remise à zéro du mardi, nouvelle réserve au palier 3",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".missions palier 3\"",
+    "chat texte=\".missionsessai avancer 7\"",
+    "chat texte=\".missions\"",
+    "chat texte=\".missionsessai remettre\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "palier 3 choisi pour la semaine suivante"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Remise à zéro du mardi : semaine du \\d{4}-\\d\\d-\\d\\d"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : semaine du \\d{4}-\\d\\d-\\d\\d ouverte, palier 3, 12 missions tirées"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT s.Palier * 1000 + s.Relances * 100 + (SELECT COUNT(*) FROM GuildeMissionsReserve r WHERE r.Guilde = s.Guilde AND r.Semaine = s.Semaine) FROM GuildeMissionsSemaine s JOIN GuildMembers m ON m.GuildId = s.Guilde WHERE m.CharacterId = :perso ORDER BY s.Semaine DESC LIMIT 1",
+     "attendu": 3012
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.MissionsGuilde.SemaineMissionsGuildeTests.La_remise_du_mardi_ouvre_une_nouvelle_semaine_avec_le_palier_choisi_sans_les_relancees",
+   "source": "D1b-280 (fiche : remise à zéro du mardi en essai)",
+   "graine": null,
+   "note": "Palier 3, 0 relance, 12 missions = 3012."
+  },
+  {
+   "id": "missions-guilde-0004",
+   "titre": "Sans guilde, .missions le dit et ne tire rien",
+   "etant_donne": {
+    "personnage": "neuf",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".missions\""
+   ],
+   "alors": [
+    {
+     "type": "message",
+     "contient": "aucune guilde"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildMembers WHERE CharacterId = :perso",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "ServiceMissionsGuilde.GuildeAvecDroit (sans_guilde)",
+   "source": "D1b-280",
+   "graine": null
+  },
+  {
+   "id": "missions-guilde-0005",
+   "titre": "Par les messages de l'onglet Missions (D1b-271) : demander la réserve (jeu) puis enregistrer le palier 2 (jey)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=jeu",
+    "envoyer op=jey f1=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Le personnage \\d+ demande la réserve \\(guilde \\d+, semaine du \\d{4}-\\d\\d-\\d\\d, palier \\d, jauge \\d+/\\d+, 12 missions\\) : jff et jei envoyés"
+    },
+    {
+     "type": "journal",
+     "contient": "palier 2 choisi pour la semaine suivante"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT c.PalierSuivant FROM GuildeMissionsChoix c JOIN GuildMembers m ON m.GuildId = c.Guilde WHERE m.CharacterId = :perso",
+     "attendu": 2
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "RoutesMissionsGuilde (jeu, jey) ; journal [Missions]",
+   "source": "D1b-280 + docs/opcodes-v1-systemes.md (D1b-271)",
+   "graine": null,
+   "note": "Depuis D1b-281, jeu reçoit jff (jauge) et jei (réserve) : champs lus par REA, onglet rempli dans le vrai jeu."
+  },
+  {
+   "id": "missions-guilde-0006",
+   "titre": "Combat contre le Bouftou Royal dans sa salle : objectif +1, mission « Cour du Bouftou Royal » faite (+100 points), jalon 1 atteint, 40 XP de guilde en base",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 120063489,
+    "monstres": [
+     147
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".guilde créer EssaisMissions\"",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsJalons WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsProgres WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "UPDATE GuildeMissionsSemaine SET Points = 0 WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "sql": "UPDATE Guilds SET Experience = 0, Level = 1 WHERE Id = (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    "chat texte=\".missions\"",
+    "chat texte=\".missionsessai mission 1 2\"",
+    "chat texte=\".missionsessai points 4900\"",
+    "combat monstre=147 nombre=1 grade=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : objectif \\+1 \\(1/1\\) de la mission 2 « Cour du Bouftou Royal »"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : mission 2 « Cour du Bouftou Royal » faite : \\+100 points d'activité"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : jalon 1 atteint \\(palier 1, 5000 points\\) : \\+40 XP de guilde"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT g.Experience FROM Guilds g JOIN GuildMembers m ON m.GuildId = g.Id WHERE m.CharacterId = :perso",
+     "attendu": 40
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildeMissionsJalons j JOIN GuildMembers m ON m.GuildId = j.Guilde WHERE m.CharacterId = :perso AND j.Jalon = 1 AND j.Xp = 40",
+     "attendu": 1
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.MissionsGuilde.ObjectifsMissionsGuildeTests (Battre_le_Bouftou_Royal…, Chaque_jalon_paie…) ; journal [Missions]",
+   "source": "D1b-281 (fiche : combat contre le Bouftou Royal, « objectif +1 » puis « jalon atteint », XP de guilde en base)",
+   "graine": null,
+   "note": "La guilde part de 4 900 points (.missionsessai points) : les 100 points de la mission passent le jalon 1 (5 000)."
+  },
+  {
+   "id": "missions-guilde-0007",
+   "titre": "Un jalon ne paie qu'une fois : encore des points, pas de second « jalon 1 », XP inchangée jusqu'au jalon 2",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".missionsessai points 100\""
+   ],
+   "alors": [
+    {
+     "type": "message",
+     "contient": "0 jalon(s) atteint(s)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT g.Experience FROM Guilds g JOIN GuildMembers m ON m.GuildId = g.Id WHERE m.CharacterId = :perso",
+     "attendu": 40
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "ObjectifsMissionsGuildeTests.Chaque_jalon_paie_son_XP_de_guilde_une_seule_fois",
+   "source": "D1b-281",
+   "graine": null
+  },
+  {
+   "id": "missions-guilde-0008",
+   "titre": "Mission d'anomalie « Au cœur de l'anomalie » (162) : gardien d'anomalie battu sous l'élixir 3385 → objectif +1, mission faite (+800 points)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1575,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".guilde créer EssaisMissions\"",
+    "chat texte=\".missions\"",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsProgres WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    "chat texte=\".missionsessai anomalie fin\"",
+    "chat texte=\".missionsessai mission 1 162\"",
+    "chat texte=\".missionsessai anomalie gardien\"",
+    "chat texte=\".missionsessai anomalie etat 3385\"",
+    "chat texte=\".missionsessai anomalie gardien\"",
+    "chat texte=\".missionsessai anomalie fin\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Essai : Gardien d'anomalie battu \\(essai\\) : 0 objectif\\(s\\) avancé\\(s\\)\\."
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : objectif \\+1 \\(1/1\\) de la mission 162 « Au c.ur de l'anomalie »"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : mission 162 « Au c.ur de l'anomalie » faite : \\+800 points d'activité"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildeMissionsReserve r JOIN GuildMembers m ON m.GuildId = r.Guilde WHERE m.CharacterId = :perso AND r.Mission = 162 AND r.Faite = 1",
+     "attendu": 1
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "RecompensesEtMissionsLieesTests.Le_gardien_d_anomalie_passe_par_l_accroche_et_fait_la_mission",
+   "source": "D1b-282 (preuve attendue : une mission d'anomalie avance)",
+   "graine": null,
+   "note": "Sans l'élixir (premier « gardien ») rien ne bouge : critère HS=3385. Accroche d'essai en attendant l'intégration de D1b-274 (gardiens d'anomalie réels)."
+  },
+  {
+   "id": "missions-guilde-0009",
+   "titre": "Mission de songe « Plongée en Rêve I » (166) : un palier 2 ne compte pas, le palier 3 fait la mission (+500 points)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1575,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".guilde créer EssaisMissions\"",
+    "chat texte=\".missions\"",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsProgres WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    "chat texte=\".missionsessai mission 2 166\"",
+    "chat texte=\".missionsessai songe 1 2\"",
+    "chat texte=\".missionsessai songe 1 3\""
+   ],
+   "alors": [
+    {
+     "type": "message",
+     "contient": "0 objectif(s) avancé(s)"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : objectif \\+1 \\(1/1\\) de la mission 166 « Plongée en Rêve I » .*songe d'essai"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : mission 166 « Plongée en Rêve I » faite : \\+500 points d'activité"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM GuildeMissionsReserve r JOIN GuildMembers m ON m.GuildId = r.Guilde WHERE m.CharacterId = :perso AND r.Mission = 166 AND r.Faite = 1",
+     "attendu": 1
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "RecompensesEtMissionsLieesTests.L_essai_songe_du_staff_fait_avancer_Plongee_en_Reve_I_au_palier_3 ; Un_palier_de_songe_compte… ; FaitDeSonge (vraie salle via FightEvents.AlRepartir)",
+   "source": "D1b-282 (preuve attendue : une mission de Songes avance)",
+   "graine": null,
+   "note": "L'essai pose le fait qu'un combat gagné en salle de songe produit (FaitDeSonge) ; le vrai rêve (PNJ, salles) reste à jouer en jeu : voir BILAN D1b-282."
+  },
+  {
+   "id": "missions-guilde-0010",
+   "titre": "Remise du mardi : les reconnaissances (32442) des jalons de la semaine vont au coffre de guilde, onglet 1, une seule fois",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 1575,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".guilde créer EssaisMissions\"",
+    "chat texte=\".missionsessai remettre\"",
+    "chat texte=\".missions\"",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM GuildeMissionsJalons WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "UPDATE GuildeMissionsSemaine SET Points = 0 WHERE Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "si_vide": "ok",
+     "sql": "DELETE FROM CoffreGuildeObjets WHERE Gid = 32442 AND Guilde IN (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)"
+    },
+    "chat texte=\".missionsessai points 10000\"",
+    "chat texte=\".missionsessai avancer 7\"",
+    "chat texte=\".missions\"",
+    "chat texte=\".missionsessai avancer 0\"",
+    "chat texte=\".missionsessai remettre\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : jalon 2 atteint"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Missions\\] Guilde \\d+ : récompenses de la semaine du \\d{4}-\\d\\d-\\d\\d versées : 11 reconnaissance\\(s\\) \\(objet 32442\\) au coffre, onglet 1"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT SUM(o.Quantite) FROM CoffreGuildeObjets o JOIN GuildMembers m ON m.GuildId = o.Guilde WHERE m.CharacterId = :perso AND o.Gid = 32442 AND o.Onglet = 1",
+     "attendu": 11
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "RecompensesEtMissionsLieesTests.A_la_remise_du_mardi_les_reconnaissances_de_la_semaine_vont_au_coffre_une_seule_fois",
+   "source": "D1b-282 (preuve attendue : récompense de semaine au coffre)",
+   "graine": null,
+   "note": "10 000 points passent les jalons 1 et 2 du palier 1 (10 + 1 reconnaissances, client). « avancer 7 » fait la remise ; le second passage (« avancer 0 ») ne verse rien de plus : la base reste à 11."
+  }
+ ]
+}

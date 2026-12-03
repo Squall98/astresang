@@ -1,0 +1,204 @@
+{
+ "schema": 1,
+ "categorie": "hdv-historique",
+ "section": "base-eco.eco",
+ "titre": "HDV : une vente apparaît dans l'historique, son prix moyen dans l'onglet Acheter (étape D1b-47)",
+ "fabrique": {
+  "par": "étape D1b-47 (à la main)",
+  "le": "2026-11-20",
+  "source": "code Astresang/Hdv (GestesHdv.HistoriqueAsync, GestesHdv.EnvoyerPrixMoyensAsync, VentesHdv), bilans D1b-13 et D1b-66 ; complète base-eco-0009 à 0011 (D1b-66)",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "hdv-historique-0001",
+   "titre": "Un objet vendu à l'HDV apparaît dans l'onglet « Vendus » de la fenêtre « Historique des ventes »",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 289,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "note": "on peut acheter sa propre offre (permis comme l'officiel) : un seul compte suffit"
+   },
+   "quand": [
+    "fermer",
+    "marche case=354",
+    "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+    "ecran fenetre=AuctionHouse attendre=5",
+    "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+    "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+    "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+    "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+    "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+    "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000",
+    "hdv-historique",
+    "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+    "ecran fenetre=SalesHistory attendre=5"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "met en vente 1 × 289"
+    },
+    {
+     "type": "journal",
+     "motif": "achète l'offre \\d+ \\(1 × 289\\) à 100 kamas"
+    },
+    {
+     "type": "journal",
+     "motif": "Historique du compte \\d+ : [1-9]\\d* vente\\(s\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM hdv_ventes WHERE Vendeur = :compte AND Gid = 289",
+     "hausse": true
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests (historique : ventes et invendus du compte) ; journal [HDV] Historique du compte … ; table hdv_ventes",
+   "source": "ETAPE D1b-47 (preuve attendue : historique d'une vente affiché) ; message las lu par REA (D1b-66)",
+   "graine": null,
+   "etiquettes": [
+    "hdv",
+    "historique",
+    "souris-par-le-mod"
+   ],
+   "etant_donne_origine": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 289,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "note": "on peut acheter sa propre offre (permis comme l'officiel) : un seul compte suffit"
+   },
+   "quand_origine": [
+    "fermer",
+    "chat texte=\".reglage pin.actif false\"",
+    "marche case=354",
+    "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+    "ecran fenetre=AuctionHouse attendre=5",
+    "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+    "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+    "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+    "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+    "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+    "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000",
+    "hdv-historique",
+    "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+    "ecran fenetre=SalesHistory attendre=5"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+   },
+   "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+  },
+  {
+   "id": "hdv-historique-0002",
+   "titre": "À l'ouverture d'un HDV, le serveur envoie au jeu le prix moyen des objets déjà vendus (ivi)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191104004,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "note": "après hdv-historique-0001 (au moins une vente du Blé notée)"
+   },
+   "quand": [
+    "fermer",
+    "marche case=354",
+    "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+    "ecran fenetre=AuctionHouse attendre=5",
+    "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+    "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+    "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Prix moyens envoyés au compte \\d+ : [1-9]\\d* objet\\(s\\)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) > 0 FROM hdv_ventes WHERE Gid = 289",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests (prix moyen par unité, réglage hdv.prix_moyen_ventes) ; journal [HDV] Prix moyens envoyés (ligne ajoutée par D1b-47)",
+   "source": "ETAPE D1b-47 (prix moyen) ; ivi lu par REA (D1b-66 : elx.znr → AuctionHouseBuy.OnBidObjectListUpdate)",
+   "graine": null,
+   "etiquettes": [
+    "hdv",
+    "prix-moyen",
+    "souris-par-le-mod"
+   ],
+   "etant_donne_origine": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "note": "après hdv-historique-0001 (au moins une vente du Blé notée)"
+   },
+   "quand_origine": [
+    "fermer",
+    "chat texte=\".reglage pin.actif false\"",
+    "marche case=354",
+    "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+    "ecran fenetre=AuctionHouse attendre=5",
+    "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+    "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+    "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+   },
+   "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+  },
+  {
+   "id": "hdv-historique-0003",
+   "titre": "La colonne « Prix moyen » de l'onglet Acheter montre un nombre (100) pour le Blé vendu, et plus « ----- »",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "note": "après hdv-historique-0001 et une nouvelle offre de Blé en vente (sinon l'objet n'est pas listé)"
+   },
+   "quand": [
+    "ouvrir l'HDV des ressources, onglet Acheter, catégorie céréales, cliquer le Blé"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "Prix moyens envoyés au compte \\d+ : [1-9]\\d* objet\\(s\\)"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "journal [HDV] Prix moyens envoyés ; l'affichage de la colonne ne se juge qu'à l'écran (ligne D1b-66 de developpement\\ESSAIS-BETA.md)",
+   "source": "ETAPE D1b-47 (preuve attendue : prix moyen visible dans l'onglet Acheter)",
+   "graine": null,
+   "etiquettes": [
+    "hdv",
+    "prix-moyen",
+    "ecran"
+   ]
+  }
+ ]
+}

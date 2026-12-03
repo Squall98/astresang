@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "categorie": "cle-de-service",
+  "section": "panel",
+  "titre": "Routes du site et du panel avec la cle de service (DV.136) : jouer t8-preparer d'abord, bot lance par la variable d\'environnement ASTRESANG_CLE_SERVICE",
+  "fabrique": {
+    "par": "D1a-82 fiches-fin (essais/fiches-fin/reporter.py)",
+    "le": "2026-11-22",
+    "source": "cas des tours 4 a 8 de D1a-82, D1b-115, D1a-87",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "t8-preparer",
+      "titre": "Préparation de la copie : la 2FA du staff et le captcha coupés (copie d'essai seulement)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=comptes.2fa_staff_obligatoire valeur=false redemarrer=non",
+        "attendre s=1",
+        "reglage-base cle=comptes.captcha valeur=false redemarrer=non",
+        "attendre s=1",
+        "reglage-base cle=droits.test_tout_permis valeur=true redemarrer=non",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "base": "reglages",
+          "requete": "SELECT COUNT(*) FROM Valeurs WHERE (Cle='comptes.2fa_staff_obligatoire' AND Valeur='false') OR (Cle='comptes.captcha' AND Valeur='false') OR (Cle='droits.test_tout_permis' AND Valeur='true')",
+          "attendu": 3,
+          "_d312": "D1b-312 : reglage-base ne renvoie plus la réponse de .reglage ; preuve par la base reglages de la copie"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "reglages.db de la copie",
+      "source": "D1a-82 tour 8",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "tour8"
+      ],
+      "note": "le bot ne sait pas taper une 2FA ni un captcha : coupés dans la copie, pour jouer les routes du site et du panel",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour8\\fiches\\tour8-cle.json"
+    },
+    {
+      "id": "launcher-site-0001",
+      "titre": "Par le site, le navigateur revient vers 127.0.0.1 et le launcher reçoit un jeton de 30 jours lié au PC",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_origine": "compte actif, email vérifié"
+      },
+      "quand": [
+        {
+          "geste": "compte-mdp",
+          "nom": "Siteun"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Siteun",
+          "route": "site/demande",
+          "pkce": "1",
+          "port": 51234,
+          "etat": "essai-tour8-cle-d1a82",
+          "defi": "{pkce}",
+          "nomAppareil": "Windows · Launcher",
+          "garder": "demande",
+          "code": 200
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Siteun",
+          "route": "/site/v1/connexion",
+          "identifiant": "{login}",
+          "motDePasse": "{mdp}",
+          "garder": "jeton:site"
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Siteun",
+          "route": "/site/v1/launcher/autoriser",
+          "demande": "{demande}",
+          "code2fa": "",
+          "extraire": "retour:code:code_site",
+          "code": 200
+        },
+        {
+          "geste": "lanceur",
+          "compte": "Siteun",
+          "route": "site/echanger",
+          "verificateur": "{verificateur}",
+          "garder": "jeton",
+          "corps.code": "{code_site}",
+          "code": 200
+        }
+      ],
+      "alors": [
+        {
+          "type": "http",
+          "route": "/site/v1/launcher/autoriser",
+          "code": 200,
+          "contient": "\"etat\":\"ok\""
+        },
+        {
+          "type": "http",
+          "route": "site/echanger",
+          "code": 200,
+          "contient": "\"etat\":\"ok\""
+        },
+        {
+          "type": "base",
+          "base": "auth",
+          "requete": "SELECT CAST(ROUND(julianday(ExpireLe) - julianday(CreeLe)) AS INTEGER) FROM Sessions WHERE Espace = 'launcher' ORDER BY Id DESC LIMIT 1",
+          "attendu": 30
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Comptes.SeConnecterAvecLeSiteTests.Par_le_site_de_bout_en_bout_jeton_30_jours_et_ticket_de_60_s",
+      "source": "bilan DP-38, manques n° 1 ; tour 8 (clé de service, DV.136)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "DP-15",
+        "tour8"
+      ],
+      "note_tour8": "demande du launcher (PKCE comme le launcher), connexion au site, autorisation par /site/v1/launcher/autoriser avec la clé de service, puis échange du code de l'adresse de retour (le bot prend le code dans l'adresse au lieu de faire suivre un navigateur) ; « etat » de 16 caractères au moins (1re passe : 400 « etat invalide » avec « essai-t8 ») ; le champ « code » de site/echanger passe par « corps.code » (« code » = code HTTP attendu)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour8\\fiches\\tour8-cle.json"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "categorie": "banque-coffre",
+  "section": "base-social.banque",
+  "titre": "Banque et coffre de guilde : les restes (D1b-48) — preuve à l'écran",
+  "fabrique": {
+    "par": "à la main (D1b-48)",
+    "le": "2026-11-20",
+    "source": "Astresang/Banque, Astresang/CoffreGuilde ; tests BanqueRestesTests, CoffreGuildeRepriseTests",
+    "fige": false
+  },
+  "cas": [
+    {
+      "id": "banque-coffre-0001",
+      "titre": "Dépôt partiel en banque : 10 blés sur 37, le sac affiche 27 (et non 64)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 37
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "banque",
+        "deposer objet=289 quantite=10"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ : déposé \\d+ \\(10\\) → banque \\d+ \\(pile de \\d+\\)\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+          "difference": -10
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueRestesTests.Deux_depots_partiels_de_ble_font_une_seule_pile_en_banque_et_le_sac_garde_le_bon_reste ; Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Le_reste_d_une_pile_deposee_a_la_banque_part_en_ivj_avec_la_quantite_totale",
+      "source": "bilan D1b-17, « Ce qui reste » (37 − 10 affichait 64) ; corrigé D1b-73 (ivj)",
+      "graine": null,
+      "note": "À voir à l'écran : la pile de blés du sac affiche 27. carte : celle d'un banquier (modèle 6394, banquier bontarien), à poser quand le bot saura « parler » ; l'affichage 27 ne se juge qu'à l'écran",
+      "etiquettes": [
+        "banque",
+        "ivj"
+      ],
+      "quand_origine": [
+        "parler au banquier, réponse « Je voudrais consulter mon coffre » (banque ouverte)",
+        "glisser la pile de blés du sac vers la banque et choisir 10 dans la fenêtre de quantité (kcr { f1: 10, f2: uid })"
+      ],
+      "traduit_par": "D1a-76",
+      "maj_d1b228": "Le contrôle mesure les 10 blés déposés malgré le stock laissé par les cas précédents."
+    },
+    {
+      "id": "banque-coffre-0002",
+      "titre": "Deux dépôts de blés (10 puis 5) font une seule pile de 15 en banque",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 37
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "banque",
+        "deposer objet=289 quantite=10",
+        "deposer objet=289 quantite=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ : déposé \\d+ \\(5\\) → banque \\d+ \\(pile de \\d+\\)\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM BanqueObjets WHERE Compte = :compte AND Gid = 289 AND IFNULL(Effets, '') = '[]'",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+          "difference": -15
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueRestesTests.Deux_depots_partiels_de_ble_font_une_seule_pile_en_banque_et_le_sac_garde_le_bon_reste",
+      "source": "D1b-48 (piles identiques regroupées, réglage banque.regrouper_piles) ; D1b-67 notait « les piles ne fusionnent pas »",
+      "graine": null,
+      "note": "À voir à l'écran : une seule pile de blés dans la banque, sac à 22. le compte d'essai ne doit pas avoir déjà des blés en banque (sinon la pile attendue est plus grosse : le COUNT reste 1) ; carte d'un banquier",
+      "etiquettes": [
+        "banque",
+        "pile"
+      ],
+      "quand_origine": [
+        "parler au banquier, réponse « Je voudrais consulter mon coffre » (banque ouverte)",
+        "déposer 10 blés (kcr { f1: 10, f2: uid })",
+        "déposer 5 blés de la même pile (kcr { f1: 5, f2: uid })"
+      ],
+      "traduit_par": "D1a-76",
+      "maj_d1b228": "Le contrôle mesure les blés déposés malgré le stock laissé par les cas précédents."
+    },
+    {
+      "id": "banque-coffre-0003",
+      "titre": "Chez le banquier, .coffre passe de la banque au coffre de guilde",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisBanquier\"",
+        "banque",
+        "chat texte=\".coffre\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ \\(ouvre\\) « EssaisBanquier » onglet 1"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Le_passage_chez_le_banquier_vaut_sur_sa_carte_seulement",
+      "source": "D1b-17 « Ce qui reste » ; D1b-73 (le client 3.6 n'a ni réponse « coffre de guilde » chez le banquier ni bouton dans la banque)",
+      "graine": null,
+      "note": "À voir à l'écran : la fenêtre de la banque se ferme et celle du coffre de guilde s'ouvre (onglet 1). carte d'un banquier ; avec le réglage coffre_guilde.seulement_a_la_banque à oui, .coffre loin d'un banquier est refusé D1b-228 : avec la banque ouverte, .coffre la ferme et attend que le jeu confirme (kla) : seulement avec le jeu.",
+      "etiquettes": [
+        "coffre",
+        "banquier"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisBanquier\"",
+        "parler au banquier, réponse « Je voudrais consulter mon coffre » (banque ouverte)",
+        "chat texte=\".coffre\""
+      ],
+      "traduit_par": "D1a-76",
+      "maj_d1b228": "Le cas quitte la guilde courante et reçoit la guildalogemme consommée à la création."
+    },
+    {
+      "id": "banque-coffre-0004",
+      "titre": "Le menu « Déplacer l'objet vers › Coffre 2 » n'est plus grisé et déplace la pile",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          },
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer-fenetres",
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "reglage-base cle=coffre_guilde.niveaux_onglets valeur=1,1,1,1",
+        "banque",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-survoler fenetre=contextMenuRoot element=listElement_content avec=\"Déplacer l'objet vers\" ms=1500",
+        "ecran-verifier fenetre=contextMenu_1 element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenu_1 element=listElement_label contient=\"Coffre 2\" apres_ms=1500",
+        "ecran-cliquer fenetre=popup element=btnOk apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ déplace 289×10 de l'onglet 1 à l'onglet 2\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantite) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 2 AND Guilde = (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso)",
+          "attendu": 10
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Kgy_deplace_un_objet_vers_un_autre_onglet_avec_les_deux_droits",
+      "source": "bilan D1b-17 (menu grisé) ; D1b-73 (ito.f1 = types acceptés, kgy)",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "kgy",
+        "souris-par-le-mod"
+      ],
+      "note": "À voir à l'écran : le menu n'est pas grisé ; la pile quitte l'onglet 1.",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=Déplacer apres_ms=1200",
+        "ecran-verifier fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=Déplacer apres_ms=1200",
+        "ecran-verifier fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" apres_ms=1500"
+      ],
+      "tour2": "le relevé du 1er tour montre le menu principal sans sous-menu après le clic sur « Déplacer l'objet vers » : le sous-menu s'ouvre au survol ; clic remplacé par ecran-survoler (1,2 s)",
+      "quand_tour2": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-survoler fenetre=contextMenuRoot element=listElement_label contient=Déplacer ms=1200",
+        "ecran-verifier fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" apres_ms=1500"
+      ],
+      "tour3": "survol du libellé : le sous-menu ctr_subMenu reste vide (rect [697,583,277,0], relevé geste-banque-coffre-0004-2-apres.json) alors que les onglets 1,1,1,1 sont appliqués ; dernier essai : survol de la ligne entière (listElement_content). Si toujours vide : défaut du jeu probable (le jeu ne remplit pas « Déplacer l'objet vers »)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\banque-coffre.json",
+      "maj_d1b251": "Depuis V324 (coffre_guilde.seulement_a_la_banque) le coffre de guilde ne s'ouvre qu'après le banquier : geste « banque » ajouté avant « .coffre 1 » (fiche fausse depuis V324). Le sous-menu « Déplacer l'objet vers » est une fenêtre à part (contextMenu_1), avec « Coffre : Coffre 2/3/4 » actifs (relevé du 29/11, ecran-banque-coffre-0004-3.json) : la fiche le cherchait dans contextMenuRoot. Puis le jeu demande la quantité (fenêtre popup, 10 déjà écrit) : clic sur VALIDER (btnOk) ajouté. Contrôle en base limité à la guilde du personnage (les piles laissées par les passages d'avant comptaient : 20 au lieu de 10)."
+    },
+    {
+      "id": "banque-coffre-0005",
+      "titre": "Le meneur renomme l'onglet 1 (clic droit sur l'onglet) : le nouveau nom s'affiche et reste en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisNom\"",
+        "banque",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "envoyer op=jlp f1=\"Ressources\" f2=1 f4=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ modifie l'onglet 1 : « Ressources »"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT o.Nom FROM CoffreGuildeOnglets o JOIN Guilds g ON g.Id = o.Guilde WHERE g.Name = 'EssaisNom' AND o.Onglet = 1",
+          "attendu": "Ressources"
+        },
+        {
+          "type": "message",
+          "contient": "Onglet 1 du coffre modifié."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests (renommage avec et sans droit, nom trop long)",
+      "source": "bilan D1b-17 (renommer non fait) ; D1b-73 (jlp ; ordre f2 onglet / f4 icône à confirmer à l'écran)",
+      "graine": null,
+      "note": "À voir à l'écran : l'onglet 1 s'appelle « Ressources ». si le journal dit « modifie l'onglet » avec un autre numéro ou une icône bizarre, l'ordre f2/f4 de jlp est inversé (ESSAIS-BETA D1b-73)",
+      "etiquettes": [
+        "coffre",
+        "jlp",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisNom\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "envoyer op=jlp f1=\"Ressources\" f2=1 f4=1"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "maj_d1b251": "Depuis V324 (coffre_guilde.seulement_a_la_banque) le coffre de guilde ne s'ouvre qu'après le banquier : geste « banque » ajouté avant « .coffre 1 » (fiche fausse depuis V324)."
+    }
+  ],
+  "corrections": [
+    {
+      "le": "2026-11-21",
+      "par": "D1a-79",
+      "quoi": "banque-coffre-0005 : attendu message « Onglet 1 du coffre modifié. » (envoyé depuis D1b-98)"
+    },
+    {
+      "le": "2026-11-29",
+      "par": "D1b-251",
+      "quoi": "banque-coffre-0004, -0005 : « banque » avant « .coffre 1 » (V324 : coffre de guilde chez le banquier seulement) ; 0004 : sous-menu lu dans contextMenu_1"
+    }
+  ]
+}

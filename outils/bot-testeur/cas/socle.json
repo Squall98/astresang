@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "categorie": "socle",
+ "section": "socle.entree-et-sauvegardes",
+ "titre": "Socle : entrée en jeu, sauvegardes, coupure à chaud, contrôle des sorts",
+ "fabrique": {
+  "par": "à la main (D1b-123)",
+  "le": "2026-11-22",
+  "source": "essais/preuve-*.txt",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "socle-0001",
+   "titre": "Au lancement d'un combat, le joueur est écrit sur sa carte de surface",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat monstre=970 nombre=1 jouer=non"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Sauvegardes] Combat lancé"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+     "attendu": 154010883
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Socle.SocleSessionTests",
+   "source": "D1b-123 (lot J19), INV-018",
+   "graine": null
+  },
+  {
+   "id": "socle-0002",
+   "titre": "Une écriture en plein combat n'enregistre pas l'arène",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat monstre=970 nombre=1 jouer=non",
+    {
+     "geste": "envoyer",
+     "op": "ktm",
+     "f2": ".kamas 1",
+     "f3": 0
+    }
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+     "attendu": 154010883
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Socle.SocleSessionTests.Une_ecriture_en_plein_combat_n_ecrit_jamais_l_arene",
+   "source": "D1b-123 (lot J19), INV-018",
+   "graine": null
+  },
+  {
+   "id": "socle-0003",
+   "titre": "Un second choix du même personnage ne renvoie pas le bloc d'entrée",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    {
+     "geste": "envoyer",
+     "op": "kvw",
+     "f1": "moi"
+    }
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "reçu une seconde fois"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "Astresang.Tests.Socle.SocleSessionTests.Le_second_kvw_du_jeu_est_ignore",
+   "source": "D1b-123 (lot J19), INV-183",
+   "graine": null
+  },
+  {
+   "id": "socle-0004",
+   "titre": "Choisir un autre personnage sans quitter le monde est refusé",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    {
+     "geste": "envoyer",
+     "op": "kvw",
+     "f1": 1
+    }
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "sans quitter le monde"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Socle.SocleSessionTests.Un_autre_personnage_sans_quitter_le_monde_est_refuse",
+   "source": "D1b-123 (lot J19), INV-183",
+   "graine": null
+  },
+  {
+   "id": "socle-0005",
+   "titre": "Un message inconnu n'écrit que son type et sa forme à la console",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    {
+     "geste": "envoyer",
+     "op": "zzq",
+     "f1": "\"48215937\""
+    }
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "PAQUET CLIENT NON GÉRÉ DÉTECTÉ : zzq"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Socle.SocleJournalEtReglagesTests",
+   "source": "D1b-123 (lot J19), INV-105",
+   "graine": null
+  },
+  {
+   "id": "socle-0006",
+   "titre": ".niveau garde les caractéristiques déjà réparties",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010883,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    {
+     "geste": "envoyer",
+     "op": "ktm",
+     "f2": ".niveau 120",
+     "f3": 0
+    }
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Commandes] Niveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Socle.SocleSessionTests.Level_ne_remet_pas_les_caracteristiques_a_zero",
+   "source": "D1b-123 (lot J19), INV-286",
+   "graine": null
+  }
+ ]
+}

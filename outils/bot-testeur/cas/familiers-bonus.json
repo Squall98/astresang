@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "categorie": "familiers-bonus",
+  "section": "personnage.familiers",
+  "titre": "Un familier donne ses bonus de départ dès le niveau 0 (Dofus 3), et le staff en donne un par ligne",
+  "fabrique": {"par": "étape D1b-80 (à la main)", "le": "2026-11-18", "source": "Astresang/Familiers/ReglesFamiliers.cs (Valeur, BonusNiveau0) ; NaissanceFamiliers.EffetsNeufs ; Admin/Personnages/EnJeu.cs et MagasinPersonnages.cs (DonnerObjet)", "fige": true},
+  "cas": [
+    {
+      "id": "familiers-bonus-0001",
+      "titre": "Un Chacha neuf arrive au niveau 0 avec 7 puissance et 4 fuite (bonus de départ), plus 70/40",
+      "etant_donne": {"personnage": "admin", "carte": null, "monstres": [], "objets": [], "quete": null},
+      "quand": ["chat texte=.item 1728 1", "attendre s=1"],
+      "alors": [
+        {"type": "base", "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity = 1 AND Effects LIKE '%[2821,0,0,0]%' AND Effects LIKE '%[138,7,0,0]%' AND Effects LIKE '%[752,4,0,0]%'", "hausse": true},
+        {"type": "journal", "motif": "\\[Familiers\\] Familier neuf 1728 \\(objet \\d+\\) du personnage \\d+ : niveau 0\\."}
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "BonusNiveau0Tests.Un_familier_niveau_0_50_100_donne_les_bonus_de_la_regle_officielle ; NaissanceFamiliersTests.Le_familier_neuf_est_reecrit_en_base_et_en_memoire_les_anciens_ne_bougent_pas",
+      "source": "mission D1b-80 (refonte Dofus 3 : bonus dès le niveau 0) ; données du client (tranche « 0 niveau » de 1728 : 7 et 4)",
+      "graine": null,
+      "note": "Réglages par défaut : familiers.niveau_depart = 0, familiers.bonus_niveau_0 = oui."
+    },
+    {
+      "id": "familiers-bonus-0002",
+      "titre": "Trois Chacha donnés d'un coup par .item arrivent sur trois lignes, chacun au niveau 0 avec son bonus de départ",
+      "etant_donne": {"personnage": "admin", "carte": null, "monstres": [], "objets": [], "quete": null},
+      "quand": ["chat texte=.item 1728 3", "attendre s=1"],
+      "alors": [
+        {"type": "base", "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity = 1 AND Effects LIKE '%[2821,0,0,0]%' AND Effects LIKE '%[138,7,0,0]%'", "difference": 3},
+        {"type": "journal", "motif": "\\[Familiers\\] Familier neuf 1728 \\(objet \\d+\\) du personnage \\d+ : niveau 0\\.", "nombre": 3}
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "EmpilageFamiliersTests.Deux_familiers_neufs_identiques_arrivent_sur_deux_lignes (GrantAsync) ; BonusNiveau0Tests.Le_familier_neuf_et_ses_gains_gardent_le_bonus_de_depart",
+      "source": "mission D1b-80 (familiers créés en lot par le staff), bilan D1b-75",
+      "graine": null
+    },
+    {
+      "id": "familiers-bonus-0003",
+      "titre": "Le panel du staff donne 3 Chacha à un personnage déconnecté : 3 lignes au niveau 0, pas une pile complète",
+      "etant_donne": {"personnage": "admin", "carte": null, "monstres": [], "objets": [], "quete": null},
+      "quand": ["personnage déconnecté ; panel : fiche du personnage › donner l'objet 1728, quantité 3, jets parfaits", "reconnecter le personnage"],
+      "alors": [
+        {"type": "base", "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity = 1 AND Effects LIKE '%[2821,0,0,0]%' AND Effects LIKE '%[138,7,0,0]%'", "difference": 3},
+        {"type": "base", "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Quantity > 1", "attendu": 0}
+      ],
+      "mode": "humain",
+      "preuve_serveur": "BonusNiveau0Tests.Le_staff_qui_donne_3_familiers_hors_ligne_cree_3_lignes_au_niveau_de_depart",
+      "source": "mission D1b-80 ; bilan D1b-75 (« Staff en jeu … encore une ligne de N ») et D1b-68 (panel hors session inchangé)",
+      "graine": null,
+      "note": "Le bot ne sait pas piloter le panel : à faire à la main. La seconde requête suppose qu'aucune vieille pile de Chacha n'existait (sinon comparer avant/après)."
+    },
+    {
+      "id": "familiers-bonus-0004",
+      "titre": "L'infobulle d'un familier neuf montre niveau 0 et ses bonus de départ (7 puissance, 4 fuite pour un Chacha)",
+      "etant_donne": {"personnage": "admin", "carte": null, "monstres": [], "objets": [], "quete": null},
+      "quand": ["chat texte=.item 1728 1", "survoler le Chacha dans le sac"],
+      "alors": [
+        {"type": "base", "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[138,7,0,0]%'", "hausse": true}
+      ],
+      "mode": "humain",
+      "preuve_serveur": "BonusNiveau0Tests.Un_familier_niveau_0_50_100_donne_les_bonus_de_la_regle_officielle",
+      "source": "mission D1b-80 (« Infobulle à l'écran : ESSAIS-BETA.md »)",
+      "graine": null
+    }
+  ]
+}

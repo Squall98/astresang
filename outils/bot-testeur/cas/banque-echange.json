@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "categorie": "banque-echange",
+  "section": "base-eco.banque-echange",
+  "titre": "Banque (boutons Transférer) et échange entre deux joueurs (changement de carte)",
+  "fabrique": {
+    "par": "à la main (D1b-67)",
+    "le": "2026-11-18",
+    "source": "Astresang/Banque, Astresang/Echange (ProtocoleTransfert), tests BanqueEchangeRepriseTests",
+    "fige": false
+  },
+  "cas": [
+    {
+      "id": "banque-echange-0001",
+      "titre": "Deux joueurs sur la même carte échangent un objet contre des kamas : l'objet change de main une seule fois",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"attendre s=1\"",
+        "second geste=\"chat texte=.kamas 1000\" verdict=ignorer",
+        "echange",
+        "deposer objet=289 quantite=4",
+        "second geste=\"kamas montant=300\"",
+        "echange-valider",
+        "second geste=\"echange-valider\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Échange]",
+          "nombre_max": 20
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Échange\\] \\d+ donne 1 objet\\(s\\) et 0 kamas, \\d+ donne 0 objet\\(s\\) et 300 kamas : fait\\.",
+          "nombre": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": -4
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueEchangeRepriseTests.Sur_la_meme_carte_l_echange_se_fait_une_seule_fois",
+      "source": "bilan D1b-14 (échange) ; D1b-67",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "echange"
+      ],
+      "quand_origine": [
+        "a-deux geste=\"attendre s=1\"",
+        "le premier demande un échange au second (kbl { f1: second, f3: 1 }), le second accepte (kgi)",
+        "le premier pose 4 objets 289 (kcr { f1: 4, f2: uid }), le second pose 300 kamas (kee { f1: 300 })",
+        "les deux valident (kep { f1: 1 })"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "banque-echange-0002",
+      "titre": "Un joueur change de carte pendant l'échange : annulé chez les deux, aucun objet ni kama ne bouge",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"attendre s=1\"",
+        "second geste=\"chat texte=.kamas 1000\" verdict=ignorer",
+        "echange",
+        "deposer objet=289 quantite=4",
+        "second geste=\"kamas montant=300\"",
+        "echange-valider",
+        "teleport carte=154010371",
+        "second geste=\"echange-valider\" verdict=ignorer"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Échange\\] \\d+ change de carte \\(154010883 → 154010371\\) : échange avec \\d+ annulé\\.",
+          "nombre": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            ": fait."
+          ]
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": 0
+        },
+        {
+          "type": "kamas",
+          "difference": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueEchangeRepriseTests.Changer_de_carte_pendant_un_echange_l_annule_sans_rien_perdre_ni_doubler",
+      "source": "bilan D1b-14, « Ce qui reste » : changer de carte ne fermait pas l'échange ; D1b-67",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "echange",
+        "carte"
+      ],
+      "quand_origine": [
+        "a-deux geste=\"attendre s=1\"",
+        "le premier demande un échange au second, le second accepte ; le premier pose 4 objets 289, le second pose 300 kamas ; le premier valide",
+        "teleport carte=154010371",
+        "le second valide (kep { f1: 1 })"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "banque-echange-0003",
+      "titre": "Le second joueur change de carte avant d'accepter : la demande s'annule",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"attendre s=1\"",
+        "echange accepter=0",
+        "second geste=\"teleport carte=154010371\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Échange\\] \\d+ change de carte \\(154010883 → 154010371\\) : échange avec \\d+ annulé\\.",
+          "nombre": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueEchangeRepriseTests.Changer_de_carte_avant_d_accepter_annule_la_demande",
+      "source": "D1b-67",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "echange",
+        "carte"
+      ],
+      "quand_origine": [
+        "a-deux geste=\"attendre s=1\"",
+        "le premier demande un échange au second (kbl), le second ne répond pas",
+        "le second se téléporte sur la carte 154010371"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "banque-echange-0004",
+      "titre": "Échange : « Transférer tout » met tout le sac dans l'offre sauf les objets liés, et remet les « prêts » à non",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"attendre s=1\"",
+        "echange",
+        "second geste=\"echange-valider\"",
+        "envoyer op=kez",
+        "envoyer op=kcg"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Échange\\] \\d+ : transfert ToutDuSac, \\d+ objet\\(s\\)\\.",
+          "nombre": 1
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Échange\\] \\d+ : transfert ToutVersSac, \\d+ objet\\(s\\)\\.",
+          "nombre": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueEchangeRepriseTests.Tout_transferer_met_le_sac_dans_l_offre_sauf_le_lie_et_le_porte",
+      "source": "bilan D1b-14, « Ce qui reste » : boutons tout transférer ; messages lus par REA (D1b-67)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "echange",
+        "transfert"
+      ],
+      "quand_origine": [
+        "a-deux geste=\"attendre s=1\"",
+        "échange ouvert ; le second valide ; le premier envoie kez { } (bouton Transférer > tout)",
+        "le premier envoie kcg { } (tout reprendre)"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "banque-echange-0005",
+      "titre": "Banque : « Transférer tout » vide le sac dans la banque, puis « tout » côté banque le rend identique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "banque",
+        "envoyer op=kez",
+        "envoyer op=kcg"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ \\(perso \\d+\\) : transfert ToutDuSac, \\d+ / \\d+ objet\\(s\\)\\.",
+          "nombre": 1
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ \\(perso \\d+\\) : transfert ToutVersSac, \\d+ / \\d+ objet\\(s\\)\\.",
+          "nombre": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT (SELECT IFNULL(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289) + (SELECT IFNULL(SUM(Quantite),0) FROM BanqueObjets WHERE Compte = :compte AND Gid = 289)",
+          "difference": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT IFNULL(SUM(Quantite),0) FROM BanqueObjets WHERE Compte = :compte AND Gid = 289",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueEchangeRepriseTests.Tout_deposer_puis_tout_retirer_rend_le_sac_identique",
+      "source": "bilan D1b-14 ; ESSAIS-BETA (D1b-14, « tout transférer ») ; D1b-67",
+      "graine": null,
+      "note": "carte : celle d un banquier (modèle 6394, banquier bontarien), à poser quand le bot saura « parler »",
+      "etiquettes": [
+        "banque",
+        "transfert"
+      ],
+      "quand_origine": [
+        "parler au banquier, réponse « Je voudrais consulter mon coffre » (banque ouverte)",
+        "envoyer kez { } (bouton Transférer > tout, côté inventaire)",
+        "envoyer kcg { } (bouton Transférer > tout, côté banque)"
+      ],
+      "traduit_par": "D1a-76",
+      "maj_d1b251": "« Tout » côté banque reprend aussi ce que la banque avait déjà (blés laissés par d'autres cas) : le sac ne revient pas à l'identique. Contrôle remplacé par : blés sac + banque inchangés, banque vide de blés à la fin."
+    },
+    {
+      "id": "banque-echange-0006",
+      "titre": "Banque : « Transférer les existants » ne dépose que les objets dont le modèle est déjà en banque",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          },
+          {
+            "objet": 44,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "banque",
+        "deposer objet=289 quantite=3",
+        "envoyer op=kgx"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 44 AND Position = 63",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueEchangeRepriseTests.Transferer_les_existants_et_une_liste_a_la_banque",
+      "source": "D1b-67",
+      "graine": null,
+      "etiquettes": [
+        "banque",
+        "transfert"
+      ],
+      "quand_origine": [
+        "banque ouverte ; déposer 3 objets 289 (kcr { f1: 3, f2: uid })",
+        "envoyer kgx { } (Transférer > existants)"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "banque-echange-0007",
+      "titre": "Banque ouverte puis changement de carte : la banque se ferme",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "banque",
+        "teleport carte=154010371",
+        "envoyer op=kez"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Banque\\] Compte \\d+ \\(perso \\d+\\) : changement de carte \\(\\d+ → 154010371\\), banque fermée\\.",
+          "nombre": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "transfert ToutDuSac"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.BanqueEchangeRepriseTests.Changer_de_carte_ferme_la_banque",
+      "source": "D1b-67",
+      "graine": null,
+      "etiquettes": [
+        "banque",
+        "carte"
+      ],
+      "quand_origine": [
+        "banque ouverte",
+        "teleport carte=154010371",
+        "envoyer kez { }"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "banque-echange-0008",
+      "titre": "Les boutons « Transférer » de la banque et de l'échange, à la souris, font ce qu'ils disent",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "à la souris : bouton Transférer de l'inventaire (tout, existants, visibles, sélection), puis celui de la banque ; puis dans un échange à deux"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "transfert (ToutDuSac|ExistantsDuSac|ListeDuSac|ToutVersSac|ExistantsVersSac|ListeVersSac)"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "ProtocoleTransfertTests + BanqueEchangeRepriseTests ; messages lus dans le client (essais/rea/transfert*.c)",
+      "source": "ESSAIS-BETA (D1b-14, D1b-67)",
+      "graine": null,
+      "etiquettes": [
+        "banque",
+        "echange",
+        "transfert",
+        "ecran"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "le": "2026-11-29",
+      "par": "D1b-251",
+      "quoi": "banque-echange-0005 : contrôle indépendant du stock déjà en banque"
+    }
+  ]
+}

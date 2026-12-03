@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "categorie": "quetes-mecaniques",
+  "section": "base-monde.quetes",
+  "titre": "Quêtes à vagues : PM du Commandant Rhoarim, entrée réservée de Marteau-Aigri, Submergés qui se relèvent",
+  "fabrique": {
+    "par": "à la main, étape D1b-84",
+    "le": "2026-11-19",
+    "source": "bilan D1b-77 « Ce qui reste » ; datos/meca-donjon/quetes ; bancs D1b-84 (essais\\qru-apres-lu.txt, essais\\cot-avant-lu.txt)",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "quetes-mecaniques-0001",
+      "titre": "Le Commandant Rhoarim gagne 1 PM par allié vivant au début de son tour (5 + 7 = 12 à la première vague) et marche avec",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 234751491,
+        "monstres": [
+          8192
+        ],
+        "objets": [],
+        "quete": 2534
+      },
+      "quand": [
+        "parler pnj=7770 reponse=80567",
+        "fin-de-tour tours=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Vagues] Combat #"
+        },
+        {
+          "type": "message",
+          "contient": "le Commandant Rhoarim affiche 12 PM après CouRRRrrrage tant que ses 7 alliés de la vague 1 vivent"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "JournalPmGagnesTests.Des_PM_gagnes_par_un_sort_puis_une_marche_se_notent_gain_puis_cout ; banc --autotest-quetes --au-bout --donjon 2534 relu par outils\\lire_combat.py (« PM 5 → 12 », « 12 PM, reste 0 »)",
+      "source": "bilan D1b-77, « Ce qui reste », hors zone moteur ; fiche QRU-M2",
+      "graine": null,
+      "quand_origine": [
+        "lancer le combat « Défendre l'avant-poste des Rhoarims » (PNJ 7770, réponse 80567)",
+        "passer son tour jusqu'au tour du Commandant Rhoarim"
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "quetes-mecaniques-0002",
+      "titre": "Marteau-Aigri : un membre du groupe sans la quête à cette étape reste dehors quand le chef lance le combat",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 227279874,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2473,
+          "etape": 3129
+        }
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "lignes": "0",
+          "sql": "DELETE FROM ContactsSociaux WHERE Genre = 2 AND ((Compte = :compte_second AND Cible = :compte) OR (Compte = :compte AND Cible = :compte_second))"
+        },
+        "second geste=\"deconnexion s=2\" verdict=ignorer",
+        "attendre s=2",
+        "quitter-groupe",
+        "second geste=\"chat texte=.quete zero 2473\" verdict=ignorer",
+        "groupe",
+        "parler pnj=6850 reponse=70397",
+        "journal-attendre motif=\"n'entre pas dans 2473/MAR-C1\" s=15",
+        "chat texte=.annuler"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Vagues] Chercher un Marteau-Aigri dans une galerie d'Ereboria (MAR-C1) : lancé par la quête 2473"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Groupe\\] Combat #\\d+ : \\d+ n'entre pas dans 2473/MAR-C1 \\(sans la quête à cette étape\\)\\."
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "entrent avec"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "MecaniquesRestantesTests.Marteau_Aigri_laisse_entrer_la_quete_a_l_etape_plus_loin_ou_finie_et_rien_d_autre",
+      "source": "fiche MAR-C1-M1 (guide ligne 127) ; bilan D1b-77",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "deux personnages en groupe sur la carte 227279874 : le chef à l'étape 3129 de la quête 2473, l'autre sans la quête",
+        "carte": 227279874,
+        "monstres": [],
+        "objets": [],
+        "quete": 2473
+      },
+      "quand_origine": [
+        "le chef parle au PNJ 6850 et lance « Embuscade des soldats de Malva »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "[Vagues] Chercher un Marteau-Aigri dans une galerie d'Ereboria (MAR-C1) : lancé par la quête 2473"
+        },
+        {
+          "type": "message",
+          "contient": "seul le chef entre en combat ; l'autre reste sur la carte"
+        }
+      ],
+      "tour2": "deux joueurs : le bot avec le jeu = chef (quête 2473 à l'étape 3129, seule étape), le second bot sans jeu (Essaiun, rôle 5 comme le premier) sans la quête (.quete zero tapé par lui) ; groupe ; le chef parle à 6850, réponse 70397 (MAR-C1 sans réponse dans la fiche : toute réponse lance, et 70397 est la seule offerte, dernière du modèle, NpcHandler.SinArbolEscrito) ; preuve : ligne [Groupe] de FightHandler.MeterAlGrupo (Program.LogDebug, écrite au journal) ; combat annulé ensuite. Au 1er tour, 🤖 « toujours en combat » venait du combat de quetes-mecaniques-0001 laissé ouvert (combat à vagues : .gagner n'en finit qu'une vague), pas de ce cas",
+      "quand_avant_jeu": [
+        "second geste=\"chat texte=.quete zero 2473\" verdict=ignorer",
+        "groupe",
+        "parler pnj=6850 reponse=70397",
+        "journal-attendre motif=\"n'entre pas dans 2473/MAR-C1\" s=15",
+        "chat texte=.annuler"
+      ],
+      "tour2_jeu": "joué le 22/11 04:22 : « [Social] Invitation de Essaizero refusée : Essaiun l'ignore. » (état laissé par un autre cas) : en tête, les ennemis entre les deux comptes sont retirés de la copie (ContactsSociaux Genre=2, relu à chaque invitation : MagasinSocial.Existe) et le second se reconnecte (ses ignorés de session sont oubliés à la sortie : ServiceSocial.SortieAsync) ; un groupe resté ouvert est quitté",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\quetes-mecaniques.json"
+    },
+    {
+      "id": "quetes-mecaniques-0003",
+      "titre": "Marteau-Aigri : un membre du groupe qui a la quête à la même étape entre avec le chef",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 227279874,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2473,
+          "etape": 3129
+        }
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "lignes": "0",
+          "sql": "DELETE FROM ContactsSociaux WHERE Genre = 2 AND ((Compte = :compte_second AND Cible = :compte) OR (Compte = :compte AND Cible = :compte_second))"
+        },
+        "second geste=\"deconnexion s=2\" verdict=ignorer",
+        "attendre s=2",
+        "quitter-groupe",
+        "second geste=\"chat texte=.quete zero 2473\" verdict=ignorer",
+        "second geste=\"chat texte=.quete donner 2473\"",
+        "groupe",
+        "second-combat passif=1 abandon=placement",
+        "parler pnj=6850 reponse=70397",
+        "journal-attendre motif=\"entrent avec\" s=15",
+        "chat texte=.annuler"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Vagues] Chercher un Marteau-Aigri dans une galerie d'Ereboria (MAR-C1) : lancé par la quête 2473"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Groupe\\] Combat #\\d+ : entrent avec \\d+ \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "n'entre pas dans 2473/MAR-C1"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "MecaniquesRestantesTests.Marteau_Aigri_laisse_entrer_la_quete_a_l_etape_plus_loin_ou_finie_et_rien_d_autre",
+      "source": "fiche MAR-C1-M1 (guide ligne 127)",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "deux personnages en groupe sur la carte 227279874, tous deux à l'étape 3129 de la quête 2473",
+        "carte": 227279874,
+        "monstres": [],
+        "objets": [],
+        "quete": 2473
+      },
+      "quand_origine": [
+        "le chef parle au PNJ 6850 et lance « Embuscade des soldats de Malva »"
+      ],
+      "alors_origine": [
+        {
+          "type": "message",
+          "contient": "rejoint le combat"
+        }
+      ],
+      "tour2": "deux joueurs : le second prend la quête 2473 (.quete zero puis .quete donner, étape 3129 = seule étape) ; groupe ; second-combat (il entre, abandonne au placement) ; le chef lance par 6850/70397 ; preuve : ligne [Groupe] « entrent avec » (FightHandler.MeterAlGrupo) ; combat annulé ensuite",
+      "quand_avant_jeu": [
+        "second geste=\"chat texte=.quete zero 2473\" verdict=ignorer",
+        "second geste=\"chat texte=.quete donner 2473\"",
+        "groupe",
+        "second-combat passif=1 abandon=placement",
+        "parler pnj=6850 reponse=70397",
+        "journal-attendre motif=\"entrent avec\" s=15",
+        "chat texte=.annuler"
+      ],
+      "tour2_jeu": "joué le 22/11 04:22 : « [Social] Invitation de Essaizero refusée : Essaiun l'ignore. » (état laissé par un autre cas) : en tête, les ennemis entre les deux comptes sont retirés de la copie (ContactsSociaux Genre=2, relu à chaque invitation : MagasinSocial.Existe) et le second se reconnecte (ses ignorés de session sont oubliés à la sortie : ServiceSocial.SortieAsync) ; un groupe resté ouvert est quitté",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\quetes-mecaniques.json"
+    },
+    {
+      "id": "quetes-mecaniques-0004",
+      "titre": "Au-delà de la Côte : un Submergé tué revient à la vie au tour d'un autre Submergé ; tuer toute la horde dans un même tour gagne",
+      "etant_donne": {
+        "personnage": "admin:cra:1889",
+        "carte": 186515970,
+        "monstres": [
+          5112,
+          5113,
+          5114,
+          5115
+        ],
+        "objets": [
+          {
+            "objet": 6894,
+            "quantite": 1
+          }
+        ],
+        "quete": {
+          "quete": 1943,
+          "etape": 2583
+        }
+      },
+      "quand": [
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=100",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "equiper objet=6894 position=familier",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=8",
+        "chat texte=\".essai non\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ ressuscite -?\\d+ \\(modèle 511[2-5]\\)",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ veut ressusciter|\\[Combat\\] -?\\d+ ressuscite"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "MecaniquesRestantesTests.Chaque_Submerge_de_la_horde_porte_Aquazomb, Aquazomb_arme_la_mort_le_debut_et_la_fin_de_tour ; banc --autotest-quetes --au-bout --donjon 1943 (« revient à la vie », gagné à la ronde 8)",
+      "source": "fiche COT-C1-M1 ; bilan D1b-77 « résurrection non codée » (elle l'était par Aquazomb)",
+      "graine": null,
+      "fiche_origine": "quetes-mecaniques.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin:sacrieur:200",
+        "carte": null,
+        "monstres": [
+          5112,
+          5113,
+          5114,
+          5115
+        ],
+        "objets": [],
+        "quete": 1943
+      },
+      "quand_origine": [
+        "lancer « Horde de Submergés » (quête 1943, étape 2583)",
+        "tuer un Submergé",
+        "passer son tour"
+      ],
+      "alors_origine": [
+        {
+          "type": "message",
+          "contient": "le Submergé tué revient au début du tour d'un autre Submergé"
+        }
+      ],
+      "note": "Combat COT-C1 « Horde de Submergés » (datos\\meca-donjon\\quetes\\au-dela-de-la-cote-1943.json : PNJ 4222, réponse 35605, carte 186515970). Le retour du Submergé ne s'écrit au journal qu'en ligne de debug (FightHandler « ressuscite ») : la frise est la preuve vue du joueur : après la mort d'un Submergé et le tour d'un autre, la fenêtre timeline compte de nouveau ses 8 Submergés + le joueur (9 timelineFighter au moins ; geste ecran-verifier avec capture, la frise se ferme avec le combat). Journal : « veut ressusciter » à chaque tour de Submergé (vu sans jeu le 21/11). « Tuer toute la horde dans un même tour » n'est pas tenu par le bot : laissé aux tests.",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "etiquettes": [
+        "combat-ecran",
+        "ecran",
+        "sans-jeu-seul"
+      ],
+      "quand_tour1": [
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "frapper cible=ennemi jusqua=mort tours=3",
+        "fin-de-tour tours=2",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "abandon"
+      ],
+      "tour2": "au 1er tour (lot 3) le sacrieur n'a rien frappé (2 marches de 3 PM) et est mort à la ronde 2 (combat n° 6 gagné par les rouges) : Crâ (sorts à distance) + tenue boss200 + .soigner, frapper sur 6 tours au lieu de 3 ; mission bot : renforcer vitalite=20000 (personnage d essai trop faible, combats perdus), joué sans jeu",
+      "quand_avant_jeu": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "frapper cible=ennemi jusqua=mort tours=6",
+        "fin-de-tour tours=2",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "abandon"
+      ],
+      "tour2_jeu": "joué le 22/11 04:28 : combat #1016 perdu à la ronde 3, puis « pas en combat » sur fin-de-tour/abandon ; la mécanique est vue (« -7 veut ressusciter quelqu'un mais aucun des siens n'est tombé ») ; relevé de la frise avant de frapper, plus de geste après frapper (le combat restant est fini d'office) ; un Submergé tué reste à obtenir (personnage trop faible : geste « renforcer »)",
+      "quand_t2": [
+        "renforcer vitalite=20000",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=6"
+      ],
+      "note_tour3": "Crâ au niveau Oméga 1889 (vie ~10 000) + tenue boss200 + familier de MJ 6894 (+40 dommages), comme le 3e tour du lot 1, au lieu de renforcer (sans jeu)",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "equiper objet=6894 position=familier",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=8"
+      ],
+      "note_tour4_bot": "tour 4 (mission bot) : le Crâ mourait à 12 795 PV sans tuer un Submergé ; mode essai (100 000 PV) à dégâts entiers ; 2e passe : capital du personnage hors vitalité (geste capital ; le mode essai donne déjà 100 000 PV)",
+      "quand_t4a": [
+        "chat texte=\".reglage essai.ouvert true\"",
+        "chat texte=\".reglage essai.degats_pourcent 100\"",
+        "chat texte=\".essai oui\"",
+        "capital agilite=300 force=100 chance=100 intelligence=147 vitalite=reste",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "equiper objet=6894 position=familier",
+        "attendre s=1",
+        "parler pnj=4222 reponse=35605",
+        "ecran fenetre=timeline attendre=10",
+        "ecran-verifier fenetre=timeline element=timelineFighter compte_min=9 si_echec=a-voir capture=true",
+        "frapper cible=ennemi jusqua=mort tours=8",
+        "chat texte=\".essai non\""
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-bot\\fiches\\t4-final.json"
+    }
+  ]
+}

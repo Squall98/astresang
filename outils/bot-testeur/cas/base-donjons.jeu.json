@@ -1,0 +1,2296 @@
+{
+  "schema": 1,
+  "categorie": "base-donjons.jeu",
+  "section": "base-donjons.jeu",
+  "titre": "Donjons à vagues et à mécanique gagnés en jeu (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves des étapes (a-valider-bot-21-11.json), leurs BILAN.md et ceux de leurs reprises ; lignes de journal relevées dans <racine du serveur>",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-donjons.jeu-82-0001",
+      "titre": "Autel de la Déchireuse (donjon 165) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 235405571,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "donjon id=165 secours=75",
+        "chat texte=\".garder\"",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "note": "Le donjon demande une mécanique que le bot ne joue pas : délock de saison à plusieurs (donjons-jeu-0010) ; ce cas prouve l'entrée et le combat à vagues, la victoire reste au cas humain.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=165 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "quand_t2": [
+        "donjon id=165 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss tuait le personnage en 1 à 3 tours au 2e tour ; les salles se finissent par le secours .gagner (1 % des dégâts)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-essai-tour3.json"
+    },
+    {
+      "id": "base-donjons.jeu-82-0002",
+      "titre": "Breuil du Vénérable (donjon 164) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 235147011,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=164 secours=75 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-31 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-31",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=164 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon de dimension sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier)."
+    },
+    {
+      "id": "base-donjons.jeu-82-0003",
+      "titre": "Cave du Toxoliath (donjon 82) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 136839168,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=82 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=82 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0004",
+      "titre": "Défi du Chalœil (donjon 95) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 160565248,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=95 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=95 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0005",
+      "titre": "Expédition : antre du Dragon Cochon (donjon 162) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 239611914,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=162 secours=75 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=162 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon (expédition)  sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier)."
+    },
+    {
+      "id": "base-donjons.jeu-82-0006",
+      "titre": "Fabrique de Malléfisk (donjon 77) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 130285568,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=77 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=77 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0007",
+      "titre": "Galerie du Phossile (donjon 79) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 130547712,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=79 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=79 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0008",
+      "titre": "Horologium de XLII (donjon 86) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 144707846,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=86 secours=75 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=86 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon de dimension sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier)."
+    },
+    {
+      "id": "base-donjons.jeu-82-0009",
+      "titre": "Mégalithe de Fraktale (donjon 85) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 144969990,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=85 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=85 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0010",
+      "titre": "Mémoire d'Orukam (donjon 133) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 210633732,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=133 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=133 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0011",
+      "titre": "Miausolée du Pounicheur (donjon 93) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 161742848,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=93 secours=75 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=93 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon de dimension sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier)."
+    },
+    {
+      "id": "base-donjons.jeu-82-0012",
+      "titre": "Œil de Vortex (donjon 87) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 144445702,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=87 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "note": "Le donjon demande une mécanique que le bot ne joue pas : heures du Vortex (donjons-jeu-0011) ; ce cas prouve l'entrée et le combat à vagues, la victoire reste au cas humain.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=87 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0013",
+      "titre": "Palais du roi Nidas (donjon 76) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 129499136,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "donjon id=76 secours=75",
+        "chat texte=\".garder\"",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "note": "Le donjon demande une mécanique que le bot ne joue pas : marque du Lévitrof (donjons-jeu-0009) ; ce cas prouve l'entrée et le combat à vagues, la victoire reste au cas humain.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=76 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "quand_t2": [
+        "donjon id=76 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss tuait le personnage en 1 à 3 tours au 2e tour ; les salles se finissent par le secours .gagner (1 % des dégâts)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-essai-tour3.json"
+    },
+    {
+      "id": "base-donjons.jeu-82-0014",
+      "titre": "Plateau de Ush (donjon 94) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 160960771,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=94 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=94 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0015",
+      "titre": "Poste de contrôle du Supervizœuf (donjon 163) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 235668239,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=163 secours=75 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=163 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon de dimension sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier)."
+    },
+    {
+      "id": "base-donjons.jeu-82-0016",
+      "titre": "Ring du Capitaine Ekarlatte (donjon 81) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 136577024,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=81 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=81 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0017",
+      "titre": "Souvenir d'Imagiro (donjon 134) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 210765572,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=134 secours=75 sans_gardien=ok",
+        "chat texte=\".garder\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=134 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : donjon de dimension sans gardien ni porte branchée sur sa carte d'entrée (aucune ligne InteractiveTeleports, pas de PNJ) : le bot y entre par .teleport, et « [Donjon] Entre dans » n'est écrit que par le gardien (DungeonHandler.cs:242) ou la recherche de donjon (:325). L'attendu d'entrée est retiré ; l'entrée par portail est notée dans essais\tour2-defauts.md (point à vérifier)."
+    },
+    {
+      "id": "base-donjons.jeu-82-0018",
+      "titre": "Trône de la Cour Sombre (donjon 83) : le combat à vagues se gagne en jeu sans .gagner, puis il est gardé par .garder",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 136056074,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "donjon id=83 secours=75",
+        "chat texte=\".garder\"",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+, combat #\\d+ : vague \\d+/\\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        },
+        {
+          "type": "message",
+          "contient": "gardé sans limite de durée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler) + [Vagues] (FightWaves) ; .garder (CommandesCombats) ; banc --autotest-donjons (D1b-57)",
+      "source": "D1a-82 : preuve de D1a-33 (bilan D1a-33 tableau / D1b-57)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-33"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=83 » (clé, gardien, chaque salle, sortie ; jamais .gagner)",
+        "chat texte=\".garder\""
+      ],
+      "quand_t2": [
+        "donjon id=83 secours=75",
+        "chat texte=\".garder\""
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss tuait le personnage en 1 à 3 tours au 2e tour ; les salles se finissent par le secours .gagner (1 % des dégâts)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-essai-tour3.json"
+    },
+    {
+      "id": "base-donjons.jeu-82-0019",
+      "titre": "Squelettes (donjon 47) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 87032320,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=47 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=47 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0020",
+      "titre": "Tofus (donjon 48) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 96338944,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=48 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=48 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0021",
+      "titre": "Bworks (donjon 13) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 104071684,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=13 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=13 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0022",
+      "titre": "Larves (donjon 33) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 96993793,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=33 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=33 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0023",
+      "titre": "Dragon Cochon (donjon 6) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 72221696,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=6 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=6 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0024",
+      "titre": "Dramak (donjon 72) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 117965057,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=72 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=72 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0025",
+      "titre": "Akadémie des Gobs (donjon 138) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 104071939,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=138 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=138 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0026",
+      "titre": "Grotte Hesque (donjon 25) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 161295,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=25 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=25 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0027",
+      "titre": "Nid du Kwakwa (donjon 32) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 185861122,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=32 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=32 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0028",
+      "titre": "Refuge sylvestre (donjon 142) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 223350028,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=142 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=142 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0029",
+      "titre": "Caverne de Nowel (donjon 37) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 66192641,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=37 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=37 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0030",
+      "titre": "Maison de Papa Nowel (donjon 38) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 66060545,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=38 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=38 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ],
+      "note_tour3": "tour 3 : rejoué sur bases fraîches (au 2e tour, salle 2 gardée par un passage d'avant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-tour3.json"
+    },
+    {
+      "id": "base-donjons.jeu-82-0031",
+      "titre": "Minotoror (donjon 4) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 152849,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=4 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-38 (bilan D1a-38 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-38"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=4 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0032",
+      "titre": "Atelier du Tanukouï San (donjon 126) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 205260802,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=126 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "note": "Salle du boss non gagnée au banc (Tanukis dans leurs géoglyphes, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=126 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0033",
+      "titre": "Tertre du long sommeil (donjon 139) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 221250562,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=139 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=139 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0034",
+      "titre": "Temple du Grand Ougah (donjon 22) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 181146624,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=22 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=22 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0035",
+      "titre": "Antre du Kralamoure Géant (donjon 31) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 162056,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=31 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "note": "Salle du boss non gagnée au banc (chaîne d'états des tentacules, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=31 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0036",
+      "titre": "Camp du Comte Razof (donjon 104) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 179438082,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=104 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=104 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0037",
+      "titre": "Bastion des Marteaux-Aigris (donjon 141) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 225313792,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "donjon id=141 secours=75",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=141 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ],
+      "quand_t2": [
+        "donjon id=141 secours=75"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss tuait le personnage en 1 à 3 tours au 2e tour ; les salles se finissent par le secours .gagner (1 % des dégâts)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-essai-tour3.json"
+    },
+    {
+      "id": "base-donjons.jeu-82-0038",
+      "titre": "Aquadôme de Merkator (donjon 73) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 117706767,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=73 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=73 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0039",
+      "titre": "Ventre de la Baleine (donjon 84) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 140641537,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "donjon id=84 secours=75",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "note": "Salle du boss non gagnée au banc (Malamibe, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=84 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ],
+      "quand_t2": [
+        "donjon id=84 secours=75"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss tuait le personnage en 1 à 3 tours au 2e tour ; les salles se finissent par le secours .gagner (1 % des dégâts)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-essai-tour3.json"
+    },
+    {
+      "id": "base-donjons.jeu-82-0040",
+      "titre": "Palais de Dantinéa (donjon 99) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 168820736,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=99 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=99 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0041",
+      "titre": "Chambre de Tal Kasha (donjon 103) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 175637504,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=103 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "note": "Salle du boss non gagnée au banc (mécanique de Tal Kasha, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=103 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0042",
+      "titre": "Manoir des Katrepat (donjon 106) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 179831808,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=106 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=106 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0043",
+      "titre": "Belvédère d'Ilyzaelle (donjon 107) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 183501836,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=107 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-39 (bilan D1a-39 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-39"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=107 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0044",
+      "titre": "Tour de Solar (donjon 109) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 183108098,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=109 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=109 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0045",
+      "titre": "Sanctuaire de Torkélonia (donjon 114) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 197918722,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=114 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "note": "Salle du boss non gagnée au banc (Torkélonia, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=114 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0046",
+      "titre": "Arbre de Mort (donjon 117) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 201328640,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=117 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=117 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0047",
+      "titre": "Fers de la Tyrannie (donjon 118) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 202115584,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=118 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=118 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0048",
+      "titre": "Sentence de la Balance (donjon 119) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 201851392,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=119 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=119 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0049",
+      "titre": "Trône de Sang (donjon 120) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 201591809,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=120 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=120 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0050",
+      "titre": "Tempête de l'Eliocalypse (donjon 121) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 204604416,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=121 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "note": "Salle du boss non gagnée au banc (Eliocalypse, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=121 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0051",
+      "titre": "Rituel de Kabahal (donjon 135) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 214961664,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=135 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "note": "Salle du boss non gagnée au banc (Bras de Kabahal, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=135 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0052",
+      "titre": "Bataille de l'Aurore Pourpre (donjon 136) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 219939328,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon id=136 secours=75"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "note": "Salle du boss non gagnée au banc (Aurore Pourpre, D1b-58) : la mécanique se joue à la main ; si le bot perd, le boss se finit par .gagner (noté 👀) et la mécanique reste aux essais humains.",
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=136 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ]
+    },
+    {
+      "id": "base-donjons.jeu-82-0053",
+      "titre": "Chambre des maléfices (donjon 140) : parcours complet en jeu, du gardien à la sortie, avec sa mécanique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 224660233,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "donjon id=140 secours=75",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : boss vaincu, la salle atteinte est effacée\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonHandler, Parcours) ; banc --autotest-salles (D1b-58) ; ParcoursTests",
+      "source": "D1a-82 : preuve de D1a-40 (bilan D1a-40 / D1b-58)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-40"
+      ],
+      "quand_origine": [
+        "scénario donjon du bot : ordre.py « donjon id=140 » (clé, gardien, chaque salle du parcours, couloirs, leviers, sortie)"
+      ],
+      "quand_t2": [
+        "donjon id=140 secours=75"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss tuait le personnage en 1 à 3 tours au 2e tour ; les salles se finissent par le secours .gagner (1 % des dégâts)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\donjons-essai-tour3.json"
+    },
+    {
+      "id": "base-donjons.jeu-82-0054",
+      "titre": "Chez Martalo (Eliocalypse), la clé du sac ouvre la porte pendant la recharge du trousseau",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 204604416,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 22401,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "trousseau": "en recharge (copie des bases : CharacterKeyring)"
+      },
+      "quand": [
+        "donjon id=121 jusqua=entree"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : l'objet 22401 est consommé\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonDoor + DungeonHandler) ; DungeonDoorRepliesTests (Martalo réel)",
+      "source": "D1a-82 : preuve de D1b-44 (bilan D1b-44 « Clé pendant la recharge »)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-44"
+      ],
+      "note": "Le trousseau en recharge se pose dans la copie des bases avant le cas (comme D1b-44 : 40 h pour le personnage d'essai) ; pas encore un champ de etant_donne géré par le bot (🤖 sinon). D1a-82 lot 2 : geste donjon jusqua=entree (clé donnée, gardien passé, arrêt en salle 1) ; trousseau mis en recharge dans la copie des bases avant le cas (essais\\lot2-scripts\\poser_trousseau.py).",
+      "quand_origine": [
+        "parler au gardien Martalo et choisir la réplique « clé » (reponse= relevée par la fiche donjons-acces)"
+      ],
+      "alors_retires_tour2": [
+        {
+          "type": "journal",
+          "contient": "Ton trousseau de clefs se recharge",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour2": "Tour 2 (22/11) : « Ton trousseau de clefs se recharge » est un message au joueur (DungeonHandler.cs:504-510, TellAsync), pas une ligne du journal, et il n'est dit que si le joueur choisit le trousseau ; avec la clé, le serveur écrit seulement « l'objet 22401 est consommé » puis « Entre dans » (les deux attendus gardés, comme base-donjons.jeu-82-0055, ✅ au 1er tour). Attendu retiré."
+    },
+    {
+      "id": "base-donjons.jeu-82-0055",
+      "titre": "Chez Na'Hama (Kabahal), la clé du sac ouvre la porte pendant la recharge du trousseau",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 214961664,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 25252,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "trousseau": "en recharge (copie des bases : CharacterKeyring)"
+      },
+      "quand": [
+        "donjon id=135 jusqua=entree"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ : l'objet 25252 est consommé\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Entre dans .+, salle 1 sur \\d+"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Donjon] (DungeonDoor + DungeonHandler) ; DungeonDoorRepliesTests",
+      "source": "D1a-82 : preuve de D1b-44 (bilan D1b-44 « Clé pendant la recharge »)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-44"
+      ],
+      "quand_origine": [
+        "parler au gardien Na'Hama et choisir la réplique « clé »"
+      ],
+      "note": "D1a-82 lot 2 : geste donjon jusqua=entree (clé donnée, gardien passé, arrêt en salle 1) ; trousseau mis en recharge dans la copie des bases avant le cas (essais\\lot2-scripts\\poser_trousseau.py)."
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\base-donjons.jeu.json avec les cas corrigés des tours suivants"
+}

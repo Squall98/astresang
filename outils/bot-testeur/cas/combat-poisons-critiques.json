@@ -1,0 +1,828 @@
+{
+  "schema": 1,
+  "categorie": "combat-poisons-critiques",
+  "section": "combat",
+  "titre": "Desenvoutement des poisons poses en coup critique (D1b-115, D1a-87)",
+  "fabrique": {
+    "par": "D1a-82 fiches-fin (essais/fiches-fin/reporter.py)",
+    "le": "2026-11-22",
+    "source": "cas des tours 4 a 8 de D1a-82, D1b-115, D1a-87",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "d115-effets-005-01",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 1)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-02",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 2)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-03",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 3)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-04",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 4)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-05",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 5)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-06",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 6)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-07",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 7)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-08",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 8)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-09",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 9)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-10",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 10)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-11",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 11)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d115-effets-005-12",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic, posé en coup normal ou critique (passage 12)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_note": "critique ou pas : lire « CRITIQUE ! avec le sort 12907 » au journal du serveur"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsCritiquesTests (D1b-115) et PoisonsDeJoueurTests.A_dispel_takes_a_poison_off",
+      "source": "D1a-82 essais/tour2-defauts.md, Tour 6 · D1a-86 point 1 ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "reporte_de": "<notes>\\D1b-115-desenvoutement-des-poisons-critiques-invoc\\cas\\d115-combat.json"
+    },
+    {
+      "id": "d87-effets-005-critique",
+      "titre": "Un désenvoûtement retire le poison d'Arsenic posé en coup critique (critique forcé par le mode essai)",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.critique_force",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "100"
+        },
+        "attendre s=1",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\"",
+        "attendre s=2",
+        "chat texte=\".essai non\"",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.critique_force",
+          "valeur": "false",
+          "redemarrer": "non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Mode essai : coup critique forcé pour le sort 12907"
+        },
+        {
+          "type": "journal",
+          "motif": "CRITIQUE ! avec le sort 12907"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automatique), effet 98 du sort 12907",
+            "Poison (automático), efecto 98 del hechizo 12907"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests CritiqueForceTests (D1a-87), PoisonsCritiquesTests (D1b-115)",
+      "source": "D1a-82 essais/tour7.json (D1a-50 : coup critique à revoir par le bot) ; cas d'origine t6-effets-005",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "note_d87": "D1a-87 : le critique est forcé par le mode essai (.essai oui + réglage essai.critique_force), dégâts remis à 100 % (comme t6-effets-005) ; joué en 1er combat de la session du bot (il ne relance pas Arsenic au 2e combat, bilan D1b-115).",
+      "reporte_de": "<notes>\\D1a-87-bot-forcer-le-coup-critique-en-mode-essai\\cas\\d87-combat.json"
+    }
+  ]
+}

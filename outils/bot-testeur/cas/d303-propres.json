@@ -1,0 +1,198 @@
+{
+ "schema": 1,
+ "categorie": "d303-propres",
+ "section": "objets.utilisables",
+ "titre": "D1b-303 : 3 boites (condition HA!n) rejouees sans alteration en cours",
+ "fabrique": {
+  "par": "D1b-303 essais/faire_fiche.py",
+  "le": "2026-12-01",
+  "source": "datos/boites_supposees.json, fiche D1a-90 utilisables.json",
+  "fige": true
+ },
+ "note": "Mêmes ids que D1a-90 (utilisables-NNNNN) : les verdicts remplacent ceux de D1b-257/258/260 sur la page d'avancement.",
+ "cas": [
+  {
+   "id": "utilisables-01041",
+   "titre": "La boîte 29711 (Escorte astromagique des Dopeuls) part et donne le contenu supposé du groupe 312",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 29711,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=29711"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 29711",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Boîte : groupe 312 \\(suppos"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] .* utilise 29711 :"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + journal [Objets] Boîte : groupe (supposé) ; test BoitesSupposeesTests (D1b-303)",
+   "source": "datos/boites_supposees.json groupe 312 (supposé (famille), famille Boissons, friandises et objets à transformation)",
+   "graine": null,
+   "etiquettes": [
+    "d303",
+    "effet-222",
+    "famille",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "29711"
+  },
+  {
+   "id": "utilisables-00090",
+   "titre": "La boîte 30133 (Potion de charité) part et donne le contenu supposé du groupe 318",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30133,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30133"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30133",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Boîte : groupe 318 \\(suppos"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] .* utilise 30133 :"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + journal [Objets] Boîte : groupe (supposé) ; test BoitesSupposeesTests (D1b-303)",
+   "source": "datos/boites_supposees.json groupe 318 (supposé (famille), famille Boissons, friandises et objets à transformation)",
+   "graine": null,
+   "etiquettes": [
+    "d303",
+    "effet-222",
+    "famille",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30133"
+  },
+  {
+   "id": "utilisables-00091",
+   "titre": "La boîte 30134 (Grosse potion de charité) part et donne le contenu supposé du groupe 319",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30134,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "sortir s=0.5",
+    "base-ecrire base=world lignes=tout apres_s=0.05 sql=\"DELETE FROM CharacterAlterations WHERE Personnage = :perso\"",
+    "rentrer",
+    "utiliser-objet objet=30134"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30134",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Boîte : groupe 319 \\(suppos"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] .* utilise 30134 :"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems (-1) + journal [Objets] Boîte : groupe (supposé) ; test BoitesSupposeesTests (D1b-303)",
+   "source": "datos/boites_supposees.json groupe 319 (supposé (famille), famille Boissons, friandises et objets à transformation)",
+   "graine": null,
+   "etiquettes": [
+    "d303",
+    "effet-222",
+    "famille",
+    "personnage-propre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30134"
+  }
+ ]
+}

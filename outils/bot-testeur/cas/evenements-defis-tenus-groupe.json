@@ -1,0 +1,1563 @@
+{
+ "schema": 1,
+ "categorie": "evenements-defis-tenus-groupe",
+ "section": "systemes-v1.evenements",
+ "titre": "Succès 954 (Pegajoso, 2 joueurs) : à deux bots, défi tenu",
+ "fabrique": {
+  "par": "developpement/D1b-275-preuve-des-52-defis-des-evenements/essais/fabriquer_defis.py",
+  "le": "2026-12-01",
+  "source": "D1b-236 verdicts-succes-d1b236.json ; datos/retos_3.6.10.10.json",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "evenements-defis-c02-3294-collant",
+   "titre": "Grozilla (3294) (3294) : combat joué jusqu'au bout par le bot renforcé, défis imposés (276 Crono, 277 Primero (3297 d'abord), 278 Pegajoso (2 joueurs), 279 Dúo, 1101 Protección), vraie victoire à deux joueurs (Pegajoso : tenir=278)",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 74973185,
+    "monstres": [
+     3294
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".evenement ouvrir vulkania\"",
+    "teleport carte=74973185",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac force 3000\"",
+    "chat texte=\".carac intelligence 3000\"",
+    "chat texte=\".carac chance 3000\"",
+    "chat texte=\".carac agilite 3000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:cra\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 20000\"",
+    "allie qui=d geste=\"chat texte=.carac force 3000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 3000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 3000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 3000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique placement=pres tenir=278 jamais=3168,3172",
+    "combat monstre=3294 nombre=1 grade=0 jouer=fin joueur=tactique placement=pres tenir=278 jamais=3168,3172",
+    "chat texte=\".evenement auto vulkania\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "vulkania"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : jamais=3168,3172. Nuit du 1/12 : à deux (allié d), tenir=278 pour les deux.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c02-s00954",
+   "titre": "Succès 954 (défi 278 Pegajoso (2 joueurs), boss 3294) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=954",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 954"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 954"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 954 rapporte \\d+ d'expérience et \\d+ kamas"
+    },
+    {
+     "type": "base",
+     "hausse": true,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 14265"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 954 ; cas d'avancement succes-00781",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "limite-du-bot"
+   ],
+   "cle": "954",
+   "bot_renforce": true,
+   "note": "Défi que le joueur du bot ne sait pas tenir (échec attendu, lié au bot et pas au serveur).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c07-5682-groupe",
+   "titre": "Corbeau Noir (Marché de Kelba) (5682) : combat joué jusqu'au bout par le bot renforcé, défis imposés (757 Zombi, 758 Versátil, 759 Superviviente), vraie victoire ; combat « groupe » (à deux : Crâ dégâts + Eniripsa soin) : approche_apres_preparation=1 rapprocher=5682",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 196085766,
+    "monstres": [
+     5682
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196085766",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 10000\"",
+    "chat texte=\".carac intelligence 10000\"",
+    "chat texte=\".carac chance 10000\"",
+    "chat texte=\".carac agilite 10000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin placement=pres tenir=0",
+    "combat modele=5682 jouer=fin joueur=tactique role=degats approche_apres_preparation=1 rapprocher=5682 tenir=0",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin ; jamais .gagner (DV.197). Options : rapprocher=5682. Nuit du 1/12 : défis tenus (approche_apres_preparation=1 rapprocher=5682), caractéristiques 10000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c07-s05732",
+   "titre": "Succès 5732 (défi 757 Zombi, boss 5682) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5732",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5732"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5732"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5732 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5732 ; cas d'avancement succes-01642",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "limite-du-bot"
+   ],
+   "cle": "5732",
+   "bot_renforce": true,
+   "note": "Défi que le joueur du bot ne sait pas tenir (échec attendu, lié au bot et pas au serveur).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c07-s05733",
+   "titre": "Succès 5733 (défi 758 Versátil, boss 5682) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5733",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5733"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5733"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5733 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5733 ; cas d'avancement succes-01643",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5733",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c07-s05734",
+   "titre": "Succès 5734 (défi 759 Superviviente, boss 5682) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5734",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5734"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5734"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5734 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5734 ; cas d'avancement succes-01644",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5734",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c05-5684-groupe",
+   "titre": "gardien de la Tour minérale (5684) : combat joué jusqu'au bout par le bot renforcé, défis imposés (751 Audaz, 752 Primero, 753 Superviviente), vraie victoire ; combat « groupe » (à deux : Crâ dégâts + Eniripsa soin) : approche_apres_preparation=1 rapprocher=5684 allonge=1",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 196084744,
+    "monstres": [
+     5684
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196084744",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 10000\"",
+    "chat texte=\".carac intelligence 10000\"",
+    "chat texte=\".carac chance 10000\"",
+    "chat texte=\".carac agilite 10000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin placement=pres tenir=0",
+    "combat modele=5684 jouer=fin joueur=tactique role=degats approche_apres_preparation=1 rapprocher=5684 allonge=1 tenir=0",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5684 allonge=1 fin_contact=5684. Nuit du 1/12 : défis tenus (approche_apres_preparation=1 rapprocher=5684 allonge=1), caractéristiques 10000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c05-s05721",
+   "titre": "Succès 5721 (défi 751 Audaz, boss 5684) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5721",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5721"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5721"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5721 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5721 ; cas d'avancement succes-01631",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5721",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c05-s05722",
+   "titre": "Succès 5722 (défi 752 Primero, boss 5684) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5722",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5722"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5722"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5722 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5722 ; cas d'avancement succes-01632",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5722",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c05-s05723",
+   "titre": "Succès 5723 (défi 753 Superviviente, boss 5684) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5723",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5723"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5723"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5723 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5723 ; cas d'avancement succes-01633",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5723",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c12-5781-groupe",
+   "titre": "Noximilien (5781) : combat joué jusqu'au bout par le bot renforcé, défis imposés (772 Duelo, 773 Prudente, 774 Superviviente), vraie victoire ; combat « groupe » (à deux : Crâ dégâts + Eniripsa soin) : tenir=773 rapprocher=5781 allonge=1",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 196086786,
+    "monstres": [
+     5781
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196086786",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 10000\"",
+    "chat texte=\".carac intelligence 10000\"",
+    "chat texte=\".carac chance 10000\"",
+    "chat texte=\".carac agilite 10000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin placement=pres tenir=0",
+    "combat modele=5781 jouer=fin joueur=tactique role=degats tenir=773 rapprocher=5781 allonge=1",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5781 allonge=1 loin_de=5781:2. Nuit du 1/12 : défis tenus (tenir=773 rapprocher=5781 allonge=1), caractéristiques 10000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c12-s05757",
+   "titre": "Succès 5757 (défi 772 Duelo, boss 5781) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5757",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5757"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5757"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5757 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5757 ; cas d'avancement succes-01667",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5757",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c12-s05758",
+   "titre": "Succès 5758 (défi 773 Prudente, boss 5781) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5758",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5758"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5758"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5758 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5758 ; cas d'avancement succes-01668",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5758",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c12-s05759",
+   "titre": "Succès 5759 (défi 774 Superviviente, boss 5781) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5759",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5759"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5759"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5759 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5759 ; cas d'avancement succes-01669",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5759",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c06-5662-groupe",
+   "titre": "Champion de l'Aurore Pourpre (5662) : combat joué jusqu'au bout par le bot renforcé, défis imposés (754 Duelo, 755 Manos limpias, 756 Superviviente), vraie victoire ; combat « groupe » (à deux : Crâ dégâts + Eniripsa soin) : approche_apres_preparation=1 rapprocher=5662 allonge=1 frapper_invulnerables=5887,5888,5889",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 196083714,
+    "monstres": [
+     5662
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196083714",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 10000\"",
+    "chat texte=\".carac intelligence 10000\"",
+    "chat texte=\".carac chance 10000\"",
+    "chat texte=\".carac agilite 10000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin placement=pres tenir=0 frapper_invulnerables=5887,5888,5889",
+    "combat modele=5662 jouer=fin joueur=tactique role=degats approche_apres_preparation=1 rapprocher=5662 allonge=1 frapper_invulnerables=5887,5888,5889 tenir=0 frapper_invulnerables=5887,5888,5889",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5662 allonge=1. Nuit du 1/12 : défis tenus (approche_apres_preparation=1 rapprocher=5662 allonge=1 frapper_invulnerables=5887,5888,5889), caractéristiques 10000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c06-s05727",
+   "titre": "Succès 5727 (défi 754 Duelo, boss 5662) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5727",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5727"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5727"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5727 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5727 ; cas d'avancement succes-01637",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5727",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c06-s05728",
+   "titre": "Succès 5728 (défi 755 Manos limpias, boss 5662) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5728",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5728"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5728"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5728 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5728 ; cas d'avancement succes-01638",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "limite-du-bot"
+   ],
+   "cle": "5728",
+   "bot_renforce": true,
+   "note": "Défi que le joueur du bot ne sait pas tenir (échec attendu, lié au bot et pas au serveur).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c06-s05729",
+   "titre": "Succès 5729 (défi 756 Superviviente, boss 5662) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5729",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5729"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5729"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5729 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5729 ; cas d'avancement succes-01639",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5729",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c09-5663-groupe",
+   "titre": "gardien de Brâkmar (5663) : combat joué jusqu'au bout par le bot renforcé, défis imposés (763 Elemental, 764 Versátil, 765 Superviviente), vraie victoire ; combat « groupe » (à deux : Crâ dégâts + Eniripsa soin) : approche_apres_preparation=1 rapprocher=5663 allonge=1",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 196085760,
+    "monstres": [
+     5663
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196085760",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 10000\"",
+    "chat texte=\".carac intelligence 10000\"",
+    "chat texte=\".carac chance 10000\"",
+    "chat texte=\".carac agilite 10000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin placement=pres tenir=0",
+    "combat modele=5663 jouer=fin joueur=tactique role=degats approche_apres_preparation=1 rapprocher=5663 allonge=1 tenir=0",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5663 allonge=1 un_element=5663. Nuit du 1/12 : défis tenus (approche_apres_preparation=1 rapprocher=5663 allonge=1), caractéristiques 10000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c09-s05742",
+   "titre": "Succès 5742 (défi 763 Elemental, boss 5663) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5742",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5742"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5742"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5742 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5742 ; cas d'avancement succes-01652",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5742",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c09-s05743",
+   "titre": "Succès 5743 (défi 764 Versátil, boss 5663) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5743",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5743"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5743"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5743 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5743 ; cas d'avancement succes-01653",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5743",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c09-s05744",
+   "titre": "Succès 5744 (défi 765 Superviviente, boss 5663) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5744",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5744"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5744"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5744 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5744 ; cas d'avancement succes-01654",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5744",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c15-8131-groupe",
+   "titre": "Qilby (Ingloriom) (8131) : combat joué jusqu'au bout par le bot renforcé, défis imposés (2096 Zombi, 2097 Versátil, 2098 Superviviente), vraie victoire ; combat « groupe » (à deux : Crâ dégâts + Eniripsa soin) : approche_apres_preparation=1 rapprocher=8131 allonge=1",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 196086800,
+    "monstres": [
+     8131
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196086800",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 10000\"",
+    "chat texte=\".carac intelligence 10000\"",
+    "chat texte=\".carac chance 10000\"",
+    "chat texte=\".carac agilite 10000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin placement=pres tenir=0",
+    "combat modele=8131 jouer=fin joueur=tactique role=degats approche_apres_preparation=1 rapprocher=8131 allonge=1 tenir=0",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=8131 allonge=1. Nuit du 1/12 : défis tenus (approche_apres_preparation=1 rapprocher=8131 allonge=1), caractéristiques 10000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c15-s08921",
+   "titre": "Succès 8921 (défi 2096 Zombi, boss 8131) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=8921",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8921"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8921"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 8921 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 8921 ; cas d'avancement succes-01702",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "limite-du-bot"
+   ],
+   "cle": "8921",
+   "bot_renforce": true,
+   "note": "Défi que le joueur du bot ne sait pas tenir (échec attendu, lié au bot et pas au serveur).",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c15-s08922",
+   "titre": "Succès 8922 (défi 2097 Versátil, boss 8131) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=8922",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8922"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8922"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 8922 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 8922 ; cas d'avancement succes-01703",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "8922",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c15-s08923",
+   "titre": "Succès 8923 (défi 2098 Superviviente, boss 8131) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=8923",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8923"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8923"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 8923 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 8923 ; cas d'avancement succes-01704",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "8923",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c15-s08919",
+   "titre": "Succès 8919 (Vaincre Qilby, boss 8131) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=8919",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8919"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 8919"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 8919 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 8919 ; cas d'avancement succes-01700",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "8919",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c12-5781-duelo",
+   "titre": "Noximilien (5781) : combat joué jusqu'au bout par le bot renforcé, défis imposés (772 Duelo, 773 Prudente, 774 Superviviente), vraie victoire ; combat « duelo » (allié passif) (à deux : Crâ dégâts + Eniripsa soin) : tenir=773 rapprocher=5781 allonge=1",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 196086786,
+    "monstres": [
+     5781
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "attendre s=65",
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196086786",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 10000\"",
+    "chat texte=\".carac intelligence 10000\"",
+    "chat texte=\".carac chance 10000\"",
+    "chat texte=\".carac agilite 10000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin passif=1 placement=pres tenir=0",
+    "combat modele=5781 jouer=fin joueur=tactique role=degats tenir=773 rapprocher=5781 allonge=1",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5781 allonge=1 loin_de=5781:2. Nuit du 1/12 : défis tenus (tenir=773 rapprocher=5781 allonge=1), caractéristiques 10000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c12-s05757",
+   "titre": "Succès 5757 (défi 772 Duelo, boss 5781) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5757",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5757"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5757"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5757 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5757 ; cas d'avancement succes-01667",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5757",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c13-5687-barbare",
+   "titre": "Percimol (5687) : combat joué jusqu'au bout par le bot renforcé, défis imposés (775 Bárbaro (arme), 776 Anacoreta, 777 Superviviente), vraie victoire ; combat « barbare » (à deux, allié passif) : approche_apres_preparation=1 tenir=775,776 rapprocher=5687 allonge=1",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 196083718,
+    "monstres": [
+     5687
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "attendre s=65",
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196083718",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 3000\"",
+    "chat texte=\".carac intelligence 3000\"",
+    "chat texte=\".carac chance 3000\"",
+    "chat texte=\".carac agilite 3000\"",
+    "chat texte=\".soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=d geste=\"chat texte=.niveau 200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 100000\"",
+    "allie qui=d geste=\"chat texte=.carac force 10000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 10000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 10000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 10000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "groupe-allies qui=d",
+    "allie-combat qui=d joueur=tactique role=soin passif=1 placement=pres tenir=0",
+    "combat modele=5687 jouer=fin joueur=tactique approche_apres_preparation=1 tenir=775,776 rapprocher=5687 allonge=1",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5687 allonge=1. Nuit du 1/12 : défis tenus (approche_apres_preparation=1 tenir=775,776 rapprocher=5687 allonge=1), caractéristiques 3000, vitalité 100000.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c13-s05762",
+   "titre": "Succès 5762 (défi 775 Bárbaro (arme), boss 5687) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5762",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5762"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5762"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5762 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5762 ; cas d'avancement succes-01672",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "limite-du-bot"
+   ],
+   "cle": "5762",
+   "bot_renforce": true,
+   "note": "Défi que le joueur du bot ne sait pas tenir (échec attendu, lié au bot et pas au serveur).",
+   "actif": true
+  }
+ ]
+}

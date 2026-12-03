@@ -1,0 +1,1290 @@
+{
+  "schema": 1,
+  "categorie": "base-monde.quetes",
+  "section": "base-monde.quetes",
+  "titre": "Quêtes à vagues finies en jeu (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves des étapes (a-valider-bot-21-11.json), leurs BILAN.md et ceux de leurs reprises ; lignes de journal relevées dans <racine du serveur>",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-monde.quetes-82-0001",
+      "titre": "L'aube des morts-vivants (1891) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 158860805,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 1891
+        }
+      },
+      "quand": [
+        "parler pnj=4043 reponse=34195",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1891, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1891\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1891 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,12857,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 1891 (PNJ) comme le dit datos\\meca-donjon\\quetes\\l-aube-des-morts-vivants-1891.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1891, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1891\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 1891,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (158860805), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 12857 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1891, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1891\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1891 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,12857,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 1891,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0002",
+      "titre": "Flovoraison (2489) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 223217173,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2489
+        }
+      },
+      "quand": [
+        "parler pnj=7194 reponse=73296",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2489, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2489\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2489 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,18980,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2489 (PNJ) comme le dit datos\\meca-donjon\\quetes\\flovoraison-2489.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2489, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2489\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2489,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (223217173), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 18980 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2489, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2489\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2489 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,18980,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2489,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0003",
+      "titre": "Cultures et turpitudes (2487) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 88083730,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2487
+        }
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "lignes": "2",
+          "sql": "INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 2486, 3143, '', 1); INSERT OR REPLACE INTO CharacterQuests (CharacterId, QuestId, StepId, Objectives, Completed) VALUES (:perso, 2408, 3064, '', 1)"
+        },
+        "chat texte=\".quete zero 34\"",
+        "chat texte=\".quete donner 34\"",
+        "chat texte=\".quete zero 34\"",
+        "chat texte=\".quete zero 2487\"",
+        "chat texte=\".quete donner 2487\"",
+        "attendre s=1",
+        "teleport carte=88083730",
+        "journal-attendre motif=\"\\[Vagues\\] PNJ 7159 posé sur la carte 88083730\" s=5 si_absent=ok",
+        "parler pnj=7159 reponse=72469",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "teleport carte=88085777",
+        "parler pnj=7159 reponse=72482",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2487, ",
+          "nombre": 2
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2487\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2487 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,18932,%' AND ',' || Objectives || ',' LIKE '%,18934,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "message",
+          "contient": "(n° 2487) donnée à"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2487 (PNJ (2 combats)) comme le dit datos\\meca-donjon\\quetes\\cultures-et-turpitudes-2487.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2487, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2487\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2487,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (88083730), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 18932, 18934 fermé(s) ; mission bot : « (n° 2487) donnée à » est un message au joueur, pas une ligne du journal ; journal lu depuis la préparation (le PNJ est posé à l’arrivée sur la carte du cas, avant les gestes) ; « PNJ posé » toléré absent (PNJ déjà posé par un passage d’avant sur la carte) : le parler qui suit prouve sa présence",
+      "quand_avant_jeu": [
+        "parler pnj=7159 reponse=72469",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "teleport carte=88085777",
+        "parler pnj=7159 reponse=72482",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2487, ",
+          "nombre": 2
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2487\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2487 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,18932,%' AND ',' || Objectives || ',' LIKE '%,18934,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2487,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:31 : « (n° 2487) n'a pas pu être donnée (ses conditions ne sont pas remplies) » : critère Qf=2486&Qf=2408&PL>179 (quests_3.6.10.10.json). Les deux quêtes d'avant sont écrites finies dans la copie (CharacterQuests), puis le journal du personnage est relu par « .quete zero » d'une quête prise exprès (34, critère PL>9 : CommandesQuetes.cs, zero → Quests.LoadFrom), puis 2487 est donnée et la carte rechargée (PNJ posé à l'arrivée) ; « quête finie » retiré",
+      "journal_depuis": "preparation",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0004",
+      "titre": "Avis de tempête (2119) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 203427842,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2119
+        }
+      },
+      "quand": [
+        "parler pnj=5352 reponse=51459",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2119, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2119\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2119 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,15931,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2119 (PNJ) comme le dit datos\\meca-donjon\\quetes\\avis-de-tempete-2119.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2119, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2119\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2119,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (203427842), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 15931 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2119, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2119\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2119 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,15931,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2119,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0005",
+      "titre": "Sous le bois de sa colère (2151) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 205521925,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2151
+        }
+      },
+      "quand": [
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2151, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2151\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2151 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,16392,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2151 (arrivée sur la carte (agression)) comme le dit datos\\meca-donjon\\quetes\\sous-le-bois-de-sa-colere-2151.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2151, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2151\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2151,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "journal_depuis": "preparation",
+      "tour2": "carte du combat dans etant_donne (205521925), lancement arrivée sur la carte (préparation, journal_depuis=preparation), puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 16392 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2151, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2151\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2151 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,16392,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2151,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0006",
+      "titre": "Énergie renouvelable (1572) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 144968704,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 1572
+        }
+      },
+      "quand": [
+        "marche case=276",
+        "envoyer op=iwo f1=0 f2=486716",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1572, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1572\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1572 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,9255,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 1572 (clic sur la carte) comme le dit datos\\meca-donjon\\quetes\\energie-renouvelable-1572.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1572, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1572\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 1572,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (144968704), lancement marche à côté du coffre 486716 (case 262) puis iwo, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 9255 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1572, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1572\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1572 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,9255,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 1572,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0007",
+      "titre": "Le monde à l'envers (2091) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 189793289,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2091
+        }
+      },
+      "quand": [
+        "parler pnj=5253 reponse=50171",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2091, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2091\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2091 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,15176,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2091 (PNJ) comme le dit datos\\meca-donjon\\quetes\\le-monde-a-l-envers-2091.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2091, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2091\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2091,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (189793289), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 15176 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2091, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2091\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2091 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,15176,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2091,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0008",
+      "titre": "De fil en aiguille (1585) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 145228291,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 1585
+        }
+      },
+      "quand": [
+        "parler pnj=646 reponse=23127",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1585, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1585\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1585 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,9315,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 1585 (PNJ) comme le dit datos\\meca-donjon\\quetes\\de-fil-en-aiguille-1585.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1585, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1585\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 1585,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (145228291), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 9315 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1585, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1585\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1585 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,9315,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 1585,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0009",
+      "titre": "Le dragon blanc (1905) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 212862721,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 1905
+        }
+      },
+      "quand": [
+        "parler pnj=4052 reponse=34429",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1905, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1905\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1905 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,13018,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 1905 (PNJ) comme le dit datos\\meca-donjon\\quetes\\le-dragon-blanc-1905.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1905, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1905\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 1905,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (212862721), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 13018 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 1905, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 1905\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1905 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,13018,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 1905,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0010",
+      "titre": "Deux souffles, une inspiration (2201) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 211293190,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2201
+        }
+      },
+      "quand": [
+        "parler pnj=6013 reponse=57470",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2201, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2201\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2201 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,17023,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2201 (PNJ) comme le dit datos\\meca-donjon\\quetes\\deux-souffles-une-inspiration-2201.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2201, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2201\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2201,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (211293190), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 17023 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2201, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2201\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2201 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,17023,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2201,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0011",
+      "titre": "La loi du plus faible (2418) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 214962689,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2418
+        }
+      },
+      "quand": [
+        "parler pnj=6248 reponse=62068",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2418, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2418\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2418 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,18249,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2418,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2418 (PNJ) comme le dit datos\\meca-donjon\\quetes\\la-loi-du-plus-faible-2418.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2418, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2418\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2418,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (214962689), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 18249 fermé(s)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0012",
+      "titre": "L'épopée du moine pèlerin (2158) : le combat à vagues de la quête se lance, se gagne et la quête se finit",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 210765573,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2158
+        }
+      },
+      "quand": [
+        "parler pnj=6064 reponse=57232",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2158, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2158\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2158 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,16969,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (QuetesAVagues) + CharacterQuests ; banc --autotest-quetes (D1b-77)",
+      "source": "D1a-82 : preuve de D1a-35b (bilan D1a-35b tableau / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-35b",
+        "D1a-35"
+      ],
+      "note": "La carte et le PNJ viennent de la fiche de la quête ; le bot ne les lit pas encore seul (phrase à traduire en teleport + parler). Tour 2 : la quête finie dépend des autres objectifs de l'étape (parler à un PNJ après le combat…) : 👀 seulement.",
+      "quand_origine": [
+        "lancer le combat à vagues de la quête 2158 (PNJ) comme le dit datos\\meca-donjon\\quetes\\l-epopee-du-moine-pelerin-2158.json",
+        "finir"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2158, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2158\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "quete",
+          "quete": 2158,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "carte du combat dans etant_donne (210765573), lancement parler pnj/réponse, puis .gagner vague par vague (victoire par le staff : lancement, vagues et objectif prouvés au journal et en base ; la victoire jouée reste à D1a-35b / essais humains) ; attendu base : objectif(s) 16969 fermé(s)",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2158, "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ gagné : (objectif\\(s\\) .* de la quête 2158\\.|l'objectif attend encore)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2158 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,16969,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2158,
+          "finie": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:30 : lancé, vagues et objectif du combat fermé en base (✅) ; « quête finie » retiré : l'étape a d'autres objectifs (parler, texte libre) que ce seul combat ne ferme pas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    },
+    {
+      "id": "base-monde.quetes-82-0013",
+      "titre": "Une petite démangeaison (2529) : prise chez le Capitaine Blair, combat à vagues joué, quête rendue",
+      "etant_donne": {
+        "personnage": "admin:sacrieur:200",
+        "carte": 234751491,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.quete zero 2529",
+        "attendre s=1",
+        "parler pnj=7640 reponse=80534",
+        "teleport carte=234751496",
+        "journal-attendre motif=\"\\[Vagues\\] PNJ 7772 posé sur la carte 234751496\" s=5",
+        "parler pnj=7772 reponse=80424",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "teleport carte=234751491",
+        "parler pnj=7640",
+        "fermer"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Vagues] Quête 2529 prise chez son donneur 7640 (réponse 80534)."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2529, "
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2529 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,19421,%'))",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Vagues] (prise, lancement) + CharacterQuests ; banc des quêtes (D1b-77)",
+      "source": "D1a-82 : preuve de D1b-43 (bilan D1b-43 / D1b-77)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-43"
+      ],
+      "note": "Suite de quetes-vagues-0001 (prise seule) jusqu'à la quête rendue.",
+      "quand_origine": [
+        "teleport carte=234751491",
+        "parler pnj=7640 reponse=80534",
+        "suivre la quête jusqu'à son combat à vagues (datos\\meca-donjon\\quetes\\une-petite-demangeaison-2529.json)",
+        "finir",
+        "rendre la quête à son donneur (parler pnj=7640)"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "[Vagues] Quête 2529 prise chez son donneur 7640 (réponse 80534)."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2529, "
+        },
+        {
+          "type": "quete",
+          "quete": 2529,
+          "finie": true
+        }
+      ],
+      "tour2": "quête effacée (.quete zero) puis prise chez 7640 (80534) ; combat DEM-C1 : PNJ 7772 sur 234751496, réponse 80424 (dernière réponse du modèle, la seule offerte : NpcHandler.SinArbolEscrito, aucune réponse dans la fiche) ; .gagner vague par vague ; rendue en reparlant à 7640 (objectif 19427, type 9) ; attendu base : objectif 19421 fermé",
+      "quand_avant_jeu": [
+        "chat texte=.quete zero 2529",
+        "attendre s=1",
+        "parler pnj=7640 reponse=80534",
+        "teleport carte=234751496",
+        "parler pnj=7772 reponse=80424",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "chat texte=.gagner",
+        "attendre s=3",
+        "teleport carte=234751491",
+        "parler pnj=7640",
+        "fermer"
+      ],
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "contient": "[Vagues] Quête 2529 prise chez son donneur 7640 (réponse 80534)."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Vagues\\] .+ : lancé par la quête 2529, "
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2529 AND (Completed = 1 OR (',' || Objectives || ',' LIKE '%,19421,%'))",
+          "attendu": 1
+        },
+        {
+          "type": "quete",
+          "quete": 2529,
+          "finie": true
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:35 : quête prise (« [Vagues] Quête 2529 prise chez son donneur 7640 »), mais à l'arrivée sur 234751496 aucune ligne « [Vagues] PNJ 7772 posé » (Quests.PlaceWaveFightNpcsAsync, Quests.cs:769) : défaut probable du serveur, noté ; le journal-attendre le dit clairement (❌). « quête finie » retiré : l'étape 3210 a 8 objectifs (19422-19426 en texte libre)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-monde.quetes.json"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\base-monde.quetes.json avec les cas corrigés des tours suivants"
+}

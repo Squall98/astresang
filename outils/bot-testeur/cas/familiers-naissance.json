@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "categorie": "familiers-naissance",
+  "section": "personnage.familiers",
+  "titre": "Familiers neufs au niveau de départ, objets utilisés au démarrage",
+  "fabrique": {
+    "par": "étape D1b-68 (à la main)",
+    "le": "2026-11-18",
+    "source": "Astresang/Familiers/NaissanceFamiliers.cs, ReglesFamiliers.EffetsNeuf, Astresang/Objets/UsageObjets.cs (RegistreEffetsUsage), essais\\manques.md",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "familiers-naissance-0001",
+      "titre": "Un Chacha donné au joueur arrive au niveau 0 avec ses bonus de départ (7 puissance, 4 fuite : D1b-80), son niveau et son XP écrits",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".item 1728 1\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Familier neuf 1728 \\(objet \\d+\\) du personnage \\d+ : niveau 0\\.",
+          "journal_depuis": "preparation"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Effects LIKE '%[2821,0,0,0]%' AND Effects LIKE '%[2819,0,0,0]%' AND Effects LIKE '%[138,7,0,0]%' AND Effects LIKE '%[752,4,0,0]%'",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NaissanceFamiliersTests.Le_familier_neuf_est_reecrit_en_base_et_en_memoire_les_anciens_ne_bougent_pas ; journal [Familiers] Familier neuf ; BonusNiveau0Tests (D1b-80 : Chacha 7/4 au niveau 0)",
+      "source": "décision DV.105 (conversation principale) et S5.34 ; réglage familiers.niveau_depart = 0",
+      "graine": null,
+      "journal_depuis": "preparation",
+      "note": "D1a-77 (21/11/2026) : le Chacha est donné par un geste (.item 1728 1) et non par etant_donne : donné à la préparation, il était déjà compté avant les gestes et l'attendu « hausse » ne pouvait pas monter | Avant : D1a-77 (21/11/2026) : depuis D1b-80 (V152) un familier neuf a ses bonus de départ au niveau 0 : l'attendu « sans bonus » (NOT LIKE '%[138,%') est remplacé par 7 puissance (138) et 4 fuite (752) | Avant : Le compte d'essai peut avoir déjà un Chacha dans le sac : AddItemToInventory n'empile pas par .item (GrantAsync crée une ligne), le cas reste valable."
+    },
+    {
+      "id": "familiers-naissance-0002",
+      "titre": "Le familier neuf porté prend l'XP du combat (il n'est plus compté complet)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.xpfamilier 30",
+        "combat monstre=31 nombre=4 grade=1 jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne",
+          "si_echec": "bot"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Chat",
+          "element": "content",
+          "contient": "Votre familier gagne",
+          "attente_s": 5,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NaissanceFamiliersTests.Un_familier_neuf_part_du_niveau_0_sans_bonus_et_au_niveau_regle_sinon (ServiceFamiliers.Calculer : neuf → don, modèle complet → rien)",
+      "source": "bilan D1b-63 (« Familiers neufs au niveau 0 : en attente »), D1b-68",
+      "graine": null,
+      "quand_origine": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "tour2": "même correction que familiers-0003 : groupe posé par .monstre sur 153879300 ; le Chacha neuf du cas équipé (recent=1)",
+      "alors_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne"
+        }
+      ],
+      "tour3": "le serveur donne l'XP (journal [Familiers] Combat #… niveau 0 → 61) et envoie le message (trafic S>C lqn 84 octets à la même milliseconde) : le bot ne note pas un lqn reçu pendant le combat → attendu message en 🤖, preuve écran (chat) en 👀",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\familiers-naissance.json"
+    },
+    {
+      "id": "familiers-naissance-0003",
+      "titre": "Un familier déjà possédé, sans niveau écrit, ne change pas après la mise à jour",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "deconnexion s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE Gid IN (1728, 1748, 2074) AND Effects NOT LIKE '%2821%' AND Effects LIKE '%[138,%'",
+          "hausse": false
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Familiers] Familier neuf"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "NaissanceFamiliersTests.Le_familier_neuf_est_reecrit_en_base_et_en_memoire_les_anciens_ne_bougent_pas (ligne 1000000501 inchangée) ; aucune relecture de la base au démarrage",
+      "source": "MISSION D1b-68 : « les familiers DÉJÀ POSSÉDÉS ne changent pas (aucune migration de données) »",
+      "graine": null
+    },
+    {
+      "id": "familiers-naissance-0004",
+      "titre": "Réglage familiers.niveau_depart à 100 : un familier obtenu arrive complet, comme avant",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "régler familiers.niveau_depart = 100 dans le panel (module « Familiers : XP »)",
+        "chat texte=.item 1748 1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "[Familiers] Familier neuf 1748"
+          ]
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1748 AND Effects NOT LIKE '%2821%'",
+          "hausse": true
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "NaissanceFamiliersTests.Rien_ne_change_pour_un_familier_marque_un_objet_ordinaire_ou_le_reglage_a_100",
+      "source": "réglage familiers.niveau_depart (retour en arrière, DV.105)",
+      "graine": null,
+      "note": "Le bot ne change pas les réglages du panel : à faire à la main, puis remettre 0."
+    },
+    {
+      "id": "familiers-naissance-0005",
+      "titre": "Deux joueurs utilisent leur premier objet en même temps juste après le démarrage : les deux pains rendent des PV",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 468,
+            "quantite": 2
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "a-deux geste=\"utiliser objet=468\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "sans effet connu"
+          ]
+        },
+        {
+          "type": "message",
+          "contient": "point"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "RegistreEffetsUsageTests.Qui_arrive_pendant_la_lecture_attend_qu_elle_finisse ; RegistreEffetsUsageTests.Le_registre_du_serveur_a_tous_ses_effets_pour_des_joueurs_simultanes",
+      "source": "bilan D1b-63, « Course hors zone » (UsageObjets.Decouvrir)",
+      "graine": null,
+      "note": "La course ne se voit qu'au tout premier usage après un démarrage, en même temps : trop fugace pour le bot ; prouvée par les tests."
+    }
+  ],
+  "corrections": [
+    "D1a-77 (21/11/2026) : familiers-naissance-0001 suit la règle D1b-80 (bonus de départ au niveau 0)",
+    "D1a-77 (21/11/2026) : familiers-naissance-0001 : Chacha donné pendant les gestes"
+  ]
+}

@@ -1,0 +1,420 @@
+{
+ "schema": 1,
+ "categorie": "objets-a-utiliser",
+ "section": "jeu-de-base.objets",
+ "titre": "Objets à utiliser : parchemins de sort, attitudes, titres, ornements, Touflage (D1b-11, D1b-49, D1b-61)",
+ "fabrique": {
+  "par": "à la main (étape D1b-61)",
+  "le": "2026-11-18",
+  "source": "world.db ItemTemplates/ItemEffects (objets 718, 719, 10603, 20723, 18111, 18116, 22238, 9887, 9910), Astresang/Objets",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "objets-a-utiliser-0001",
+   "titre": "Le Parchemin de Capture d'âmes (10603) s'utilise : le sort 413 est appris et le parchemin part",
+   "etant_donne": {
+    "personnage": "admin:iop:50",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10603,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=10603"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Objets] Parchemin 10603 : sort 413 appris"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT SpellId FROM CharacterSpellChoices WHERE CharacterId = :perso AND PairId = -413",
+     "attendu": 413
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10603",
+     "attendu": 0,
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Astresang.ApprentissageObjetsTests.Un_parchemin_de_sort_apprenable_part_et_apprend_le_sort + Le_sort_du_parchemin_vient_du_niveau_de_sort_sinon_de_la_condition",
+   "source": "bilan D1b-61 (effet 604) ; world.db objet 10603 (604, Value 2063 = niveau du sort 413)",
+   "graine": null,
+   "etiquettes": [
+    "objets",
+    "parchemin-de-sort"
+   ],
+   "quand_origine": [
+    "utiliser l'objet 10603 (double clic, message iuu)"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "objets-a-utiliser-0002",
+   "titre": "Le Parchemin de Flamiche (718), sort commun retiré d'Astresang, reste dans le sac avec « Vous ne remplissez pas les conditions »",
+   "etant_donne": {
+    "personnage": "admin:iop:50",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 718,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=718"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "l'objet 718 refusé (message 1/1)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 718",
+     "attendu": 1,
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Astresang.ApprentissageObjetsTests.Un_parchemin_de_sort_retire_ou_deja_connu_reste_dans_le_sac",
+   "source": "bilan D1b-61 ; datos/sorts_communs_retires.json (24006, choix D1a-38)",
+   "graine": null,
+   "etiquettes": [
+    "objets",
+    "parchemin-de-sort"
+   ],
+   "quand_origine": [
+    "utiliser l'objet 718 (double clic, message iuu)"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "objets-a-utiliser-0003",
+   "titre": "Le Parchemin de Libération (719), sort donné à tous, reste dans le sac",
+   "etant_donne": {
+    "personnage": "admin:iop:50",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 719,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=719"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "l'objet 719 refusé (message 1/1)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 719",
+     "attendu": 1,
+     "si_echec": "a-voir"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Astresang.ApprentissageObjetsTests.Les_criteres_PE_Ot_PT_lisent_ce_que_le_personnage_a (PT!368)",
+   "source": "bilan D1b-61 ; world.db objet 719 (critère PT!368&PT!24029)",
+   "graine": null,
+   "etiquettes": [
+    "objets",
+    "parchemin-de-sort"
+   ],
+   "quand_origine": [
+    "utiliser l'objet 719 (double clic, message iuu)"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "objets-a-utiliser-0004",
+   "titre": "La Potion d'attitude Dragombre (20723) apprend l'attitude 199 ; une deuxième potion reste dans le sac",
+   "etant_donne": {
+    "personnage": "admin:iop:50",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20723,
+      "quantite": 2
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20723 fois=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Attitudes] objet 20723 : attitude(s) 199 gagnée(s)"
+    },
+    {
+     "type": "journal",
+     "contient": "l'objet 20723 refusé (message 1/1)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterEmotes WHERE CharacterId = :perso AND EmoteId = 199",
+     "attendu": 1
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Astresang.ApprentissageObjetsTests.Une_potion_d_attitude_apprend_l_attitude_de_sa_valeur + Une_attitude_deja_connue_ne_consomme_pas_l_objet",
+   "source": "bilan D1b-61 (effet 2823) ; world.db objet 20723 (2823, Value 199)",
+   "graine": null,
+   "note": "Si le réglage « toutes les attitudes d'office » est allumé sur la copie, la première potion est déjà refusée.",
+   "etiquettes": [
+    "objets",
+    "attitudes"
+   ],
+   "quand_origine": [
+    "utiliser l'objet 20723 (double clic, message iuu)",
+    "utiliser l'objet 20723 une deuxième fois"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "objets-a-utiliser-0005",
+   "titre": "Le Diplôme de plongée (18111) donne le titre 207 ; un second diplôme reste dans le sac",
+   "etant_donne": {
+    "personnage": "admin:iop:50",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 18111,
+      "quantite": 2
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=18111 fois=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Découvertes] objet 18111 : titre(s) 207"
+    },
+    {
+     "type": "journal",
+     "contient": "l'objet 18111 refusé (message 1/1)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterDiscoveries WHERE CharacterId = :perso AND Kind = 2 AND Id = 207",
+     "attendu": 1
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Astresang.ApprentissageObjetsTests.Un_diplome_donne_son_titre_et_pas_deux_fois",
+   "source": "bilan D1b-61 (effet 724) ; world.db objet 18111 (724 DiceNum 207, critère Ot!207)",
+   "graine": null,
+   "note": "Si le réglage « tous les titres » est allumé sur la copie, le diplôme est refusé dès le premier usage.",
+   "etiquettes": [
+    "objets",
+    "titres"
+   ],
+   "quand_origine": [
+    "utiliser l'objet 18111 (double clic, message iuu)",
+    "utiliser l'objet 18111 une deuxième fois"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "objets-a-utiliser-0006",
+   "titre": "L'Ornement de Guerre (22238) donne l'ornement 152",
+   "etant_donne": {
+    "personnage": "admin:iop:50",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 22238,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=22238"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Découvertes] objet 22238 : ornement(s) 152"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterDiscoveries WHERE CharacterId = :perso AND Kind = 3 AND Id = 152",
+     "attendu": 1
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Astresang.ApprentissageObjetsTests.Un_ornement_se_donne_par_sa_valeur_et_pas_deux_fois",
+   "source": "bilan D1b-61 (effet 726) ; world.db objet 22238 (726, Value 152)",
+   "graine": null,
+   "etiquettes": [
+    "objets",
+    "titres"
+   ],
+   "quand_origine": [
+    "utiliser l'objet 22238 (double clic, message iuu)"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "objets-a-utiliser-0007",
+   "titre": "Le nouveau titre se porte tout de suite depuis la fenêtre des titres, sans se reconnecter",
+   "etant_donne": {
+    "personnage": "admin:iop:50",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 18116,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=18116",
+    "attendre s=1",
+    "envoyer op=lze f1=206",
+    "envoyer op=lxs"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Découvertes] objet 18116 : titre(s) 206"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterDiscoveries WHERE CharacterId = :perso AND Kind = 2 AND Id = 206",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Découvertes] ; liste hhy renvoyée par GainsTitres.EnvoyerPossedesAsync (D1b-39)",
+   "source": "bilan D1b-61 (effet 724)",
+   "graine": null,
+   "etiquettes": [
+    "objets",
+    "souris-par-le-mod",
+    "titres"
+   ],
+   "quand_origine": [
+    "utiliser-objet objet=18116",
+    "attendre s=1",
+    "envoyer op=lze f1=206",
+    "envoyer op=lxs"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+   }
+  },
+  {
+   "id": "objets-a-utiliser-0008",
+   "titre": "Le Touflage (9910) donné par la potion (9887) s'en va au premier pas",
+   "etant_donne": {
+    "personnage": "admin:iop:10",
+    "carte": 5,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 9887,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=9887",
+    "marche case=300"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "l'objet 9910 s'en va (effet 760)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 9910",
+     "attendu": 0
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "Astresang.Tests.Astresang.AgressionTests.Le_Touflage_retire_en_marchant_ne_protege_plus (D1b-55)",
+   "source": "bilan D1b-49 (effet 760) ; vérifié par D1b-61 (WorldMoveHandler → DisparaitEnMarchant)",
+   "graine": null,
+   "etiquettes": [
+    "objets",
+    "touflage"
+   ],
+   "quand_origine": [
+    "utiliser l'objet 9887 (double clic, message iuu)",
+    "marche case=300"
+   ],
+   "traduit_par": "D1a-76"
+  },
+  {
+   "id": "objets-a-utiliser-0009",
+   "titre": "Avec le Touflage, le personnage a l'apparence d'un buisson (apparence 883)",
+   "etant_donne": {
+    "personnage": "admin:iop:10",
+    "carte": null,
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 9887,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "double clic sur la potion de Touflage (9887)",
+    "regarder le personnage sans bouger"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "utilise 9887"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "aucune : l'effet 149 (changement d'apparence) n'est pas fait (hors zone de D1b-61 : Managers/BreedLookTable)",
+   "source": "bilans D1b-49 et D1b-61 (« Reste à faire »)",
+   "graine": null,
+   "actif": false,
+   "note": "Cas gardé pour l'étape qui fera l'effet 149 ; aujourd'hui le personnage garde son apparence.",
+   "etiquettes": [
+    "objets",
+    "touflage",
+    "apparence"
+   ]
+  }
+ ]
+}

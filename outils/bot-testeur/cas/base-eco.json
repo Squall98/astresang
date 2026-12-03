@@ -1,0 +1,1002 @@
+{
+  "schema": 1,
+  "categorie": "base-eco",
+  "section": "base-eco.eco",
+  "titre": "Hôtel de vente : vendre, acheter, retirer, taxes, historique des ventes et prix moyen",
+  "fabrique": {
+    "par": "étape D1b-66 (à la main)",
+    "le": "2026-11-18",
+    "source": "code Astresang/Hdv (GestesHdv, VentesHdv, ProtocoleHdv), bilans D1b-13 et D1b-66",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-eco-0001",
+      "titre": "Mettre en vente un objet du sac à l'HDV : l'objet quitte le sac, la taxe de 2 % (arrondie au kama supérieur) est prélevée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=5000 f2=uid:2414 f3=1 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "met en vente 1 × 2414"
+        },
+        {
+          "type": "journal",
+          "contient": "taxe 100"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414 AND Prix = 5000",
+          "attendu": 1
+        },
+        {
+          "type": "kamas",
+          "difference": -100
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Un_objet_a_lignes_cachees_vendu_puis_achete_arrive_identique ; journal [HDV] … met en vente",
+      "source": "bilan D1b-13 (essai en jeu du 08/11/2026), GestesHdv.VendreAsync",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "souris-par-le-mod",
+        "taxe",
+        "vendre"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=5000 f2=uid:2414 f3=1 apres_s=1.5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0002",
+      "titre": "Changer le prix d'une de ses offres coûte 1 % du nouveau prix, l'offre garde sa durée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "objets": [],
+        "quete": null,
+        "note": "après base-eco-0001 (une offre à 5 000)"
+      },
+      "quand": [
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=VENTE apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=lbl_itemName contient=2414 dans=gd_itemList apres_ms=800",
+        "ecran-taper fenetre=hdv element=inputPrice saisie=\"4 500\" apres_ms=800",
+        "ecran-cliquer fenetre=hdv element=btn_modify puis=AuctionHouseSell",
+        "ecran-cliquer fenetre=AuctionHouseSell element=btn_yes apres_ms=2000"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "de 5000 à 4500 kamas, taxe 45"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Prix FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "attendu": 4500
+        },
+        {
+          "type": "kamas",
+          "difference": -45
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Une_part_de_pile_prend_un_uid_neuf_et_revient_au_sac_quand_on_la_retire",
+      "source": "bilan D1b-13, GestesHdv.ChangerPrixAsync (kch)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "souris-par-le-mod",
+        "taxe"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "après base-eco-0001 (une offre à 5 000)"
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=VENTE apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=lbl_itemName contient=2414 dans=gd_itemList apres_ms=800",
+        "ecran-taper fenetre=hdv element=inputPrice saisie=\"4 500\" apres_ms=800",
+        "ecran-cliquer fenetre=hdv element=btn_modify puis=AuctionHouseSell",
+        "ecran-cliquer fenetre=AuctionHouseSell element=btn_yes apres_ms=2000"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0003",
+      "titre": "Retirer une offre : l'objet revient au sac, identique, et la taxe n'est pas rendue",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "objets": [],
+        "quete": null,
+        "note": "après base-eco-0002"
+      },
+      "quand": [
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=VENTE apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=lbl_itemName contient=2414 dans=gd_itemList apres_ms=800",
+        "ecran-cliquer fenetre=hdv element=btn_delete puis=AuctionHouseSell",
+        "ecran-cliquer fenetre=AuctionHouseSell element=btn_yes apres_ms=2000"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "retire l'offre"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 2414",
+          "attendu": 1
+        },
+        {
+          "type": "kamas",
+          "difference": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Une_part_de_pile_prend_un_uid_neuf_et_revient_au_sac_quand_on_la_retire",
+      "source": "bilan D1b-13, GestesHdv.RetirerAsync (kcr négatif)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "retirer",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "après base-eco-0002"
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=VENTE apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=lbl_itemName contient=2414 dans=gd_itemList apres_ms=800",
+        "ecran-cliquer fenetre=hdv element=btn_delete puis=AuctionHouseSell",
+        "ecran-cliquer fenetre=AuctionHouseSell element=btn_yes apres_ms=2000"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0004",
+      "titre": "Mettre en vente une part de pile (10 Plumes de Piou sur 37) : la part prend un uid neuf, le reste reste au sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 37
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=500 f2=uid:289 f3=10 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "met en vente 10 × 289 \\(uid \\d+ → offre \\d+\\) .*reste \\d+ dans le sac"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+          "difference": -10
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 289 AND Quantite = 10",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Une_part_de_pile_prend_un_uid_neuf_et_revient_au_sac_quand_on_la_retire",
+      "source": "bilan D1b-13 (lots de 10 et 100 prouvés par tests seulement), VentesHdv.MettreEnVente",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "lots",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 37
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=500 f2=uid:289 f3=10 apres_s=1.5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "met en vente 10 × 289"
+        },
+        {
+          "type": "journal",
+          "contient": "reste 27 dans le sac"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Quantite FROM hdv_offres WHERE Personnage = :perso AND Gid = 289",
+          "attendu": 10
+        }
+      ],
+      "tour2": "attendus fixes (« reste 27 », Quantite = 10 de la 1re offre) faux quand des Blés restent d'un cas d'avant : le sac baisse de 10 exactement et une offre de 10 de plus",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0005",
+      "titre": "Acheter un lot : l'objet arrive au sac avec ses effets, l'acheteur paie, la banque du vendeur reçoit le prix, la vente est notée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "acheteur : le compte d'essai ; vendeur : le compte du second bot (offre posée en base)"
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "INSERT INTO hdv_offres (Hdv, Compte, Personnage, Uid, Gid, Quantite, Prix, Effets, MiseEnVente, Expire) VALUES (1261, :compte_second, :perso_second, 990000005, 289, 1, 7, '[]', CAST(strftime('%s','now') AS INTEGER), CAST(strftime('%s','now') AS INTEGER) + 86400)",
+          "lignes": "1"
+        },
+        "chat texte=\".kamas 100000\"",
+        "fermer",
+        "fermer-fenetres",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "hdv-onglet onglet=acheter",
+        "hdv-acheter objet=289 lot=1 prix_max=7"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "kamas versés en banque"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_ventes WHERE AcheteurPerso = :perso AND Gid = 289 AND Prix = 7 AND Vendeur <> :compte",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Un_objet_a_lignes_cachees_vendu_puis_achete_arrive_identique",
+      "source": "bilan D1b-13 (essai à deux comptes), GestesHdv.AcheterAsync (kbm)",
+      "graine": null,
+      "etiquettes": [
+        "acheter",
+        "hdv",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "neuf",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "un autre compte que le vendeur, avec assez de kamas ; une offre d'un autre compte en vente"
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+        "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+        "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+        "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+        "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "kamas versés en banque"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_ventes WHERE AcheteurPerso = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid IN (SELECT Gid FROM hdv_ventes WHERE AcheteurPerso = :perso)",
+          "attendu": 1
+        }
+      ],
+      "tour2": "un neuf ne se téléporte pas : l'acheteur devient le compte d'essai, le vendeur le compte du second (offre de 1 Blé à 7 kamas posée par base-ecrire, relue en base par VentesHdv à chaque ouverture) ; attendus visent cette vente (prix 7, vendeur ≠ acheteur)",
+      "quand_tour2": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "INSERT INTO hdv_offres (Hdv, Compte, Personnage, Uid, Gid, Quantite, Prix, Effets, MiseEnVente, Expire) VALUES (1261, :compte_second, :perso_second, 990000005, 289, 1, 7, '[]', CAST(strftime('%s','now') AS INTEGER), CAST(strftime('%s','now') AS INTEGER) + 86400)",
+          "lignes": "1"
+        },
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+        "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+        "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000"
+      ],
+      "tour3": "le clic sur l'onglet ACHAT était couvert (RootPopup : fenêtre LevelUp laissée par .level 200 de prereglages-fin-0005, relevé geste-base-eco-0005-1-apres.json) et le compte d'essai n'avait plus de kamas (aiguillage-banque-0002) : kamas donnés, fenêtres fermées, achat par le geste hdv-acheter (kbm) au lieu des clics",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0006",
+      "titre": "Acheter à un prix qui a monté entre-temps est refusé (« ce lot n'est plus en vente à ce prix »), rien ne bouge",
+      "etant_donne": {
+        "personnage": "neuf",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "deux bots : le vendeur monte son prix pendant que l'acheteur a la liste ouverte"
+      },
+      "quand": [
+        "l'acheteur ouvre les offres de l'objet",
+        "le vendeur change le prix de son offre à la hausse",
+        "l'acheteur achète au prix qu'il voit encore"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "plus d'offre à ce prix"
+        },
+        {
+          "type": "message",
+          "contient": "n'est plus en vente à ce prix"
+        },
+        {
+          "type": "kamas",
+          "difference": 0
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.L_achat_vise_la_moins_chere_au_prix_vu_et_refuse_si_le_prix_a_monte",
+      "source": "GestesHdv.AcheterAsync + VentesHdv.OffreVisee ; texte datos/textes_hdv.json « refus.prix »",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "acheter",
+        "deux-joueurs"
+      ]
+    },
+    {
+      "id": "base-eco-0007",
+      "titre": "Mettre en vente au-delà de ses places (2 par niveau et par HDV, partagées par le compte) est refusé",
+      "etant_donne": {
+        "personnage": "admin:iop:1",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null,
+        "note": "niveau 1 : 2 places par HDV (hdv.places_par_niveau × niveau), partagées par le compte"
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte",
+          "lignes": "tout"
+        },
+        "chat texte=\".kamas 100000\"",
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "envoyer op=kge f1=10 f2=uid:289 f3=1 apres_s=1.5",
+        "envoyer op=kge f1=10 f2=uid:289 f3=1 apres_s=1.5",
+        "envoyer op=kge f1=10 f2=uid:289 f3=1 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "refusée (PlusDePlace)"
+        },
+        {
+          "type": "journal",
+          "motif": "met en vente 1 × 289",
+          "nombre": 2
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso",
+          "attendu": 2
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Places_kamas_et_quantite_sont_controles",
+      "source": "VentesHdv.MettreEnVente (réglage hdv.places_par_niveau)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "vendre",
+        "refus",
+        "sans-jeu-seul"
+      ],
+      "quand_origine": [
+        "ouvrir l'HDV des ressources (« Vendre »)",
+        "mettre en vente 3 lots de 1 Blé à 10 kamas"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "refusée (PlusDePlace)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso",
+          "attendu": 2
+        }
+      ],
+      "etant_donne_origine": {
+        "personnage": "neuf",
+        "carte": null,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null,
+        "note": "personnage niveau 1 : 2 places"
+      },
+      "tour2": "un neuf ne va pas à l'HDV : personnage du compte d'essai niveau 1 (admin:iop:1, 2 places) ; les offres du compte (places partagées) passées expirées par base-ecrire, rendues en banque à l'ouverture (GestesHdv.RendreInvendus) ; 3 ventes de 1 Blé par kge",
+      "quand_tour2": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte",
+          "lignes": "tout"
+        },
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "envoyer op=kge f1=10 f2=uid:289 f3=1 apres_s=1.5",
+        "envoyer op=kge f1=10 f2=uid:289 f3=1 apres_s=1.5",
+        "envoyer op=kge f1=10 f2=uid:289 f3=1 apres_s=1.5"
+      ],
+      "tour3": "refus PasAssezDeKamas (serveur.log 04:06:43) : le personnage niveau 1 n'avait pas de quoi payer la taxe : .kamas 100000 avant les ventes",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0008",
+      "titre": "Un objet au-dessus du niveau maximum de l'HDV est refusé par le serveur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "réglage hdv.niveau_max_objet mis à 10 dans le cas puis remis à 200 (la Coiffe du Bouftou est niveau 20)"
+      },
+      "quand": [
+        "reglage-base cle=hdv.niveau_max_objet valeur=10",
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "envoyer op=kge f1=5000 f2=recent:2414 f3=1 apres_s=1.5",
+        "reglage-base cle=hdv.niveau_max_objet valeur=200 redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "niveau 20 > 10"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "difference": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.Le_niveau_maximum_de_l_hdv_est_controle_par_le_serveur",
+      "source": "étape D1b-66, GestesHdv.VendreAsync (TropHaut)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "vendre",
+        "refus"
+      ],
+      "quand_origine": [
+        "ouvrir l'HDV des équipements (« Vendre »)",
+        "mettre en vente la Coiffe du Bouftou à 5 000 kamas"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "niveau 20 > 10"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "attendu": 0
+        }
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "réglage hdv.niveau_max_objet mis à 10 dans la copie (la Coiffe du Bouftou est niveau 20)"
+      },
+      "tour2": "phrases traduites : HDV des équipements de base-eco-0001 (191106052, case 339, iwo 525222/515221), kge de la coiffe du cas ; réglage posé puis remis ; attendu « 0 offre » remplacé par « difference 0 » (base-eco-0001 en laisse une)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0009",
+      "titre": "La fenêtre « Historique des ventes » reçoit les ventes du compte (onglet Vendus)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "cas indépendant (rejeu final D1a-78) : il fait lui-même sa vente (un compte peut acheter sa propre offre, comme hdv-historique-0001) ; plus de dépendance à base-eco-0005"
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "hdv-onglet onglet=acheter",
+        "hdv-acheter objet=289 lot=1",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Historique du compte \\d+ : [1-9]\\d* vente\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) > 0 FROM hdv_ventes WHERE Vendeur = :compte",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.L_historique_montre_ventes_et_invendus_du_compte_seulement_les_plus_recents_d_abord ; HdvMessagesHistoriqueTests.Las_porte_les_lignes_en_f3_avec_date_iso_statut_objet_et_hdv",
+      "source": "étape D1b-66 (lar → las, lu par REA : emz.nec, SalesHistoryUI)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "historique",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "après base-eco-0005 (une vente du compte notée dans hdv_ventes)"
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "hdv-onglet onglet=acheter",
+        "hdv-acheter objet=289 lot=1",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0010",
+      "titre": "Un invendu rendu en banque apparaît dans l'onglet « Invendus » de l'historique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "cas indépendant (rejeu final D1a-78) : il met lui-même en vente 1 Blé (289), puis une préparation en base passe la date de fin de l'offre dans le passé ; la réouverture de l'HDV rend l'invendu à la banque"
+      },
+      "quand": [
+        "chat texte=\".kamas 100000\"",
+        "fermer-fenetres",
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+          "lignes": "1"
+        },
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Invendu rendu à la banque du compte"
+        },
+        {
+          "type": "journal",
+          "motif": "Historique du compte \\d+ : \\d+ vente\\(s\\), [1-9]\\d* invendu\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) > 0 FROM hdv_invendus WHERE Compte = :compte",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.L_historique_montre_ventes_et_invendus_du_compte_seulement_les_plus_recents_d_abord ; HdvVentesTests.Les_invendus_reviennent_en_banque_identiques",
+      "source": "étape D1b-66 (table hdv_invendus, laq.f4 = 1)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "historique",
+        "invendus",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "une offre du compte dont la date de fin est passée (Expire mis dans le passé dans la copie)"
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        "préparation en base (geste à créer : le bot ne sait que lire les bases) : UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        "préparation en base (geste à créer : le bot ne sait que lire les bases) : UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "tour2": "la phrase « préparation en base » devient base-ecrire (hdv_offres.Expire relu en base à l'ouverture : GestesHdv.RendreInvendus → VentesHdv.RendreInvendus, « Expire <= maintenant »)",
+      "quand_tour2": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+          "lignes": "1"
+        },
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "tour3": "la vente du Blé était refusée (PasAssezDeKamas, serveur.log 04:07:17 : kamas mis à 0 par aiguillage-banque-0002), d'où 0 ligne à expirer : .kamas 100000 au départ",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0011",
+      "titre": "Le prix moyen d'un objet déjà vendu s'affiche dans l'onglet Acheter (moyenne par unité des 20 dernières ventes)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "au moins une vente de l'objet notée dans hdv_ventes"
+      },
+      "quand": [
+        "entrer en jeu (le serveur envoie ivi) ou ouvrir un HDV",
+        "onglet Acheter : choisir la catégorie puis l'objet"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) > 0 FROM hdv_ventes",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "contient": "ouvert sur l'onglet Acheter"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.Le_prix_moyen_est_par_unite_sur_les_dernieres_ventes_reglables ; HdvMessagesHistoriqueTests.Ivi_porte_les_prix_moyens_en_f2_gid_puis_prix",
+      "source": "étape D1b-66 (ivi lu par REA : elx.znr → AuctionHouseBuy.OnBidObjectListUpdate) ; l'affichage de la colonne ne se juge qu'à l'écran (ESSAIS-BETA)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "prix-moyen"
+      ]
+    },
+    {
+      "id": "base-eco-0012",
+      "titre": "Le prix proposé avant de vendre (kbz) donne le prix moyen et le meilleur prix de chaque lot",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kbz f1=289 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Prix de 289 : moyen \\d+, meilleurs \\["
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvMessagesVenteTests.Kcq_porte_le_prix_moyen_et_les_meilleurs_prix_en_f5",
+      "source": "bilan D1b-13 (kbz → kcq), réglage hdv.prix_moyen_ventes (D1b-66)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "prix-moyen",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kbz f1=289 apres_s=1.5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0013",
+      "titre": "À l'entrée en jeu, une ligne dit les ventes faites pendant l'absence du vendeur, une seule fois",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "deux comptes : le vendeur se déconnecte, l'acheteur achète son offre, le vendeur revient"
+      },
+      "quand": [
+        "le vendeur met un objet en vente puis se déconnecte",
+        "un autre compte achète l'offre",
+        "le vendeur se reconnecte"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "lot\\(s\\) vendu\\(s\\) pendant l'absence"
+        },
+        {
+          "type": "message",
+          "contient": "pendant votre absence"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.Les_ventes_faites_pendant_l_absence_sont_dites_une_seule_fois",
+      "source": "étape D1b-66 (VentesHdv.VentesPendantAbsence, table hdv_vu, réglage hdv.resume_absence)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "deux-joueurs"
+      ]
+    }
+  ]
+}

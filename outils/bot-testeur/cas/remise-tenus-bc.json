@@ -1,0 +1,53 @@
+{
+ "schema": 1,
+ "categorie": "remise-tenus-bc",
+ "section": "systemes-v1.evenements",
+ "titre": "Remise des bots b et c (D1b-275, nuit du 1/12)",
+ "fabrique": {
+  "par": "developpement/D1b-275-preuve-des-52-defis-des-evenements/essais/fabriquer_tenus.py",
+  "le": "2026-12-01",
+  "source": "cas/evenements-defis.json ; datos/retos_3.6.10.10.json",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "evenements-defis-tenus-remise-bc",
+   "titre": "Remise des personnages des bots b et c : succès obtenus par un combat soldé d'office (.gagner de personae.solder_la_reprise) retirés",
+   "etant_donne": {
+    "personnage": "admin:cra",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".niveau 200\"",
+    "sortir s=0.5",
+    {
+     "geste": "base-ecrire",
+     "base": "world",
+     "lignes": "0",
+     "apres_s": 0.05,
+     "sql": "DELETE FROM CharacterAchievements WHERE CharacterId IN (13825566, 13825567) AND AchievementId IN (5727, 5729, 5757, 5758, 5759, 5763, 5765)"
+    },
+    "rentrer",
+    "teleport carte=154010374"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 0,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId IN (13825566, 13825567) AND AchievementId IN (5727, 5729, 5757, 5758, 5759, 5763, 5765)"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "base",
+   "source": "D1b-275",
+   "graine": null,
+   "etiquettes": [
+    "remise"
+   ],
+   "actif": true
+  }
+ ]
+}

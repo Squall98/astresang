@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "categorie": "combat-boss",
+  "section": "base-monstres.boss",
+  "titre": "Boss (suites des reprises) : DCAC = coup d'arme, partage 1061 sans soin, invocations à la mesure de leur invocateur",
+  "fabrique": {
+    "par": "à la main, étape D1a-69",
+    "le": "2026-11-17",
+    "source": "code de l'atelier D1a-69, textes du client 3.6.10.11 (world.db Translations), world.db SpellLevels et MonsterTemplates",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "boss-0020",
+      "titre": "Thor Pestruz réagit à un coup d'arme (DCAC), pas à un sort lancé au contact",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          3618
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "chat",
+          "texte": ".objet 44 1"
+        },
+        "attendre s=1",
+        "equiper objet=44 position=1 refus=a-voir",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3618 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3618 sort=12725 fois=1 tours=6",
+        "frapper cible=ennemi:3618 sort=0 fois=2 tours=6",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        },
+        "desequiper objet=44 absent=ok"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combat\\] Envoûtement \\d+ sur -?\\d+ : effet 950, état 56,)|4344",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests Astresang.Tests.Combat.Effets.SuitesDesReprisesBossTests.A_weapons_blow_from_afar_fires_DCAC_and_a_spell_in_contact_does_not et A_cut_under_DCAC_reads_the_weapons_blows_only",
+      "source": "D1a-69 essais\\manques.md point 2 : sort 4367 de Thor Pestruz, 265 sous DM et 792 sous DCAC (sort 4344) ; texte du client de Torpeza de Arma (« daños de arma » sous DCAC)",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs",
+        "dcac"
+      ],
+      "note": "Le sort 4344 ne part qu'au coup d'arme ; au sort lancé au contact, seule sa réduction sous DM compte.",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3618 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3618 sort=12725 fois=1 tours=6",
+        "frapper cible=ennemi:3618 sort=0 fois=3 tours=6",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "etant_donne_t3": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          3618
+        ],
+        "objets": [
+          "une arme équipée"
+        ],
+        "quete": null
+      },
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "4344",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "1re passe : le sort 0 sans arme ne fait rien ; épée 44 (niveau 7, 3 PA, portée 1) donnée et équipée ; attendu : l'état 56 que pose 4344 (seul sort à le poser ici) ou le n° 4344",
+      "id_copie": "t4-b0020b",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-lot2\\fiches\\boss-t4b.json"
+    },
+    {
+      "id": "boss-0021",
+      "titre": "Merkator ne lance plus deux fois sa réaction sur un même sort reçu au contact",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": null,
+        "monstres": [
+          3534
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3534 nombre=2 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3534 sort=12725 fois=4 tours=8",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de DM sur -?\\d+ : le sort 4009 lance le sort 4007 "
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de DCAC sur -?\\d+ : le sort 4009 lance le sort 4007 ",
+          "nombre_max": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test SuitesDesReprisesBossTests.A_weapons_blow_from_afar_fires_DCAC_and_a_spell_in_contact_does_not (un sort au contact tire DM, pas DCAC)",
+      "source": "sort 4009 (Mar Hino, lancé au début du combat par Merkator) : 792 sous DM sur ses alliés et 792 sous DCAC sur ses ennemis, tous deux vers le sort 4007",
+      "graine": null,
+      "etiquettes": [
+        "declencheurs",
+        "dcac"
+      ],
+      "note": "Avant D1a-69, un sort au contact tirait DM et DCAC : le 4007 partait sur les alliés ET sur les ennemis. Le compte exact se lit au journal (une ligne par lancement).",
+      "note_tour2": "tour 2 : phrases traduites en gestes connus (combat jusqu'au bout) ; tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=3534 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; sorts au contact sur Merkator, qui ne meurt pas",
+      "id_copie": "t5-b0021",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=3534 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3534 fois=8 tours=10",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "4007",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "4009 est le sort de comportement de Merkator (pas de son IA) ; ses lignes DM visent ses alliés (« a ») : seul, aucun ne porte la ligne ; deux Merkator, et un sort au contact (12725, portée 1 : au 3e tour 12750 portait de 5 cases)",
+      "quand_t4": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3534 nombre=2 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3534 sort=12725 fois=4 tours=8",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "etant_donne_t4": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          3534
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "alors_t4": [
+        {
+          "type": "journal",
+          "motif": "4007",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour5": "V256 (D1b-113) : le sort déclenché écrit « Déclenchement de DM sur … : le sort 4009 lance le sort 4007 » ; un sort au contact tire DM et pas DCAC (aucune ligne DCAC) ; personnage solide de la copie (niveau 1889, 60 000 par élément)"
+    },
+    {
+      "id": "boss-0022",
+      "titre": "Un coup non mortel sur la Déchireuse est partagé avant de tomber, sans soin rendu",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          8037
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=8037 nombre=2 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:8037 fois=2 tours=1",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] El golpe de \\d+ sobre -?\\d+ se reparte antes de caer entre \\d+ \\(efecto 1061\\))|(?:\\[Combat\\] Le coup de \\d+ sur -?\\d+ est partagé avant de tomber entre \\d+ \\(effet 1061\\))",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests SuitesDesReprisesBossTests.A_blow_that_does_not_kill_is_shared_before_and_gives_back_no_heal et InvisibiliteEtPartageTests.A_blow_that_does_not_kill_is_split_before_it_lands_too",
+      "source": "bilan D1a-66 « 1061 non mortel : le surplus rendu au porteur passe pour un soin » ; sort 30922 de la Despedazadora (1061 sous D)",
+      "graine": null,
+      "etiquettes": [
+        "partage",
+        "1061"
+      ],
+      "note": "Le partage n'a lieu que si un autre combattant du camp porte le même sort ; seule, la Déchireuse prend tout le coup : a-voir, pas ko.",
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=8037 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; deux Déchireuses (le partage 1061 demande un autre porteur du sort dans le camp) ; frappées au 1er tour, avant le foudroiement du tour 2 (effet 141)",
+      "id_copie": "t3-b0022-d69",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    },
+    {
+      "id": "boss-0023",
+      "titre": "Une invocation de classe frappe plus fort quand son invocateur a un niveau plus haut",
+      "etant_donne": {
+        "personnage": "admin:osamodas",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=31 jouer=non",
+        "invoquer sort=31115 distance=1 de=moi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] -?\\d+ invoca la plantilla \\d+ grado \\d+ como -?\\d+)|(?:\\[Combat\\] -?\\d+ invoque le modèle \\d+ grade \\d+ comme -?\\d+)",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests SuitesDesReprisesBossTests.A_summon_gets_its_grade_and_its_grown_bonus, A_bonus_grows_with_the_summoners_level_as_the_life_does, The_Marionetita_reads_its_bonus_but_not_its_resistances",
+      "source": "bilan D1a-68 « Invocations de classe : bonusCharacteristics non lu, sauf la vie » ; échelle de la vie mesurée sur les captures ((niveau + 10) / 20)",
+      "graine": null,
+      "etiquettes": [
+        "invocations"
+      ],
+      "note": "L'échelle des caractéristiques est déduite de celle de la vie : un humain juge si la fiche affichée et les coups paraissent justes (réglage combat.invocations_bonus_niveau).",
+      "quand_humain": [
+        "entrer en combat",
+        "invoquer une créature de classe",
+        "regarder sa fiche (caractéristiques)"
+      ],
+      "humain_reste": "l'échelle des caractéristiques de l'invocation, à l'œil",
+      "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+    }
+  ]
+}

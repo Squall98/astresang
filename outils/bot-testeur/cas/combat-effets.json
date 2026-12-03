@@ -1,0 +1,740 @@
+{
+  "schema": 1,
+  "categorie": "combat-effets",
+  "section": "base-combat.effets",
+  "titre": "Combat : poisons de joueur, poisons de monstres, effets d'une ronde",
+  "fabrique": {
+    "par": "à la main, étape D1a-58",
+    "le": "2026-11-17",
+    "source": "bilans D1a-50 et D1a-52, world.db SpellLevels, tests Combat/Effets",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "effets-001",
+      "titre": "Arsenic (Sram 12907) : rien au lancer, puis un poison Air au début du tour de la cible, deux fois",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=12907",
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12907 cible=ennemi",
+        "fin-de-tour tours=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Origen del daño: \\d+ a -?\\d+ de \\d+, Poison \\(automático\\), efecto 98 del hechizo 12907)|(?: des dégâts : \\d+ à -?\\d+ de \\d+, Poison \\(automatique\\), effet 98 du sort 12907)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test Astresang.Tests.Combat.Effets.PoisonsDeJoueurTests.It_goes_off_at_the_targets_turn_start_as_many_times_as_it_says ; en jeu : D1a-50 essais\\preuve-sram.txt (combat n°7)",
+      "source": "bilan D1a-50, « Sram, Arsénique, début de tour »",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur"
+      ],
+      "quand_origine": [
+        "être un Sram qui connaît Arsenic, contre un monstre de plus de 50 PV",
+        "lancer le sort 12907 sur le monstre",
+        "fin de tour",
+        "attendre deux tours du monstre"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). D1a-64 : « variante sort=12907 » ajouté en tête : effets-006 fait choisir Toxines (12933) au même Sram ; on remet Arsenic avant de le lancer.",
+      "quand_avant_D1a64": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12907 cible=ennemi",
+        "fin-de-tour tours=2"
+      ]
+    },
+    {
+      "id": "effets-002",
+      "titre": "Sève Paralysante (Sadida 13533) : poison Feu à la fin du tour de la cible, trois fois",
+      "etant_donne": {
+        "personnage": "admin:sadida",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=13533 cible=ennemi",
+        "fin-de-tour tours=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Origen del daño: \\d+ a -?\\d+ de \\d+, Poison \\(automático\\), efecto 99 del hechizo 13533)|(?: des dégâts : \\d+ à -?\\d+ de \\d+, Poison \\(automatique\\), effet 99 du sort 13533)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test PoisonsDeJoueurTests.A_poison_deals_nothing_at_the_cast ; en jeu : D1a-50 essais\\preuve-sadida.txt (combat n°12 : 40 → 24 → 8 → 0)",
+      "source": "bilan D1a-50, « Sadida, Sève Paralysante, fin de tour »",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur"
+      ],
+      "quand_origine": [
+        "être un Sadida qui connaît Sève Paralysante, contre un monstre de plus de 60 PV",
+        "lancer le sort 13533 sur le monstre",
+        "fin de tour",
+        "attendre trois tours du monstre"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine)."
+    },
+    {
+      "id": "effets-003",
+      "titre": "Un poison de joueur posé sur une cible qui a déjà joué part à la ronde suivante, autant de fois",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "être un Sram qui connaît Arsenic, contre un monstre qui joue avant lui",
+        "lancer le sort 12907 sur le monstre",
+        "fin de tour",
+        "attendre trois tours du monstre"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto 98 del hechizo 12907)|(?:Poison \\(automatique\\), effet 98 du sort 12907)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test PoisonsDeJoueurTests.A_target_who_has_already_played_takes_it_in_the_next_round_all_the_same",
+      "source": "bilan D1a-50 (RondasDelVeneno, devenu ConSuVida en D1a-52)",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur",
+        "ordre-de-jeu"
+      ]
+    },
+    {
+      "id": "effets-004",
+      "titre": "Le poison d'un sous-sort (Vertèbre, Ouginak 13800 → 14730) est posé sur la cible et part",
+      "etant_donne": {
+        "personnage": "admin:ouginak",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13800",
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=13800 cible=ennemi",
+        "fin-de-tour tours=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto \\d+ del hechizo 14730)|(?:Poison \\(automatique\\), effet \\d+ du sort 14730)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test PoisonsDeJoueurTests.The_poison_of_a_sub_cast_is_armed_on_the_target_and_the_parents_copy_is_not_read",
+      "source": "bilan D1a-50, « les sous-sorts frappent maintenant »",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur",
+        "sous-sort"
+      ],
+      "quand_origine": [
+        "être un Ouginak qui connaît Vertèbre, contre un monstre",
+        "lancer le sort 13800 sur le monstre",
+        "fin de tour",
+        "attendre le tour du monstre"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). D1a-64 : 13800 est la 2e moitié d'une paire de sorts (datos\\spell_variants.json) : geste « variante sort=13800 » ajouté avant le combat (sans lui, le personnage porte l'autre sort ; depuis V129 le serveur refuse un sort non porté).",
+      "quand_avant_D1a64": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=13800 cible=ennemi",
+        "fin-de-tour tours=1"
+      ]
+    },
+    {
+      "id": "effets-005",
+      "titre": "Un désenvoûtement retire un poison désenvoûtable (Arsenic) ; celui de Vertèbre (dispellable 2) reste",
+      "etant_donne": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879812,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        "attendre s=1",
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 coller=1 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Staff\\] Placement : -\\d+ \\(818\\) passe de la case \\d+ à la case \\d+"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests PoisonsDeJoueurTests.A_dispel_takes_a_poison_off et A_poison_that_says_it_cannot_be_dispelled_stays",
+      "source": "bilan D1a-50 (QuitarLosVenenos)",
+      "graine": null,
+      "etiquettes": [
+        "a-trouver",
+        "combat-ecran",
+        "desenvoutement",
+        "poison-joueur"
+      ],
+      "fiche_origine": "combat-effets.json",
+      "groupe_ecran": "combat",
+      "traduction": "D1a-78 : laissé en phrase (aucun sort de désenvoûtement (effet 132) dans les sorts de classe (SpellVariants) ; monstre désenvoûteur à trouver) : 🤖 « geste inconnu » tant que la donnée manque.",
+      "quand_t2": [
+        "être un Sram qui connaît Arsenic, contre un monstre",
+        "lancer le sort 12907 sur le monstre",
+        "désenvoûter le monstre",
+        "attendre le tour du monstre"
+      ],
+      "note_tour3": "1re passe : le Sram 200 (1 877 PV) meurt sous les deux Corbacs apprivoisés (niveau 102) avant que l'un soit collé à l'autre : Sram au niveau Oméga 1889 (vie seulement ; poison et désenvoûtement inchangés), 6 rondes au plus",
+      "quand_t3": [
+        "variante sort=12907",
+        "combat monstre=818 nombre=2 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "etant_donne_t3": {
+        "personnage": "admin:sram:1889",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "note_tour4": "pas de commande du staff qui place un combattant ; mais les monstres se posent sur les cases rouges dans l'ordre (FightInstance.AddMonster) et une carte dont toutes les cases par défaut sont praticables (153879812, Pâturages [2,-4]) prend les cases par défaut 411, 424, 439… : avec 3 Corbacs, le 1er (411) et le 3e (439) sont collés",
+      "note_tour5": "1re passe : le serveur n'envoie pas de jxe dans ce combat (trafic.log) : ordre lu dans la ligne « debut » de combats.db (ordre [-1, joueur, -2, -3], cases -2 : 314, -3 : 315, collés) ; gestes_combat.py corrigé entre les deux passes",
+      "quand_t5": [
+        "chat texte=\".essai non\"",
+        "attendre s=1",
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=12907",
+        "combat monstre=818 nombre=3 grade=1 jouer=non placement=loin soins=0 invoquer=0",
+        "desenvouter cible=apres:818 sort=12907 par=818 tours=6 absent=\"effet 98 du sort 12907\"",
+        "chat texte=\".annuler\""
+      ],
+      "alors_t5": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 98 del hechizo 12907",
+            "Poison (automatique), effet 98 du sort 12907"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "note_tour6": "D1a-86 : le Corbac qui joue juste après un autre Corbac est posé au contact de celui-ci par .placer (geste desenvouter coller=1) avant le tour du désenvoûteur ; puis l'IA joue (Plumero 803, croix de rayon 1 sur ses alliés).",
+      "id_copie": "t6-effets-005",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour6\\t6-combat.json"
+    },
+    {
+      "id": "effets-006",
+      "titre": "Toxines (Sram 12933, variante d'Arsenic 12907) empoisonne : une fois la variante choisie, son sort initial 28738 marque le Sram au début du combat, puis le poison 28739 part à la fin du tour de la cible",
+      "etant_donne": {
+        "personnage": "admin:sram",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "variantes": [
+          12933
+        ]
+      },
+      "quand": [
+        "variante sort=12933",
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12933 cible=ennemi",
+        "fin-de-tour tours=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Hechizos\\] Pareja 288: 12907 -> 12933)|(?:\\[Sorts\\] Pareja 288: 12907 -> 12933)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:Actitudes del equipo: 28738, 21978)|(?:Attitudes de l'équipe : 28738, 21978)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:Origen del daño: \\d+ a -?\\d+ de \\d+, Poison \\(automático\\), efecto 98 del hechizo 28739)|(?: des dégâts : \\d+ à -?\\d+ de \\d+, Poison \\(automatique\\), effet 98 du sort 28739)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests Astresang.Tests.Combat.Effets.ToxinesSansLaVarianteTests (5) et RepriseDesPoisonsTests (D1a-58) ; rejeu des combats 30 et 50 de D1a-57 avec la marque remise : poison 28739 tiré à la fin du tour du monstre, ronde 2 (developpement\\D1a-65-toxines-le-poison-pose-ne-tire-jamais-ko-d\\essais\\rejeu-marque.log)",
+      "source": "D1a-65 : KO de D1a-57 (combats 30 et 50) = Sram du bot sans la variante Toxines choisie (CharacterSpellChoices vide : il porte Arsenic), donc sans la marque 28738",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur",
+        "doute-tranche"
+      ],
+      "note": "Toxines est la variante d'Arsenic (paire 288). Le jeu ne montre Toxines dans la barre de combat que si le joueur l'a choisie (clic droit sur Arsenic ou panneau des sorts : message hmt { f1: 12933 }, réponse iuq + hng, journal « [Hechizos] Pareja 288: 12907 -> 12933 »). Le bot lançait 12933 sans l'avoir choisi : le serveur l'accepte (il ne vérifie pas que le sort est porté, noté pour une étape anti-triche) mais la marque 28738 n'est donnée qu'au Sram qui porte Toxines, et le poison reste muet sans elle (comme l'officiel). Geste nouveau pour le bot : « variante sort=<id> » = envoyer hmt hors combat et attendre hng ; ou, à défaut, etant_donne.variantes posé en base (CharacterSpellChoices : CharacterId, PairId 288, SpellId 12933) avant la connexion. Remettre Arsenic après le cas (variante sort=12907) pour ne pas changer effets-001.",
+      "quand_origine": [
+        "être un Sram qui connaît Toxines, contre un monstre de plus de 50 PV",
+        "entrer en combat",
+        "lancer le sort 12933 sur le monstre",
+        "fin de tour",
+        "attendre la fin du tour du monstre"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:Cascada de \\d+ actitud\\(es\\) de \\d+ antes del primer turno)|(?: Cascade de \\d+ attitude\\(s\\) de \\d+ avant le premier tour\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:Origen del daño: \\d+ a -?\\d+ de \\d+, Poison \\(automático\\), efecto 98 del hechizo 28739)|(?: des dégâts : \\d+ à -?\\d+ de \\d+, Poison \\(automatique\\), effet 98 du sort 28739)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "quand_avant_D1a65": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=12933 cible=ennemi",
+        "fin-de-tour tours=1"
+      ]
+    },
+    {
+      "id": "effets-007",
+      "titre": "Extinction (Éliotrope 14594) ne fait rien sans portail : ce serveur n'en a pas",
+      "etant_donne": {
+        "personnage": "admin:eliotrope",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non",
+        "sort sort=14594 cible=ennemi",
+        "fin-de-tour tours=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "Poison (automático), efecto 99 del hechizo 14594",
+            "Poison (automatique), effet 99 du sort 14594"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test PoisonsDeJoueurTests.A_row_through_a_portal_does_nothing_without_a_portal",
+      "source": "bilan D1a-50 (masque « R »)",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur",
+        "eliotrope"
+      ],
+      "note": "À revoir quand les portails existeront : c'est une baisse de l'Éliotrope. attendu corrigé (D1a-57) : Extinction a aussi un coup direct légitime (ligne 99 sans masque R, déclencheur I) ; seule la ligne du portail (masque R, déclencheur TE) ne doit rien faire. Avant : absent « del hechizo 14594 ». D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine).",
+      "alors_origine": [
+        {
+          "type": "journal",
+          "absent": [
+            "del hechizo 14594",
+            " du sort 14594"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "quand_origine": [
+        "être un Éliotrope qui connaît Extinction, contre un monstre",
+        "lancer le sort 14594 sur le monstre",
+        "fin de tour",
+        "attendre le tour du monstre"
+      ]
+    },
+    {
+      "id": "effets-008",
+      "titre": "Un poison de monstre lancé une fois (Piqûre 325) part trois fois au début du tour de la cible, puis plus",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non placement=pres soins=0",
+        "fin-de-tour tours=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto 97 del hechizo 325)|(?:Poison \\(automatique\\), effet 97 du sort 325)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "tests RepriseDesPoisonsTests.A_monsters_poison_cast_once_goes_off_three_times_then_stops ; EffetsDUneRondeTests.A_monsters_poison_goes_off_as_many_times_as_its_trigger_says ; en jeu : D1a-52 essais\\preuve-poison.txt",
+      "source": "bilan D1a-52, « les monstres à poison frappent plus fort » (officiel : effectTriggerDuration 3)",
+      "graine": null,
+      "etiquettes": [
+        "poison-monstre",
+        "doute-tranche"
+      ],
+      "quand_origine": [
+        "combattre un monstre qui a le sort 325",
+        "laisser le monstre lancer 325 sur le joueur",
+        "passer quatre tours"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). monstre 2336 : il a vraiment le sort 325 (MonsterTemplates) ; D1a-58 l'avait donné à la main aux monstres du Pré dans sa copie"
+    },
+    {
+      "id": "effets-009",
+      "titre": "Un monstre qui relance son poison le rafraîchit sans le cumuler : un seul tir par tour de la cible",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=3 jouer=non placement=pres soins=0",
+        "fin-de-tour tours=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto 97 del hechizo 325)|(?:Poison \\(automatique\\), effet 97 du sort 325)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test RepriseDesPoisonsTests.A_monster_casting_its_poison_again_refreshes_it_and_does_not_stack",
+      "source": "D1a-58 essais\\manques.md n°10",
+      "graine": null,
+      "etiquettes": [
+        "poison-monstre",
+        "doute-tranche"
+      ],
+      "note": "Écart connu, plus faible que l'officiel : Piqûre a MaxStack 4 dans les données (cumul jusqu'à 4) ; ce serveur rafraîchit. D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). monstre 2336 : il a vraiment le sort 325 (MonsterTemplates) ; D1a-58 l'avait donné à la main aux monstres du Pré dans sa copie",
+      "quand_origine": [
+        "combattre un monstre qui lance 325 à chaque tour",
+        "passer quatre tours"
+      ]
+    },
+    {
+      "id": "effets-010",
+      "titre": "Un poison de monstre atteint une cible qui joue avant le monstre",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre, avec une initiative haute, un monstre qui a un poison de début de tour",
+        "laisser le monstre lancer son poison",
+        "début du tour suivant du joueur"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto \\d+ del hechizo \\d+)|(?:Poison \\(automatique\\), effet \\d+ du sort \\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test EffetsDUneRondeTests.A_monsters_one_shot_poison_reaches_a_target_who_plays_before_it ; en jeu : D1a-52 essais\\preuve-poison.txt (combat n°10)",
+      "source": "bilan D1a-52",
+      "graine": null,
+      "etiquettes": [
+        "poison-monstre",
+        "ordre-de-jeu"
+      ]
+    },
+    {
+      "id": "effets-011",
+      "titre": "Sentence (Iop 13147) part une fois à la fin du tour de la cible, qu'elle joue avant ou après l'Iop",
+      "etant_donne": {
+        "personnage": "admin:iop",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "variante sort=13147",
+        "combat monstre=2336 nombre=2 grade=3 jouer=non",
+        "sort sort=13147 cible=ennemi",
+        "fin-de-tour tours=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Origen del daño: \\d+ a -?\\d+ de \\d+, .*del hechizo 13147)|(?: des dégâts : \\d+ à -?\\d+ de \\d+, .*du sort 13147)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test EffetsDUneRondeTests.Sentence_goes_off_once_whoever_plays_first (les deux ordres) ; en jeu : D1a-52 essais\\preuve-sentence.txt",
+      "source": "bilan D1a-52, « Sentence part plus souvent » (officiel : le texte du sort ne pose aucune condition d'ordre)",
+      "graine": null,
+      "etiquettes": [
+        "une-ronde",
+        "doute-tranche"
+      ],
+      "quand_origine": [
+        "être un Iop qui connaît Sentence, contre deux monstres côte à côte",
+        "lancer le sort 13147 sur un monstre",
+        "fin de tour",
+        "attendre la fin du tour du monstre"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). deux monstres posés sur la même case de départ ; côte à côte non garanti : l'attendu ne porte que sur les dégâts du sort D1a-64 : 13147 est la 2e moitié d'une paire de sorts (datos\\spell_variants.json) : geste « variante sort=13147 » ajouté avant le combat (sans lui, le personnage porte l'autre sort ; depuis V129 le serveur refuse un sort non porté).",
+      "quand_avant_D1a64": [
+        "combat monstre=2336 nombre=2 grade=3 jouer=non",
+        "sort sort=13147 cible=ennemi",
+        "fin-de-tour tours=1"
+      ]
+    },
+    {
+      "id": "effets-012",
+      "titre": "Un malus d'une ronde (-PM) tient pendant le tour d'une cible qui joue avant son lanceur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre, avec une initiative haute, un monstre qui retire des PM",
+        "laisser le monstre retirer des PM au joueur",
+        "début du tour suivant du joueur"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "PM"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Origen del daño)|(?:\\[Combat\\] Origine des dégâts)",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "test EffetsDUneRondeTests.A_one_round_row_on_a_target_who_plays_before_its_caster_counts_through_his_turn ; en jeu : D1a-52 essais\\preuve-buff.txt",
+      "source": "bilan D1a-52",
+      "graine": null,
+      "etiquettes": [
+        "une-ronde"
+      ],
+      "note": "Les PM restants se lisent à l'écran ; côté serveur, seul le test le prouve."
+    },
+    {
+      "id": "effets-013",
+      "titre": "Un bouclier d'une ronde tient pendant le tour de l'ennemi, jusqu'au tour de son lanceur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "poser un bouclier d'une ronde sur soi",
+        "fin de tour",
+        "laisser le monstre frapper"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "bouclier"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Origen del daño)|(?:\\[Combat\\] Origine des dégâts)",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "test EffetsDUneRondeTests.A_one_round_shield_holds_through_the_enemys_turn_until_its_casters ; StandaloneShieldTests",
+      "source": "bilan D1a-52, « les boucliers tiennent plus longtemps » (officiel : une durée se décompte au tour du lanceur)",
+      "graine": null,
+      "etiquettes": [
+        "une-ronde",
+        "bouclier"
+      ]
+    },
+    {
+      "id": "effets-014",
+      "titre": "Une ligne de poison « 63 » (Veneno Insidioso de Maza 4828) part à chaque tour jusqu'à la fin du combat",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre un monstre qui a le sort 4828",
+        "laisser le monstre lancer 4828",
+        "passer cinq tours"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto 98 del hechizo 4828)|(?:Poison \\(automatique\\), effet 98 du sort 4828)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "test EffetsDUneRondeTests.An_armed_row_lives_as_long_as_it_says (63 → -1, tout le combat)",
+      "source": "D1a-58 essais\\manques.md n°13 (plausible, pas d'officiel plus précis)",
+      "graine": null,
+      "etiquettes": [
+        "poison-monstre",
+        "douteux"
+      ]
+    },
+    {
+      "id": "effets-015",
+      "titre": "Le panneau des effets montre le poison posé (icône) avant son premier tir",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "être un Sram qui connaît Arsenic, contre un monstre",
+        "lancer le sort 12907 sur le monstre",
+        "survoler le monstre"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:del hechizo 12907)|(?: du sort 12907)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "aucune : le chemin armé n'envoie rien au client avant le tir (bilan D1a-50)",
+      "source": "bilan D1a-50, « le panneau des effets du jeu ne montre pas le poison »",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur",
+        "douteux",
+        "affichage"
+      ],
+      "note": "Connu pour échouer : l'envoi au client est dans FightHandler.cs, hors zone de D1a-58."
+    },
+    {
+      "id": "effets-016",
+      "titre": "Épidémie (Sram 12943) propage son poison aux ennemis autour de la cible à la fin de son tour",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "être un Sram qui connaît Épidémie, contre deux monstres côte à côte",
+        "lancer le sort 12943 sur un monstre",
+        "fin de tour",
+        "attendre la fin du tour du monstre"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Poison \\(automático\\), efecto \\d+ del hechizo 12956)|(?:Poison \\(automatique\\), effet \\d+ du sort 12956)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "aucune propre à la propagation (armé par le même code que les autres poisons)",
+      "source": "bilan D1a-50, « pas essayés en jeu »",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur",
+        "douteux"
+      ]
+    },
+    {
+      "id": "effets-017",
+      "titre": "Gloutage (Gloutoblop 1164) tue d'un coup une cible qui n'est pas un Blop, joueur compris",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          1181
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combattre le Gloutoblop au contact"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:del hechizo 1164)|(?: du sort 1164)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "D1a-52 essais\\boss-apres\\combats.db, combat 96 (3603 → 0)",
+      "source": "bilan D1a-52 (hors zone) ; D1a-58 manques.md n°15 : lecture du masque juste, officiel introuvable",
+      "graine": null,
+      "etiquettes": [
+        "douteux",
+        "boss"
+      ],
+      "note": "À juger au donjon des Blops : voulu ou non."
+    }
+  ]
+}

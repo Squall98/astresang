@@ -1,0 +1,334 @@
+{
+ "schema": 1,
+ "categorie": "recolte-une-a-la-fois",
+ "section": "metiers.recolte",
+ "titre": "Une seule récolte à la fois (D1b-87)",
+ "fabrique": {
+  "par": "developpement/D1b-87/essais/scripts/faire_fiche.py",
+  "le": "2026-11-19",
+  "fige": true
+ },
+ "note": "Réglage serveur recolte.une_a_la_fois (oui). Le 2e clic pendant le geste ne lance rien ; la ressource reste pleine.",
+ "cas": [
+  {
+   "id": "une-recolte-001",
+   "titre": "Carte 153879300 : clic sur la ressource 537784 pendant le geste de la 537782 : une seule récolte",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-28",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "deux-recoltes element=537782 puis=537784"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 289,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "nombre": 1,
+     "motif": "(?:una\\ recolección\\ a\\ la\\ vez|une\\ récolte\\ à\\ la\\ fois)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.Une_deuxieme_recolte_pendant_le_geste_est_refusee + journal [Oficios]",
+   "source": "fiche recolte.json, recolte-16458 et recolte-16460 (cases 238 et 210, collées)"
+  },
+  {
+   "id": "une-recolte-002",
+   "titre": "Carte 153879300 : la ressource 537784, cliquée pendant le geste de la 537782, est restée pleine et se récolte ensuite",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 153879300,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 445,
+   "etiquettes": [
+    "metier-28",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "recolter element=537784"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 289,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.La_recolte_suivante_passe_une_fois_la_premiere_finie_ou_annulee",
+   "source": "fiche recolte.json, recolte-16458 et recolte-16460"
+  },
+  {
+   "id": "une-recolte-003",
+   "titre": "Carte 137226 : clic sur la ressource 500429 pendant le geste de la 497720 : une seule récolte",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 137226,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 253,
+   "etiquettes": [
+    "metier-2",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "deux-recoltes element=497720 puis=500429"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 474,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "nombre": 1,
+     "motif": "(?:una\\ recolección\\ a\\ la\\ vez|une\\ récolte\\ à\\ la\\ fois)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.Une_deuxieme_recolte_pendant_le_geste_est_refusee + journal [Oficios]",
+   "source": "fiche recolte.json, recolte-00160 et recolte-00163 (cases 252 et 253, collées)"
+  },
+  {
+   "id": "une-recolte-004",
+   "titre": "Carte 137226 : la ressource 500429, cliquée pendant le geste de la 497720, est restée pleine et se récolte ensuite",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 137226,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 253,
+   "etiquettes": [
+    "metier-2",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "recolter element=500429"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 471,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.La_recolte_suivante_passe_une_fois_la_premiere_finie_ou_annulee",
+   "source": "fiche recolte.json, recolte-00160 et recolte-00163"
+  },
+  {
+   "id": "une-recolte-005",
+   "titre": "Carte 4460544 : clic sur la ressource 459823 pendant le geste de la 459821 : une seule récolte",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 4460544,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 2,
+   "etiquettes": [
+    "metier-24",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "deux-recoltes element=459821 puis=459823"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 445,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "nombre": 1,
+     "motif": "(?:una\\ recolección\\ a\\ la\\ vez|une\\ récolte\\ à\\ la\\ fois)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.Une_deuxieme_recolte_pendant_le_geste_est_refusee + journal [Oficios]",
+   "source": "fiche recolte.json, recolte-00955 et recolte-00956 (cases 215 et 229, collées)"
+  },
+  {
+   "id": "une-recolte-006",
+   "titre": "Carte 4460544 : la ressource 459823, cliquée pendant le geste de la 459821, est restée pleine et se récolte ensuite",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 4460544,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 2,
+   "etiquettes": [
+    "metier-24",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "recolter element=459823"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 445,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.La_recolte_suivante_passe_une_fois_la_premiere_finie_ou_annulee",
+   "source": "fiche recolte.json, recolte-00955 et recolte-00956"
+  },
+  {
+   "id": "une-recolte-007",
+   "titre": "Carte 64489221 : clic sur la ressource 495306 pendant le geste de la 495119 : une seule récolte",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 64489221,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 230,
+   "etiquettes": [
+    "metier-26",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "deux-recoltes element=495119 puis=495306"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 16389,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "nombre": 1,
+     "motif": "(?:una\\ recolección\\ a\\ la\\ vez|une\\ récolte\\ à\\ la\\ fois)",
+     "_d1a48": "contient d'avant la console en français, ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.Une_deuxieme_recolte_pendant_le_geste_est_refusee + journal [Oficios]",
+   "source": "fiche recolte.json, recolte-02290 et recolte-02291 (cases 252 et 224, collées)"
+  },
+  {
+   "id": "une-recolte-008",
+   "titre": "Carte 64489221 : la ressource 495306, cliquée pendant le geste de la 495119, est restée pleine et se récolte ensuite",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 64489221,
+    "metiers": 200,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "mode": "sans-jeu",
+   "graine": null,
+   "zone": 230,
+   "etiquettes": [
+    "metier-26",
+    "une-a-la-fois"
+   ],
+   "quand": [
+    "recolter element=495306"
+   ],
+   "alors": [
+    {
+     "type": "objet",
+     "objet": 594,
+     "min": 1
+    },
+    {
+     "type": "journal",
+     "motif": "(?:\\[Oficios\\] Oficio \\d+: \\d+ de \\d+)|(?:\\[Métiers\\] Métier \\d+ : \\d+ de \\d+)",
+     "nombre": 1,
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "preuve_serveur": "test xUnit UneRecolteALaFoisTests.La_recolte_suivante_passe_une_fois_la_premiere_finie_ou_annulee",
+   "source": "fiche recolte.json, recolte-02290 et recolte-02291"
+  }
+ ]
+}

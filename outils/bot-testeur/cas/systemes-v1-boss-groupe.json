@@ -1,0 +1,355 @@
+{
+ "schema": 1,
+ "categorie": "systemes-v1-boss-groupe",
+ "section": "systemes-v1.boss-groupe",
+ "titre": "Les 3 boss du Lot 298c, rejoués par le bot en groupe",
+ "fabrique": {
+  "par": "developpement/D1b-298-…/essais/scripts/fiche_boss_groupe.py",
+  "le": "2026-12-01",
+  "source": "cas/systemes-v1.json (pas modifiée)",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "vulkania-anomalies-0002-groupe",
+   "titre": "L'anomalie 609 (vestige de Cuna de Alma) mène à l'atelier de Noximilien ; le gardien 5781 attend derrière le passage, ses 3 défis s'imposent, vraie victoire (bot renforcé)",
+   "etant_donne": {
+    "personnage": "admin:cra:200",
+    "carte": 54162249,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "equiper tenue=boss200",
+    "second geste=\"personnage valeur=admin:xelor\"",
+    "second geste=\"equiper tenue=boss200\"",
+    "second geste=\"chat texte=.carac vitalite 20000\"",
+    "second geste=\"chat texte=.carac resistance 20\"",
+    "second geste=\"chat texte=.carac force 1000\"",
+    "second geste=\"chat texte=.carac intelligence 1000\"",
+    "second geste=\"chat texte=.carac chance 1000\"",
+    "second geste=\"chat texte=.carac agilite 1000\"",
+    "second geste=\"chat texte=.soigner\"",
+    "allie qui=c geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=c geste=\"equiper tenue=boss200\"",
+    "allie qui=c geste=\"chat texte=.carac vitalite 20000\"",
+    "allie qui=c geste=\"chat texte=.carac resistance 20\"",
+    "allie qui=c geste=\"chat texte=.carac force 1000\"",
+    "allie qui=c geste=\"chat texte=.carac intelligence 1000\"",
+    "allie qui=c geste=\"chat texte=.carac chance 1000\"",
+    "allie qui=c geste=\"chat texte=.carac agilite 1000\"",
+    "allie qui=c geste=\"chat texte=.soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:iop\"",
+    "allie qui=d geste=\"equiper tenue=boss200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 20000\"",
+    "allie qui=d geste=\"chat texte=.carac resistance 20\"",
+    "allie qui=d geste=\"chat texte=.carac force 1000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 1000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 1000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 1000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "chat texte=\".kamas 5000\"",
+    "chat texte=\".anomalie toutes\"",
+    "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+    "envoyer op=hjc f2=4 f3=609",
+    "attendre s=3",
+    "porte element=516905 case=290",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac resistance 20\"",
+    "chat texte=\".soigner\"",
+    "groupe",
+    "groupe-allies qui=c,d",
+    "second-combat joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=degats allonge=1 rapprocher=5781 tours_stricts=1",
+    "allie-combat qui=c joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=soin tours_stricts=1",
+    "allie-combat qui=d joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=degats rapprocher=5781 tours_stricts=1",
+    "combat groupe=petit jouer=fin joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=degats allonge=1 rapprocher=5781 gestes_groupe=1 tours_stricts=1",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "vers « Atelier de Noximilien », gardien 5781 en 196086786"
+    },
+    {
+     "type": "journal",
+     "motif": "Combat #-?\\d+ créé sur la carte 196086786"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "VulkaniaEtAnomaliesTests.Les_11_gardiens_et_les_16_anomalies_sont_relies + Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+   "source": "D1b-273 (preuve attendue) ; capture : hjc {f2:4, f3:609} -> 196085762 ; passage 516905 196085762 -> 196086786",
+   "graine": null,
+   "zone": 916,
+   "etiquettes": [
+    "anomalies",
+    "gardiens",
+    "defis",
+    "bot-renforce",
+    "vulkania",
+    "fiche-vulkania-anomalies"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209). Jamais .gagner (DV.197). Les Chronomorphes de l'entrée sont agressifs : s'ils attaquent au passage, le combat se joue aussi. Noximilien ramène les joueurs à leur case de début de ronde (sort 12416) et invoque une Proto-Noxine par tour : le joueur de combat du bot ne sait pas le jouer (30/11, 🤖 attendu ; voyage, passage et défis imposés prouvés). D1b-274 : la rotation des anomalies est coupée le temps du cas (.anomalie toutes) (l'anomalie choisie doit être ouverte), puis remise.",
+   "_d298c": "01/12 : à deux (second en groupe), tenue boss200 pour les deux, .soigner, gestes du boss (gestes-boss.json)",
+   "maj_groupe": "1/12 après-midi : bot en groupe de 4 (moi cra ; b xelor role=degats allonge=1 rapprocher=5781, c eniripsa role=soin, d iop role=degats rapprocher=5781), tours_stricts=1 ; D1b-298…\\essais\\scripts\\fiche_boss_groupe.py"
+  },
+  {
+   "id": "vulkania-anomalies-0004-groupe",
+   "titre": "L'anomalie 7 mène à « Village des Flaqueux » ; le gardien 5687 attend à l'entrée, ses 3 défis s'imposent, vraie victoire (bot renforcé)",
+   "etant_donne": {
+    "personnage": "admin:cra:200",
+    "carte": 54162249,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "equiper tenue=boss200",
+    "second geste=\"personnage valeur=admin:eniripsa\"",
+    "second geste=\"equiper tenue=boss200\"",
+    "second geste=\"chat texte=.carac vitalite 20000\"",
+    "second geste=\"chat texte=.carac resistance 20\"",
+    "second geste=\"chat texte=.carac force 1000\"",
+    "second geste=\"chat texte=.carac intelligence 1000\"",
+    "second geste=\"chat texte=.carac chance 1000\"",
+    "second geste=\"chat texte=.carac agilite 1000\"",
+    "second geste=\"chat texte=.soigner\"",
+    "allie qui=c geste=\"personnage valeur=admin:iop\"",
+    "allie qui=c geste=\"equiper tenue=boss200\"",
+    "allie qui=c geste=\"chat texte=.carac vitalite 20000\"",
+    "allie qui=c geste=\"chat texte=.carac resistance 20\"",
+    "allie qui=c geste=\"chat texte=.carac force 1000\"",
+    "allie qui=c geste=\"chat texte=.carac intelligence 1000\"",
+    "allie qui=c geste=\"chat texte=.carac chance 1000\"",
+    "allie qui=c geste=\"chat texte=.carac agilite 1000\"",
+    "allie qui=c geste=\"chat texte=.soigner\"",
+    "chat texte=\".kamas 5000\"",
+    "chat texte=\".anomalie toutes\"",
+    "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+    "envoyer op=hjc f2=4 f3=7",
+    "attendre s=3",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac resistance 20\"",
+    "chat texte=\".carac force 1000\"",
+    "chat texte=\".carac intelligence 1000\"",
+    "chat texte=\".carac chance 1000\"",
+    "chat texte=\".carac agilite 1000\"",
+    "chat texte=\".soigner\"",
+    "groupe",
+    "groupe-allies qui=c",
+    "second-combat joueur=tactique gestes_boss=1 gestes_mecanique=1 role=soin tours_stricts=1",
+    "allie-combat qui=c joueur=tactique gestes_boss=1 gestes_mecanique=1 role=degats rapprocher=5687 tours_stricts=1",
+    "combat groupe=petit jouer=fin joueur=tactique gestes_boss=1 gestes_mecanique=1 role=degats allonge=1 rapprocher=5687 gestes_groupe=1 tours_stricts=1",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "vers « Village des Flaqueux », gardien 5687 en 196083718"
+    },
+    {
+     "type": "journal",
+     "motif": "Combat #-?\\d+ créé sur la carte 196083718"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "VulkaniaEtAnomaliesTests.Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+   "source": "D1b-273 ; content/anomalies/gardiens.json (7 -> village-des-flaqueux, supposé)",
+   "graine": null,
+   "zone": 916,
+   "etiquettes": [
+    "anomalies",
+    "gardiens",
+    "defis",
+    "bot-renforce",
+    "vulkania",
+    "fiche-vulkania-anomalies"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : vitalité 20000, 200 dans chaque élément, résistance 20 %. Jamais .gagner (DV.197). 30/11 : 🤖, Percimol gagne +3 PM et un bonus à chaque ronde ; le bot le descend à 2882 PV puis ne l'atteint plus (10 min, combat annulé). D1b-274 : la rotation des anomalies est coupée le temps du cas (.anomalie toutes) (l'anomalie choisie doit être ouverte), puis remise.",
+   "_d298c": "01/12 : à deux (second en groupe), tenue boss200 pour les deux, .soigner, gestes du boss (gestes-boss.json)",
+   "maj_groupe": "1/12 après-midi : bot en groupe de 3 (moi cra ; b eniripsa role=soin, c iop role=degats rapprocher=5687), tours_stricts=1 ; D1b-298…\\essais\\scripts\\fiche_boss_groupe.py"
+  },
+  {
+   "id": "vulkania-anomalies-0005-groupe",
+   "titre": "L'anomalie 824 mène à « Marché de Kelba » ; le gardien 5682 attend à l'entrée, ses 3 défis s'imposent, vraie victoire (bot renforcé)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 54162249,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "equiper tenue=boss200",
+    "second geste=\"equiper tenue=boss200\"",
+    "second geste=\"chat texte=.carac vitalite 20000\"",
+    "second geste=\"chat texte=.carac resistance 20\"",
+    "second geste=\"chat texte=.soigner\"",
+    "second geste=\"chat texte=.soigner\"",
+    "chat texte=\".anomalie toutes\"",
+    "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+    "envoyer op=hjc f2=4 f3=824",
+    "attendre s=3",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac resistance 20\"",
+    "chat texte=\".carac force 1000\"",
+    "chat texte=\".carac intelligence 1000\"",
+    "chat texte=\".carac chance 1000\"",
+    "chat texte=\".carac agilite 1000\"",
+    "chat texte=\".soigner\"",
+    "groupe",
+    "second-combat joueur=tactique gestes_boss=1 gestes_mecanique=1 traverser_glyphes=1 tours_stricts=1",
+    "combat groupe=petit jouer=fin joueur=tactique gestes_boss=1 gestes_mecanique=1 traverser_glyphes=1 tours_stricts=1",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "vers « Marché de Kelba », gardien 5682 en 196085766"
+    },
+    {
+     "type": "journal",
+     "motif": "Combat #-?\\d+ créé sur la carte 196085766"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "VulkaniaEtAnomaliesTests.Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+   "source": "D1b-273 ; content/anomalies/gardiens.json (824 -> marche-de-kelba, supposé)",
+   "graine": null,
+   "zone": 916,
+   "etiquettes": [
+    "anomalies",
+    "gardiens",
+    "defis",
+    "bot-renforce",
+    "vulkania",
+    "fiche-vulkania-anomalies"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : vitalité 20000, 200 dans chaque élément, résistance 20 %. Jamais .gagner (DV.197). 30/11 : ✅ victoire en 30 s, défis 758 et 759 réussis. D1b-274 : la rotation des anomalies est coupée le temps du cas (.anomalie toutes) (l'anomalie choisie doit être ouverte), puis remise.",
+   "_d298c": "01/12 : à deux (second en groupe), tenue boss200 pour les deux, .soigner, gestes du boss (gestes-boss.json)",
+   "maj_groupe": "1/12 après-midi : bot en groupe de 2 (moi le même ; b le même), tours_stricts=1 ; D1b-298…\\essais\\scripts\\fiche_boss_groupe.py"
+  },
+  {
+   "id": "anomalies-gardiens-0002-groupe",
+   "titre": "L'anomalie 609 (vestige de Cuna de Alma) mène à l'atelier de Noximilien ; le gardien 5781 attend derrière le passage, ses 3 défis s'imposent, vraie victoire (bot renforcé) — Crâ niveau 200 renforcé (portée)",
+   "etant_donne": {
+    "personnage": "admin:cra:200",
+    "carte": 54162249,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "equiper tenue=boss200",
+    "second geste=\"personnage valeur=admin:xelor\"",
+    "second geste=\"equiper tenue=boss200\"",
+    "second geste=\"chat texte=.carac vitalite 20000\"",
+    "second geste=\"chat texte=.carac resistance 20\"",
+    "second geste=\"chat texte=.carac force 1000\"",
+    "second geste=\"chat texte=.carac intelligence 1000\"",
+    "second geste=\"chat texte=.carac chance 1000\"",
+    "second geste=\"chat texte=.carac agilite 1000\"",
+    "second geste=\"chat texte=.soigner\"",
+    "allie qui=c geste=\"personnage valeur=admin:eniripsa\"",
+    "allie qui=c geste=\"equiper tenue=boss200\"",
+    "allie qui=c geste=\"chat texte=.carac vitalite 20000\"",
+    "allie qui=c geste=\"chat texte=.carac resistance 20\"",
+    "allie qui=c geste=\"chat texte=.carac force 1000\"",
+    "allie qui=c geste=\"chat texte=.carac intelligence 1000\"",
+    "allie qui=c geste=\"chat texte=.carac chance 1000\"",
+    "allie qui=c geste=\"chat texte=.carac agilite 1000\"",
+    "allie qui=c geste=\"chat texte=.soigner\"",
+    "allie qui=d geste=\"personnage valeur=admin:iop\"",
+    "allie qui=d geste=\"equiper tenue=boss200\"",
+    "allie qui=d geste=\"chat texte=.carac vitalite 20000\"",
+    "allie qui=d geste=\"chat texte=.carac resistance 20\"",
+    "allie qui=d geste=\"chat texte=.carac force 1000\"",
+    "allie qui=d geste=\"chat texte=.carac intelligence 1000\"",
+    "allie qui=d geste=\"chat texte=.carac chance 1000\"",
+    "allie qui=d geste=\"chat texte=.carac agilite 1000\"",
+    "allie qui=d geste=\"chat texte=.soigner\"",
+    "chat texte=\".kamas 5000\"",
+    "chat texte=\".anomalie toutes\"",
+    "utiliser element=540419 competence=114 ouvert=hjj garder=1",
+    "envoyer op=hjc f2=4 f3=609",
+    "attendre s=3",
+    "porte element=516905 case=290",
+    "chat texte=\".carac vitalite 20000\"",
+    "chat texte=\".carac resistance 20\"",
+    "chat texte=\".carac agilite 1000\"",
+    "chat texte=\".carac force 1000\"",
+    "chat texte=\".carac intelligence 1000\"",
+    "chat texte=\".carac chance 1000\"",
+    "chat texte=\".soigner\"",
+    "groupe",
+    "groupe-allies qui=c,d",
+    "second-combat joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=degats allonge=1 rapprocher=5781 tours_stricts=1",
+    "allie-combat qui=c joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=soin tours_stricts=1",
+    "allie-combat qui=d joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=degats rapprocher=5781 tours_stricts=1",
+    "combat groupe=petit jouer=fin joueur=tactique gestes_boss=1 gestes_mecanique=1 placement=pres role=degats allonge=1 rapprocher=5781 gestes_groupe=1 tours_stricts=1",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "vers « Atelier de Noximilien », gardien 5781 en 196086786"
+    },
+    {
+     "type": "journal",
+     "motif": "Combat #-?\\d+ créé sur la carte 196086786"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le lieu impose 3 défi\\(s\\) de plus"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "VulkaniaEtAnomaliesTests.Les_11_gardiens_et_les_16_anomalies_sont_relies + Contre_un_gardien_dans_sa_salle_ses_trois_defis_s_imposent",
+   "source": "D1b-273 (preuve attendue) ; capture : hjc {f2:4, f3:609} -> 196085762 ; passage 516905 196085762 -> 196086786",
+   "graine": null,
+   "zone": 916,
+   "etiquettes": [
+    "anomalies",
+    "gardiens",
+    "defis",
+    "bot-renforce",
+    "fiche-anomalies-gardiens"
+   ],
+   "bot_renforce": true,
+   "note": "D1b-274 : même cas que vulkania-anomalies-0002, joué par un Crâ niveau 200 (sorts à longue portée) : le personnage d essai n a que des sorts à 6 cases et 3 PM.",
+   "_d298c": "01/12 : à deux (second en groupe), tenue boss200 pour les deux, .soigner, gestes du boss (gestes-boss.json)",
+   "maj_groupe": "1/12 après-midi : bot en groupe de 4 (moi cra ; b xelor role=degats allonge=1 rapprocher=5781, c eniripsa role=soin, d iop role=degats rapprocher=5781), tours_stricts=1 ; D1b-298…\\essais\\scripts\\fiche_boss_groupe.py"
+  }
+ ]
+}

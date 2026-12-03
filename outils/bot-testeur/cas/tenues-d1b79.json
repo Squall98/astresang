@@ -1,0 +1,219 @@
+{
+ "schema": 1,
+ "categorie": "tenues",
+ "section": "base-objets.equip",
+ "titre": "Tenues : la tête choisie change aussi la tête sur la carte (suite de la fiche D1b-60, cas 0011 et plus)",
+ "fabrique": {
+  "par": "étape D1b-79 (à la main)",
+  "le": "2026-11-19",
+  "source": "Astresang/Tenues (ServiceTenues.AppliquerTete, PorterSiAutreAsync, ApresSauvegardeAsync ; MagasinTenues.EcrireTete), bilan D1b-60",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "tenues-0011",
+   "titre": "Choisir une tête dans l'onglet Visages puis Sauvegarder change la tête du personnage sur la carte",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=apparence",
+    "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+    "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=3 apres_ms=800",
+    "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500",
+    "ecran-fermer fenetre=Appearance",
+    "attendre s=1",
+    "ecran-fermer fenetre=CosmeticUi"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : tête \\d+ → \\d+ sur la carte"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT HeadId = (SELECT Tete FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso) FROM Characters WHERE Id = :perso",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.TenuesTests.Sauvegarder_une_tete_la_met_sur_la_carte",
+   "source": "étape D1b-79 ; officiel : la tête fait partie de l'aspect vu par tous (devblog personnalisation)",
+   "graine": null,
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=apparence",
+    "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+    "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=3 apres_ms=800",
+    "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500",
+    "ecran-fermer fenetre=Appearance",
+    "attendre s=1",
+    "ecran-fermer fenetre=CosmeticUi"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   },
+   "etiquettes": [
+    "souris-par-le-mod"
+   ]
+  },
+  {
+   "id": "tenues-0012",
+   "titre": "Porter une tenue qui a sa propre tête change la tête sur la carte ; remettre l'ancienne tenue rend l'ancienne tête",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=tenues",
+    "ecran fenetre=CosmeticUi attendre=5",
+    "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+    "ecran-verifier fenetre=* capture=1",
+    "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+    "ecran-fermer fenetre=Appearance",
+    "attendre s=1",
+    "ecran-fermer fenetre=CosmeticUi"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : tête \\d+ → \\d+ sur la carte"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT HeadId = (SELECT Tete FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso) FROM Characters WHERE Id = :perso",
+     "attendu": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit TenuesTests.Porter_une_tenue_change_la_tete_et_la_tenue_quittee_garde_la_sienne",
+   "source": "étape D1b-79 ; officiel : chaque tenue garde sa tête",
+   "graine": null,
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=tenues",
+    "ecran fenetre=CosmeticUi attendre=5",
+    "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+    "ecran-verifier fenetre=* capture=1",
+    "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+    "ecran-fermer fenetre=Appearance",
+    "attendre s=1",
+    "ecran-fermer fenetre=CosmeticUi"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   },
+   "etiquettes": [
+    "souris-par-le-mod"
+   ]
+  },
+  {
+   "id": "tenues-0013",
+   "titre": "Un autre joueur sur la carte voit la nouvelle tête dès la sauvegarde",
+   "etant_donne": {
+    "personnage": "deux comptes sur la même carte",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "A choisit une autre tête et clique Sauvegarder",
+    "B regarde A"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Tenues\\] Perso \\d+ : tête \\d+ → \\d+ sur la carte"
+    },
+    {
+     "type": "message",
+     "contient": "B voit A avec sa nouvelle tête (jsn diffusé par WardrobeHandler.DiffuserAspectAsync)"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "journal [Tenues] ; WardrobeHandler.DiffuserAspectAsync relit Characters.HeadId",
+   "source": "étape D1b-79",
+   "graine": null
+  },
+  {
+   "id": "tenues-0014",
+   "titre": "Réglage tenues.tete_sur_carte à non : la tête choisie reste dans la fenêtre, la tête sur la carte ne change pas",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null,
+    "reglages": {
+     "tenues.tete_sur_carte": false
+    }
+   },
+   "quand": [
+    "reglage-base cle=tenues.tete_sur_carte valeur=non",
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=apparence",
+    "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+    "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=4 apres_ms=800",
+    "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500",
+    "ecran-verifier fenetre=Appearance capture=1",
+    "ecran-fermer fenetre=Appearance",
+    "attendre s=1",
+    "ecran-fermer fenetre=CosmeticUi",
+    "reglage-base cle=tenues.tete_sur_carte valeur=oui redemarrer=non"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "corps .+, tête \\d+, attente .+ dans la tenue"
+    },
+    {
+     "type": "journal",
+     "absent": "sur la carte"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit TenuesTests.Seule_une_tete_de_sa_classe_et_de_son_sexe_passe_sur_la_carte (actif: false) et Le_reglage_tete_sur_carte_est_oui_par_defaut",
+   "source": "étape D1b-79 (réglage de repli)",
+   "graine": null,
+   "quand_origine": [
+    "chat texte=\".reglage tenues.tete_sur_carte non\"",
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "ecran-ouvrir fenetre=apparence",
+    "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+    "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=4 apres_ms=800",
+    "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500",
+    "ecran-verifier fenetre=Appearance capture=1",
+    "ecran-fermer fenetre=Appearance",
+    "attendre s=1",
+    "ecran-fermer fenetre=CosmeticUi",
+    "chat texte=\".reglage tenues.tete_sur_carte oui\""
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   },
+   "etiquettes": [
+    "souris-par-le-mod"
+   ]
+  }
+ ]
+}

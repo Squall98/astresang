@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "categorie": "inventaire-onglets-echange",
+ "section": "jeu-de-base.confort",
+ "titre": "Les onglets d'inventaire restent après un échange entre joueurs et après une reconnexion (D1b-88)",
+ "fabrique": {
+  "par": "à la main, étape D1b-88",
+  "le": "2026-11-19",
+  "source": "Astresang/Echange/Echange.cs (hlm = WorkshopHandler.Boxes = ServiceBoites.ContenuPour) ; Network/WorldEntry.cs (hlm du bloc 1 de l'entrée en jeu)",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "inventaire-onglets-echange-0001",
+   "titre": "Demander un échange à un joueur ne fait pas disparaître ses propres onglets",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "deux personnages sur la même carte, le premier a une boîte « Runes »",
+    "le premier demande un échange au second",
+    "le premier ouvre son inventaire"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "demande un échange à"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+     "attendu": 1
+    },
+    {
+     "type": "message",
+     "contient": "onglet « Runes » visible dans l'inventaire"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresEchangeTests.Demander_un_echange_renvoie_les_onglets_du_demandeur",
+   "source": "bilan D1b-85, « Ce qui reste » ; bilan D1b-88",
+   "graine": null,
+   "note": "deux joueurs : le bot n'en mène qu'un ; à faire à deux (ESSAIS-BETA).",
+   "etiquettes": [
+    "boites",
+    "echange"
+   ]
+  },
+  {
+   "id": "inventaire-onglets-echange-0002",
+   "titre": "Après un échange (fini ou annulé), chacun garde ses propres onglets",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "deux personnages ont chacun une boîte",
+    "l'un demande un échange, l'autre accepte",
+    "les deux valident (ou l'un ferme la fenêtre)",
+    "chacun ouvre son inventaire"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "[Échange]"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso",
+     "attendu": 1
+    },
+    {
+     "type": "message",
+     "contient": "les onglets de chacun visibles dans son inventaire"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresEchangeTests.Fermer_un_echange_renvoie_a_chacun_ses_propres_onglets",
+   "source": "bilan D1b-85, « Ce qui reste » ; bilan D1b-88",
+   "graine": null,
+   "note": "deux joueurs ; à faire à deux (ESSAIS-BETA).",
+   "etiquettes": [
+    "boites",
+    "echange"
+   ]
+  },
+  {
+   "id": "inventaire-onglets-echange-0003",
+   "titre": "Une demande d'échange refusée (compte gelé par une sanction) garde les onglets",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "compte d'essai gelé depuis le panel, avec une boîte « Runes »",
+    "il demande un échange à un autre joueur de la carte",
+    "il ouvre son inventaire"
+   ],
+   "alors": [
+    {
+     "type": "message",
+     "contient": "texte de refus de la garde des transactions"
+    },
+    {
+     "type": "message",
+     "contient": "onglet « Runes » visible dans l'inventaire"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresEchangeTests.Une_demande_refusee_par_la_garde_renvoie_les_onglets",
+   "source": "bilan D1b-88",
+   "graine": null,
+   "note": "deux joueurs et un compte gelé ; à faire à deux (ESSAIS-BETA).",
+   "etiquettes": [
+    "boites",
+    "echange",
+    "garde"
+   ]
+  },
+  {
+   "id": "inventaire-onglets-echange-0004",
+   "titre": "Après une reconnexion, l'onglet « Runes » est toujours là",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "contient": "boîte(s) envoyée(s) (hlm)"
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+     "attendu": 1
+    },
+    {
+     "type": "message",
+     "contient": "onglet « Runes » visible dans l'inventaire"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresReconnexionTests.Le_hlm_du_bloc_d_entree_porte_les_onglets_du_personnage",
+   "source": "bilan D1b-23, « D1b-27 : preuve en jeu », cas 0003 ; bilan D1b-88",
+   "graine": null,
+   "etiquettes": [
+    "boites",
+    "entree-en-jeu",
+    "souris-par-le-mod"
+   ],
+   "quand_origine": [
+    "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+    "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+    "ecran-ouvrir fenetre=inventaire",
+    "ecran fenetre=PlayerInventory attendre=5",
+    "ecran-survoler fenetre=inventaire element=btnBox1"
+   ],
+   "traduit_souris": {
+    "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+    "le": "2026-11-21",
+    "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+   }
+  }
+ ]
+}

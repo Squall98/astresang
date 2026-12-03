@@ -1,0 +1,68 @@
+{
+ "schema": 1,
+ "categorie": "hdv-ventes-d1b158",
+ "section": "base-eco.eco",
+ "titre": "HDV : vente entre deux comptes rapprochée par identifiant, aucune fausse alerte de kamas (D1b-143b point 8, V280)",
+ "fabrique": {"par": "à la main, étape D1b-158", "le": "2026-11-23", "source": "Astresang.Tests HdvVentesTests / KamasSansProvenance", "fige": false},
+ "cas": [
+  {
+   "id": "hdv-ventes-d1b158-0001",
+   "titre": "Témoin : 200 000 kamas donnés par le staff au second compte déclenchent l'alerte « kamas sans provenance » (l'alerte marche)",
+   "etant_donne": {"personnage": "admin", "carte": 191102976, "monstres": [], "objets": [], "quete": null},
+   "quand": [
+    "second geste=\"chat texte=.kamas 200000\"",
+    "journal-attendre motif=\"Kamas sans provenance\" s=180 si_absent=ko"
+   ],
+   "alors": [
+    {"type": "journal", "contient": "Kamas sans provenance", "nombre": 1}
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal [Kamas] (ModuleJournalActions.ReleverKamas)",
+   "source": "D1b-158 (témoin du cas 0003)",
+   "graine": null,
+   "journal_libre": true,
+   "note": "Aide d'essai : réglages de la copie securite.kamas_releve_minutes = 1 et securite.kamas_sans_provenance = 10 000 (posés avant le démarrage)."
+  },
+  {
+   "id": "hdv-ventes-d1b158-0002",
+   "titre": "Mise en vente de 10 pains à 100 000 kamas à l'HDV des consommables d'Astrub",
+   "etant_donne": {"personnage": "admin", "carte": 191102976, "case": 332, "monstres": [], "objets": [{"objet": 468, "quantite": 10}], "quete": null},
+   "quand": [
+    "envoyer op=iwo f1=525220 f2=515219 attendre=kby",
+    "envoyer op=kge f1=100000 f2=uid:468 f3=10 apres_s=3"
+   ],
+   "alors": [
+    {"type": "journal", "contient": "Hôtel de vente des consommables (1263) ouvert"},
+    {"type": "base", "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Compte = :compte AND Hdv = 1263 AND Gid = 468 AND Quantite = 10 AND Prix = 100000", "attendu": 1}
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "hdv_offres + journal",
+   "source": "D1b-129 j14-vendeur-0001 (prix changé), D1b-158",
+   "graine": null
+  },
+  {
+   "id": "hdv-ventes-d1b158-0003",
+   "titre": "Le second compte achète le lot : 100 000 kamas payés, versés en banque au vendeur, puis deux relevés de kamas sans aucune alerte",
+   "etant_donne": {"personnage": "admin", "carte": 191102976, "monstres": [], "objets": [], "quete": null},
+   "quand": [
+    "fermer",
+    "second geste=\"teleport carte=191102976\"",
+    "second geste=\"marche case=332\"",
+    "second geste=\"envoyer op=iwo f1=525219 f2=515219 attendre=kdw\"",
+    "second geste=\"hdv-acheter objet=468 lot=10\"",
+    "attendre s=150"
+   ],
+   "alors": [
+    {"type": "base", "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Compte = :compte AND Hdv = 1263 AND Gid = 468", "attendu": 0},
+    {"type": "base", "requete": "SELECT IFNULL(SUM(Kamas),0) FROM BanqueKamas WHERE Compte = :compte", "difference": 100000},
+    {"type": "base", "requete": "SELECT Kamas FROM Characters WHERE Name = 'Essaiun'", "difference": -100000},
+    {"type": "journal", "absent": ["[Kamas]", "Kamas sans provenance"], "si_echec": "ko"}
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "hdv_offres, BanqueKamas, Characters + journal sans [Kamas] sur 2 relevés (1 min)",
+   "source": "D1b-143b point 8 (fausse alerte HDV), V280",
+   "graine": null,
+   "journal_libre": true
+  }
+ ]
+}

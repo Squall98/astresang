@@ -1,0 +1,1389 @@
+{
+ "schema": 1,
+ "categorie": "d306-emballage",
+ "section": "objets.utilisables",
+ "titre": "D1b-306 : cadeaux emballés (1082), étiquette (1087), .emballer, potions de guilde (725, 1107, 1108)",
+ "fabrique": {
+  "par": "D1b-306 essais/scripts/fiche.py",
+  "le": "2026-12-01",
+  "source": "world.db, client 3.6.10.11",
+  "fige": true
+ },
+ "note": "Personnage admin gardé (recreer false) : partir sans guilde, sans cadeau ni papier au sac.",
+ "cas": [
+  {
+   "id": "d306-cadeau-13006",
+   "titre": "Le cadeau 13006 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13006,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13006"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13006"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13006 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13006"
+  },
+  {
+   "id": "d306-cadeau-13007",
+   "titre": "Le cadeau 13007 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13007,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13007"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13007"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13007 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13007"
+  },
+  {
+   "id": "d306-cadeau-13008",
+   "titre": "Le cadeau 13008 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13008,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13008"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13008"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13008 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13008"
+  },
+  {
+   "id": "d306-cadeau-13141",
+   "titre": "Le cadeau 13141 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13141,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13141"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13141"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13141 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13141"
+  },
+  {
+   "id": "d306-cadeau-13142",
+   "titre": "Le cadeau 13142 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13142,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13142"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13142"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13142 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13142"
+  },
+  {
+   "id": "d306-cadeau-13143",
+   "titre": "Le cadeau 13143 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13143,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13143"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13143"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13143 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13143"
+  },
+  {
+   "id": "d306-cadeau-13144",
+   "titre": "Le cadeau 13144 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13144,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13144"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13144"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13144 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13144"
+  },
+  {
+   "id": "d306-cadeau-13145",
+   "titre": "Le cadeau 13145 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13145,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13145"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13145"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13145 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13145"
+  },
+  {
+   "id": "d306-cadeau-13146",
+   "titre": "Le cadeau 13146 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13146,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13146"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13146"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13146 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13146"
+  },
+  {
+   "id": "d306-cadeau-13147",
+   "titre": "Le cadeau 13147 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13147,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13147"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13147"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13147 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13147"
+  },
+  {
+   "id": "d306-cadeau-13148",
+   "titre": "Le cadeau 13148 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13148,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13148"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13148"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13148 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13148"
+  },
+  {
+   "id": "d306-cadeau-13149",
+   "titre": "Le cadeau 13149 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13149,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13149"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13149"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13149 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13149"
+  },
+  {
+   "id": "d306-cadeau-13150",
+   "titre": "Le cadeau 13150 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13150,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13150"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13150"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13150 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13150"
+  },
+  {
+   "id": "d306-cadeau-13151",
+   "titre": "Le cadeau 13151 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13151,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13151"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13151"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13151 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13151"
+  },
+  {
+   "id": "d306-cadeau-13152",
+   "titre": "Le cadeau 13152 donné tout fait s'ouvre, part, et dit qu'il était vide",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13152,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13152"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13152"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13152 : vide \\(fiche 0\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13152"
+  },
+  {
+   "id": "d306-emballer-ble",
+   "titre": "« .emballer 289 12929 5 » : 5 blés et le papier partent, le cadeau 13006 arrive",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 289,
+      "quantite": 5
+     },
+     {
+      "objet": 12929,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".emballer 289 12929 5\""
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -5,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289"
+    },
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 12929"
+    },
+    {
+     "type": "base",
+     "difference": 1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13006"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ emballe 289 x5 dans 12929 : cadeau 13006 \\(objet \\d+, fiche \\d+\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "emballer"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "emballer",
+   "note": "Départ : aucun 13006 au sac (sinon l'attendu +1 compte quand même juste)."
+  },
+  {
+   "id": "d306-emballer-ouvrir",
+   "titre": "Emballer 3 blés dans le papier d'amour (12907) puis ouvrir le cadeau 13145 : les 3 blés reviennent",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 289,
+      "quantite": 3
+     },
+     {
+      "objet": 12907,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".emballer 289 12907 3\"",
+    "attendre s=1",
+    "utiliser-objet objet=13145"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289"
+    },
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 12907"
+    },
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13145"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ ouvre le cadeau 13145 de .+ : 289 x3 \\(fiche \\d+\\)\\."
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CadeauxEmballes WHERE Modele = 289 AND Quantite = 3 AND Ouvert = 1 AND OuvertPar = :perso"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "emballer",
+    "cadeau-1082"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "emballer-ouvrir",
+   "note": "L'objet ouvert est la pile la plus ancienne de 13145 : partir sans 13145 au sac."
+  },
+  {
+   "id": "d306-emballer-refus",
+   "titre": "Emballer sans papier est refusé : rien ne bouge",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 289,
+      "quantite": 2
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".emballer 289 12929 2\""
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ : emballage de 289 x2 dans 12929 refusé \\(PasDePapier\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "emballer"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "emballer-refus",
+   "note": "Départ : aucun papier 12929 au sac."
+  },
+  {
+   "id": "d306-emballer-lie",
+   "titre": "Un objet lié (Potion de changement de nom 9903, lié au personnage) ne s'emballe pas",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 9903,
+      "quantite": 1
+     },
+     {
+      "objet": 12929,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".emballer 9903 12929\""
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 9903"
+    },
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 12929"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ : emballage de 9903 x1 dans 12929 refusé \\(ObjetLie\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "emballer"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "emballer-lie"
+  },
+  {
+   "id": "d306-etiquette-seul",
+   "titre": "L'étiquette vierge 13013 utilisée sans personne à côté reste au sac",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13013,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13013"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13013"
+    },
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13014"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] Étiquette 13013 : personne à côté, elle reste au sac\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "etiquette-1087"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13013-seul",
+   "note": "Carte sans autre joueur collé au bot."
+  },
+  {
+   "id": "d306-etiquette-voisin",
+   "titre": "À côté d'un autre joueur, l'étiquette vierge devient « Étiquette du cadeau » 13014 à son nom, puis s'emballe avec",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13013,
+      "quantite": 1
+     },
+     {
+      "objet": 289,
+      "quantite": 1
+     },
+     {
+      "objet": 12929,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "second geste=\"teleport carte=moi\"",
+    "utiliser-objet objet=13013",
+    "chat texte=\".emballer 289 12929 1 etiquette\""
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13013"
+    },
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13014"
+    },
+    {
+     "type": "base",
+     "difference": 1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13006"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ écrit une étiquette pour .+ \\(objet \\d+\\)\\."
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Emballage\\] .+ emballe 289 x1 dans 12929 : cadeau 13006 \\(objet \\d+, fiche \\d+, pour .+\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "etiquette-1087",
+    "emballer"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13013-voisin",
+   "note": "Il faut un second joueur sur une case voisine (distance 1) : à jouer à deux, ou au bot quand le second sait se coller."
+  },
+  {
+   "id": "d306-potion-nom-sans-guilde",
+   "titre": "Sans guilde, la potion de changement de nom 13273 reste au sac",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13273,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13273"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13273"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Guilde\\] Potion 13273 : le personnage \\d+ n'est pas meneur d'une guilde, elle reste au sac\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "guilde-1107"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13273-sans-guilde",
+   "note": "Le personnage d'essai ne doit être dans aucune guilde."
+  },
+  {
+   "id": "d306-potion-nom",
+   "titre": "Meneur : la potion 13273 ouvre l'éditeur (jje), le nouveau nom (jhv) renomme la guilde et la potion part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13273,
+      "quantite": 1
+     },
+     {
+      "objet": 1575,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".guilde créer Essai Avant\"",
+    "utiliser-objet objet=13273",
+    "envoyer op=jhv f1=\"Essai Apres\" attendre=jhq"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13273"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Guilde\\] Le personnage \\d+ ouvre le changement de nom \\(potion 13273\\)\\."
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Guilde\\] La guilde \\d+ « Essai Avant » devient « Essai Apres » \\(potion 13273\\)\\."
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM GuildMembers m JOIN Guilds g ON g.Id = m.GuildId WHERE m.CharacterId = :perso AND g.Name = 'Essai Apres'"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "guilde-1107"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13273-meneur",
+   "note": "Personnage sans guilde au départ ; « Essai Avant » et « Essai Apres » libres dans la copie des bases. Si jhq n'est pas dans campagne.ops_evenements, retirer attendre=."
+  },
+  {
+   "id": "d306-potion-moderateur",
+   "titre": "La potion 9903 (725, par décision d'un modérateur) ouvre aussi le changement de nom",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 9903,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=9903"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": 0,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 9903"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Guilde\\] (Le personnage \\d+ ouvre le changement de nom \\(potion 9903\\)|Potion 9903 : le personnage \\d+ n'est pas meneur)"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "guilde-725"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "9903",
+   "note": "Garde la potion dans les deux cas (consommée seulement à la validation du nom)."
+  },
+  {
+   "id": "d306-potion-embleme",
+   "titre": "Meneur : la potion d'emblème 13270 ouvre l'éditeur ; le nouvel emblème validé dans le jeu change l'emblème et la potion part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200,
+     "recreer": false
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13270,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13270"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "difference": -1,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13270"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Guilde\\] La guilde \\d+ change d'emblème : .+ \\(potion 13270\\)\\."
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté"
+     ]
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "CharacterItems + journal [Emballage]/[Guilde] ; tests Objets.EmballageGuildeD306Tests (D1b-306)",
+   "source": "world.db ItemTemplates ; client 3.6.10.11 (ActionId, fft.begu)",
+   "graine": null,
+   "etiquettes": [
+    "d306",
+    "guilde-1108"
+   ],
+   "aide": [
+    "staff : .objet"
+   ],
+   "cle": "13270",
+   "note": "L'emblème se choisit dans l'éditeur du vrai jeu (jhz porte un message imbriqué que le geste envoyer ne sait pas écrire). À voir en jeu : l'éditeur s'ouvre bien en mode « emblème seul » et se ferme au jhq."
+  }
+ ]
+}

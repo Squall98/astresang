@@ -1,0 +1,2367 @@
+{
+  "schema": 1,
+  "categorie": "inventaire-tenues-prereglages",
+  "section": "ecran.inventaire-tenues-prereglages",
+  "titre": "Ce qui se voit à l'écran : inventaire (boîtes), tenues (Cosmétique), préréglages (Mes ensembles) — D1a-78, morceau 3",
+  "fabrique": {
+    "par": "developpement\\D1a-78-…\\essais\\scripts-itp\\fabriquer_itp.py",
+    "le": "2026-11-21",
+    "source": "fiches inventaire-boites, inventaire-onglets-atelier, inventaire-onglets-echange, tenues-d1b60, tenues-d1b79, prereglages-fin, prereglages (outils\\bot-testeur\\cas, lues seulement) ; essais\\cas-ecran-prepa.json ; format essais\\FORMAT-ECRAN.md",
+    "fige": false,
+    "reporte_par": "developpement\\D1a-79-bot-report-des-fiches-ecran-et-defauts-du\\essais\\scripts\reporter.py",
+    "reporte_le": "2026-11-21"
+  },
+  "note": "Gestes souris en phrase (« ouvrir l'inventaire », « cliquer … ») : le bot ne clique pas encore dans le jeu, ces cas sont 🤖 « geste inconnu » en campagne tant qu'un geste souris n'existe pas (étiquette « souris »). Les messages du jeu envoyés par « envoyer » ne mettraient pas l'écran à jour (le client n'accepte une réponse qu'à sa propre demande : ServiceBoites.cs l. 25, tenues lxl). Les éléments « A-RELEVER » sont à prendre dans essais\\fenetres-connues.md au relevé.",
+  "cas": [
+    {
+      "id": "inventaire-boites-0001",
+      "titre": "Le « + » des onglets crée la boîte « Runes » et le serveur la garde",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=Runes",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-survoler fenetre=inventaire element=btnBox1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Boîtes] Perso"
+        },
+        {
+          "type": "journal",
+          "motif": "boîte « Runes » créée \\(.+, icône \\d+, onglet \\d+\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnBox*",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Text",
+          "element": "text",
+          "texte": "Runes",
+          "attente_s": 3
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Creer_repond_hlp_avec_l_uuid_en_champ_3_et_garde_nom_et_icone",
+      "source": "eqs.bbna → hlx ; eqq.bbgq lit hlp.f3 (essais\\rea\\envoi-0x1818B35B0.md, recu-0x181876CF0.md)",
+      "graine": null,
+      "etiquettes": [
+        "boites",
+        "ecran",
+        "runes",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "fiche_origine": "inventaire-boites.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "ouvrir l'inventaire",
+        "clic sur « + » des onglets",
+        "nom « Runes », une icône",
+        "Valider"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "inventaire-boites-0002",
+      "titre": "Une rune glissée dans l'onglet Runes y est rangée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1519,
+            "quantite": 5
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnAll",
+        "ecran-glisser fenetre=inventaire element=itemSlot_itemTile avec=5 vers_element=btnBox1 apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=btnBox1 apres_ms=800"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Boîtes\\] Perso \\d+ : [1-9]\\d* objet\\(s\\) rangé\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites_objets o JOIN boites b ON b.Uuid = o.Uuid JOIN CharacterItems i ON i.Uid = o.Uid WHERE b.Personnage = :perso AND b.Nom = 'Runes' AND i.Gid = 1519",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnBox*",
+          "compte": {
+            "egal": 1
+          }
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "itemSlot_itemTile",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Ranger_repond_hly_f3_avec_les_seuls_objets_du_sac",
+      "source": "eqs.bbmu → hmb ; eqq.bbgv lit hly.f3 (essais\\rea)",
+      "graine": null,
+      "etiquettes": [
+        "boites",
+        "ecran",
+        "runes",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note": "le geste exact de rangement (glisser ou menu de l'objet) est à confirmer à l'écran",
+      "fiche_origine": "inventaire-boites.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "ouvrir l'inventaire",
+        "glisser la rune (1519) sur l'onglet « Runes »"
+      ],
+      "note_d1a78": "Dans l'onglet Runes, une seule case pleine (itemSlot_itemTile) : la rune. Le sac général montre-t-il encore la rune ? à voir sur la capture.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "inventaire-boites-0003",
+      "titre": "Après déconnexion, l'onglet Runes et sa rune reviennent",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=PlayerInventory attendre=5",
+        "ecran-cliquer fenetre=inventaire element=btnBox1 apres_ms=800",
+        "ecran-survoler fenetre=inventaire element=btnBox1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Boîtes\\] Perso \\d+ : [1-9]\\d* boîte\\(s\\) envoyée\\(s\\) \\(hlm\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnBox*",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "itemSlot_itemTile",
+          "compte": {
+            "egal": 1
+          }
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Text",
+          "element": "text",
+          "texte": "Runes"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.La_liste_hlm_garde_les_boites_d_une_connexion_a_l_autre",
+      "source": "eqq RefreshTagsWhenContentReceived (essais\\rea\\recu-hlm.md) ; preuve attendue de la fiche ETAPE.md",
+      "graine": null,
+      "etiquettes": [
+        "boites",
+        "ecran",
+        "reconnexion",
+        "runes",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "fiche_origine": "inventaire-boites.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "inventaire-boites-0001 et 0002 faits",
+        "deconnexion s=2",
+        "ouvrir l'inventaire"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris traduites en gestes ecran-*"
+      }
+    },
+    {
+      "id": "inventaire-boites-0004",
+      "titre": "Renommer la boîte et changer son icône est gardé",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Modifier puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Runes Vi\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-survoler fenetre=inventaire element=btnBox1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Boîtes\\] Perso \\d+ : boîte .+ = « Runes Vi », icône \\d+"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes Vi'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Text",
+          "element": "text",
+          "texte": "Runes Vi",
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Modifier_change_nom_et_icone_et_repond_hmd_avec_l_uuid",
+      "source": "eqs.bbnd → hme ; eqq.bbha lit hmd.f1 (essais\\rea)",
+      "graine": null,
+      "etiquettes": [
+        "boites",
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "fiche_origine": "inventaire-boites.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "clic droit sur l'onglet « Runes »",
+        "nom « Runes Vi », autre icône",
+        "Valider"
+      ],
+      "note_d1a78": "Le changement d'icône ne se lit pas en texte : capture gardée (👀).",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "inventaire-boites-0005",
+      "titre": "Une neuvième boîte est refusée (8 au plus)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 2\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 3\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 4\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 5\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 6\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 7\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Boite 8\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-verifier fenetre=PlayerInventory element=btnPlus visible=0"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso",
+          "attendu": 8
+        },
+        {
+          "type": "journal",
+          "motif": "boîte « .+ » créée (.+, onglet 8)"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnBox*",
+          "compte": {
+            "egal": 8
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnPlus",
+          "visible": false
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Creer_au_dela_de_8_boites_ou_sans_nom_repond_hlp_vide",
+      "source": "devblog officiel (8 boîtes) ; client : 8 onglets Box1 à Box8",
+      "graine": null,
+      "etiquettes": [
+        "boites",
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note": "le client n'offre peut-être plus le « + » à 8 boîtes : alors le cas se juge en mode sans-jeu",
+      "fiche_origine": "inventaire-boites.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "créer 8 boîtes",
+        "« + » puis Valider une neuvième fois"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "création refusée (nom vide ou 8 boîtes déjà)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso",
+          "attendu": 8
+        }
+      ],
+      "note_d1a78": "Vu en jeu le 21/11 (itp) : à 8 boîtes le client cache le « + » (btnPlus) : une 9e création est impossible à la souris. Le refus du serveur (« création refusée (nom vide ou 8 boîtes déjà) ») ne s'atteint que sans jeu (hlx envoyé par un client trafiqué) : attendu d'origine gardé dans alors_origine, à jouer en mode sans-jeu.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "dans l'ordre de la fiche, une boîte existe déjà (« Runes Vi ») : 7 créées pour arriver à 8 (retirées au début de inventaire-boites-0006)"
+      }
+    },
+    {
+      "id": "inventaire-boites-0006",
+      "titre": "Supprimer la boîte la retire, les objets restent dans le sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnBox8 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=btnBox7 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=btnBox6 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=btnBox5 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=btnBox4 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=btnBox3 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=btnBox2 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnBox1 droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label texte=Retirer apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Boîtes\\] Perso \\d+ : boîte .+ supprimée\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes Vi'",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1519",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnBox1",
+          "visible": false,
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.BoitesTests.Supprimer_repond_hlr_avec_l_uuid_et_vide_si_refuse",
+      "source": "eqs.bbng → hlq ; eqq.bbgr lit hlr.f1 (essais\\rea)",
+      "graine": null,
+      "etiquettes": [
+        "boites",
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "fiche_origine": "inventaire-boites.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "clic droit sur l'onglet « Runes Vi »",
+        "Supprimer"
+      ],
+      "note_d1a78": "Préparation : « Runes Vi » est la seule boîte. La rune revient dans le sac général : vu en base (CharacterItems) et sur la capture.",
+      "correction_d1a81": "le menu du clic droit de l'onglet propose « Retirer » (et pas « Supprimer ») : relevé en jeu (contextMenuRoot)",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81) ; d'abord les 7 boîtes de inventaire-boites-0005 retirées (clic droit › Retirer, de la 8e à la 2e)"
+      }
+    },
+    {
+      "id": "inventaire-onglets-atelier-0001",
+      "titre": "Après avoir ouvert puis fermé un atelier, l'onglet « Runes » est toujours là",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnPlus puis=TagEditor",
+        "ecran-taper fenetre=TagEditor element=txInput_TagName saisie=\"Runes\"",
+        "ecran-cliquer fenetre=TagEditor element=btn_valid apres_ms=800",
+        "ecran-fermer fenetre=PlayerInventory|TagEditor",
+        "teleport carte=54530069",
+        "utiliser element=520559 competence=164 case=298",
+        "ecran fenetre=SmithMagic attendre=5",
+        "ecran-fermer fenetre=SmithMagic",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=PlayerInventory attendre=5",
+        "ecran-survoler fenetre=inventaire element=btnBox1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element|\\[Atelier\\]\\ Élément)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnBox*",
+          "compte": {
+            "min": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Text",
+          "element": "text",
+          "texte": "Runes"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresAtelierTests.Fermer_un_atelier_renvoie_les_onglets_et_pas_un_hlm_vide",
+      "source": "bilan D1b-27, « Reste à faire » ; bilan D1b-85",
+      "graine": null,
+      "etiquettes": [
+        "atelier",
+        "boites",
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "fiche_origine": "inventaire-onglets-atelier.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "créer la boîte « Runes » (cas inventaire-boites-0001)",
+        "aller à un atelier (table de forgemagie ou de craft)",
+        "ouvrir l'atelier",
+        "fermer l'atelier",
+        "ouvrir l'inventaire"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Element|\\[Atelier\\]\\ Élément)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+          "attendu": 1
+        },
+        {
+          "type": "message",
+          "contient": "onglet « Runes » visible dans l'inventaire"
+        }
+      ],
+      "note_d1a78": "Joué le 21/11 (itp) : table de cordomagie de la fiche forge (carte 54530069, élément 520559, compétence 164) ; « utiliser » du bot ouvre bien la fenêtre SmithMagic du jeu ; l'onglet de la boîte est aussi visible dans l'inventaire de l'atelier.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "après inventaire-boites-0006 il ne reste aucune boîte : « Runes » est la 1re (btnBox1)"
+      }
+    },
+    {
+      "id": "inventaire-onglets-echange-0004",
+      "titre": "Après une reconnexion, l'onglet « Runes » est toujours là",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=PlayerInventory attendre=5",
+        "ecran-survoler fenetre=inventaire element=btnBox1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "boîte(s) envoyée(s) (hlm)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "btnBox*",
+          "compte": {
+            "min": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Text",
+          "element": "text",
+          "texte": "Runes"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.OngletsApresReconnexionTests.Le_hlm_du_bloc_d_entree_porte_les_onglets_du_personnage",
+      "source": "bilan D1b-23, « D1b-27 : preuve en jeu », cas 0003 ; bilan D1b-88",
+      "graine": null,
+      "etiquettes": [
+        "boites",
+        "ecran",
+        "entree-en-jeu",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "fiche_origine": "inventaire-onglets-echange.json",
+      "groupe_ecran": "inventaire",
+      "quand_origine": [
+        "créer la boîte « Runes » (cas inventaire-boites-0001)",
+        "quitter le jeu",
+        "attendre le balayage des lancements (≈ 5 min, sinon « cuenta-ya-abierta »)",
+        "se reconnecter avec le même personnage",
+        "ouvrir l'inventaire"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "boîte(s) envoyée(s) (hlm)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM boites WHERE Personnage = :perso AND Nom = 'Runes'",
+          "attendu": 1
+        },
+        {
+          "type": "message",
+          "contient": "onglet « Runes » visible dans l'inventaire"
+        }
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "« Runes » vient de inventaire-onglets-atelier-0001"
+      }
+    },
+    {
+      "id": "prereglages-fin-0001",
+      "titre": "Deux ensembles créés à la souris apparaissent chacun avec son identifiant",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "desequiper objet=6812 absent=ok",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F1 Essai A\" apres_ms=3000",
+        "equiper objet=6812 position=auto recent=1",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F1 Essai B\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « F1 Essai A »\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « F1 Essai B »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom IN ('F1 Essai A','F1 Essai B')",
+          "attendu": 2
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "element": "lbl_name",
+          "texte": "F1 Essai B",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.La_creation_pousse_igk_avec_l_ensemble_et_son_identifiant ; PrereglagesFenetreTests.L_identifiant_de_l_ensemble_part_en_champ_10_et_le_favori_en_champ_8",
+      "source": "fiche D1b-50 (preuve attendue) ; D1b-62 : identifiant = ihr champ 10 (ls.Update)",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » créé \\("
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai B » créé \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom IN ('Essai A','Essai B')",
+          "attendu": 2
+        },
+        {
+          "type": "message",
+          "contient": "Essai B",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "attendus « « Essai A » créé » faux (le serveur crée « Ensemble (n) » puis renomme : journal du 22/11 03:36) → « renommé « … » » ; noms propres au cas ; message (pas un chat) → tuile lbl_name de « Mes ensembles »",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    },
+    {
+      "id": "prereglages-fin-0002",
+      "titre": "Clic sur une tuile puis « Équiper » : le clic porte l'identifiant (plus de numéro vide) et l'ensemble est remis",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] iio \\(id \\d+\\) : .*[0-9a-f]{8}-[0-9a-f]{4}"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\(\\d+ objet\\(s\\) mis"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Chat",
+          "element": "content",
+          "contient": "Ensemble Essai A activé",
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "element": "lbl_name",
+          "texte": "Essai A"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Equiper_repond_ihq_reussi_ou_code_d_erreur ; PrereglagesFenetreTests.Les_boutons_de_la_fenetre_ont_leur_message_et_ify_n_equipe_plus",
+      "source": "BILAN D1b-41 (clic = iin {}, double-clic = iio {} : id vide) ; D1b-62 (Équiper → iio → ihq)",
+      "graine": null,
+      "fiche_origine": "prereglages-fin.json",
+      "groupe_ecran": "prereglages",
+      "quand_origine": [
+        "après le cas prereglages-fin-0001",
+        "cliquer la tuile « Essai A »",
+        "cliquer « Équiper »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] iio \\(id \\d+\\) : .*[0-9a-f]{8}-[0-9a-f]{4}"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\(\\d+ objet\\(s\\) mis"
+        },
+        {
+          "type": "message",
+          "contient": "équipé",
+          "si_echec": "a-voir"
+        }
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "Vrai jeu (21/11, itp) : « Équiper » est dans les icônes de la tuile (survol) ; le jeu écrit « Ensemble Essai A activé. » au chat. Objets portés = ceux d'« Essai A » : la base et le journal (« équipé (n objet(s) mis ») tranchent ; préparer Essai A avec au moins un objet pour le voir dans les cases d'équipement (itemSlot_itemTile de PlayerInventory).",
+      "correction_d1a81": "part de « Essai A » créé par prereglages-0001 (au lieu de prereglages-fin-0001, qui demande un changement d'équipement à la main)",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "prereglages-fin-0003",
+      "titre": "Renommer « Essai B » dans la fiche garde le nouveau nom, même après reconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F3 Essai B\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"F3 Essai B\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F3 Essai B2\" apres_ms=3000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « F3 Essai B2 »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'F3 Essai B2'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "element": "lbl_name",
+          "texte": "F3 Essai B2",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Renommer_repond_igc_zero_si_fait ; PrereglagesTests.Deux_prereglages_se_gardent_se_renomment_et_se_suppriment",
+      "source": "D1b-41 (ihf) ; D1b-62 (ihf → igc { f1 = 0 })",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai B\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B2\" apres_ms=3000",
+        "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=prereglages attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai B\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai B2\" apres_ms=3000",
+        "quitter le jeu puis revenir (relance du jeu par le bot) : geste avec le jeu à créer",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=prereglages attendre=5"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ renommé « Essai B2 »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai B2'",
+          "attendu": 1
+        },
+        {
+          "type": "message",
+          "contient": "Essai B2",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "cas indépendant (ensemble créé dans le cas) ; « quitter le jeu puis revenir » : pas de geste avec le jeu, retiré : le nom gardé est prouvé en base (relu par ServicePrereglages à l'entrée en jeu, liste ihb : prereglages-0008, sans jeu)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    },
+    {
+      "id": "prereglages-fin-0004",
+      "titre": "La corbeille supprime « Essai A » : la tuile disparaît, l'autre ensemble reste",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F4 Essai A\" apres_ms=3000",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"F4 Essai B2\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"F4 Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"F4 Essai A\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ supprimé\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'F4 Essai A'",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'F4 Essai B2'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "absent": [
+            "F4 Essai A"
+          ],
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesTests.Deux_prereglages_se_gardent_se_renomment_et_se_suppriment ; journal « supprimé »",
+      "source": "D1b-62 (corbeille → iiy → ihc { f1 })",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai A\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai A\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ supprimé\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai A'",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai B2'",
+          "attendu": 1
+        }
+      ],
+      "tour2": "cas indépendant : les deux ensembles créés dans le cas (noms propres) ; attendu écran « tuile disparue » ajouté",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    },
+    {
+      "id": "prereglages-0001",
+      "titre": "« Créer un nouvel ensemble » garde ce que le personnage porte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai A\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso",
+          "hausse": true
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Ensemble \\(\\d+\\) » créé \\("
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]+ renommé « Essai A »\\."
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "element": "lbl_name",
+          "texte": "Essai A",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesTests.Deux_prereglages_se_gardent_se_renomment_et_se_suppriment ; journal [Préréglages] … créé",
+      "source": "bilan D1b-16 ; D1b-62 (igp)",
+      "graine": null,
+      "fiche_origine": "prereglages.json",
+      "groupe_ecran": "prereglages",
+      "quand_origine": [
+        "ouvrir l'inventaire, onglet « Mes ensembles »",
+        "cliquer « Créer un nouvel ensemble », nom « Essai A », valider"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » créé \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso",
+          "hausse": true
+        }
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "Vrai jeu (21/11, itp) : création « Ensemble (n) » puis renommage ; la tuile ne montre le nouveau nom qu'après reconnexion (défaut connu D1b-50).",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "prereglages-0003",
+      "titre": "« Équiper » sur un ensemble remet chaque objet à sa place et retire le reste",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "desequiper objet=6812 absent=ok",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P3 Sans\" apres_ms=3000",
+        "equiper objet=6812 position=auto recent=1",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P3 Avec\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"P3 Sans\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"P3 Sans\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] iio \\(id"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « P3 Sans » équipé \\("
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Position <> 63",
+          "attendu": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Equiper_repond_ihq_reussi_ou_code_d_erreur ; journal « équipé » ; essai bot de D1b-16 (mêmes octets que l'équipement à la main)",
+      "source": "D1b-62 : OnEquipBuild / CharacterPresetTile.OnEquip → dfb → iio, réponse ihq (eqq.bbfn)",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran fenetre=CharacterPresets attendre=5",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai C\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "equiper objet=6812 position=auto",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran fenetre=CharacterPresets attendre=5",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai C\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran fenetre=CharacterPresetList attendre=5",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_equip avec=\"Essai A\" apres_ms=1500"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] iio \\(id"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : « Essai A » équipé \\("
+        }
+      ],
+      "tour2": "cas indépendant : l'ensemble sans la ceinture (« P3 Sans ») et celui avec (« P3 Avec ») sont créés dans le cas ; équiper « P3 Sans » doit retirer la ceinture (attendu base ajouté : « retire le reste »)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0004",
+      "titre": "La corbeille supprime l'ensemble, en base et à l'écran",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Essai D\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai D\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_delete avec=\"Essai D\" apres_ms=1000",
+        "ecran fenetre=* attendre=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} supprimé\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Essai D'",
+          "attendu": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CharacterPresetList",
+          "absent": [
+            "Essai D"
+          ],
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Favori_et_icone_se_gardent_et_seulement_pour_ses_propres_ensembles (suppression) ; journal « supprimé »",
+      "source": "D1b-62 : OnDelete → dfm → iiy, réponse ihc (eqq.bbfm)",
+      "graine": null,
+      "fiche_origine": "prereglages.json",
+      "groupe_ecran": "prereglages",
+      "quand_origine": [
+        "créer « Essai D »",
+        "cliquer la corbeille de la tuile « Essai D », confirmer"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "prereglages-0005",
+      "titre": "Changer le nom dans la fiche renomme l'ensemble",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P5 Avant\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P5 Avant\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P5 Terre\" apres_ms=2000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « P5 Terre »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'P5 Terre'",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesTests.Le_renommage_trouve_l_uuid_et_le_nom_dans_les_deux_sens ; PrereglagesFenetreTests.Renommer_repond_igc_zero_si_fait",
+      "source": "D1b-41 (ihf) ; D1b-62 : OnTimeOut → dff → ihf, réponse igc (eqq.bbfq)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Terre\" apres_ms=2000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Essai A\" apres_ms=1500",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"Terre\" apres_ms=2000",
+        "ecran-fermer fenetre=CharacterPresets|CharacterPresetList",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "attendre s=2"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} renommé « Terre »\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM prereglages WHERE Personnage = :perso AND Nom = 'Terre'",
+          "attendu": 1
+        }
+      ],
+      "tour2": "cas indépendant : l'ensemble à renommer (« P5 Avant ») est créé dans le cas, renommé « P5 Terre » (nom propre au cas)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0006",
+      "titre": "L'étoile marque l'ensemble favori, gardé après reconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P6 Terre\" apres_ms=3000",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-survoler fenetre=mes-ensembles element=ctr_presetTile avec=\"P6 Terre\" ms=500",
+        "ecran-cliquer fenetre=mes-ensembles element=btn_favorite avec=\"P6 Terre\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} favori = True \\(gardé\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Favori FROM prereglages WHERE Personnage = :perso AND Nom = 'P6 Terre'",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Favori_et_icone_se_gardent_et_seulement_pour_ses_propres_ensembles ; PrereglagesFenetreTests.L_identifiant_de_l_ensemble_part_en_champ_10_et_le_favori_en_champ_8",
+      "source": "D1b-62 : CharacterPresetListUi.OnFavorite → dfk → ihw, réponse igv (eqq.bbft)",
+      "graine": null,
+      "quand_origine": [
+        "cliquer l'étoile de la tuile « Terre »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} favori = True \\(gardé\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Favori FROM prereglages WHERE Personnage = :perso AND Nom = 'Terre'",
+          "attendu": 1
+        }
+      ],
+      "tour2": "« cliquer l'étoile » traduit : survol de la tuile puis clic sur btn_favorite (fenetres-connues : visible au survol) ; ensemble créé dans le cas",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0007",
+      "titre": "Choisir une icône dans la fiche la garde",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P7 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P7 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=btn_iconSelector puis=container-icons",
+        "ecran-cliquer fenetre=container-icons element=contextualGrid_item_3 apres_ms=2000",
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] Perso \\d+ : [0-9a-f-]{36} icône \\d+ \\(gardée\\)"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Favori_et_icone_se_gardent_et_seulement_pour_ses_propres_ensembles",
+      "source": "D1b-62 : OnIconChanged → dfg → iid, réponse iir (eqq.bbfs)",
+      "graine": null,
+      "quand_origine": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=btn_iconSelector puis=container-icons",
+        "ecran-cliquer fenetre=container-icons element=contextualGrid_item_3 apres_ms=2000",
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=btn_iconSelector puis=container-icons",
+        "ecran-cliquer fenetre=container-icons element=contextualGrid_item_3 apres_ms=2000",
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-ouvrir fenetre=mes-ensembles"
+      ],
+      "tour2": "cas indépendant : ensemble « P7 Terre » créé dans le cas (avant : « Terre » laissé par prereglages-0005)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages.json"
+    },
+    {
+      "id": "prereglages-0009",
+      "titre": "Poser un objet dans un emplacement de la fiche ne rhabille pas le personnage",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer-fenetres",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P9 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P9 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=slot_3 puis=ItemList apres_ms=800",
+        "ecran-cliquer fenetre=ItemList element=itemSlot_itemTile dans=gd_items index=0 apres_ms=2000"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Préréglages\\] ify \\(id"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "équipé ("
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "PrereglagesFenetreTests.Les_boutons_de_la_fenetre_ont_leur_message_et_ify_n_equipe_plus",
+      "source": "D1b-62 : ify vient de dfe ← CharacterPresetUi.OnObjectEquipped",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=inventaire element=btnEquipable apres_ms=800",
+        "ecran-glisser fenetre=inventaire element=itemSlot_itemTile dans=storageContent index=0 vers_fenetre=prereglages vers_element=slot_3 couvert=refuser apres_ms=2000"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "ecran-cliquer fenetre=CharacterPresets element=header_buttonRight puis=popup",
+        "ecran-cliquer fenetre=popup element=button_label texte=SAUVEGARDER apres_ms=1500",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=inventaire element=btnEquipable apres_ms=800",
+        "ecran-glisser fenetre=inventaire element=itemSlot_itemTile dans=storageContent index=0 vers_fenetre=prereglages vers_element=slot_3 couvert=refuser apres_ms=2000"
+      ],
+      "tour2": "cas indépendant : plus de popup « Modifications en cours » attendue de prereglages-0007 (2 premiers gestes retirés) ; ensemble « P9 Terre » créé dans le cas",
+      "quand_tour2": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P9 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P9 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=inventaire element=btnEquipable apres_ms=800",
+        "ecran-glisser fenetre=inventaire element=itemSlot_itemTile dans=storageContent index=0 vers_fenetre=prereglages vers_element=slot_3 couvert=refuser apres_ms=2000"
+      ],
+      "tour3": "la case du sac n'est pas trouvée « dans storageContent » (le mod ne remonte pas si haut ; chemin réel …/parentInventory/parentContent/grid/slot_0/itemSlot_outlineDark/itemSlot_itemTile) → dans=grid ; fenêtres laissées par d'autres fiches (HDV, banque, coffre) fermées au départ",
+      "quand_tour3": [
+        "fermer-fenetres",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=prereglages",
+        "ecran-cliquer fenetre=prereglages element=btn_newBuild apres_ms=1000",
+        "ecran-taper fenetre=prereglages element=inp_buildName saisie=\"P9 Terre\" apres_ms=3000",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-ensembles",
+        "ecran-cliquer fenetre=mes-ensembles element=ctr_presetTile avec=\"P9 Terre\" apres_ms=1500",
+        "ecran-cliquer fenetre=prereglages element=slot_3 puis=ItemList apres_ms=800",
+        "ecran-cliquer fenetre=ItemList element=itemSlot_itemTile dans=gd_items index=0 apres_ms=2000"
+      ],
+      "d1a85": "la fiche « Ensembles » couvre tout le sac (capture du mod) : un joueur ne glisse pas du sac ; il clique l'emplacement (slot_3, ceinture) et la fenêtre « Équiper » (ItemList, gd_items) propose les objets possibles ; un clic sur l'objet (6812 « Slip du Chef Bwork », seule ceinture du sac) envoie ify. Avant : la 1re case des équipements (une cape) glissée depuis sous la fiche",
+      "reporte_de": "<notes>\\D1a-85-mod-fenetres-de-quantite-et-cases-filtrees\\cas\\ecran-d1a85.json"
+    },
+    {
+      "id": "tenues-0001",
+      "titre": "Le bouton « + » crée une tenue faite de l'aspect actuel, gardée en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Tenues] Perso"
+        },
+        {
+          "type": "journal",
+          "motif": "tenue « .+ » créée"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "hausse": true
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "nombre": {
+            "egal": 2
+          },
+          "attente_s": 5,
+          "element": "button_label",
+          "dans": "btn_action"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "element": "itemSlot_itemTile",
+          "dans": "ctr_slots",
+          "compte": {
+            "egal": 2
+          }
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.TenuesTests.Creer_renommer_supprimer ; journal [Tenues] … créée",
+      "source": "bilan D1b-05 (lwk) ; ServiceTenues.CreerAsync",
+      "graine": null,
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir Cosmétique › Tenues",
+        "cliquer « + » à côté de la barre des tenues"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "Préparation : 1 tenue au départ (« MES TENUES (1) ») ; après « + » : 2 vignettes et « MES TENUES (2) ». Vu le 21/11 (itp) : la nouvelle tenue s'appelle « Tenue 2 ».",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "tenues-0002",
+      "titre": "Porter une autre tenue (double clic) change l'aspect, et la tenue portée est notée en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-fermer fenetre=CosmeticUi",
+        "attendre s=1",
+        "ecran-ouvrir fenetre=tenues",
+        "attendre s=1",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues_portees WHERE Personnage = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "element": "itemTile_circleTick",
+          "dans": "ctr_slots",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit TenuesTests.Porter_une_tenue_change_l_aspect_le_titre_et_l_ornement, TenuesTests.Trois_tenues_et_passage_de_l_une_a_l_autre",
+      "source": "bilans D1b-05, D1b-06 (lyy)",
+      "graine": null,
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir « Mes tenues »",
+        "double-cliquer une tenue qui n'est pas la tenue portée"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "L'aspect de l'aperçu ne se lit qu'en image : capture (👀). Préparation : au moins deux tenues.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81) ; Cosmétique fermée puis rouverte avant le double clic : juste après « + » (tenues-0001), la barre des tenues ignore le double clic (défaut du jeu relevé par souris-tout, voir BILAN)"
+      }
+    },
+    {
+      "id": "tenues-0003",
+      "titre": "Supprimer une tenue (corbeille) fait disparaître sa vignette tout de suite, sans reconnexion",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=mes-tenues",
+        "ecran-survoler fenetre=mes-tenues element=ctr_presetTile sans=lbl_equiped ms=500",
+        "ecran-cliquer fenetre=mes-tenues element=btn_delete dans=ctr_presetTile apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tenue .+ supprimée"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "difference": -1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "nombre": {
+            "egal": 1
+          },
+          "attente_s": 5,
+          "element": "button_label",
+          "dans": "btn_action"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "element": "itemSlot_itemTile",
+          "dans": "ctr_slots",
+          "compte": {
+            "egal": 1
+          }
+        },
+        {
+          "type": "ecran",
+          "fenetre": "OutfitList",
+          "element": "lbl_name",
+          "compte": {
+            "egal": 1
+          }
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.La_suppression_repond_par_lxl_par_defaut (réponse lxl { f1: true }, lue dans le client : eqq.bbgl retire la tuile notée à l'envoi de lyr)",
+      "source": "bilan D1b-05 (« Ce qui reste ») ; D1b-60 essais\\rea\\tenues_reponses.c",
+      "graine": null,
+      "note": "Avant D1b-60 : aucune réponse, la vignette restait jusqu'à la reconnexion. Réglage technique tenues.reponse_suppression = 13.",
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir « Mes tenues » avec au moins deux tenues",
+        "cliquer la corbeille d'une tenue qui n'est pas portée"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tenue .+ supprimée"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "difference": -1
+        },
+        {
+          "type": "message",
+          "contient": "la vignette disparaît de « Mes tenues » sans reconnexion (à voir à l'écran)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "Préparation : exactement deux tenues ; après la corbeille il en reste une (vignette retirée sans reconnexion : lxl).",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "tenues-0005",
+      "titre": "Choisir une tête (onglet Visages) puis Sauvegarder : la tête est gardée dans la tenue portée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : lwl \\(f1=\\d+\\) noté"
+        },
+        {
+          "type": "journal",
+          "motif": "tête \\d+, attente .* dans la tenue"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT t.Tete > 0 FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "element": "ico_tick",
+          "dans": "facesSlotsContainer",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit TenuesTests.Corps_tete_et_attente_vont_dans_la_tenue_portee_a_la_sauvegarde, TenuesTests.Le_bloc_porte_corps_tete_et_attente_sinon_la_tete_du_personnage",
+      "source": "D1b-60 : lwl = AppearanceFacesTab.AddHead, réponse lye { f2 } (essais\\rea)",
+      "graine": null,
+      "note": "La fenêtre garde la tête choisie ; l'aspect sur la carte (tête du personnage, Characters.HeadId) ne change pas encore : voir le bilan D1b-60.",
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir Cosmétique › Apparence › Visages",
+        "cliquer une tête",
+        "cliquer Sauvegarder"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "La tête sélectionnée = Tete de la tenue portée en base : au relevé, voir si l'élément porte le numéro de la tête (sinon capture).",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81)"
+      }
+    },
+    {
+      "id": "tenues-0006",
+      "titre": "Choisir une attente (onglet Attentes) puis Sauvegarder : l'attente est gardée dans la tenue portée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabIdles apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=idlesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : lwu \\(f1=\\d+\\) noté"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT t.Attente > 0 FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "element": "ico_tick",
+          "dans": "idlesSlotsContainer",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Corps_tete_et_attente_vont_dans_la_tenue_portee_a_la_sauvegarde",
+      "source": "D1b-60 : lwu = AppearanceIdlesTab.AddIdle, réponse lwn { f2 }",
+      "graine": null,
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir Cosmétique › Apparence › Attentes",
+        "cliquer une attente",
+        "cliquer Sauvegarder"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris traduites en gestes ecran-*"
+      }
+    },
+    {
+      "id": "tenues-0007",
+      "titre": "Choisir un corps (onglet Corps) puis Sauvegarder : le corps est gardé dans la tenue portée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabBodies apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=bodiesSlotsContainer index=1 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : lyo \\(.*f2=\\d+.*\\) noté"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT t.Icone > 0 FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "element": "ico_tick",
+          "dans": "bodiesSlotsContainer",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Corps_tete_et_attente_vont_dans_la_tenue_portee_a_la_sauvegarde",
+      "source": "D1b-60 : lyo = AppearanceBodiesTab.AddBody, réponse lyz { f1 }",
+      "graine": null,
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir Cosmétique › Apparence › Corps",
+        "cliquer un corps",
+        "cliquer Sauvegarder"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris traduites en gestes ecran-*"
+      }
+    },
+    {
+      "id": "tenues-0008",
+      "titre": "Un choix (tête, corps, attente) non sauvegardé est oublié quand on porte une autre tenue",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=2 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "dans la tenue"
+          ]
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "element": "ico_tick",
+          "dans": "facesSlotsContainer",
+          "compte": {
+            "egal": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Porter_une_autre_tenue_oublie_les_choix_pas_sauvegardes",
+      "source": "D1b-60",
+      "graine": null,
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "onglet Visages : cliquer une tête sans sauvegarder",
+        "« Mes tenues » : double-cliquer une autre tenue",
+        "cliquer Sauvegarder"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "La tête montrée doit être celle de la nouvelle tenue portée (Tete en base), pas celle cliquée : capture (👀) tant que l'élément ne porte pas le numéro.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "après tenues-0003 il ne reste qu'une tenue : une 2e est d'abord créée (« + ») pour pouvoir en porter une autre"
+      }
+    },
+    {
+      "id": "tenues-0009",
+      "titre": "Le réglage « nombre de tenues » à 1 refuse une deuxième tenue",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=Appearance",
+        "ecran-ouvrir fenetre=mes-tenues",
+        "ecran-survoler fenetre=mes-tenues element=ctr_presetTile sans=lbl_equiped ms=500",
+        "ecran-cliquer fenetre=mes-tenues element=btn_delete dans=ctr_presetTile apres_ms=1500",
+        "ecran-fermer fenetre=OutfitList",
+        "reglage-base cle=tenues.maximum valeur=1",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran-cliquer fenetre=tenues element=btn_newBuild apres_ms=1500",
+        "reglage-base cle=tenues.maximum valeur=50 redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : 1 tenues déjà, refusé"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM tenues WHERE Personnage = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "nombre": {
+            "egal": 1
+          },
+          "attente_s": 5,
+          "element": "button_label",
+          "dans": "btn_action"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "CosmeticUi",
+          "element": "itemSlot_itemTile",
+          "dans": "ctr_slots",
+          "compte": {
+            "egal": 1
+          }
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Le_reglage_du_nombre_de_tenues_reste_entre_1_et_50",
+      "source": "bilan D1b-06",
+      "graine": null,
+      "fiche_origine": "tenues-d1b60.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "réglage tenues.maximum = 1 (panel, rubrique Tenues)",
+        "cliquer « + » dans Cosmétique › Tenues"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "Préparation : 1 tenue. Réglage posé par .reglage (copie de l'atelier, comme D1a-76) puis remis ; valeur de remise à prendre du réglage d'origine de la copie. Le refus n'envoie aucun texte au joueur.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche prouvée inventaire-tenues-prereglages-souris (D1a-81) ; d'abord la tenue non portée créée par tenues-0008 supprimée (il faut une seule tenue)"
+      }
+    },
+    {
+      "id": "tenues-0011",
+      "titre": "Choisir une tête dans l'onglet Visages puis Sauvegarder change la tête du personnage sur la carte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=3 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500",
+        "ecran-fermer fenetre=Appearance",
+        "attendre s=1",
+        "ecran-fermer fenetre=CosmeticUi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tête \\d+ → \\d+ sur la carte"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT HeadId = (SELECT Tete FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso) FROM Characters WHERE Id = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Astresang.TenuesTests.Sauvegarder_une_tete_la_met_sur_la_carte",
+      "source": "étape D1b-79 ; officiel : la tête fait partie de l'aspect vu par tous (devblog personnalisation)",
+      "graine": null,
+      "fiche_origine": "tenues-d1b79.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir Cosmétique › Visages",
+        "choisir une tête différente de la sienne",
+        "cliquer Sauvegarder"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "La tête du personnage sur la carte n'est pas un élément d'interface : capture de la carte (👀) ; la base (HeadId) tranche.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris traduites en gestes ecran-*"
+      }
+    },
+    {
+      "id": "tenues-0012",
+      "titre": "Porter une tenue qui a sa propre tête change la tête sur la carte ; remettre l'ancienne tenue rend l'ancienne tête",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=tenues",
+        "ecran fenetre=CosmeticUi attendre=5",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+        "ecran-verifier fenetre=* capture=1",
+        "ecran-cliquer fenetre=tenues element=itemSlot_itemTile dans=ctr_slots sans=itemTile_circleTick double=1 apres_ms=1500",
+        "ecran-fermer fenetre=Appearance",
+        "attendre s=1",
+        "ecran-fermer fenetre=CosmeticUi"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : porte « .+ »"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Tenues\\] Perso \\d+ : tête \\d+ → \\d+ sur la carte"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT HeadId = (SELECT Tete FROM tenues t JOIN tenues_portees p ON p.Uuid = t.Uuid WHERE p.Personnage = :perso) FROM Characters WHERE Id = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Porter_une_tenue_change_la_tete_et_la_tenue_quittee_garde_la_sienne",
+      "source": "étape D1b-79 ; officiel : chaque tenue garde sa tête",
+      "graine": null,
+      "fiche_origine": "tenues-d1b79.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "avoir deux tenues, la seconde avec une autre tête sauvegardée",
+        "porter la seconde (double clic)",
+        "remettre la première"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "Deux captures (seconde portée, puis première) : tête sur la carte à comparer (👀) ; la base et le journal tranchent.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "les deux tenues viennent des cas d'avant (tenues-0001, -0005) ; deux doubles clics sur la tenue non portée"
+      }
+    },
+    {
+      "id": "tenues-0014",
+      "titre": "Réglage tenues.tete_sur_carte à non : la tête choisie reste dans la fenêtre, la tête sur la carte ne change pas",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "reglages": {
+          "tenues.tete_sur_carte": false
+        }
+      },
+      "quand": [
+        "reglage-base cle=tenues.tete_sur_carte valeur=non",
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=apparence",
+        "ecran-cliquer fenetre=apparence element=tabFace apres_ms=800",
+        "ecran-cliquer fenetre=apparence element=parentSlot dans=facesSlotsContainer index=4 apres_ms=800",
+        "ecran-cliquer fenetre=tenues element=btn_actionLeft apres_ms=1500",
+        "ecran-verifier fenetre=Appearance capture=1",
+        "ecran-fermer fenetre=Appearance",
+        "attendre s=1",
+        "ecran-fermer fenetre=CosmeticUi",
+        "reglage-base cle=tenues.tete_sur_carte valeur=oui redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "corps .+, tête \\d+, attente .+ dans la tenue"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "sur la carte"
+          ]
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Appearance",
+          "ouverte": false
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit TenuesTests.Seule_une_tete_de_sa_classe_et_de_son_sexe_passe_sur_la_carte (actif: false) et Le_reglage_tete_sur_carte_est_oui_par_defaut",
+      "source": "étape D1b-79 (réglage de repli)",
+      "graine": null,
+      "fiche_origine": "tenues-d1b79.json",
+      "groupe_ecran": "tenues",
+      "quand_origine": [
+        "ouvrir Cosmétique › Visages",
+        "choisir une autre tête",
+        "cliquer Sauvegarder"
+      ],
+      "etiquettes": [
+        "ecran",
+        "souris",
+        "souris-par-le-mod"
+      ],
+      "note_d1a78": "La fenêtre garde la tête choisie (1re capture), la tête sur la carte ne change pas (2e capture) : 👀.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris traduites en gestes ecran-*"
+      }
+    }
+  ],
+  "corrections": [
+    {
+      "le": "2026-11-21",
+      "par": "D1a-79",
+      "quoi": "prereglages-0005 : liste rouverte avant de lire lbl_name, titre lbl_presetName en 👀 (D1b-98 point 2)"
+    }
+  ]
+}

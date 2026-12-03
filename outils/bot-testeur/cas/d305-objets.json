@@ -1,0 +1,6468 @@
+{
+ "schema": 1,
+ "categorie": "d305-objets",
+ "section": "objets.utilisables",
+ "titre": "D1b-305 : les 113 objets utilisables aux données manquantes du client (effets supposés, choix, montres)",
+ "fabrique": {
+  "par": "D1b-305 essais/scripts/faire_fiche.py",
+  "le": "2026-12-01",
+  "source": "datos/objets_supposes.json, objets_choix.json, fiche D1a-90 utilisables.json",
+  "fige": true
+ },
+ "note": "Mêmes ids que D1a-90 (utilisables-NNNNN) : les verdicts remplacent ceux des campagnes d'avant sur la page d'avancement.",
+ "cas": [
+  {
+   "id": "utilisables-00860",
+   "titre": "La pierre 7010 (Pierre d'âme pleine) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 7010,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=7010",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 7010",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 7010 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 7010 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : un gardien ou un archimonstre tiré au sort (depuis 3.5, supposée (web)), grade 1)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "7010"
+  },
+  {
+   "id": "utilisables-00861",
+   "titre": "La pierre 10227 (Gemme Spirituelle de Mob l'Eponge) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10227,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10227",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10227",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10227 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10227 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10227"
+  },
+  {
+   "id": "utilisables-00862",
+   "titre": "La pierre 10228 (Gemme Spirituelle de Bouftou Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10228,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10228",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10228",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10228 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10228 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10228"
+  },
+  {
+   "id": "utilisables-00863",
+   "titre": "La pierre 10229 (Gemme Spirituelle de Tournesol Affamé) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10229,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10229",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10229",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10229 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10229 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10229"
+  },
+  {
+   "id": "utilisables-00864",
+   "titre": "La pierre 10230 (Gemme Spirituelle de Gelée Royale Bleue) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10230,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10230",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10230",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10230 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10230 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10230"
+  },
+  {
+   "id": "utilisables-00865",
+   "titre": "La pierre 10231 (Gemme Spirituelle de Shin Larve) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10231,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10231",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10231",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10231 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10231 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10231"
+  },
+  {
+   "id": "utilisables-00866",
+   "titre": "La pierre 10233 (Gemme Spirituelle de Scarabosse Doré) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10233,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10233",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10233",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10233 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10233 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10233"
+  },
+  {
+   "id": "utilisables-00867",
+   "titre": "La pierre 10234 (Gemme Spirituelle de Bworkette) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10234,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10234",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10234",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10234 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10234 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10234"
+  },
+  {
+   "id": "utilisables-00868",
+   "titre": "La pierre 10235 (Gemme Spirituelle de Dragon Cochon) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10235,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10235",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10235",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10235 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10235 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10235"
+  },
+  {
+   "id": "utilisables-00869",
+   "titre": "La pierre 10236 (Gemme Spirituelle de Gelée Royale Menthe) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10236,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10236",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10236",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10236 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10236 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10236"
+  },
+  {
+   "id": "utilisables-00870",
+   "titre": "La pierre 10237 (Gemme Spirituelle de Tofu Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10237,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10237",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10237",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10237 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10237 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10237"
+  },
+  {
+   "id": "utilisables-00871",
+   "titre": "La pierre 10238 (Gemme Spirituelle de Blop Coco Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10238,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10238",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10238",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10238 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10238 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10238"
+  },
+  {
+   "id": "utilisables-00872",
+   "titre": "La pierre 10239 (Gemme Spirituelle de Blop Griotte Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10239,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10239",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10239",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10239 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10239 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10239"
+  },
+  {
+   "id": "utilisables-00873",
+   "titre": "La pierre 10240 (Gemme Spirituelle de Blop Indigo Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10240,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10240",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10240",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10240 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10240 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10240"
+  },
+  {
+   "id": "utilisables-00874",
+   "titre": "La pierre 10241 (Gemme Spirituelle de Blop Reinette Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10241,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10241",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10241",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10241 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10241 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10241"
+  },
+  {
+   "id": "utilisables-00875",
+   "titre": "La pierre 10251 (Gemme Spirituelle de Blop Multicolore Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10251,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10251",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10251",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10251 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10251 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10251"
+  },
+  {
+   "id": "utilisables-00876",
+   "titre": "La pierre 10255 (Gemme Spirituelle de Wa Wabbit) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10255,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10255",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10255",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10255 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10255 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10255"
+  },
+  {
+   "id": "utilisables-00877",
+   "titre": "La pierre 10263 (Gemme Spirituelle de Bworker) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10263,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10263",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10263",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10263 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10263 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10263"
+  },
+  {
+   "id": "utilisables-00878",
+   "titre": "La pierre 10417 (Pierre d'âme de gardien de donjon) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10417,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10417",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10417",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10417 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10417 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : un gardien de donjon tiré au sort (137, dungeons.json), grade 1 ; pierre vide de contenu dans le client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10417"
+  },
+  {
+   "id": "utilisables-00879",
+   "titre": "La pierre 10418 (Pierre d'âme d'Archimonstre) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 10418,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=10418",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 10418",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 10418 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 10418 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : un archimonstre tiré au sort (306, correspondingMiniBossId), grade 1)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "10418"
+  },
+  {
+   "id": "utilisables-00880",
+   "titre": "La pierre 11512 (Gemme Spirituelle de Royalmouth) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11512,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=11512",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 11512",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 11512 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 11512 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "11512"
+  },
+  {
+   "id": "utilisables-00881",
+   "titre": "La pierre 11513 (Gemme Spirituelle de Mansot Royal) libère son groupe dans l'arène des âmes",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11513,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 220201729
+   },
+   "quand": [
+    "utiliser-objet objet=11513",
+    "abandon"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 11513",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 11513 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Arène des âmes\\] Pierre 11513 libérée : combat"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (628 = monstre et grade, comme 4058) ; libération en arène supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "arene"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "11513"
+  },
+  {
+   "id": "utilisables-00947",
+   "titre": "L'objet 11994 (Paire de skis rustiques jetables) part et téléporte sur la carte 54167842 (supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11994,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=11994"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 11994",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 11994 "
+    },
+    {
+     "type": "carte",
+     "egal": 54167842
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (carte du critère Pm!54167842) ; Frigost supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "11994"
+  },
+  {
+   "id": "utilisables-00948",
+   "titre": "L'objet 11995 (Paire de skis glissants jetables) part et téléporte sur la carte 54176049 (supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11995,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=11995"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 11995",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 11995 "
+    },
+    {
+     "type": "carte",
+     "egal": 54176049
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (carte du critère Pm!54176049) ; Frigost supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "11995"
+  },
+  {
+   "id": "utilisables-00949",
+   "titre": "L'objet 11996 (Paire de skis sombres jetables) part et téléporte sur la carte 54165815 (supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11996,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=11996"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 11996",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 11996 "
+    },
+    {
+     "type": "carte",
+     "egal": 54165815
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (carte du critère Pm!54165815) ; Frigost supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "11996"
+  },
+  {
+   "id": "utilisables-00950",
+   "titre": "L'objet 11997 (Paire de skis souples jetables) part et téléporte sur la carte 54171950 (supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 11997,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=11997"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 11997",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 11997 "
+    },
+    {
+     "type": "carte",
+     "egal": 54171950
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (carte du critère Pm!54171950) ; Frigost supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "11997"
+  },
+  {
+   "id": "utilisables-00486",
+   "titre": "L'objet 12844 (Traîneau en Pain d'Épices) part et téléporte sur la carte 66061312 (supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 12844,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=12844"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 12844",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 12844 "
+    },
+    {
+     "type": "carte",
+     "egal": 66061312
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : Havre de Nowel (sous-zone 320), destination 999 illisible, web muet)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "12844"
+  },
+  {
+   "id": "utilisables-00953",
+   "titre": "La surprise 13435 (Surprise de Trikortritt) part et donne un objet ou un aspect supposé",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13435,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13435"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13435",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 13435 "
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) : Bonbons d'Halouine ou Petite Chauffe-Soutrille (13436, 13437))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "surprise"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "13435"
+  },
+  {
+   "id": "utilisables-00954",
+   "titre": "La surprise 13512 (Pochette-Surprise) part et donne un objet ou un aspect supposé",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13512,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13512"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13512",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 13512 "
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) : Beignet de Karnaval ou déguisement Tofu Tout-Fou (13509, 13510))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "surprise"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "13512"
+  },
+  {
+   "id": "utilisables-00956",
+   "titre": "La surprise 13847 (Perle d'Âme) part et donne un objet ou un aspect supposé",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 13847,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=13847"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 13847",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 13847 "
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect voisin « Chant de la Sirène » 13846 (texte : sirènes))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "surprise"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "13847"
+  },
+  {
+   "id": "utilisables-00957",
+   "titre": "La surprise 14017 (Boufballe Surprise) part et donne un objet ou un aspect supposé",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 14017,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=14017"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 14017",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 14017 "
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (texte : « contient une bouf'gomme ») ; une des trois Bouf'gommes 14014-14016, supposé)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "surprise"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "14017"
+  },
+  {
+   "id": "utilisables-00629",
+   "titre": "L'objet 14573 (Potion de Grobid) part et téléporte sur la carte 153357316 (supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 14573,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=14573"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 14573",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 14573 "
+    },
+    {
+     "type": "carte",
+     "egal": 153357316
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (1155 Value 170 = MapReferences 170, Taverne d'Incarnam) ; supposée (web))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "14573"
+  },
+  {
+   "id": "utilisables-00972",
+   "titre": "La Montre en avance 15910 fait passer du Xélorium d'hier au jour présent et reste",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 15910,
+      "quantite": 1
+     }
+    ],
+    "quete": null,
+    "carte": 144966916
+   },
+   "quand": [
+    "utiliser-objet objet=15910"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 15910",
+     "difference": 0
+    },
+    {
+     "type": "carte",
+     "egal": 144704772
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Montre 15910 : carte 144966916 -> 144704772"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "montre"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "15910"
+  },
+  {
+   "id": "utilisables-00027",
+   "titre": "La potion 20075 (Potion de transformation en pirate) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20075,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20075"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20075",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20075 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Fantôme de Pirate » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20075"
+  },
+  {
+   "id": "utilisables-00037",
+   "titre": "La potion 20485 (Potion de transformation de Nowel) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20485,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20485"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20485",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20485 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Bonhomme de Nowel / Kanigrou de Nowel / Yiti de Nowel / Mini Nuit' de Nowel / Bouboule de Nowel / Craqueleur de Nowel » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20485"
+  },
+  {
+   "id": "utilisables-00038",
+   "titre": "La potion 20753 (Potion de transformation en Black Tiwabbitus) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20753,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20753"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20753",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20753 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Black Tiwabbitus » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20753"
+  },
+  {
+   "id": "utilisables-00039",
+   "titre": "La potion 20754 (Potion de transformation en Glutin Hargneux) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20754,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20754"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20754",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20754 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Glutin Hargneux » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20754"
+  },
+  {
+   "id": "utilisables-00040",
+   "titre": "La potion 20755 (Potion de transformation en Glutin Malfaisant) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20755,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20755"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20755",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20755 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Glutin Malfaisant » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20755"
+  },
+  {
+   "id": "utilisables-00041",
+   "titre": "La potion 20756 (Potion de transformation en Glutin Turbulent) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20756,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20756"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20756",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20756 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Glutin Turbulent » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20756"
+  },
+  {
+   "id": "utilisables-00042",
+   "titre": "La potion 20757 (Potion de transformation en Kanigrou Hivernal) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20757,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20757"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20757",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20757 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Kanigrou Hivernal » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20757"
+  },
+  {
+   "id": "utilisables-00043",
+   "titre": "La potion 20758 (Potion de transformation en Kitsou Nakwatus) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20758,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20758"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20758",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20758 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Kitsou Nakwatus » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20758"
+  },
+  {
+   "id": "utilisables-00044",
+   "titre": "La potion 20759 (Potion de transformation en Peluche Tofu) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20759,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20759"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20759",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20759 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Peluche Tofu » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20759"
+  },
+  {
+   "id": "utilisables-00045",
+   "titre": "La potion 20760 (Potion de transformation en Peluche Wabbit) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20760,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20760"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20760",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20760 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Peluche Wabbit » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20760"
+  },
+  {
+   "id": "utilisables-00046",
+   "titre": "La potion 20761 (Potion de transformation en Peluche Bouftou) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20761,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20761"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20761",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20761 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Peluche Bouftou » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20761"
+  },
+  {
+   "id": "utilisables-00047",
+   "titre": "La potion 20762 (Potion de transformation en Tofu Enneigé) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 20762,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=20762"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20762",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 20762 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Tofu Enneigé » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "20762"
+  },
+  {
+   "id": "utilisables-00048",
+   "titre": "La potion 21136 (Potion de transformation de Pwâk) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 21136,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=21136"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 21136",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 21136 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Chocoskargo / Transformation en Chocoligarque » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "21136"
+  },
+  {
+   "id": "utilisables-00049",
+   "titre": "La potion 21149 (Potion de transformation en Chronomorphe) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 21149,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=21149"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 21149",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 21149 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en Chronoblok Acharné / Transformation en Chronoblok Pernicieux » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "21149"
+  },
+  {
+   "id": "utilisables-00092",
+   "titre": "La potion 30350 (Potion de transformation en bougie) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30350,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=30350"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30350",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 30350 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en bougie » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30350"
+  },
+  {
+   "id": "utilisables-00093",
+   "titre": "La potion 30351 (Potion de transformation en cadeau) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30351,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=30351"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30351",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 30351 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en cadeau » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30351"
+  },
+  {
+   "id": "utilisables-00094",
+   "titre": "La potion 30352 (Potion de transformation en ballon) part et transforme (aspect supposé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30352,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=30352"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30352",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 30352 "
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Aspect aléatoire : le personnage .* prend l'aspect"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposé (famille) : aspect « Transformation en ballon » du client)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "transformation"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30352"
+  },
+  {
+   "id": "utilisables-02003",
+   "titre": "La bourse 30676 (Bourse universelle de 10 Fidélitons) part et donne 10 Fidélitons",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 30676,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=30676"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30676",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 30676 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 30529",
+     "difference": 10
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (client (nom : 10 Fidélitons 30529) ; critère Sc=697 non lu)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "bourse"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "30676"
+  },
+  {
+   "id": "utilisables-01151",
+   "titre": "La Compensation exceptionnelle 31723 : choix 2 (altération 780) posé, l'objet part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 31723,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=31723",
+    "envoyer op=kso f1=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 31723",
+     "difference": -1
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COUNT(*) FROM CharacterAlterations WHERE Personnage = :perso AND Alteration = 780",
+     "attendu": 1
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 31723 : option 224, altération 780"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-alteration"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "31723"
+  },
+  {
+   "id": "utilisables-02449",
+   "titre": "La ressource de raid 32464 (Sel des profondeurs) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 32464,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=32464"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32464",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "32464"
+  },
+  {
+   "id": "utilisables-02450",
+   "titre": "La ressource de raid 32465 (Quartz) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 32465,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=32465"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32465",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "32465"
+  },
+  {
+   "id": "utilisables-02451",
+   "titre": "La ressource de raid 32466 (Opale) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 32466,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=32466"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32466",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "32466"
+  },
+  {
+   "id": "utilisables-02453",
+   "titre": "La ressource de raid 32468 (Aventurine) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 32468,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=32468"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32468",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "32468"
+  },
+  {
+   "id": "utilisables-02455",
+   "titre": "La ressource de raid 32470 (Onyx) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 32470,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=32470"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32470",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "32470"
+  },
+  {
+   "id": "utilisables-02456",
+   "titre": "La ressource de raid 32471 (Jais) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 32471,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=32471"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 32471",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "32471"
+  },
+  {
+   "id": "utilisables-02458",
+   "titre": "La ressource de raid 34335 (Rancune d'Exécrabe) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34335,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=34335"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34335",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34335"
+  },
+  {
+   "id": "utilisables-02459",
+   "titre": "La ressource de raid 34336 (Noirceur de Willorque) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34336,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=34336"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34336",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34336"
+  },
+  {
+   "id": "utilisables-02242",
+   "titre": "Le porte-signe 28282 (Porte-signe du Chevalier d'Astrub) part et donne le signe 15018 (Signe du Chevalier d'Astrub)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28282,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28282"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28282",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28282 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 15018",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28282"
+  },
+  {
+   "id": "utilisables-03222",
+   "titre": "Le porte-signe 27962 (Porte-signe du Riktus Archer) part et donne le signe 27586 (Signe du Riktus archer)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27962,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27962"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27962",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27962 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27586",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27962"
+  },
+  {
+   "id": "utilisables-03223",
+   "titre": "Le porte-signe 27963 (Porte-signe du Riktus Fine-Lame) part et donne le signe 27587 (Signe du Riktus fine-lame)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27963,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27963"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27963",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27963 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27587",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27963"
+  },
+  {
+   "id": "utilisables-03224",
+   "titre": "Le porte-signe 27964 (Porte-signe du Riktus Baroudeur) part et donne le signe 27584 (Signe du Riktus baroudeur)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27964,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27964"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27964",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27964 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27584",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27964"
+  },
+  {
+   "id": "utilisables-03225",
+   "titre": "Le porte-signe 27965 (Porte-signe de la Riktus Ensorceleuse) part et donne le signe 27585 (Signe de la Riktus ensorceleuse)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27965,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27965"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27965",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27965 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27585",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27965"
+  },
+  {
+   "id": "utilisables-03226",
+   "titre": "Le porte-signe 27967 (Porte-signe de Flamme) part et donne le signe 27583 (Signe de Flamme)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27967,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27967"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27967",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27967 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27583",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27967"
+  },
+  {
+   "id": "utilisables-03227",
+   "titre": "Le porte-signe 27968 (Porte-signe de Goutte) part et donne le signe 27581 (Signe de Goutte)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27968,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27968"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27968",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27968 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27581",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27968"
+  },
+  {
+   "id": "utilisables-03228",
+   "titre": "Le porte-signe 27969 (Porte-signe de Nuage) part et donne le signe 27580 (Signe de Nuage)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27969,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27969"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27969",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27969 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27580",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27969"
+  },
+  {
+   "id": "utilisables-03229",
+   "titre": "Le porte-signe 27970 (Porte-signe de Feuille) part et donne le signe 27582 (Signe de Feuille)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27970,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27970"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27970",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27970 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27582",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27970"
+  },
+  {
+   "id": "utilisables-03230",
+   "titre": "Le porte-signe 27971 (Porte-signe de Ténèbre) part et donne le signe 27579 (Signe de Ténèbre)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27971,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27971"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27971",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27971 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27579",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27971"
+  },
+  {
+   "id": "utilisables-03231",
+   "titre": "Le porte-signe 27972 (Porte-signe de Grouillot) part et donne le signe 27601 (Signe de Grouillot)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27972,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27972"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27972",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27972 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27601",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27972"
+  },
+  {
+   "id": "utilisables-03232",
+   "titre": "Le porte-signe 27973 (Porte-signe d'Haku) part et donne le signe 27603 (Signe d'Haku)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27973,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27973"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27973",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27973 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27603",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27973"
+  },
+  {
+   "id": "utilisables-03233",
+   "titre": "Le porte-signe 27974 (Porte-signe d'Hulkrap) part et donne le signe 27602 (Signe d'Hulkrap)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27974,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27974"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27974",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27974 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27602",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27974"
+  },
+  {
+   "id": "utilisables-03234",
+   "titre": "Le porte-signe 27975 (Porte-signe d'Inferno) part et donne le signe 27614 (Signe d'Inferno)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27975,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27975"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27975",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27975 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27614",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27975"
+  },
+  {
+   "id": "utilisables-03235",
+   "titre": "Le porte-signe 27976 (Porte-signe de Mandrin) part et donne le signe 27616 (Signe de Mandrin)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27976,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27976"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27976",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27976 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27616",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27976"
+  },
+  {
+   "id": "utilisables-03236",
+   "titre": "Le porte-signe 27977 (Porte-signe de Styx) part et donne le signe 27615 (Signe de Styx)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27977,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27977"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27977",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27977 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27615",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27977"
+  },
+  {
+   "id": "utilisables-03237",
+   "titre": "Le porte-signe 27978 (Porte-signe de Will Killson) part et donne le signe 27617 (Signe de Will Killson)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27978,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27978"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27978",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27978 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27617",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27978"
+  },
+  {
+   "id": "utilisables-03238",
+   "titre": "Le porte-signe 27979 (Porte-signe de Kalkanéus) part et donne le signe 27595 (Signe de Kalkanéus)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27979,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27979"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27979",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27979 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27595",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27979"
+  },
+  {
+   "id": "utilisables-03239",
+   "titre": "Le porte-signe 27980 (Porte-signe de Kocksis) part et donne le signe 27596 (Signe de Kocksis)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27980,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27980"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27980",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27980 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27596",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27980"
+  },
+  {
+   "id": "utilisables-03240",
+   "titre": "Le porte-signe 27981 (Porte-signe de Grüt) part et donne le signe 27594 (Signe de Grüt)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27981,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27981"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27981",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27981 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27594",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27981"
+  },
+  {
+   "id": "utilisables-03241",
+   "titre": "Le porte-signe 27982 (Porte-signe de Logram) part et donne le signe 27608 (Signe de Logram)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27982,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27982"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27982",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27982 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27608",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27982"
+  },
+  {
+   "id": "utilisables-03242",
+   "titre": "Le porte-signe 27983 (Porte-signe de Mirh) part et donne le signe 27610 (Signe de Mirh)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27983,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27983"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27983",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27983 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27610",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27983"
+  },
+  {
+   "id": "utilisables-03243",
+   "titre": "Le porte-signe 27984 (Porte-signe de Rekto Topi) part et donne le signe 27593 (Signe de Rekto Topi)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27984,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27984"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27984",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27984 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27593",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27984"
+  },
+  {
+   "id": "utilisables-03244",
+   "titre": "Le porte-signe 27985 (Porte-signe de Traçon) part et donne le signe 27600 (Signe de Traçon)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27985,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27985"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27985",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27985 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27600",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27985"
+  },
+  {
+   "id": "utilisables-03245",
+   "titre": "Le porte-signe 27986 (Porte-signe de Piggy Paupe) part et donne le signe 27613 (Signe de Piggy Paupe)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27986,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27986"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27986",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27986 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27613",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27986"
+  },
+  {
+   "id": "utilisables-03246",
+   "titre": "Le porte-signe 27987 (Porte-signe de Rapiat) part et donne le signe 27591 (Signe de Rapiat)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27987,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27987"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27987",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27987 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27591",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27987"
+  },
+  {
+   "id": "utilisables-03247",
+   "titre": "Le porte-signe 27988 (Porte-signe de Rapine) part et donne le signe 27589 (Signe de Rapine)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27988,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27988"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27988",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 27988 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27589",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27988"
+  },
+  {
+   "id": "utilisables-03248",
+   "titre": "Le porte-signe 28271 (Porte-signe de Gobeuf) part et donne le signe 27598 (Signe de Gobeuf)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28271,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28271"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28271",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28271 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27598",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28271"
+  },
+  {
+   "id": "utilisables-03249",
+   "titre": "Le porte-signe 28272 (Porte-signe de Karotz) part et donne le signe 27604 (Signe de Karotz)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28272,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28272"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28272",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28272 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27604",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28272"
+  },
+  {
+   "id": "utilisables-03250",
+   "titre": "Le porte-signe 28273 (Porte-signe de Kloug) part et donne le signe 27609 (Signe de Kloug)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28273,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28273"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28273",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28273 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27609",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28273"
+  },
+  {
+   "id": "utilisables-03251",
+   "titre": "Le porte-signe 28274 (Porte-signe de Klüme) part et donne le signe 27607 (Signe de Klüme)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28274,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28274"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28274",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28274 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27607",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28274"
+  },
+  {
+   "id": "utilisables-03252",
+   "titre": "Le porte-signe 28275 (Porte-signe de Grizou) part et donne le signe 27592 (Signe de Grizou)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28275,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28275"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28275",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28275 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27592",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28275"
+  },
+  {
+   "id": "utilisables-03253",
+   "titre": "Le porte-signe 28276 (Porte-signe du Manitou Zoth) part et donne le signe 27606 (Signe du Manitou Zoth)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28276,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28276"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28276",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28276 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27606",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28276"
+  },
+  {
+   "id": "utilisables-03254",
+   "titre": "Le porte-signe 28278 (Porte-signe de Laikteur) part et donne le signe 27597 (Signe de Laikteur)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28278,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28278"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28278",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28278 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27597",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28278"
+  },
+  {
+   "id": "utilisables-03255",
+   "titre": "Le porte-signe 28280 (Porte-signe d'Ougicle) part et donne le signe 27612 (Signe d'Ougicle)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28280,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28280"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28280",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28280 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27612",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28280"
+  },
+  {
+   "id": "utilisables-03256",
+   "titre": "Le porte-signe 28281 (Porte-signe de Phong Huss) part et donne le signe 27590 (Signe de Phong Huss)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28281,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28281"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28281",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28281 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27590",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28281"
+  },
+  {
+   "id": "utilisables-03257",
+   "titre": "Le porte-signe 28283 (Porte-signe du Krosmoglob) part et donne le signe 15094 (Signe du Krosmoglob)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28283,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28283"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28283",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28283 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 15094",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28283"
+  },
+  {
+   "id": "utilisables-03258",
+   "titre": "Le porte-signe 28284 (Porte-signe de Turyé) part et donne le signe 27605 (Signe de Turyé)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28284,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28284"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28284",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28284 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27605",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28284"
+  },
+  {
+   "id": "utilisables-03259",
+   "titre": "Le porte-signe 28285 (Porte-signe de Kubitus) part et donne le signe 27599 (Signe de Kubitus)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28285,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28285"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28285",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28285 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27599",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28285"
+  },
+  {
+   "id": "utilisables-03260",
+   "titre": "Le porte-signe 28288 (Porte-signe de Masse) part et donne le signe 14963 (Signe de Masse)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28288,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28288"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28288",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28288 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 14963",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28288"
+  },
+  {
+   "id": "utilisables-03261",
+   "titre": "Le porte-signe 28289 (Porte-signe de Korbax) part et donne le signe 14964 (Signe de Korbax)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28289,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28289"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28289",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28289 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 14964",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28289"
+  },
+  {
+   "id": "utilisables-03262",
+   "titre": "Le porte-signe 28290 (Porte-signe d'Hichète) part et donne le signe 27611 (Signe d'Hichète)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28290,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28290"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28290",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28290 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27611",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28290"
+  },
+  {
+   "id": "utilisables-03263",
+   "titre": "Le porte-signe 28291 (Porte-signe d'Hectaupe) part et donne le signe 27588 (Signe d'Hectaupe)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 28291,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=28291"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28291",
+     "difference": -1
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Objets\\] Supposé : objet 28291 "
+    },
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27588",
+     "difference": 1
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "datos/objets_supposes.json (supposée (web) ; signe lu par son nom (client))",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "porte-signe"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "28291"
+  },
+  {
+   "id": "utilisables-02678",
+   "titre": "L'Ankre 26660 (Ankre d'Ecaflipus) : choix 1 (référence 674) téléporte sur la carte 161742848, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 26660,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=26660",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 26660",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 161742848
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 26660 : option 248, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "26660"
+  },
+  {
+   "id": "utilisables-02679",
+   "titre": "L'Ankre 26661 (Ankre d'Enutrosor) : choix 1 (référence 668) téléporte sur la carte 130285568, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 26661,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=26661",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 26661",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 130285568
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 26661 : option 239, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "26661"
+  },
+  {
+   "id": "utilisables-02680",
+   "titre": "L'Ankre 26662 (Ankre de Srambad) : choix 1 (référence 671) téléporte sur la carte 136577024, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 26662,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=26662",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 26662",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 136577024
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 26662 : option 242, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "26662"
+  },
+  {
+   "id": "utilisables-02681",
+   "titre": "L'Ankre 26663 (Ankre du Xélorium) : choix 1 (référence 665) téléporte sur la carte 144969990, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 26663,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=26663",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 26663",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 144969990
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 26663 : option 245, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "26663"
+  },
+  {
+   "id": "utilisables-02682",
+   "titre": "L'Ankre 27483 (Ankre d'Ecaflipus (liée)) : choix 1 (référence 674) téléporte sur la carte 161742848, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27483,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27483",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27483",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 161742848
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 27483 : option 248, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27483"
+  },
+  {
+   "id": "utilisables-02683",
+   "titre": "L'Ankre 27484 (Ankre d'Enutrosor (liée)) : choix 1 (référence 668) téléporte sur la carte 130285568, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27484,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27484",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27484",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 130285568
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 27484 : option 239, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27484"
+  },
+  {
+   "id": "utilisables-02684",
+   "titre": "L'Ankre 27485 (Ankre de Srambad (liée)) : choix 1 (référence 671) téléporte sur la carte 136577024, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27485,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27485",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27485",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 136577024
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 27485 : option 242, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27485"
+  },
+  {
+   "id": "utilisables-02685",
+   "titre": "L'Ankre 27486 (Ankre du Xélorium (liée)) : choix 1 (référence 665) téléporte sur la carte 144969990, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 27486,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=27486",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 27486",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 144969990
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 27486 : option 245, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "27486"
+  },
+  {
+   "id": "utilisables-02686",
+   "titre": "L'Ankre 31955 (Ankre d'Osavora) : choix 1 (référence 677) téléporte sur la carte 235668239, l'Ankre part",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 31955,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=31955",
+    "envoyer op=kso f1=0"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 31955",
+     "difference": -1
+    },
+    {
+     "type": "carte",
+     "egal": 235668239
+    },
+    {
+     "type": "journal",
+     "motif": "utilise 31955 : option 251, téléporte"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "choix-teleport"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "31955"
+  },
+  {
+   "id": "utilisables-03318",
+   "titre": "La ressource de raid 34394 (Pince d'Exécrabe) reste au sac (4053/4063 descriptifs, D1b-304)",
+   "etant_donne": {
+    "personnage": {
+     "type": "admin",
+     "niveau": 200
+    },
+    "monstres": [],
+    "objets": [
+     {
+      "objet": 34394,
+      "quantite": 1
+     }
+    ],
+    "quete": null
+   },
+   "quand": [
+    "utiliser-objet objet=34394"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 34394",
+     "difference": 0
+    },
+    {
+     "type": "journal",
+     "absent": [
+      ") a planté",
+      "n'a pas pu être donné",
+      "json illisible"
+     ]
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterItems + journal [Objets] ; tests ObjetsSupposesD305Tests (D1b-305)",
+   "source": "client 3.6.10.11 (D1b-305)",
+   "graine": null,
+   "etiquettes": [
+    "d305",
+    "raid-4053"
+   ],
+   "aide": [
+    "staff : .objet",
+    "staff : personnage de niveau 200 (capital en vitalité)"
+   ],
+   "cle": "34394"
+  }
+ ]
+}

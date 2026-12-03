@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "categorie": "combat-moteur-suites",
+  "section": "base-combat.moteur",
+  "titre": "Suites du moteur de combat (D1a-62) : tour confirmé, cumul des poisons, icône du poison, défis « ne pas retirer », textes du chat",
+  "fabrique": {
+    "par": "à la main (étape D1a-62)",
+    "le": "2026-11-17",
+    "source": "code etape/D1a-62 et tests Combat.Suites",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "combat-moteur-suites-0001",
+      "titre": "Un piège qui fait venir une invocation pendant le tour du joueur ne lui rouvre pas son tour (PA non rendus)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": {
+          "quete": 2479,
+          "etape": null
+        }
+      },
+      "quand": [
+        "entrer dans le combat de quête 2479 (PHL-C1)",
+        "marcher sur un piège du boss qui fait venir une invocation",
+        "lancer ses sorts jusqu'à 0 PA",
+        "attendre"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Turno de \\d+ \\(jugador\\))|(?:\\[Combat\\] Tour de \\d+ \\(joueur\\))",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Combat.Suites.TourConfirmeTests (rouge sur l'ancien code) ; Astresang Rejeu 59 --combats D1a-59\\essais\\ecart-2414\\g-4.db n'ouvre plus le tour à la ligne 316 ; --autotest-quetes 8 passages 47/47",
+      "source": "bilan D1a-59 (rejeux de quête refusés), D1a-62 point 1",
+      "graine": null,
+      "etiquettes": [
+        "tour",
+        "invocation",
+        "piege"
+      ],
+      "note": "À l'écran : après le piège, les PA restent à ce qu'ils étaient ; une seule ligne « Turno de <joueur> » pour ce tour dans le journal."
+    },
+    {
+      "id": "combat-moteur-suites-0002",
+      "titre": "Un monstre qui relance Piqûre (325) chaque tour cumule son poison jusqu'à 4 (1, 2, 3 tirs par tour…)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=61 jouer=non placement=pres",
+        "fin-de-tour tours=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:del hechizo 325)|(?: du sort 325)",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Combat.Effets.RepriseDesPoisonsTests.A_monster_casting_its_poison_again_stacks_it_up_to_its_max_stack (1, 2, 3, 3 tirs) ; --autotest-boss avant/après (essais\\comparaison-boss.txt)",
+      "source": "bilan D1a-58 (Reste à faire), D1a-62 point 2",
+      "graine": null,
+      "etiquettes": [
+        "poison-monstre",
+        "maxstack"
+      ],
+      "note": "Réglage combat.cumul_poisons_monstres (oui par défaut) ; non = l'ancien rafraîchissement (1, 1, 1, 1).",
+      "quand_humain": [
+        "combattre un monstre qui lance Piqûre (sort 325)",
+        "rester à sa portée plusieurs tours"
+      ],
+      "humain_reste": "le cumul 1, 2, 3 tirs : l'attendu ne compte pas les tirs",
+      "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+    },
+    {
+      "id": "combat-moteur-suites-0003",
+      "titre": "Le poison d'Arsenic (12907) apparaît au panneau des effets du monstre dès le lancer, avec son icône",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "être un Sram qui connaît Arsenic, contre un monstre",
+        "lancer le sort 12907 sur le monstre",
+        "survoler le monstre"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Veneno \\d+ sobre -?\\d+ al panel: efecto \\d+ del hechizo 12907)|(?:\\[Combat\\] Poison \\d+ sur -?\\d+ au panneau : effet \\d+ du sort 12907)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [Combate] Veneno … al panel (FightHandler.AnunciarElVenenoArmadoAsync) ; l'icône se juge à l'écran",
+      "source": "cas effets-015 de D1a-58 (combat-effets.json), D1a-62 point 3",
+      "graine": null,
+      "etiquettes": [
+        "poison-joueur",
+        "affichage"
+      ],
+      "note": "Réglage combat.poison_au_panneau (oui par défaut). À voir aussi : l'icône part bien du panneau quand le poison est fini."
+    },
+    {
+      "id": "combat-moteur-suites-0004",
+      "titre": "Défi « Libertad » / « ¡Circulando! » : retirer des PM au boss fait rater le défi",
+      "etant_donne": {
+        "personnage": "admin:enutrof:1889",
+        "carte": 149427200,
+        "monstres": [
+          257
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin:enutrof"
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        "reglage-base cle=essai.ouvert valeur=true redemarrer=non",
+        "reglage-base cle=essai.degats_pourcent valeur=1",
+        "chat texte=\".essai oui\"",
+        "attendre s=1",
+        "chat texte=\".objet 6894 1\"",
+        "equiper objet=6894 position=familier refus=a-voir",
+        "variante sort=13337",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13337 fois=6 tours=8 glyphes=0",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] «Libertad» ROTO: .* ha quitado \\d+ \\(efecto (77|127|169|1080|116|320)\\))|(?:\\[Défis\\] « Liberté » ÉCHOUÉ : .* a retiré \\d+ \\(effet (77|127|169|1080|116|320)\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit Astresang.Tests.Combat.Suites.RetraitDePointsTests (15 défis Ta= surveillés, signal FightEvents.RetiraPuntos)",
+      "source": "bilan D1a-60 (15 défis Ta=), D1a-62 point 4",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defis",
+        "defis-imposes",
+        "ta"
+      ],
+      "fiche_origine": "combat-moteur-suites.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          257
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "réglage defis.imposes à oui",
+        "entrer en combat contre le Chêne Mou (257) dans son donjon",
+        "lancer un sort qui retire des PM au boss"
+      ],
+      "note": "Salle du Chêne Mou : donjon 10, salle 4 (DungeonRooms) = carte 149427200 ; retrait de PM : Enutrof 13359. Réglage serveur defis.imposes = oui dans la copie (bases\\reglages.db, serveur arrêté) : jouer ces cas à part (étiquette defis-imposes).",
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t1": [
+        "variante sort=13359",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13359 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : à 04 h 24, combat perdu avant le retrait de PM (personnage des bases V247 à 2 016 PV) ; tenue boss200 et soin avant.",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13359",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13359 fois=1 tours=4",
+        "abandon"
+      ],
+      "note_tour3": "personnage solide (Enutrof au niveau Oméga) : il mourait avant de retirer des PM au boss",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "variante sort=13359",
+        "salle boss=257 jouer=non",
+        "frapper cible=ennemi:257 sort=13359 fois=1 tours=8",
+        "abandon"
+      ],
+      "note_tour4": "mode essai, familier (+2 PM) et approche refaite (jusqu'à la portée du sort 13359, 1-6, autres cases si la marche est refusée) : au 3e tour, 0 coup en 8 tours ; 3e passe : défis déjà faits effacés de la copie (le .gagner d'un début de cas les avait inscrits), glyphes traversés (mode essai) ; 4e passe : sort 13337 (effet 1080, portée 12) au lieu de 13359 (portée 6) : le boss reste à 8-11 cases, aucune case plus proche atteignable ; 5e passe : le boss esquive les 2 points du 1er lancer (« -1 esquive 2 point(s) de l'effet 1080 ») : 6 lancers",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour4-lot1\\rejeux-t4e.json"
+    },
+    {
+      "id": "combat-moteur-suites-0005",
+      "titre": "Défi « El tiempo pasa » : sans retirer de PA au boss, le défi est réussi",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 22808576,
+        "monstres": [
+          1071
+        ],
+        "objets": [],
+        "quete": null,
+        "personnage_t2": "admin"
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "combat monstre=1071 jouer=non soins=0",
+        "frapper cible=ennemi:1071 jusqua=mort tours=15",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «El\\ tiempo\\ pasa»\\ CUMPLIDO|\\[Défis\\]\\ «\\ Temps\\ qui\\ court\\ »\\ RÉUSSI)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit RetraitDePointsTests (règle NoQuitarPuntos, effets 84/101/168/1079)",
+      "source": "D1a-62 point 4",
+      "graine": null,
+      "etiquettes": [
+        "defis",
+        "ta"
+      ],
+      "quand_origine": [
+        "réglage defis.imposes à oui",
+        "combattre Silf le Rasboul Majeur (1071) dans son donjon sans retirer de PA",
+        "gagner"
+      ],
+      "traduction": "D1a-64 : gestes du joueur de combat (D1a-57)",
+      "quand_t1": [
+        "combat monstre=1071 jouer=fin"
+      ],
+      "note_tour2": "tour 2 D1a-82 lot 1 (22/11) : 1er tour : combat contre Silf pas fini en 44 tours (annulé au délai) ; le personnage prend la tenue boss200 et est soigné avant.",
+      "fiche_origine": "combat-moteur-suites.json",
+      "quand_t2": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "combat monstre=1071 jouer=fin"
+      ],
+      "note_tour3": "personnage solide, et le joueur de combat vise Silf d'abord (invocs=0 priorite=1071) au lieu de ses Rasboul sans fin ; aucun retrait de PA (le défi tient)",
+      "quand_t3": [
+        "equiper tenue=boss200",
+        "chat texte=.soigner",
+        "attendre s=1",
+        "combat monstre=1071 jouer=fin invocs=0 priorite=1071"
+      ],
+      "note_tour4": "mode essai (100 000 PV, dégâts entiers) et familier de MJ : au 3e tour, Silf pas achevé en 600 s ; aucun sort qui retire des PA",
+      "quand_t4": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 100"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        {
+          "geste": "chat",
+          "texte": ".objet 6894 1"
+        },
+        "equiper objet=6894 position=familier refus=a-voir",
+        "combat monstre=1071 jouer=fin invocs=0 priorite=1071"
+      ],
+      "note_tour5": "1re passe : le joueur de combat (jouer=fin) frappait surtout les Rasboul invoqués (220 PV, 3 600 de dégâts) que Silf repose à chaque tour, et Silf (5 996 PV) se soignait par vol de vie ; ici Silf est visé jusqu'à sa mort, puis le joueur de combat finit le reste (le défi « Temps qui court » se juge à la fin)",
+      "id_copie": "t5-suites-0005b",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat-b.json"
+    },
+    {
+      "id": "combat-moteur-suites-0006",
+      "titre": "À plusieurs, l'arrivée d'un joueur dans le combat s'annonce avec la phrase du fichier de textes",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "deux personnages en groupe sur la même carte",
+        "le premier attaque un groupe de monstres"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Grupo\\] Combate #\\d+: entran con)|(?:\\[Groupe\\] Combat #\\d+ : entrent avec)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "rejoint le combat."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests xUnit Astresang.Tests.Combat.Suites.TextesCombatsGroupeTests ; fichier datos\\textes_combats_groupe.json",
+      "source": "bilan D1b-51 (textes du chat de CombatsGroupe.cs), D1a-62 point 5",
+      "graine": null,
+      "etiquettes": [
+        "groupe",
+        "textes"
+      ],
+      "note": "Deux comptes (scénario duo du bot)."
+    }
+  ]
+}

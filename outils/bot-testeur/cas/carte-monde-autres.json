@@ -1,0 +1,1216 @@
+{
+  "schema": 1,
+  "categorie": "carte-monde-autres",
+  "section": "ecran.carte-monde-autres",
+  "titre": "Cas « écran » du groupe carte/monde + autres (D1a-78, morceau 3)",
+  "fabrique": {
+    "par": "developpement/D1a-78-…/essais/scripts/fiche_carte_monde_autres.py",
+    "le": "2026-11-21",
+    "source": "fiches d'origine de outils/bot-testeur/cas (lecture seule) + essais/cas-ecran-prepa.json",
+    "fige": false,
+    "reporte_par": "developpement\\D1a-79-bot-report-des-fiches-ecran-et-defauts-du\\essais\\scripts\reporter.py",
+    "reporte_le": "2026-11-21"
+  },
+  "cas": [
+    {
+      "id": "aiguillage-banque-0001",
+      "titre": "Juste après le démarrage du serveur, deux joueurs qui envoient leur premier message aiguillé en même temps sont tous deux servis",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "redemarrer-serveur minutes=0 second=1",
+        "a-deux geste=\"envoyer op=knm attendre=kqg\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Aiguillage\\] \\d+ message\\(s\\) aiguillé\\(s\\)",
+          "nombre": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Lecture des routes ratée",
+            "a planté"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.AiguillageDecouverteTests.Un_second_message_pendant_la_decouverte_attend_au_lieu_de_partir_inconnu et Seize_premiers_messages_simultanes_sont_tous_traites_et_la_lecture_faite_une_fois",
+      "source": "bilans D1b-67 et D1b-68 (« Ce qui reste » : course dans Aiguillage.Decouvrir) ; D1b-71",
+      "graine": null,
+      "note": "Ne se joue utilement qu'au premier message après un démarrage : le redémarrage du serveur n'est pas un geste du bot (🤖 tant qu'il ne sait pas). La ligne « [Aiguillage] N message(s) aiguillé(s) » s'écrit une seule fois, quand toutes les routes sont inscrites. Tout message aiguillé convient (liste d'amis, HDV, banque…) ; chacun des deux reçoit sa réponse.",
+      "journal_depuis_origine": "preparation",
+      "quand_origine": [
+        "serveur de la copie tout juste redémarré, aucun message de jeu encore reçu",
+        "les deux joueurs ouvrent en même temps leur liste d'amis (message aiguillé par ModuleSocial, DemandeAmis)"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "[Aiguillage]",
+          "nombre_max": 1
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Lecture des routes ratée",
+            "a planté"
+          ]
+        }
+      ],
+      "tour2": "redémarrage par redemarrer-serveur (les deux bots) puis a-deux : les deux envoient knm (DemandeAmis) en même temps, chacun attend sa liste kqg ; journal lu pendant le cas seulement (le démarrage y est)",
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\aiguillage-banque.json"
+    },
+    {
+      "id": "base-etablis-quete-0001",
+      "titre": "Au démarrage, les compétences de recettes sans établi sont toutes listées dans le catalogue (aucune NON listée)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Ateliers\\] (\\d+) compétences de recette sans atelier \\(\\d+ recettes\\), \\1 listées dans etablis_quete\\.json\\."
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "NON listées",
+            "NOT listed"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisTrouvesTests.Les_etablis_trouves_sont_cliquables_dans_le_jeu",
+      "source": "datos/etablis_quete.json (D1b-69)",
+      "graine": null,
+      "quand_origine": [
+        "démarrer le serveur"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshops\\]\\ 58\\ recipe\\ skills\\ have\\ no\\ station\\ \\(368\\ recipes\\),\\ 58\\ listed\\ in\\ etablis_quete\\.json\\.|\\[Ateliers\\]\\ 58\\ compétences\\ de\\ recette\\ sans\\ atelier\\ \\(368\\ recettes\\),\\ 58\\ listées\\ dans\\ etablis_quete\\.json\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "journal_depuis": "demarrage",
+      "tour2": "« démarrer le serveur » : journal lu depuis le démarrage ; 58/368 périmés (V247 : 24/30) : même nombre exigé des deux côtés",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-etablis-quete.json"
+    },
+    {
+      "id": "base-metiers-0002",
+      "titre": "Au démarrage, toutes les compétences de recettes sans établi sont connues du catalogue (aucune oubliée)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Ateliers\\] (\\d+) compétences de recette sans atelier \\(\\d+ recettes\\), \\1 listées dans etablis_quete\\.json\\."
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "NON listées",
+            "NOT listed"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.EtablisQueteTests.Le_catalogue_du_jeu_ne_liste_que_des_competences_sans_atelier",
+      "source": "datos/etablis_quete.json (étape D1b-65), bilan D1a-34 « 387 recettes sans atelier »",
+      "graine": null,
+      "journal_depuis": "demarrage",
+      "quand_origine": [
+        "lire le journal de démarrage du serveur"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:72\\ recipe\\ skills\\ have\\ no\\ station\\ \\(387\\ recipes\\),\\ 72\\ listed\\ in\\ etablis_quete\\.json\\.|72\\ compétences\\ de\\ recette\\ sans\\ atelier\\ \\(387\\ recettes\\),\\ 72\\ listées\\ dans\\ etablis_quete\\.json\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "NOT listed"
+          ]
+        }
+      ],
+      "tour2": "journal lu depuis le démarrage ; V247 dit « 24 compétences … (30 recettes), 24 listées » : le motif exige le même nombre des deux côtés au lieu de 72/387 périmés",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-metiers.json"
+    },
+    {
+      "id": "base-social.chat-0004",
+      "titre": "À deux : une ligne de commerce n'arrive pas au joueur qui a décoché le canal commerce (ktn)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second-etat",
+        "second geste=\"teleport carte=154010883\"",
+        "second geste='envoyer op=ktm f2=\"bonjour depuis le second\" f3=0'",
+        "second geste='envoyer op=ktm f2=\"vends bottes du bouftou\" f3=5'",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Chat] Canaux du client (ktn) : coupés [5,6,9,11,15]"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] (?:canal|channel) 5 : pas envoyée à \\d+ joueur\\(s\\) qui l'ont coupé \\(ktn\\)\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.CanauxChatHandlerTests.D1b72_le_commerce_ne_va_pas_a_qui_l_a_coupe ; OngletsChatTests.D1b72_le_sens_lu_dans_le_client_f1_coupes_f2_actifs",
+      "source": "D1b-72 : essais\\rea\\ktn.c (hav.bngo, hbc.bnjc), entry.json (ktq de l'officiel)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "second-etat",
+        "second geste=\"teleport carte=154010883\"",
+        "second geste='envoyer op=ktm f2=\"bonjour depuis le second\" f3=0'",
+        "second geste='envoyer op=ktm f2=\"vends bottes du bouftou\" f3=5'",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "[Chat] Canaux du client (ktn) : coupés [5,6,9,11,15]"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Chat\\] channel 5 : pas envoyée à \\d+ joueur\\(s\\) qui l'ont coupé \\(ktn\\)\\."
+        }
+      ],
+      "tour2": "journal_depuis=demarrage (le jeu envoie ktn à sa connexion, avant le cas) ; motif « canal 5 » (le serveur écrit « canal ») ; le second tourne maintenant.",
+      "journal_depuis": "demarrage",
+      "journal_libre": true,
+      "tour2_b": "journal_libre : avec journal_depuis=demarrage, le contrôle d'erreurs lisait aussi le démarrage (erreur Zaap de 03:40:56, 👀 sans rapport).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0005",
+      "titre": "À deux : un ami est prévenu de la connexion de l'autre (« X est en ligne »)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"envoyer op=kon f2=1\"",
+        "second geste=\"envoyer op=kon f2=1\"",
+        "contact genre=ami par=deux",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] .+ entre en jeu : 1 ami\\(s\\) prévenu\\(s\\)\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Genre = 1 AND (Compte = :compte OR Cible = :compte)",
+          "attendu": 2
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.SocialTests.Deux_contacts_qui_s_ajoutent_deviennent_amis ; captures D1b-31 essais\\04",
+      "source": "bilan D1b-31",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "les deux comptes se sont ajoutés en contact (amis réciproques) : geste à créer (koq a un champ imbriqué, que « envoyer » ne sait pas écrire)",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "tour2": "« amis réciproques » → contact genre=ami par=deux (traduction de D1a-80, jouée ✅) ; le second repartage d'abord son statut (kon f2=1, deux fois) au cas où base-social.chat-0006 l'aurait laissé masqué.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0006",
+      "titre": "À deux : « masquer mon statut » coché, l'ami ne reçoit plus l'avis de connexion et voit le joueur hors ligne",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "contact genre=ami par=deux",
+        "second geste=\"envoyer op=kon\"",
+        "second geste=\"envoyer op=kon\"",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=2",
+        "ecran-cliquer fenetre=BannerMenu element=btn_bannerBtnsPlus apres_ms=800",
+        "ecran-cliquer fenetre=BannerMenu element=btn_friend puis=FriendsUI"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Compte \\d+ : statut masqué \\(kon\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Compte <> :compte AND Cible = 0 AND Genre = 3",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.SocialTests.D1b72_masquer_son_statut_le_cache_aux_amis_et_se_garde_en_base",
+      "source": "D1b-72 : essais\\rea\\amis.c (FriendsUI <.ctor>b__71_4, chk_hideStatus), social.c (fhf.bezo)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux",
+        "souris-par-le-mod"
+      ],
+      "note": "Ce qui compte en plus : le premier bot ne lit pas « … est en ligne » (à voir à son écran ou dans son trafic : pas de lqn 143).",
+      "quand_origine": [
+        "les deux comptes sont amis : geste à créer (comme base-social.chat-0005)",
+        "second geste=\"envoyer op=kon\"",
+        "second geste=\"deconnexion s=2\"",
+        "attendre s=2",
+        "ecran-cliquer fenetre=BannerMenu element=btn_bannerBtnsPlus apres_ms=800",
+        "ecran-cliquer fenetre=BannerMenu element=btn_friend puis=FriendsUI"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Compte \\d+ : statut masqué \\(kon\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Compte = :compte AND Cible = 0 AND Genre = 3",
+          "attendu": 1
+        }
+      ],
+      "tour2": "« amis » → contact genre=ami par=deux ; kon ×2 ; l'attendu base visait le compte du premier, c'est le second qui masque son statut.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "base-social.chat-0007",
+      "titre": "À deux : un joueur bloqué ne peut plus envoyer de message privé",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM ContactsSociaux WHERE Compte = :compte_second AND Cible = :compte AND Genre = 2\" lignes=tout",
+        "contact genre=ennemi par=second",
+        "envoyer op=ktb f1=\"coucou\" f5=second-nom",
+        "attendre s=1",
+        "base-ecrire base=world sql=\"DELETE FROM ContactsSociaux WHERE Compte = :compte_second AND Cible = :compte AND Genre = 2\" lignes=tout"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Message privé de .+ refusé : .+ l'ignore\\."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Compte \\d+ bloque le compte \\d+ \\(ennemi\\)\\."
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Astresang.SocialTests.Ignore_ou_bloque_refuse_les_messages_et_les_invitations",
+      "source": "bilan D1b-31 (captures 03, 06)",
+      "graine": null,
+      "etiquettes": [
+        "a-deux"
+      ],
+      "quand_origine": [
+        "le second bloque le premier (onglet « bloqués »)",
+        "le premier écrit un message privé au second"
+      ],
+      "tour2": "Phrases → contact genre=ennemi par=second (kok) puis message privé ktb vers le second (traduction de D1a-80 : refus ✅).",
+      "note": "Le serveur relit ContactsSociaux à chaque question (MagasinSocial.Existe) : la ligne effacée débloque tout de suite.",
+      "alors_origine_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Social\\] Message privé de .+ refusé : .+ l'ignore\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM ContactsSociaux WHERE Cible = :compte AND Genre = 2",
+          "attendu": 1
+        }
+      ],
+      "tour2_b": "Le blocage est défait à la fin (et au début, au cas où) par base-ecrire dans ContactsSociaux : il cassait les invitations des cas suivants. L'attendu base (jugé après les gestes) devient le journal du blocage.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.chat.json"
+    },
+    {
+      "id": "donjons-acces-0001",
+      "titre": "L'appel du groupe chez le gardien propose à l'autre membre de venir (accord demandé)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"teleport carte=154010883\"",
+        "groupe ici=0",
+        "parler pnj=2907",
+        "ecran-verifier fenetre=\"dialogue\" contient=\"Téléporter les membres du groupe\" si_echec=a-voir",
+        "repondre reponse=24980"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Cripta de Chadalid : .+ propose de faire venir 1 membre\\(s\\) du groupe\\."
+        },
+        {
+          "type": "message",
+          "contient": "Proposition envoyée à 1 membre(s)"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "chat",
+          "element": "content",
+          "attente_s": 5,
+          "si_echec": "a-voir",
+          "contient": "Proposition envoyée à 1 membre(s) de ton groupe"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "RepriseDonjonsTests.Une_proposition_se_prend_une_fois_dans_le_delai ; journal [Mazmorra] … propone venir",
+      "source": "bilan D1b-08 (Ce qui reste : fenêtre « accepter ») ; D1b-56 AppelDuGroupe",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "groupe"
+      ],
+      "note": "Le nom du personnage dans le journal dépend du compte d'essai du bot (Essaizero dans D1b-08). D1a-78 : réponse 24980 = « Teletransportar a los miembros del grupo » du PNJ 2907 (world.db), « Téléporter les membres du groupe » dans le jeu en français (bilan D1b-08). Le second reste où il est (groupe ici=0). Le motif de journal ne garde que la console française (l'ancienne alternative espagnole n'est plus écrite).",
+      "fiche_origine": "donjons-acces.json",
+      "quand_origine": [
+        "former un groupe à deux bots (scénario duo quoi=groupe), le second ailleurs sur une carte libre",
+        "parler pnj=2907",
+        "repondre « Teletransportar a los miembros del grupo »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:Cripta\\ de\\ Chadalid:\\ Essaizero\\ propone\\ venir\\ a\\ 1\\ miembro\\(s\\)\\ del\\ grupo\\.|Cripta\\ de\\ Chadalid\\ :\\ Essaizero\\ propose\\ de\\ faire\\ venir\\ 1\\ membre\\(s\\)\\ du\\ groupe\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Proposition envoyée à 1 membre(s)"
+        }
+      ],
+      "groupe_ecran": "carte-monde"
+    },
+    {
+      "id": "donjons-acces-0002",
+      "titre": "Le membre qui répond .venir oui arrive devant l'entrée du donjon",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"teleport carte=154010883\"",
+        "groupe ici=0",
+        "parler pnj=2907",
+        "ecran-verifier fenetre=\"dialogue\" contient=\"Téléporter les membres du groupe\" si_echec=a-voir",
+        "repondre reponse=24980",
+        "second geste=\"chat texte=.venir oui\"",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] Cripta de Chadalid : .+ accepte et arrive à l'entrée \\(appelé par .+\\)\\."
+        },
+        {
+          "type": "message",
+          "contient": "accepte et arrive devant l'entrée."
+        },
+        {
+          "type": "ecran",
+          "fenetre": "chat",
+          "element": "content",
+          "attente_s": 5,
+          "si_echec": "a-voir",
+          "contient": "accepte et arrive devant l'entrée"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "AppelDuGroupe.RepondreAsync ; journal [Mazmorra] … acepta y llega a la entrada",
+      "source": "D1b-56",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "groupe"
+      ],
+      "fiche_origine": "donjons-acces.json",
+      "quand_origine": [
+        "après donjons-acces-0001, sur le second bot : chat texte=\".venir oui\""
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:acepta\\ y\\ llega\\ a\\ la\\ entrada|accepte\\ et\\ arrive\\ à\\ l'entrée)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT MapId FROM Characters WHERE Id = :perso",
+          "attendu": 153881600
+        },
+        {
+          "type": "message",
+          "contient": "Te voici devant l'entrée"
+        }
+      ],
+      "note": "D1a-78 : joué d'un bout (l'appel de donjons-acces-0001 refait au début) ; réglage de la copie donjon.appel_groupe_minutes à 0 (sinon 5 min entre deux appels). Attendu « base MapId = 153881600 » retiré : :perso est le premier, déjà sur l'entrée (toujours vrai) ; « Te voici devant l'entrée » est dit au second, pas au premier : remplacé par la phrase du chef (« X accepte et arrive devant l'entrée. »).",
+      "groupe_ecran": "carte-monde"
+    },
+    {
+      "id": "donjons-acces-0003",
+      "titre": "Le membre qui répond .venir non reste où il est et le chef le lit",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"teleport carte=154010883\"",
+        "groupe ici=0",
+        "parler pnj=2907",
+        "ecran-verifier fenetre=\"dialogue\" contient=\"Téléporter les membres du groupe\" si_echec=a-voir",
+        "repondre reponse=24980",
+        "second geste=\"chat texte=.venir non\"",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Donjon\\] .+ refuse de venir à l'entrée \\(90\\)\\."
+        },
+        {
+          "type": "message",
+          "contient": "ne vient pas."
+        },
+        {
+          "type": "ecran",
+          "fenetre": "chat",
+          "element": "content",
+          "attente_s": 5,
+          "si_echec": "a-voir",
+          "contient": "ne vient pas"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Mazmorra] … rechaza venir a la entrada",
+      "source": "D1b-56",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "groupe"
+      ],
+      "fiche_origine": "donjons-acces.json",
+      "quand_origine": [
+        "après un nouvel appel (5 min plus tard ou réglage donjon.appel_groupe_minutes à 0), sur le second bot : chat texte=\".venir non\""
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "rechaza venir a la entrada"
+        },
+        {
+          "type": "message",
+          "contient": "Tu restes où tu es."
+        }
+      ],
+      "note": "D1a-78 : la fiche d'origine attendait « rechaza venir a la entrada » (console espagnole, périmée : la console écrit « refuse de venir à l'entrée (90) ») et « Tu restes où tu es. » (dit au second). Réglage de la copie donjon.appel_groupe_minutes à 0.",
+      "groupe_ecran": "carte-monde"
+    },
+    {
+      "id": "donjons-acces-0005",
+      "titre": "Chacun entre avec sa propre clef : la clef de chacun est dépensée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"teleport carte=153881600\"",
+        "second geste=\"chat texte=.item 8545 1\"",
+        "parler pnj=2907",
+        "ecran-verifier fenetre=\"dialogue\" contient=\"Donner la clef et entrer\" si_echec=a-voir",
+        "repondre reponse=24970",
+        "second geste=\"parler pnj=2907 reponse=24970\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "\\[Donjon\\] Cripta de Chadalid : l'objet 8545 est consommé\\."
+        },
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "\\[Donjon\\] Entre dans Cripta de Chadalid, salle 1 sur 5\\."
+        },
+        {
+          "type": "carte",
+          "egal": 152829952
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 8545",
+          "difference": -1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "bilan D1b-08 (essais\\serveur-essai-groupe.log) ; ClefsEnGroupeTests",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "clefs"
+      ],
+      "fiche_origine": "donjons-acces.json",
+      "quand_origine": [
+        "a-deux geste=\"parler pnj=2907\"",
+        "chacun : repondre « Darle la llave y entrar »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:Cripta\\ de\\ Chadalid:\\ se\\ gasta\\ el\\ objeto\\ 8545\\.|Cripta\\ de\\ Chadalid\\ :\\ l'objet\\ 8545\\ est\\ consommé\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:Entra\\ en\\ Cripta\\ de\\ Chadalid,\\ sala\\ 1\\ de\\ 5\\.|Entre\\ dans\\ Cripta\\ de\\ Chadalid,\\ salle\\ 1\\ sur\\ 5\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note": "D1a-78 : réponse 24970 = « Darle la llave y entrar » (world.db), « Donner la clef et entrer » dans le jeu (bilan D1a-23). L'attendu inventaire ne vaut que si le sac est ouvert (sinon ❌ « fenêtre pas trouvée » : le laisser en a-voir) ; la base tranche.",
+      "groupe_ecran": "carte-monde"
+    },
+    {
+      "id": "donjons-acces-0006",
+      "titre": "Défaite à deux en salle 2 : chacun revient à l'entrée et garde sa salle",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 8545,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"teleport carte=153881600\"",
+        "second geste=\"chat texte=.item 8545 1\"",
+        "groupe",
+        "a-deux geste=\"parler pnj=2907 reponse=24970\"",
+        "second-combat",
+        "combat groupe=petit",
+        "second-combat abandon=placement",
+        "combat groupe=petit jouer=non",
+        "abandon",
+        "ecran-verifier fenetre=FightResult element=lbl_result texte=DÉFAITE attente_s=5 si_echec=a-voir",
+        "attendre s=3"
+      ],
+      "alors": [
+        {
+          "type": "carte",
+          "egal": 153881600
+        },
+        {
+          "type": "base",
+          "requete": "SELECT count(*) FROM DonjonProgression WHERE DungeonId = 90 AND CharacterId = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "ClefsEnGroupeTests (salles de chacun après une défaite à trois) ; bilan D1b-08 combat #1003",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "defaite"
+      ],
+      "fiche_origine": "donjons-acces.json",
+      "quand_origine": [
+        "entrer à deux (donjons-acces-0005)",
+        "gagner la salle 1 à deux",
+        "combat en salle 2 à deux",
+        "abandon (les deux)"
+      ],
+      "alors_origine": [
+        {
+          "type": "carte",
+          "egal": 153881600
+        },
+        {
+          "type": "base",
+          "requete": "SELECT count(*) FROM DonjonProgression WHERE DungeonId = 90 AND CharacterId = :perso",
+          "attendu": 1
+        }
+      ],
+      "note": "D1a-78 : salle 1 gagnée à deux (second-combat + combat), puis salle 2 : le second abandonne au placement et le premier abandonne à son tour. L'écran de fin peut être fermé par le retour à l'entrée : a-voir.",
+      "groupe_ecran": "carte-monde"
+    },
+    {
+      "id": "donjons-acces-0007",
+      "titre": "Après la défaite, chacun reprend à sa salle sans nouvelle clef",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153881600,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "parler pnj=2907",
+        "ecran-verifier fenetre=\"dialogue\" contient=\"Reprendre la Crypte de Kardorim\" si_echec=a-voir",
+        "repondre reponse=24967",
+        "second geste=\"teleport carte=153881600\"",
+        "second geste=\"parler pnj=2907 reponse=24967\""
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "\\[Donjon\\] Cripta de Chadalid : reprise à la salle 2 sur 5, sans clef\\."
+        },
+        {
+          "type": "carte",
+          "egal": 152830976
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 8545",
+          "difference": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "bilan D1b-08 (« se retoma en la sala 2 de 5, sin llave » ×2)",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "defaite"
+      ],
+      "fiche_origine": "donjons-acces.json",
+      "quand_origine": [
+        "après donjons-acces-0006 : a-deux geste=\"parler pnj=2907\"",
+        "chacun : repondre « Retomar … donde la dejaste »"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:Cripta\\ de\\ Chadalid:\\ se\\ retoma\\ en\\ la\\ sala\\ 2\\ de\\ 5,\\ sin\\ llave\\.|Cripta\\ de\\ Chadalid\\ :\\ reprise\\ à\\ la\\ salle\\ 2\\ sur\\ 5,\\ sans\\ clef\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "note": "Préparation (hors gestes) : jouer juste après donjons-acces-0006 (salle 2 gardée pour les deux). D1a-78 : réponse 24967 = « Retomar la Cripta de Chadalid donde la dejaste. » (world.db) ; dans le jeu en français « Reprendre la Crypte de Kardorim où vous l'avez quittée. » (vu en jeu le 21/11 : « Cripta de Chadalid » = « Crypte de Kardorim » ; le gardien 2907 s'appelle « Klasmor le fossoyeur »).",
+      "groupe_ecran": "carte-monde"
+    },
+    {
+      "id": "donjons-acces-0008",
+      "titre": "Le boss mort, la salle atteinte de chacun s'efface",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "second-combat",
+        "combat groupe=petit",
+        "second-combat",
+        "combat groupe=petit",
+        "second-combat",
+        "combat groupe=petit",
+        "second-combat",
+        "salle boss=4051 jouer=fin",
+        "ecran-verifier fenetre=FightResult element=lbl_result texte=VICTOIRE attente_s=5 si_echec=a-voir",
+        "teleport carte=153881600",
+        "parler pnj=2907"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "nombre": 2,
+          "motif": "(?:Cripta\\ de\\ Chadalid:\\ jefe\\ vencido,\\ la\\ sala\\ alcanzada\\ se\\ borra\\.|Cripta\\ de\\ Chadalid\\ :\\ boss\\ vaincu,\\ la\\ salle\\ atteinte\\ est\\ effacée\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT count(*) FROM DonjonProgression WHERE DungeonId = 90 AND CharacterId = :perso",
+          "attendu": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "dialogue",
+          "absent": [
+            "Reprendre la Crypte de Kardorim"
+          ],
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "DungeonHandler.NoterLaVictoire ; bilan D1b-08",
+      "source": "bilan D1b-08",
+      "graine": null,
+      "etiquettes": [
+        "deux-joueurs",
+        "boss"
+      ],
+      "fiche_origine": "donjons-acces.json",
+      "quand_origine": [
+        "finir le donjon à deux (salles 2 à 5)"
+      ],
+      "note": "Préparation (hors gestes) : jouer juste après donjons-acces-0007 (les deux en salle 2) ; pas de carte de départ (un .teleport ramènerait à l'entrée). D1a-78 : boss 4051 (Dungeons.Bosses du donjon 90). Salles 2 à 4 : un groupe chacune ; salle 5 : le boss.",
+      "groupe_ecran": "carte-monde"
+    },
+    {
+      "id": "objets-a-utiliser-0007",
+      "titre": "Le nouveau titre se porte tout de suite depuis la fenêtre des titres, sans se reconnecter",
+      "etant_donne": {
+        "personnage": "admin:iop:50",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 18116,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "utiliser-objet objet=18116",
+        "attendre s=1",
+        "envoyer op=lze f1=206",
+        "envoyer op=lxs"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Découvertes] objet 18116 : titre(s) 206"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterDiscoveries WHERE CharacterId = :perso AND Kind = 2 AND Id = 206",
+          "attendu": 1
+        },
+        {
+          "type": "journal",
+          "contient": "[Apparences] Enregistré : titre 206"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "apparence",
+          "element": "A-RELEVER:ligne du titre 206 dans la liste des titres",
+          "compte": {
+            "min": 1
+          },
+          "si_echec": "bot"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "apparence",
+          "capture": true,
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Découvertes] ; liste hhy renvoyée par GainsTitres.EnvoyerPossedesAsync (D1b-39)",
+      "source": "bilan D1b-61 (effet 724)",
+      "graine": null,
+      "etiquettes": [
+        "objets",
+        "souris",
+        "titres"
+      ],
+      "fiche_origine": "objets-a-utiliser.json",
+      "quand_origine": [
+        "double clic sur le Diplôme de Rylugluglu (18116) dans le sac",
+        "ouvrir la fenêtre des titres et porter le titre 206"
+      ],
+      "note": "D1a-78 : choisir un titre = lze { f1: titre } (WardrobeHandler.ChooseTitleAsync), Sauvegarder = lxs (réponse lyu). Nom du titre 206 en français : à relever en jeu (titles_ornaments.json n'a que les ids). Rejeu final D1a-78 : la fenêtre « Apparence » ne s'ouvre qu'à la souris (le bot n'envoie que lze et lxs) : les deux attendus écran sont étiquetés « bot » (🤖 s'ils manquent, plus ❌) ; le serveur reste jugé par les attendus journal et base.",
+      "groupe_ecran": "autres"
+    },
+    {
+      "id": "percepteurs-0004",
+      "titre": "Vaincus par le percepteur, les attaquants ne peuvent plus l'attaquer pendant 60 min",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [
+          3859
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".percepteurmj retirer\"",
+        "second geste=\"teleport carte=191105026\"",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "second geste=\"chat texte=.item 1575 1\"",
+        "second geste=\"chat texte=.guilde créer EssaisPercoB4\"",
+        "second geste=\"chat texte=.percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "chat texte=.level 200",
+        "chat texte=.percepteur attaquer",
+        "attendre s=50",
+        "abandon",
+        "ecran-verifier fenetre=FightResult element=lbl_result texte=DÉFAITE attente_s=5 si_echec=a-voir",
+        "attendre s=3",
+        "chat texte=.percepteur attaquer",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : le percepteur \\d+ \\(guilde .*\\) est défendu"
+        },
+        {
+          "type": "message",
+          "contient": "Vous avez perdu contre ce percepteur il y a moins de 60 min."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs_protections WHERE Perso = :perso AND Percepteur IN (SELECT Id FROM percepteurs WHERE Carte = 191105026)",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.AttaquesPercepteursTests.Vaincu_il_disparait_et_ses_attaquants_se_partagent_tout_puis_defendu_il_reste ; table percepteurs_protections",
+      "source": "bilan D1b-19 (défaite au bot) ; D1b-74 (protection gardée en base)",
+      "graine": null,
+      "quand_origine": [
+        "chat texte=.level 200",
+        "chat texte=.percepteur attaquer",
+        "attendre s=50",
+        "abandon",
+        "ecran-verifier fenetre=FightResult element=lbl_result texte=DÉFAITE attente_s=5 si_echec=a-voir",
+        "attendre s=3",
+        "chat texte=.percepteur attaquer"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : le percepteur \\d+ \\(guilde .*\\) est défendu"
+        },
+        {
+          "type": "message",
+          "contient": "Vous avez perdu contre ce percepteur il y a moins de 60 min."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs_protections WHERE Perso = :perso",
+          "attendu": 1
+        }
+      ],
+      "tour2": "Le percepteur d'une autre guilde est posé dans le cas par le second (EssaisPercoB4) ; protection comptée pour CE percepteur.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\percepteurs.json"
+    },
+    {
+      "id": "percepteurs-0005",
+      "titre": "La protection après une défaite tient après un redémarrage du serveur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".percepteurmj retirer\"",
+        "second geste=\"teleport carte=191105026\"",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "second geste=\"chat texte=.item 1575 1\"",
+        "second geste=\"chat texte=.guilde créer EssaisPercoB5\"",
+        "second geste=\"chat texte=.percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "base-ecrire base=world sql=\"INSERT OR REPLACE INTO percepteurs_protections (Perso, Percepteur, Defaite) SELECT :perso, Id, CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER) FROM percepteurs WHERE Carte = 191105026\"",
+        "redemarrer-serveur second=1",
+        "chat texte=\".percepteur attaquer\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Vous avez perdu contre ce percepteur il y a moins de 60 min."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ n'attaque pas le percepteur \\d+ sur 191105026 : Protege\\."
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.PercepteursRepriseTests.Une_defaite_reste_protegee_apres_un_redemarrage",
+      "source": "bilan D1b-19, « Ce qui reste » (protection en mémoire) ; D1b-74",
+      "graine": null,
+      "note": "Le serveur relit percepteurs_protections une fois après son démarrage (AttaquesPercepteurs.RelireProtections :108-118 ; Defaite en ms Unix comme MagasinPercepteurs.NoterProtection :312-315). Le percepteur est relu de world.db.",
+      "quand_origine": [
+        "après le cas percepteurs-0004, redémarrer le serveur de la copie",
+        "chat texte=\".percepteur attaquer\""
+      ],
+      "tour2": "Indépendant de 0004 : percepteur posé par le second, défaite écrite dans percepteurs_protections, redémarrage (redemarrer-serveur), attaque refusée.",
+      "etiquettes": [
+        "sans-jeu-seul"
+      ],
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\percepteurs.json"
+    },
+    {
+      "id": "percepteurs-0008",
+      "titre": "Récolter un percepteur verse son XP à la guilde (part d'XP allumée)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteurmj retirer\"",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisPercoXp\"",
+        "chat texte=\".percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "reglage-base cle=percepteurs.part_xp_pourcent valeur=10",
+        "combat monstre=101 nombre=1 grade=1",
+        "chat texte=\".percepteur recolter\"",
+        "attendre s=2",
+        "reglage-base cle=percepteurs.part_xp_pourcent valeur=defaut redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ récolte le percepteur \\d+ : .+ \\d+ XP \\(\\d+ versée\\(s\\) à la guilde\\)\\."
+        },
+        {
+          "type": "message",
+          "contient": "La guilde reçoit"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Percepteurs.XpPercepteurGuildeTests.L_xp_du_percepteur_va_a_sa_guilde_a_la_recolte",
+      "source": "bilan D1b-18, « Ce qui reste » (XP notée sur le percepteur, à verser à la guilde) ; D1b-74",
+      "graine": null,
+      "note": "Au départ (émulateur d'origine), la part d'XP est 0 : rien n'est versé et le message n'a pas la phrase d'XP.",
+      "quand_origine": [
+        "combat groupe=petit",
+        "parler au percepteur (clic droit « récolter » : geste à créer)",
+        "ecran-verifier fenetre=percepteur si_echec=a-voir",
+        "fermer",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée carte-monde-autres.json (même cas)"
+      },
+      "etiquettes": [],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "tour2": "Sa guilde pose son percepteur ; part d'XP allumée (.reglage, lue à chaque combat) ; combat .monstre ; récolte par .percepteur recolter (au lieu du clic droit).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\percepteurs.json"
+    },
+    {
+      "id": "prereglages-fin-0005",
+      "titre": ".level vers le bas : le serveur pose niveau et XP du nouveau niveau ; la jauge d'XP du jeu doit dire le nouveau niveau",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2",
+        "ecran-verifier fenetre=niveau element=lbl_value texte=49 attente_s=5",
+        "chat texte=.level 200",
+        "attendre s=2",
+        "fermer-fenetres noms=LevelUp"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Comandos\\] Nivel 50 -> 49, experiencia)|(?:\\[Commandes\\] Niveau 50 -> 49, expérience)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Comandos\\] Nivel 49 -> 200)|(?:\\[Commandes\\] Niveau 49 -> 200)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+          "attendu": 200
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "LevelBaisseTests (CommandHandler.DoitEnvoyerKua, réglage) ; journal [Commandes] Niveau 50 -> 49 ; Characters.Level",
+      "source": "BILAN D1a-19 (vu : NIV. 50 après être descendu au 49) ; D1b-50 essais\\barre-xp.md (le jeu ne prend le niveau que de kua, qui ouvre la fenêtre de montée)",
+      "graine": null,
+      "note": "Corrigé le 21/11/2026 (D1b-50, suite) : le serveur envoie kua en baissant (réglage commandes.level_baisse_envoie_kua) et le patch du mod NiveauBaisse pose le niveau sans la fenêtre. Vu en jeu : NIV. 49 (essais\niveau-02-*.png). Ligne du journal du jeu (MelonLoader) : « [Astresang] NiveauBaisse : niveau 50 → 49 posé sans la fenêtre de montée. »",
+      "quand_origine": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée inventaire-tenues-prereglages.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Comandos\\] Nivel 50 -> 49, experiencia)|(?:\\[Commandes\\] Niveau 50 -> 49, expérience)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+          "attendu": 49
+        },
+        {
+          "type": "message",
+          "contient": "NIV. 49",
+          "si_echec": "a-voir"
+        }
+      ],
+      "tour2": "« NIV. 49 » n'est pas un chat : jauge GaugeCharacter (alias niveau, lbl_value = « 49 », fenetres-connues) vérifiée au milieu des gestes ; le personnage d'essai est remis au niveau 200 à la fin (les cas suivants l'attendent), d'où l'attendu base 200 et la ligne « 49 -> 200 »",
+      "quand_tour2": [
+        "chat texte=.level 50",
+        "chat texte=.level 49",
+        "attendre s=2",
+        "ecran-verifier fenetre=niveau element=lbl_value texte=49 attente_s=5",
+        "chat texte=.level 200",
+        "attendre s=2"
+      ],
+      "tour3": ".level 200 ouvre la fenêtre LevelUp qui couvre l'écran et bloque les clics des cas suivants (base-eco-0005 : « couvert par RootPopup ») : fermée à la fin",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\prereglages-fin.json"
+    }
+  ]
+}

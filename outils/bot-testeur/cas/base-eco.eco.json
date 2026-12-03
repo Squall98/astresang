@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "categorie": "base-eco.eco",
+  "section": "base-eco.eco",
+  "titre": "HDV : vente à deux comptes, objet forgé, HDV et sac ouverts ensemble (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "bilans D1b-13, D1b-22, D1b-66 ; Astresang/Hdv (GestesHdv, VentesHdv) ; AstresangFix/Astresang/HdvInventaire.cs",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-eco.eco-82-0001",
+      "titre": "À deux comptes : le second met un blé en vente, le premier l'achète",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "le second joue avec --second ; l'achat prend le lot le moins cher de 289 (vider l'HDV de blé avant)"
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "a-deux geste=\"attendre s=1\"",
+        "second geste=\"chat texte=.item 289 1\" verdict=ignorer",
+        "second geste=\"marche case=354\"",
+        "second geste=\"envoyer op=iwo f1=525221 f2=515220 apres_s=1.5\"",
+        "second geste=\"envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5\"",
+        "hdv-acheter objet=289 prix_max=100"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "met en vente 1 × 289"
+        },
+        {
+          "type": "journal",
+          "motif": "achète l'offre \\d+ \\(1 × 289\\) à 100 kamas"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_ventes WHERE AcheteurPerso = :perso AND Gid = 289 AND Vendeur <> :compte",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [HDV] met en vente / achète l'offre (GestesHdv) ; table hdv_ventes",
+      "source": "D1a-82 : preuve de D1b-13 (bilan D1b-13/D1b-66)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-13"
+      ],
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco.eco-82-0002",
+      "titre": "Un objet forgé (lignes cachées : reliquat) vendu puis racheté garde ses lignes cachées",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 10
+          }
+        ],
+        "quete": null,
+        "metiers": 200,
+        "note": "on peut acheter sa propre offre (permis comme l'officiel)"
+      },
+      "quand": [
+        "chat texte=\".kamas 100000\"",
+        "chat texte=\".forgedieu non\"",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=10 f2=uid:1519 attendre=kfb",
+        "envoyer op=kdx f1=10 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2",
+        "teleport carte=191106052",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "envoyer op=kge f1=1000 f2=recent:6812 f3=1 apres_s=1.5",
+        "hdv-acheter objet=6812 prix_max=1000"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "met en vente 1 × 6812"
+        },
+        {
+          "type": "journal",
+          "motif": "achète l'offre \\d+ \\(1 × 6812\\)"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Atelier\\] Rune 1519 sur 6812 : Failure",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Effects LIKE '%[-1,%'",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "VentesHdv : l'objet voyage avec sa chaîne d'effets, lignes cachées comprises ; CharacterItems.Effects (ligne -1 = reliquat)",
+      "source": "D1a-82 : preuve de D1b-13 (bilan D1b-13/D1b-66)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-13"
+      ],
+      "quand_origine": [
+        "à la table des cordomages (carte 54530069, élément 520559), poser des runes Fo sur la ceinture 6812 jusqu'à un reliquat",
+        "teleport carte=191104004",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "envoyer op=kge f1=1000 f2=uid:6812 f3=1 apres_s=1.5",
+        "hdv-acheter objet=6812 prix_max=1000"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "met en vente 1 × 6812"
+        },
+        {
+          "type": "journal",
+          "motif": "achète l'offre \\d+ \\(1 × 6812\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Effects LIKE '%[-1,%'",
+          "attendu": 1
+        }
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 10
+          }
+        ],
+        "quete": null,
+        "metiers": 200,
+        "note": "on peut acheter sa propre offre (permis comme l'officiel)"
+      },
+      "tour2": "phrase « poser des runes jusqu'à un reliquat » traduite par la table du cas (gestes de forge-0001 : utiliser, kcr, kdx, kep), « Fusionner tout » de 10 runes Fo sans arrêt sur baisse, table fermée (kla → khd, V247) ; ceinture du cas visée par recent: ; attendu « 1 ceinture à reliquat » → « hausse » (d'autres ceintures forgées peuvent rester)",
+      "quand_tour2": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=10 f2=uid:1519 attendre=kfb",
+        "envoyer op=kdx f1=10 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2",
+        "teleport carte=191104004",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "envoyer op=kge f1=1000 f2=recent:6812 f3=1 apres_s=1.5",
+        "hdv-acheter objet=6812 prix_max=1000"
+      ],
+      "tour3": "fiche fausse : la ceinture se vend à l'HDV des équipements (serveur.log 03:58:23 « objet que cet HDV ne vend pas » à celui des ressources) → 191106052, case 339, iwo 525222/515221",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco.eco-82-0003",
+      "titre": "HDV ouvert : le sac s'ouvre aussi, posé à côté de l'HDV",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "inventaire",
+        "ecran fenetre=PlayerInventory attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[HDV\\] Prix moyens envoyés au compte \\d+"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "element": "lbl_kamas",
+          "visible": true
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [HDV] Prix moyens envoyés (ouverture d'un HDV, GestesHdv) ; mod HdvInventaire (journal du jeu « [Astresang] HdvInventaire »)",
+      "source": "D1a-82 : preuve de D1b-22 (bilan D1b-22)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-22"
+      ],
+      "note": "La place du sac (à côté de l'HDV, pas par-dessus) se juge sur la capture (👀) : le format écran n'a pas de clé de position.",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco.eco-82-0004",
+      "titre": "HDV ouvert, onglet Vendre : un double-clic sur un objet du sac le choisit pour la vente",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".kamas 100000\"",
+        "fermer",
+        "fermer-fenetres",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-onglet onglet=vendre",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-cliquer fenetre=inventaire element=btnAll apres_ms=800",
+        "ecran-taper fenetre=inventaire element=InputSearchField saisie=\"Cape Bouffante\" apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=itemSlot_itemTile dans=grid index=0 double=1 apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[HDV\\] Prix de 2414 : moyen",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[HDV\\] Prix moyens envoyés au compte \\d+"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "btn_valid",
+          "visible": true,
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "contient": "Cape Bouffante",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [HDV] (prix demandé quand l'objet est choisi, kbz) ; mod HdvInventaire (double-clic envoyé à l'HDV)",
+      "source": "D1a-82 : preuve de D1b-22 (bilan D1b-22)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-22"
+      ],
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-onglet onglet=vendre",
+        "inventaire",
+        "double-cliquer la Coiffe du Bouftou (2414) dans le sac"
+      ],
+      "tour2": "geste « inventaire » (vraie souris) → ecran-ouvrir ; la case de la coiffe est visée en filtrant le sac par sa recherche (champ textInput_userText, nom supposé d'après les autres champs relevés) puis double clic sur la seule case ; mission bot : la coiffe est un équipement : HDV des équipements (191106052, case 339, iwo 525222/515221), comme base-eco.eco-82-0002",
+      "quand_tour2": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-onglet onglet=vendre",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-taper fenetre=inventaire element=textInput_userText saisie=\"Coiffe du Bouftou\" apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=itemSlot_itemTile index=0 double=1 apres_ms=1500"
+      ],
+      "tour3": "le champ de recherche du sac s'appelle InputSearchField (relevé geste-base-objets.equip-82-0009-5-apres.json : PlayerInventory/parentHeaderLine1/InputSearchField, textInput_placeholder « Recherche »)",
+      "note_tour3": "le double clic visait la 1re case de la barre de raccourcis (sv_slots) : la case du sac est visée dans=grid",
+      "quand_tour3": [
+        "chat texte=\".kamas 100000\"",
+        "fermer",
+        "fermer-fenetres",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-onglet onglet=vendre",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-taper fenetre=inventaire element=InputSearchField saisie=\"Coiffe du Bouftou\" apres_ms=1000",
+        "ecran-cliquer fenetre=inventaire element=itemSlot_itemTile dans=grid index=0 double=1 apres_ms=1500"
+      ],
+      "alors_tour3": [
+        {
+          "type": "journal",
+          "motif": "\\[HDV\\] Prix de 2414 : moyen",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[HDV\\] Prix moyens envoyés au compte \\d+"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "btn_valid",
+          "visible": true,
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "contient": "Cape Bouffante",
+          "si_echec": "a-voir"
+        }
+      ],
+      "d1a85": "l'objet 2414 est la « Cape Bouffante » (infobulle relevée en jeu : « Cape Bouffante [2414] ») : la recherche « Coiffe du Bouftou » vidait le sac ; et la catégorie du sac reste celle du cas d'avant (Consommables après equip-82-0009) : « Tout » (btnAll) d'abord",
+      "reporte_de": "<notes>\\D1a-85-mod-fenetres-de-quantite-et-cases-filtrees\\cas\\ecran-d1a85.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco.eco-82-0005",
+      "titre": "L'HDV fermé, le sac revient à sa place d'origine",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "ecran-fermer fenetre=popup|TagEditor|CharacterPresets|CharacterPresetList|PlayerInventory|OutfitList|Appearance|FriendsUI",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-verifier fenetre=PlayerInventory capture=true",
+        "ecran-fermer fenetre=inventaire",
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran-verifier fenetre=* capture=true",
+        "ecran-fermer fenetre=inventaire",
+        "fermer",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=PlayerInventory attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[HDV\\] Prix moyens envoyés au compte \\d+"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [HDV] ; mod HdvInventaire (place rendue à la fermeture, 382cc32a, V203)",
+      "source": "D1a-82 : preuve de D1b-22 (bilan D1b-22)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-22"
+      ],
+      "note": "Place jugée sur les deux captures (👀).",
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "inventaire",
+        "ecran-verifier fenetre=*  capture=true",
+        "fermer l'HDV par sa croix (souris)",
+        "ecran fenetre=PlayerInventory attendre=5"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[HDV\\] Prix moyens envoyés au compte \\d+"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "ouverte": false
+        },
+        {
+          "type": "ecran",
+          "fenetre": "PlayerInventory",
+          "capture": true
+        }
+      ],
+      "tour2": "« inventaire » → ecran-ouvrir ; « croix de l'HDV » → sac fermé d'abord (il couvre l'HDV, relevé de la mission bot 03 h 40) puis fermer (kla, le mod ferme l'HDV à l'écran) ; trois captures (avant, HDV + sac, après) : la place se juge à l'œil",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\base-eco.eco.json avec les cas corrigés des tours suivants"
+}

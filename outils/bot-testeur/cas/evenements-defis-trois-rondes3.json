@@ -1,0 +1,230 @@
+{
+ "schema": 1,
+ "categorie": "evenements-defis-trois-rondes3",
+ "section": "systemes-v1.evenements",
+ "titre": "3e passe : Audaz 966 et 5752, le boss joue le premier (initiative du Féca basse) (D1b-275, 2/12)",
+ "fabrique": {
+  "par": "developpement/D1b-275-preuve-des-52-defis-des-evenements/essais/fabriquer_trois_rondes3.py",
+  "le": "2026-12-02",
+  "source": "cas/evenements-defis-tenus.json",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "evenements-defis-c04-3142-audaz3c",
+   "titre": "Grasmera (3142) (3142) : combat joué jusqu'au bout par le bot renforcé, défis imposés (284 Crono, 285 Zombi, 286 Audaz, 287 Dúo, 1103 Protección), vraie victoire ; combat « audaz » : placement=pres invoquer=0 tenir=286 rapprocher=3142 allonge=1 jamais=3168,3172 ; 2/12 : frapper_des=3, Féca +7 PM (objets) ; initiative basse (caractéristiques d'élément : 0)",
+   "etant_donne": {
+    "personnage": "admin:feca",
+    "carte": 74973185,
+    "monstres": [
+     3142
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "chat texte=\".evenement ouvrir vulkania\"",
+    "teleport carte=74973185",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 0\"",
+    "chat texte=\".carac intelligence 0\"",
+    "chat texte=\".carac chance 0\"",
+    "chat texte=\".carac agilite 0\"",
+    "chat texte=\".soigner\"",
+    "chat texte=\".item 14171 1\"",
+    "equiper objet=14171 position=auto recent=1 refus=ok",
+    "chat texte=\".item 953 1\"",
+    "equiper objet=953 position=auto recent=1 refus=ok",
+    "chat texte=\".item 1488 1\"",
+    "equiper objet=1488 position=auto recent=1 refus=ok",
+    "chat texte=\".item 7921 1\"",
+    "equiper objet=7921 position=auto recent=1 refus=ok",
+    "chat texte=\".item 11850 1\"",
+    "equiper objet=11850 position=auto recent=1 refus=ok",
+    "combat monstre=3142 nombre=1 grade=0 jouer=fin joueur=tactique placement=pres invoquer=0 tenir=286 rapprocher=3142 allonge=1 jamais=3168,3172 frapper_des=3",
+    "chat texte=\".evenement auto vulkania\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "vulkania",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : fin_contact=3142 jamais=3168,3172. Nuit du 1/12 : défis tenus (placement=pres invoquer=0 tenir=286 rapprocher=3142 allonge=1 jamais=3168,3172), caractéristiques {'personnage': 'admin:feca'}. 2/12 (2e passe) : frapper_des=3, objets +PM [14171, 953, 1488, 7921, 11850], caractéristiques 10000, vitalité 100000. 3e passe : caractéristiques d'élément 0 (le reste à 0) : le boss joue le premier.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c04-s00966",
+   "titre": "Succès 966 (défi 286 Audaz, boss 3142) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:feca",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=966",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 966"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 966"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 966 rapporte \\d+ d'expérience et \\d+ kamas"
+    },
+    {
+     "type": "base",
+     "hausse": true,
+     "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 14267"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 966 ; cas d'avancement succes-02050",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "966",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c11-5688-audaz3c",
+   "titre": "gardien du Palais de Bonta (5688) : combat joué jusqu'au bout par le bot renforcé, défis imposés (769 Audaz, 770 Primero, 771 Superviviente), vraie victoire ; combat « audaz » : placement=pres invoquer=0 tenir=769 rapprocher=5688 allonge=1 ; 2/12 : frapper_des=3, Féca +7 PM (objets) ; initiative basse (caractéristiques d'élément : 0)",
+   "etant_donne": {
+    "personnage": "admin:feca",
+    "carte": 196084740,
+    "monstres": [
+     5688
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "attendre s=65",
+    "chat texte=\".anomalie toutes\"",
+    "teleport carte=196084740",
+    "chat texte=\".niveau 200\"",
+    "chat texte=\".carac vitalite 100000\"",
+    "chat texte=\".carac force 0\"",
+    "chat texte=\".carac intelligence 0\"",
+    "chat texte=\".carac chance 0\"",
+    "chat texte=\".carac agilite 0\"",
+    "chat texte=\".soigner\"",
+    "chat texte=\".item 14171 1\"",
+    "equiper objet=14171 position=auto recent=1 refus=ok",
+    "chat texte=\".item 953 1\"",
+    "equiper objet=953 position=auto recent=1 refus=ok",
+    "chat texte=\".item 1488 1\"",
+    "equiper objet=1488 position=auto recent=1 refus=ok",
+    "chat texte=\".item 7921 1\"",
+    "equiper objet=7921 position=auto recent=1 refus=ok",
+    "chat texte=\".item 11850 1\"",
+    "equiper objet=11850 position=auto recent=1 refus=ok",
+    "combat modele=5688 jouer=fin joueur=tactique placement=pres invoquer=0 tenir=769 rapprocher=5688 allonge=1 frapper_des=3",
+    "chat texte=\".anomalie auto\""
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "\\[Défis\\] Le combat #-?\\d+ se joue avec"
+    },
+    {
+     "type": "journal",
+     "motif": "Fin du combat #-?\\d+ : victoire"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal [Défis] + Fin du combat : victoire",
+   "source": "datos/retos_3.6.10.10.json ; content/anomalies/gardiens.json ; content/evenements/salles-de-boss.json",
+   "graine": null,
+   "etiquettes": [
+    "combat",
+    "bot-renforce",
+    "anomalies",
+    "defis-tenus"
+   ],
+   "bot_renforce": true,
+   "note": "Bot renforcé (DV.209) : niveau 200, vitalité 20000, 3000 dans chaque élément, admin:cra ; jamais .gagner (DV.197). Options : rapprocher=5688 allonge=1 fin_contact=5688. Nuit du 1/12 : défis tenus (placement=pres invoquer=0 tenir=769 rapprocher=5688 allonge=1), caractéristiques {'personnage': 'admin:feca'}. 2/12 (2e passe) : frapper_des=3, objets +PM [14171, 953, 1488, 7921, 11850], caractéristiques 10000, vitalité 100000. 3e passe : caractéristiques d'élément 0 (le reste à 0) : le boss joue le premier.",
+   "actif": true
+  },
+  {
+   "id": "evenements-defis-c11-s05752",
+   "titre": "Succès 5752 (défi 769 Audaz, boss 5688) : obtenu après le combat, récompense versée une fois",
+   "etant_donne": {
+    "personnage": "admin:feca",
+    "carte": 154010374,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "teleport carte=153356288",
+    "teleport carte=154010374",
+    "attendre s=1",
+    "envoyer op=mga f1=5752",
+    "attendre s=1"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT COUNT(*) FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5752"
+    },
+    {
+     "type": "base",
+     "attendu": 1,
+     "requete": "SELECT Claimed FROM CharacterAchievements WHERE CharacterId = :perso AND AchievementId = 5752"
+    },
+    {
+     "type": "journal",
+     "motif": "\\[Succès\\] Le 5752 rapporte \\d+ d'expérience et \\d+ kamas"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "CharacterAchievements (obtenu puis réclamé) + journal [Succès]",
+   "source": "achievements_3.6.10.10.json 5752 ; cas d'avancement succes-01662",
+   "graine": null,
+   "etiquettes": [
+    "succes",
+    "tenu"
+   ],
+   "cle": "5752",
+   "bot_renforce": true,
+   "note": "",
+   "actif": true
+  }
+ ]
+}

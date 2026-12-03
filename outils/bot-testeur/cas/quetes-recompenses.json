@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "categorie": "quetes-recompenses",
+  "section": "monde.quetes",
+  "titre": "Quêtes : XP et kamas des récompenses d'étape (affiché = donné, bonus hox compris)",
+  "fabrique": {
+    "par": "à la main, étape D1b-83",
+    "le": "2026-11-19",
+    "source": "bilans D1b-78 et D1b-83",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "quetes-recompenses-0001",
+      "titre": "La dernière étape (227) de la quête 132, finie au niveau 30, paie 40 320 XP (38 400 + 5 %) et 1 480 kamas",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "classe": "iop",
+          "niveau": 30,
+          "recreer": true
+        },
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": 132
+      },
+      "quand": [
+        "chat texte=.quete donner 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Misiones\\]\\ El\\ paso\\ 227\\ paga\\ 40320\\ de\\ experiencia\\ y\\ 1480\\ kamas\\ \\(nivel\\ 30,\\ bonus\\ de\\ experiencia\\ 5\\ %,\\ parte\\ 100\\ %\\)|\\[Quêtes\\]\\ L'étape\\ 227\\ rapporte\\ 40320\\ d'expérience\\ et\\ 1480\\ kamas\\ \\(niveau\\ 30,\\ bonus\\ d'expérience\\ 5\\ %,\\ part\\ 100\\ %\\))",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "kamas",
+          "difference": 1480
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Quests.QuestBonusTests.Une_vraie_etape_de_quete_paie_ce_que_la_fenetre_affiche ; journal [Misiones]",
+      "source": "bilan D1b-83 (fenêtre de quête : ld.nyf lit hox f1 − 100, essais/emplacements.txt) ; datos/quests_3.6.10.10.json étape 227 (niveau 30, durée 1, ratios 1)",
+      "graine": null,
+      "note": "Bonus = champ 1 du hox de content/world/entry.json (105) : à 100, attendre 38400. Les étapes 224 à 226 ne paient rien."
+    },
+    {
+      "id": "quetes-recompenses-0002",
+      "titre": "Les kamas d'une étape de quête ne prennent pas le bonus d'XP : 1 480 kamas pour l'étape 227 au niveau 30",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "classe": "iop",
+          "niveau": 30,
+          "recreer": true
+        },
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": 132
+      },
+      "quand": [
+        "chat texte=.quete donner 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132"
+      ],
+      "alors": [
+        {
+          "type": "kamas",
+          "difference": 1480
+        },
+        {
+          "type": "journal",
+          "motif": "(?:El paso 227 paga [0-9]+ de experiencia y 1480 kamas)|(?:\\[Quêtes\\] L'étape 227 rapporte [0-9]+ d'expérience et 1480 kamas)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Quests.QuestBonusTests.Le_bonus_s_applique_a_l_xp_de_quete_et_pas_aux_kamas",
+      "source": "bilan D1b-78 (lg.nzd sans bonus), bilan D1b-83",
+      "graine": null
+    },
+    {
+      "id": "quetes-recompenses-0003",
+      "titre": "La fenêtre de quête affiche la même XP que celle reçue à la fin de l'étape (40 320 au niveau 30 pour l'étape 227)",
+      "etant_donne": {
+        "personnage": {
+          "type": "admin",
+          "classe": "iop",
+          "niveau": 30,
+          "recreer": true
+        },
+        "carte": null,
+        "monstres": [],
+        "objets": [],
+        "quete": 132
+      },
+      "quand": [
+        "chat texte=.quete donner 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132",
+        "chat texte=.quete finir 132",
+        "ouvrir la fenêtre des quêtes, lire la récompense d'XP de l'étape en cours, puis chat texte=.quete finir 132 et lire le gain d'XP annoncé"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "40 320 XP affichés dans la fenêtre de quête (à lire à l'écran)"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:El\\ paso\\ 227\\ paga\\ 40320\\ de\\ experiencia|\\[Quêtes\\]\\ L'étape\\ 227\\ rapporte\\ 40320\\ d'expérience\\ et)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [Misiones] + test QuestBonusTests",
+      "source": "bilan D1b-83",
+      "graine": null
+    }
+  ]
+}

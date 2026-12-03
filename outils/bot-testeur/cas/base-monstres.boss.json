@@ -1,0 +1,1077 @@
+{
+  "schema": 1,
+  "categorie": "base-monstres.boss",
+  "section": "base-monstres.boss",
+  "titre": "Effets et déclencheurs des boss (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves des étapes (a-valider-bot-21-11.json), leurs BILAN.md et ceux de leurs reprises ; lignes de journal relevées dans <racine du serveur>",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-monstres.boss-82-0001",
+      "titre": "Malléfisk (3652) pose son bouclier (1040) : les coups du joueur sont d'abord absorbés",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          3652
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=3652 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Le bouclier de -?\\d+ absorbe \\d+ sur \\d+",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler : « Le bouclier de … absorbe ») ; tests Combat/Effets lot 1",
+      "source": "D1a-82 : preuve de D1a-17 (bilan D1a-17 (effet 1040))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-17"
+      ]
+    },
+    {
+      "id": "base-monstres.boss-82-0002",
+      "titre": "Koulosse (670) fait échouer le défi en cours par son sort 25972 (effet 2877)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          670
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "base-ecrire base=world sql=\"DELETE FROM CharacterChallenges WHERE CharacterId=:perso\" lignes=0",
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=670 nombre=1 grade=1 jouer=non soins=0 defis=ouvrir",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 670 607 moi"
+        },
+        "fin-de-tour tours=2",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Défis\\] « .+ » ÉCHOUÉ : un sort du boss l'a invalidé \\(2877\\))|(?:\\[Staff\\] Sort imposé 607 fini : .*défi\\(s\\) invalidé\\(s\\) : (?:\\d+, )*1014)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Défis] (ChallengeWatcher.BreakTheInvalidatedAsync)",
+      "source": "D1a-82 : preuve de D1a-17 (bilan D1a-17 (effet 2877))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-17"
+      ],
+      "note": "Le boss doit lancer son sort 25972 pendant le combat : s'il ne le lance pas, 👀 (hasard de l'IA).",
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=670 nombre=1 grade=1 jouer=fin soins=0 defis=ouvrir"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss joue 15 tours sans être tué",
+      "id_copie": "t4-bm-0002-h",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-lot2\\fiches\\boss-t4.json",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=670 nombre=1 grade=1 jouer=non soins=0 defis=ouvrir",
+        "fin-de-tour tours=15",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "\\[Défis\\] « .+ » ÉCHOUÉ : un sort du boss l'a invalidé \\(2877\\)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "même cas hors salle (secours de t4-bm-0002) : la ligne « défi(s) invalidé(s) : 1014 » après le 607 imposé (forme de la fiche de D1a-84)"
+    },
+    {
+      "id": "base-monstres.boss-82-0003",
+      "titre": "Le Blop Coco Royal (1184) lance son sort 11749 (sous-sort 2017 sur la source)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          1184
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=1184 nombre=1 grade=1 jouer=non soins=0",
+        "fin-de-tour tours=1",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ lance son sort de comportement 11749 \\(grade \\d+\\)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [IA] (MonsterAi) ; effet 2017 prouvé par les tests BossEffectsLot1",
+      "source": "D1a-82 : preuve de D1a-17 (bilan D1a-17 (effet 2017))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-17"
+      ],
+      "note": "Le moteur ne journalise pas l'effet 2017 lui-même : le cas prouve que le sort part en jeu, les tests prouvent son effet.",
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=1184 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss joue 15 tours",
+      "id_copie": "t4-bm-0003",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-lot2\\fiches\\boss-t4.json",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=1184 nombre=1 grade=1 jouer=non soins=0",
+        "fin-de-tour tours=15",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] -?\\d+ lance 11749 sur ",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "11749 est le sort de comportement du Blop Coco Royal (lancé au début du combat, ligne « lance son sort de comportement ») ; le motif [IA] … lance 11749 ne pouvait jamais passer (bilan D1a-84) ; vu au 3e tour à 07:01:36"
+    },
+    {
+      "id": "base-monstres.boss-82-0004",
+      "titre": "Kanigroula (3556) dévoile un Sram invisible (sort 4094, effet 202)",
+      "etant_donne": {
+        "personnage": "admin:sram:200",
+        "carte": 153879300,
+        "monstres": [
+          3556
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3556 nombre=1 grade=1 jouer=non soins=0",
+        "sort sort=12913 cible=moi",
+        "fin-de-tour tours=4",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de TB sur -?\\d+ : le sort 4093 lance le sort 4094 "
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [IA] ; effet 202 (Buffs.QuitarLaInvisibilidad) prouvé par les tests",
+      "source": "D1a-82 : preuve de D1a-17 (bilan D1a-17 (effet 202))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-17"
+      ],
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=3556 nombre=1 grade=1 jouer=non soins=0",
+        "sort sort=12913 cible=moi",
+        "fin-de-tour tours=2",
+        "finir"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le Sram reste en vie (le mode essai est posé sur le Sram, après le changement de personnage)",
+      "id_copie": "t5-bm-0004",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=3556 nombre=1 grade=1 jouer=non soins=0",
+        "sort sort=12913 cible=moi",
+        "fin-de-tour tours=8",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "\\[IA\\] -?\\d+ lance 4094 sur ",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "4094 n'est pas un sort de l'IA de Kanigroula : c'est la ligne TB (début de son tour) de son sort de comportement 4093 ; le motif [IA] … lance 4094 ne pouvait pas passer ; au 3e tour l'effet 150 de 12913 était « pas encore géré » au journal : on regarde si 4094 / 202 paraît",
+      "alors_t4": [
+        {
+          "type": "journal",
+          "motif": "4094|effet 202",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour5": "V256 (D1b-113) : le crochet de début de tour de Kanigroula écrit « Déclenchement de TB sur … : le sort 4093 lance le sort 4094 » (l'ancien motif [IA] … lance 4094 ne pouvait pas passer) ; le Sram s'est rendu invisible (12913) avant"
+    },
+    {
+      "id": "base-monstres.boss-82-0005",
+      "titre": "Halouine (3306) truque ses dés (781) : le coup sort sur sa plus petite face",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          3306
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=3306 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Dé truqué de -?\\d+ pour l'effet \\d+ : \\d+ sur \\d+-\\d+\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler « Dé truqué ») ; BossEffectsLot2Tests",
+      "source": "D1a-82 : preuve de D1a-18 (bilan D1a-18 (effets 781/782))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-18"
+      ]
+    },
+    {
+      "id": "base-monstres.boss-82-0006",
+      "titre": "Le Capitaine Ekarlatte (3753) se soigne sur le coup reçu (effet 786 du sort 4804/4806)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          3753
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=3753 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3753 fois=10 tours=12",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Effet 786 du sort 480[46] : ",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (EffectEngine « Effet 786 du sort ») ; BossEffectsLot2Tests",
+      "source": "D1a-82 : preuve de D1a-18 (bilan D1a-18 (effet 786))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-18"
+      ],
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=3753 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le boss reçoit des coups faibles sans mourir",
+      "id_copie": "t3-bm-0006",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    },
+    {
+      "id": "base-monstres.boss-82-0007",
+      "titre": "Le Capitaine Meno (4460) se soigne sur les dommages subis (effet 2020, sort 6795)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          4460
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=4460 nombre=1 grade=1 jouer=non soins=0",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 4460 6793 moi"
+        },
+        "frapper cible=ennemi:4460 fois=8 tours=8",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Soin de \\d+ sur -?\\d+ par l'effet 2020",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler « Soin de … par l'effet ») ; BossEffectsLot2Tests",
+      "source": "D1a-82 : preuve de D1a-18 (bilan D1a-18 (effet 2020))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-18"
+      ],
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=3100 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; idem",
+      "id_copie": "t4-bm-0007",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-lot2\\fiches\\boss-t4.json",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=3100 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3100 fois=10 tours=12",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "etant_donne_t3": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          3100
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Soin de \\d+ sur -?\\d+ par l'effet 2020",
+          "si_echec": "a-voir"
+        }
+      ],
+      "titre_t3": "Nelween (3100) se soigne sur les dommages subis (effet 2020, sort 8625)",
+      "note_tour4": "Nelween : 8625 n'a l'effet 2020 qu'au grade 2 ; refait sur le Capitaine Meno (bilan D1a-18) : sort 6795 grade 1 = 2020 sur « A,F4460 », lancé par 6793 sous D (coup reçu) ; .fairelancer 4460 6793 pour le cas où 6793 n'est pas déjà armé (refusé s'il n'est pas dans sa liste)"
+    },
+    {
+      "id": "base-monstres.boss-82-0008",
+      "titre": "Le Directeur Grunob (6903) réagit aux PM utilisés (déclencheur CMPARR)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          6903
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=6903 nombre=1 grade=1 jouer=non soins=0",
+        "deplacer pas=1",
+        "fin-de-tour tours=1",
+        "deplacer pas=1",
+        "fin-de-tour tours=1",
+        "deplacer pas=1",
+        "fin-de-tour tours=3",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de CMPARR sur -?\\d+\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler « Déclenchement de … ») ; BossEffectsLot2Tests",
+      "source": "D1a-82 : preuve de D1a-18 (bilan D1a-18 (déclencheur CMPARR))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-18"
+      ],
+      "quand_t2": [
+        "combat monstre=6903 nombre=1 grade=1 jouer=non soins=0",
+        "deplacer pas=2",
+        "fin-de-tour tours=1",
+        "finir"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; au 1er tour « deplacer pas=2 » refusé (case prise) : un pas à la fois, trois tours",
+      "id_copie": "t3-bm-0008",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    },
+    {
+      "id": "base-monstres.boss-82-0009",
+      "titre": "Nelween (3100) intercepte le coup destiné à un allié (effet 765)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          3100
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=3100 nombre=2 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3100 fois=4 tours=6",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ intercepte l'effet \\d+ du sort \\d+ destiné à -?\\d+\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler « intercepte l'effet ») ; BossEffectsRestantsTests",
+      "source": "D1a-82 : preuve de D1a-22 (bilan D1a-22 (effet 765))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-22"
+      ],
+      "quand_t2": [
+        "combat monstre=3100 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=sauf:3100 fois=2",
+        "finir"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; au 1er tour Nelween seule (pas d'allié à intercepter) : deux Nelween, l'une frappée, l'autre peut intercepter",
+      "id_copie": "t3-bm-0009",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    },
+    {
+      "id": "base-monstres.boss-82-0010",
+      "titre": "Le Maître Corbac (289) renvoie une part des dommages reçus (effet 107)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          289
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=289 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ renvoie \\d+ des \\d+ dégâts à -?\\d+\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler « renvoie … dégâts ») ; BossEffectsRestantsTests",
+      "source": "D1a-82 : preuve de D1a-22 (bilan D1a-22 (renvoi 107/220))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-22"
+      ]
+    },
+    {
+      "id": "base-monstres.boss-82-0011",
+      "titre": "Mob l'Éponge (928) raccourcit les effets désenvoûtables du joueur (effet 1075, sort 991)",
+      "etant_donne": {
+        "personnage": "admin:1889",
+        "carte": 153879300,
+        "monstres": [
+          928
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "variante sort=12762",
+        "combat monstre=928 nombre=1 grade=1 jouer=non soins=0",
+        "sort sort=12762 cible=moi",
+        "fin-de-tour tours=1",
+        "deplacer vers=ennemi:928 distance=1",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 928 991 moi"
+        },
+        "fin-de-tour tours=1",
+        "deplacer vers=ennemi:928 distance=1",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 928 991 moi"
+        },
+        "fin-de-tour tours=1",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] L'effet 1075 du sort 991 réduit de \\d+ ronde",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (EffectEngine « L'effet 1075 du sort ») ; BossEffectsRestantsTests",
+      "source": "D1a-82 : preuve de D1a-22 (bilan D1a-22 (effet 1075))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-22"
+      ],
+      "quand_t2": [
+        "combat monstre=928 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; Mob l'Éponge joue 15 tours (ses envoûtements sur le joueur sont les effets raccourcis)",
+      "id_copie": "t5-bm-0011",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour5-combat\\t5-combat.json",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=928 nombre=1 grade=1 jouer=non soins=0",
+        "fin-de-tour tours=15",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] L'effet 1075 du sort 991 réduit de \\d+ ronde",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "au 3e tour, Mob l'Éponge lançait 991 sur lui-même (1075 sur « A » : rien à raccourcir) ; 991 imposé sur le joueur après 2 tours d'envoûtements de Mob (116, 1163 au journal du 3e tour)",
+      "quand_t4": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=928 nombre=1 grade=1 jouer=non soins=0",
+        "fin-de-tour tours=2",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 928 991 moi"
+        },
+        "fin-de-tour tours=2",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "etant_donne_t4": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          928
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "note_tour5": "991 (portée 0, zone cercle 2, ennemis) raccourcit de 2 rondes ce qui est désenvoûtable et ne s'écrit que si un effet tombe : le joueur se pose un bonus de 3 tours (12762, variante Sacrieur de 12737 : effets 1078 et 138, désenvoûtables), se met au contact de Mob, puis 991 imposé aux deux tours suivants de Mob"
+    },
+    {
+      "id": "base-monstres.boss-82-0012",
+      "titre": "Le Chafer Rōnin (3238) fait ses copies (1024) qui se dissipent",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          3238
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=3238 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] (Les illusions de -?\\d+ se dissipent|L'illusion -?\\d+ se dissipe en recevant un coup)",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler illusions) ; tests D1a-25",
+      "source": "D1a-82 : preuve de D1a-25 (bilan D1a-25 (effet 1024))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-25"
+      ]
+    },
+    {
+      "id": "base-monstres.boss-82-0013",
+      "titre": "Le Croqueleur (5664) : la vie prise par 1048 revient quand la ligne tombe",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          5664
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=5664 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:5664 fois=15 tours=15",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] -?\\d+ récupère \\d+ de vie : fin de l'effet 1048 du sort \\d+\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler « fin de l'effet 1048 ») ; tests D1a-25",
+      "source": "D1a-82 : preuve de D1a-25 (bilan D1a-25 (Pinsecte, 1048 avec une durée))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-25"
+      ],
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=5664 nombre=1 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; le Croqueleur joue 15 tours ; il prend la vie par son sort à effet 1048",
+      "id_copie": "t3-bm-0013",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    },
+    {
+      "id": "base-monstres.boss-82-0014",
+      "titre": "Nelween (3100) réagit quand un désenvoûtement lui retire vraiment un effet (déclencheur DIS)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 176951296,
+        "monstres": [
+          3100
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true",
+          "redemarrer": "non"
+        },
+        {
+          "geste": "reglage-base",
+          "cle": "essai.degats_pourcent",
+          "valeur": "1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "salle boss=3100 jouer=non soins=0",
+        "sort sort=18646 cible=moi",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 299 8626 moi"
+        },
+        "fin-de-tour tours=1",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 299 8626 moi"
+        },
+        "fin-de-tour tours=1",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de DIS sur -?\\d+\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Combat] (FightHandler « Déclenchement de … ») ; tests D1a-26",
+      "source": "D1a-82 : preuve de D1a-26 (bilan D1a-26 (DIS))",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-26"
+      ],
+      "note": "Sort de désenvoûtement à choisir dans la barre du personnage d'essai : phrase à traduire en geste « sort » quand le n° est relevé.",
+      "quand_t3": [
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.ouvert true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".reglage essai.degats_pourcent 1"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "attendre s=1",
+        "combat monstre=3100 nombre=1 grade=1 jouer=non soins=0",
+        "frapper cible=ennemi:3100 sort=12734 fois=1 tours=4",
+        "frapper cible=ennemi:3100 sort=12728 fois=1 tours=2",
+        {
+          "geste": "chat",
+          "texte": ".fairelancer 3100 8626 -1"
+        },
+        "fin-de-tour tours=2",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        "attendre s=2",
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "etant_donne_t3": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          3100
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "alors_t3": [
+        {
+          "type": "journal",
+          "motif": "\\[Combat\\] Déclenchement de DIS sur -?\\d+\\.",
+          "si_echec": "a-voir"
+        }
+      ],
+      "note_tour4": "8626 refusé à Nelween (hors de sa liste : 2529, 8624, 8625) ; le 299 de sa salle le porte ; la ligne DIS est celle de 2528, sort de comportement de Nelween, posée sur ses ennemis : c'est le joueur qu'il faut désenvoûter (envoûté par lui-même, 18646, et par Nelween) ; 2e essai : 1re passe, la salle 176947200 n'avait pas de groupe avec Nelween à l'arrivée ; cartes du donjon dont un groupe de MapMobs a Nelween et le 299 (ici 176951296)",
+      "id_copie": "t4-bm-0014c3",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour4-lot2\\fiches\\boss-t4c.json"
+    },
+    {
+      "id": "base-monstres.boss-82-0015",
+      "titre": "Un vol de vie sur un monstre déclenche DV (dommages de vol de vie)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          457
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non soins=0",
+        "frapper sort=12728 fois=1 tours=3",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Combate\\] Salta DV sobre -?\\d+\\.)|(?:\\[Combat\\] Déclenchement de DV sur -?\\d+\\.)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test TacleEtDeclencheursRepriseTests.A_life_steal_fires_DV_and_a_plain_blow_does_not",
+      "source": "D1a-82 lot 2 : boss-0013 (combat-boss-d1a68, D1a-68) traduit en gestes ; sort 12728 du Sacrieur (vol de vie, effet 91), barre du personnage d'essai",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-26",
+        "declencheurs"
+      ],
+      "note": "Copie jouable de boss-0013 (geste en phrase dans la fiche d'origine).",
+      "quand_origine": [
+        "combat monstre=457 nombre=1 grade=1 jouer=non",
+        "lancer un sort de vol de vie (effet 91 à 95) sur le monstre",
+        "finir"
+      ]
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\base-monstres.boss.json avec les cas corrigés des tours suivants"
+}

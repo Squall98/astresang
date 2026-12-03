@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "categorie": "socle.recettes",
+  "section": "socle.recettes",
+  "titre": "D1a-82 : cas manquants des étapes à valider par le bot (socle.recettes)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "preuves de a-valider-bot-21-11.json, bilans des étapes et de leurs reprises, code Astresang (lignes de journal, tables) relu le 21/11",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "socle.recettes-82-0001",
+      "titre": "Répartir les 125 points du niveau 26 en Force (112, palier à 2 points au-delà de 100) : la base garde Force 112 et plus aucun point à répartir",
+      "etant_donne": {
+        "personnage": "admin:iop:26",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "envoyer op=krc f2=112 f4=1 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Stats] Demandé — Fo:112 "
+        },
+        {
+          "type": "journal",
+          "contient": "[Stats] Capital restant : 0"
+        },
+        {
+          "type": "journal",
+          "contient": "[Stats] Caractéristiques enregistrées dans la base."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Strength FROM Characters WHERE Id = :perso",
+          "attendu": 112
+        },
+        {
+          "type": "base",
+          "requete": "SELECT RemainingPoints FROM Characters WHERE Id = :perso",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Stats] (Handlers/StatsHandler.cs) + Characters.RemainingPoints",
+      "source": "D1a-82 : preuve de D1a-41 (bilan D1a-41)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-41"
+      ],
+      "note": "Personnage iop créé au niveau 26 (125 points à répartir) sur le compte d'essai. Geste en phrase : clic de souris dans la fiche (methode=souris) à écrire quand le repère du bouton existera.",
+      "quand_origine": [
+        "répartir 125 points de caractéristiques en Force (fiche du personnage, à la souris : clic bouton « + » puis « Valider »)"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "[Stats] Caractéristiques enregistrées dans la base."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT RemainingPoints FROM Characters WHERE Id = :perso",
+          "attendu": 0
+        }
+      ],
+      "tour2": "« Valider » de la fiche = krc (répartition complète, StatsHandler) envoyé tel quel ; 125 points au niveau 26 donnent Force 112 (+1 Vitalité) : la Force coûte 2 points au-delà de 100, « Force 125 » en coûterait 150",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\socle.recettes.json"
+    },
+    {
+      "id": "socle.recettes-82-0002",
+      "titre": "Un combat de la tournée (niveau bas, 1 monstre) se gagne et donne de l'XP",
+      "etant_donne": {
+        "personnage": "admin:iop:30",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "alors": [
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Characters.Experience ; tournée D1a-41 (5 combats niveau 30 sur 5)",
+      "source": "D1a-82 : preuve de D1a-41 (bilan D1a-41)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1a-41"
+      ],
+      "note": "La tournée complète de D1a-41 se rejoue par les fiches existantes : portes (Astrub, monde), recolte zone=445, combat-*, donjons-* (voir couverture)."
+    },
+    {
+      "id": "socle.recettes-82-0003",
+      "titre": "Six minutes sur l'écran de choix du serveur puis entrée en jeu : le lancement est gardé et le chat se connecte",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "relancer-jeu",
+          "connexion_auto": 0,
+          "rester_s": 360
+        },
+        {
+          "geste": "entrer-en-jeu"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Thrift] auth_getGameToken("
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "ZaapError",
+            "Internal error"
+          ]
+        },
+        {
+          "type": "message",
+          "contient": "entrée en jeu par le clic sur le serveur",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Thrift] (Network/ZaapServer.cs, ClientLaunchRegistry.ConnexionZaapOuverte)",
+      "source": "D1a-82 : preuve de D1b-41 (bilan D1b-41/D1b-50)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-41"
+      ],
+      "note": "🤖 tant que le bot avec jeu ne sait pas s'arrêter sur le choix du serveur (il entre seul). Avant D1b-41 : « ZaapError … Internal error » au chat après 5 min.",
+      "quand_t2": [
+        "rester 6 min sur l'écran de choix du serveur (jeu lancé, pas encore de personnage choisi)",
+        "entrer en jeu"
+      ],
+      "alors_t2": [
+        {
+          "type": "journal",
+          "contient": "[Thrift] auth_getGameToken("
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "ZaapError",
+            "Internal error"
+          ]
+        }
+      ],
+      "note_tour3": "geste relancer-jeu connexion_auto=0 rester_s=360 puis entrer-en-jeu (clic sur le serveur par le mod ; à défaut relance, dite dans les messages)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot3\\fiches\\jeu-t3.json"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\socle.recettes.json avec les cas corrigés des tours suivants"
+}

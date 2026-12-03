@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "categorie": "panel.dp13b",
+  "section": "panel.panel",
+  "titre": "D1b-311 : DP-13b, agir sur place avec un joueur en jeu (ce qui manquait après VS5)",
+  "fabrique": {
+    "par": "à la main (D1b-311)",
+    "le": "2026-12-01",
+    "source": "plan.json DP-13b (note du 22/11 : « .quete finir » absent des gestes de panel.panel-82-0002) ; VS5 (console du panel : refus hors ligne vu, agir sur un joueur en jeu non joué) ; Handlers/CommandesQuetes.cs, Admin/Commandes/RoutesConsole.cs",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "panel.dp13b-0001",
+      "titre": ".quete donner, .quete finir (une étape validée) puis .quete zero sur la quête 1632",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".quete zero 1632\"",
+        "attendre s=1",
+        "chat texte=\".quete donner 1632\"",
+        "attendre s=1",
+        "chat texte=\".quete finir 1632\"",
+        "attendre s=2",
+        "chat texte=\".quete zero 1632\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "validée"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[SurPlace\\] .+ remet à zéro la quête 1632 du personnage \\d+\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1632",
+          "attendu": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "réponse de .quete finir (« étape N validée ») + journal [SurPlace] + CharacterQuests",
+      "source": "D1b-311 : complète panel.panel-82-0002 (finir manquait)",
+      "graine": null,
+      "etiquettes": [
+        "D1b-311",
+        "DP-13b"
+      ]
+    },
+    {
+      "id": "panel.dp13b-0002",
+      "titre": "Le joueur reste en jeu pendant que le staff agit sur lui depuis la console du panel (.teleport, .item, .quete donner/finir/zero)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010371,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "attendre s=90"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[SurPlace\\] .+console.+"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "console du panel (Playwright, compte du staff de la copie) visant le personnage du bot ; Characters.MapId, CharacterQuests, inventaire ; journal du serveur ; bot.log (le joueur voit la carte changer)",
+      "source": "D1b-311 : DP-13b reste de VS5 (agir sur place demande un joueur en jeu)",
+      "graine": null,
+      "etiquettes": [
+        "D1b-311",
+        "DP-13b",
+        "panel-a-la-main"
+      ],
+      "note": "Le bot ne sait pas piloter le panel : il tient le joueur en jeu (attendre) pendant que la console du panel est jouée par Playwright ; verdict posé d'après la base, le journal et le bot.log (rapport du BILAN D1b-311)."
+    },
+    {
+      "id": "panel.dp13b-0003",
+      "titre": "Un 2e joueur sur la carte voit le groupe posé par .monstre puis la carte rechargée au .vider du staff",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "(bot 1, staff) chat texte=\".monstre 101 3 2\"",
+        "attendre s=3",
+        "(bot 1) chat texte=\".vider\"",
+        "(bot 2, même carte) relève son trafic"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[SurPlace\\] .+ vide la carte 191105026"
+        },
+        {
+          "type": "trafic-bot-2",
+          "contient": [
+            "jsn à la pose",
+            "lqu puis jrh (carte rechargée) au .vider"
+          ]
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [SurPlace] + trafic.log du second bot (D1b-311-b)",
+      "source": "D1b-311 : note de DP-13b du 22/11 (la carte rechargée chez l'autre n'avait aucun cas)",
+      "graine": null,
+      "etiquettes": [
+        "D1b-311",
+        "DP-13b",
+        "deux-bots"
+      ],
+      "note": "Joué avec deux bots sans jeu par des ordres (ordre.py), verdict lu à la main dans le trafic du second bot : le moteur de campagne ne sait pas encore lire le trafic d'un autre bot."
+    }
+  ]
+}

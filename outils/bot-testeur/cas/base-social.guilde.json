@@ -1,0 +1,580 @@
+{
+  "schema": 1,
+  "categorie": "base-social.guilde",
+  "section": "base-social.guilde",
+  "titre": "Guilde : coffre à deux comptes, percepteurs, XP de guilde (D1a-82)",
+  "fabrique": {
+    "par": "à la main (D1a-82-01)",
+    "le": "2026-11-21",
+    "source": "bilans D1b-17, D1b-18, D1b-19, D1b-33, D1b-73, D1b-74 ; Astresang/CoffreGuilde, Astresang/Percepteurs, Astresang/XpGuilde",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "base-social.guilde-82-0001",
+      "titre": "À deux comptes : le meneur dépose, un membre avec le droit retire",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisCoffre82\"",
+        "a-deux geste=\"attendre s=1\"",
+        "second-etat",
+        "chat texte=\".guilde inviter Essaiun\"",
+        "attendre s=1",
+        "second geste=\"envoyer op=jiz f1=1\"",
+        "attendre s=1",
+        "chat texte=\".guilde rang Essaiun 2\"",
+        "attendre s=1",
+        "banque",
+        "chat texte=\".coffre 1\"",
+        "deposer objet=289 quantite=10",
+        "second geste=\"banque\"",
+        "second geste=\"chat texte=.coffre 1\"",
+        "attendre s=1",
+        "second geste=\"envoyer op=kcr f1=10 f2=coffre:289\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ dépose 289×10 \\(uid \\d+\\) dans l'onglet 1"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ retire 289×10 \\(uid \\d+\\) de l'onglet 1"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantite),0) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 1 AND Guilde = (SELECT Id FROM Guilds WHERE Name = 'EssaisCoffre82')",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Rank FROM GuildMembers WHERE GuildId = (SELECT Id FROM Guilds WHERE Name = 'EssaisCoffre82') AND CharacterId <> :perso",
+          "attendu": 2
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Coffre de guilde] dépose / retire (CoffreGuilde.cs) ; table CoffreGuildeObjets",
+      "source": "D1a-82 : preuve de D1b-17 (bilan D1b-17/D1b-73)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-17"
+      ],
+      "note": "Rang du membre : celui que donne la guilde par défaut ; s'il n'a pas le droit de retirer, poser le droit (.guilde rang) avant. (nom du personnage du second bot dans la copie : Essaiun ; celui du premier : Essaizero ; écrits en clair : aucune valeur de nom dans un texte de chat)",
+      "quand_origine": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisCoffre82\"",
+        "a-deux geste=\"attendre s=1\"",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "second-etat",
+        "inviter le second dans la guilde (.guilde inviter <nom du second>) ; il accepte",
+        "chat texte=\".coffre 1\"",
+        "deposer objet=289 quantite=10",
+        "second geste=\"chat texte=.coffre 1\"",
+        "le second retire les 10 blés (kcr { f1: -10, f2: uid de la pile du coffre })"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ dépose 289×10 \\(uid \\d+\\) dans l'onglet 1"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ retire 289×10 \\(uid \\d+\\) de l'onglet 1"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantite),0) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 1 AND Guilde = (SELECT Id FROM Guilds WHERE Name = 'EssaisCoffre82')",
+          "attendu": 0
+        }
+      ],
+      "tour2": "Invitation .guilde inviter + jiz f1=1 du second, rang 2 (droits de l'onglet 1), retrait du second par kcr { f1 10, f2 coffre:289 }.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.guilde.json",
+      "maj_d1b235_30": "D1b-235 (30/11) : « banque » avant chaque .coffre (le coffre de guilde s'ouvre depuis un banquier depuis V324, comme D1b-251 l'a vu pour banque-coffre). Copie d'avant : base-social.guilde.avant-20261130-d1b235.json."
+    },
+    {
+      "id": "base-social.guilde-82-0002",
+      "titre": "Un membre d'un rang sans droit ne peut pas retirer du coffre",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisRang82\"",
+        "a-deux geste=\"attendre s=1\"",
+        "second-etat",
+        "chat texte=\".guilde inviter Essaiun\"",
+        "attendre s=1",
+        "second geste=\"envoyer op=jiz f1=1\"",
+        "attendre s=1",
+        "chat texte=\".guilde rang Essaiun 3\"",
+        "attendre s=1",
+        "banque",
+        "chat texte=\".coffre 1\"",
+        "deposer objet=289 quantite=10",
+        "second geste=\"banque\"",
+        "second geste=\"chat texte=.coffre 1\"",
+        "attendre s=1",
+        "second geste=\"envoyer op=kcr f1=10 f2=coffre:289\" verdict=ignorer",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ : (retrait refusé \\(onglet 1, rang \\d+ sans le droit\\)|onglet 1 refusé \\(pas le droit de consulter\\))"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantite),0) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 1 AND Guilde = (SELECT Id FROM Guilds WHERE Name = 'EssaisRang82')",
+          "attendu": 10
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Coffre de guilde] … refusé (CoffreGuilde.cs) ; tests CoffreGuildeTests",
+      "source": "D1a-82 : preuve de D1b-17 (bilan D1b-17/D1b-73)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-17"
+      ],
+      "quand_origine": [
+        "chat texte=\".coffre 1\"",
+        "deposer objet=289 quantite=10",
+        "donner au second un rang sans droit sur le coffre (.guilde rang <nom du second> <rang sans droit>)",
+        "second geste=\"chat texte=.coffre 1\"",
+        "le second essaie de retirer les 10 blés"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ : (retrait refusé \\(onglet 1, rang \\d+ sans le droit\\)|onglet 1 refusé \\(pas le droit de consulter\\))"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantite),0) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 1 AND Guilde = (SELECT Id FROM Guilds WHERE Name = 'EssaisCoffre82')",
+          "attendu": 10
+        }
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null,
+        "note": "suite de base-social.guilde-82-0001 (le second est membre)"
+      },
+      "tour2": "Indépendant de 0001 (guilde EssaisRang82) ; second invité puis mis au rang 3 (aucun droit) ; son retrait doit être refusé.",
+      "note": "(nom du personnage du second bot dans la copie : Essaiun ; celui du premier : Essaizero ; écrits en clair : aucune valeur de nom dans un texte de chat)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.guilde.json",
+      "maj_d1b235_30": "D1b-235 (30/11) : « banque » avant chaque .coffre (le coffre de guilde s'ouvre depuis un banquier depuis V324, comme D1b-251 l'a vu pour banque-coffre). Copie d'avant : base-social.guilde.avant-20261130-d1b235.json."
+    },
+    {
+      "id": "base-social.guilde-82-0003",
+      "titre": "Un percepteur posé par sa guilde ramasse à chacun des 3 combats de sa sous-zone",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 27635,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteurmj retirer\"",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisPerco82\"",
+        "chat texte=\".percepteur poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "combat monstre=101 nombre=1 grade=1",
+        "combat monstre=101 nombre=1 grade=1",
+        "combat monstre=101 nombre=1 grade=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ \\(guilde EssaisPerco82\\) pose le percepteur \\d+ sur 191105026"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ sur \\d+ : le percepteur \\d+ \\(guilde \\d+\\) ramasse",
+          "nombre": 3,
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantite),0) FROM percepteurs_objets WHERE Percepteur IN (SELECT Id FROM percepteurs WHERE Carte = 191105026)",
+          "hausse": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Percepteurs] pose / ramasse (ServicePercepteurs, CollectePercepteurs) ; tables percepteurs, percepteurs_objets",
+      "source": "D1a-82 : preuve de D1b-18 (bilan D1b-18/D1b-74)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-18"
+      ],
+      "note": "Un combat sans butin ne fait pas de ligne « ramasse » (👀). Colonne Percepteur de percepteurs_objets supposée : à vérifier au premier jeu.",
+      "quand_origine": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisPerco82\"",
+        "chat texte=\".percepteur poser\"",
+        "combat groupe=petit jouer=fin",
+        "combat groupe=petit jouer=fin",
+        "combat groupe=petit jouer=fin"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "carte sans autre percepteur (1 par sous-zone, toutes guildes) : retirer celui d'EssaisPerco avant"
+      },
+      "tour2": "Potion 27635 + guildalogemme 1575 ; ancien percepteur retiré ; combats .monstre (aucun groupe sur la carte) ; premier cas de la fiche (le rejeu du 22/11 a raté sur un combat à vagues laissé par le cas d'avant).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.guilde.json",
+      "maj_d1b235_30b": "D1b-235 (30/11) : le contrôle en base comptait les lignes ; un même objet ramassé 3 fois reste une ligne (pile), d'où « 1 → 1 » alors que le journal montre 3 ramassages (combats #1425 à #1427 du 30/11, 12 h 09). On compte maintenant les quantités."
+    },
+    {
+      "id": "base-social.guilde-82-0004",
+      "titre": "Boss hors donjon battu sur la carte du percepteur : il ramasse son butin, sans Dofus",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteurmj retirer\"",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisPercoBoss82\"",
+        "chat texte=\".percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "combat monstre=147 nombre=1 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ sur \\d+ : le percepteur \\d+ \\(guilde \\d+\\) ramasse",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Dofus"
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Percepteurs] ramasse ; test Le_boss_hors_donjon_ne_donne_pas_son_Dofus",
+      "source": "D1a-82 : preuve de D1b-18 (bilan D1b-18/D1b-74)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-18"
+      ],
+      "note": "147 = Bouftou Royal (celui de l'essai de D1b-18).",
+      "quand_origine": [
+        "combat monstre=147 nombre=1 jouer=fin"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ sur \\d+ : le percepteur \\d+ \\(guilde \\d+\\) ramasse"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "Dofus"
+          ]
+        }
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "percepteur de sa guilde posé (cas 0003)"
+      },
+      "tour2": "Indépendant de 0003 : sa guilde pose son percepteur (.percepteurmj poser) avant le Bouftou Royal ; « ramasse » en 👀 si le tirage est vide.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.guilde.json"
+    },
+    {
+      "id": "base-social.guilde-82-0005",
+      "titre": "À deux comptes : un membre de la guilde (bras droit) récolte le percepteur posé par le meneur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "chat texte=\".percepteurmj retirer\"",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisPercoR82\"",
+        "chat texte=\".percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "a-deux geste=\"attendre s=1\"",
+        "chat texte=\".guilde inviter Essaiun\"",
+        "attendre s=1",
+        "second geste=\"envoyer op=jiz f1=1\"",
+        "attendre s=1",
+        "chat texte=\".guilde rang Essaiun 2\"",
+        "attendre s=1",
+        "second geste=\"chat texte=.percepteur recolter\"",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] .+ récolte le percepteur \\d+ : \\d+ objet\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs WHERE Carte = 191105026",
+          "attendu": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Percepteurs] récolte (ServicePercepteurs) ; table percepteurs (le percepteur part)",
+      "source": "D1a-82 : preuve de D1b-18 (bilan D1b-18/D1b-74)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-18"
+      ],
+      "quand_origine": [
+        "a-deux geste=\"attendre s=1\"",
+        "inviter le second dans la guilde EssaisPerco82 et lui donner le rang 2 (.guilde rang)",
+        "second geste=\"chat texte=.percepteur recolter\""
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "percepteur posé par le meneur (cas 0003) ; le second est membre avec le rang 1 ou 2"
+      },
+      "tour2": "Indépendant : le meneur pose son percepteur, invite le second (inviter + jiz), le met au rang 2 ; le second récolte par .percepteur recolter.",
+      "note": "(nom du personnage du second bot dans la copie : Essaiun ; celui du premier : Essaizero ; écrits en clair : aucune valeur de nom dans un texte de chat)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.guilde.json"
+    },
+    {
+      "id": "base-social.guilde-82-0006",
+      "titre": "Deux attaquants battent le percepteur : il est vaincu",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".percepteurmj retirer\"",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".item 1575 1\"",
+        "chat texte=\".guilde créer EssaisPercoG6\"",
+        "chat texte=\".percepteurmj poser\"",
+        "journal-attendre motif=\"pose le percepteur \\d+ sur 191105026\" s=15",
+        "chat texte=\".guilde quitter\"",
+        "groupe",
+        "second geste=\"chat texte=.guilde quitter\" verdict=ignorer",
+        "second geste=\"chat texte=.level 200\"",
+        "chat texte=\".percepteur attaquer\"",
+        "attendre s=40",
+        "second-combat",
+        "attendre s=8",
+        "finir"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : percepteur \\d+ \\(niveau \\d+\\) contre 2 attaquant\\(s\\)"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Percepteurs\\] Combat #\\d+ : le percepteur \\d+ \\(guilde .*\\) est vaincu"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM percepteurs WHERE Carte = 191105026",
+          "attendu": 0,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Percepteurs] … est vaincu (AttaquesPercepteurs) ; tests Percepteurs",
+      "source": "D1a-82 : preuve de D1b-19 (bilan D1b-19/D1b-74)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-19"
+      ],
+      "note": "Le 3e compte (un défenseur de la guilde du percepteur) : cas humains percepteurs-0006 et -0007. Avant le tour 2 : aucun groupe, donc 1 seul attaquant même avec un percepteur. (nom du personnage du second bot dans la copie : Essaiun ; celui du premier : Essaizero ; écrits en clair : aucune valeur de nom dans un texte de chat)",
+      "quand_origine": [
+        "a-deux geste=\"attendre s=1\"",
+        "second-combat",
+        "chat texte=\".percepteur attaquer\"",
+        "attendre s=50",
+        "finir"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "percepteur d'une autre guilde posé (percepteurs-0009/0010) ; joueur et second de niveau 50 au moins, hors de cette guilde"
+      },
+      "tour2": "Percepteur posé par 0006-prep (Essai-sram) ; les deux en groupe (l'attaque emmène les membres du groupe présents) ; second-combat lancé 40 s après l'attaque (le combat part après 45 s).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.guilde.json",
+      "maj_d1b235": "D1b-235 (29/11) : le cas supposait un percepteur déjà sur la carte (laissé par une autre fiche) ; sans lui : « PasDePercepteur ». Le premier bot en pose un (guilde EssaisPercoG6) puis quitte la guilde. Copie d'avant : base-social.guilde.avant-20261129-d1b235.json. Motif « (guilde .*) » : la guilde du percepteur est dissoute quand le bot la quitte, son nom sort vide."
+    },
+    {
+      "id": "base-social.guilde-82-0007",
+      "titre": "Un membre proche du niveau de sa guilde donne 10 % de son XP de combat, la guilde monte d'un niveau",
+      "etant_donne": {
+        "personnage": "admin:iop:20",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "reglage-base cle=guilde_xp.paliers valeur=1,1000000000 redemarrer=non",
+        "reglage-base cle=guilde_xp.ecart_niveau valeur=non",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisXp82\"",
+        "chat texte=\".xpguilde 10\"",
+        "combat monstre=489 nombre=1 grade=1",
+        "combat monstre=489 nombre=1 grade=1",
+        "combat monstre=489 nombre=1 grade=1",
+        "reglage-base cle=guilde_xp.paliers valeur=defaut redemarrer=non",
+        "reglage-base cle=guilde_xp.ecart_niveau valeur=defaut redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Vous donnez maintenant 10 % de votre XP de combat à votre guilde."
+        },
+        {
+          "type": "journal",
+          "motif": "\\[XpGuilde\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(10 %\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Level >= 2 FROM Guilds WHERE Name = 'EssaisXp82'",
+          "attendu": 1,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [XpGuilde] (ServiceXpGuilde) ; Guilds.Level, Guilds.Experience",
+      "source": "D1a-82 : preuve de D1b-33 (bilan D1b-33/D1b-73)",
+      "graine": null,
+      "etiquettes": [
+        "D1a-82",
+        "D1b-33"
+      ],
+      "note": "Le passage de niveau dépend de l'XP gagnée : si 3 combats ne suffisent pas, 👀 (refaire avec plus de combats).",
+      "quand_origine": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisXp82\"",
+        "chat texte=\".xpguilde 10\"",
+        "combat groupe=petit jouer=fin",
+        "combat groupe=petit jouer=fin",
+        "combat groupe=petit jouer=fin"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin:iop:10",
+        "carte": 191105026,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "tour2": "Iop niveau 20 contre un monstre plus faible (489 : niveau 11, 49 PV) ; palier du niveau 2 abaissé le temps du cas (sinon 19 200 XP de guilde reçue, inatteignable en 3 combats).",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-social.guilde.json"
+    }
+  ],
+  "_reporte": "D1a-82 tour 4 : copie de <notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\base-social.guilde.json avec les cas corrigés des tours suivants"
+}

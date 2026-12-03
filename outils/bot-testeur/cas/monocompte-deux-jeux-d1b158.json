@@ -1,0 +1,107 @@
+{
+ "schema": 1,
+ "categorie": "monocompte-deux-jeux-d1b158",
+ "section": "securite.monocompte",
+ "titre": "Double compte sur le même PC avec deux jeux : 1 compte en jeu par PC (monocompte.par_pc), D1b-151 point « double compte »",
+ "fabrique": {
+  "par": "à la main, étape D1b-158",
+  "le": "2026-11-23",
+  "source": "Securite/Monocompte/ServiceMonocompte.cs, bilan D1b-151",
+  "fige": false
+ },
+ "cas": [
+  {
+   "id": "monocompte-deux-jeux-d1b158-0001",
+   "titre": "Deux comptes du même PC, chacun avec son jeu : réglage éteint, les deux entrent (témoin) ; réglage allumé, MonoA en jeu, le ticket d'un 3e compte (MonoC) du même PC est refusé (409 monocompte-pc)",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 191105026,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "reglage-base cle=monocompte.par_pc valeur=false",
+    {
+     "geste": "compte-mdp",
+     "nom": "MonoA",
+     "verifie": "1",
+     "perso": "moi",
+     "neuf": "1"
+    },
+    {
+     "geste": "base-ecrire",
+     "base": "auth",
+     "sql": "UPDATE Accounts SET CompteTest = 0 WHERE Nickname LIKE 'Mono%'"
+    },
+    {
+     "geste": "lanceur",
+     "route": "connexion",
+     "compte": "MonoA",
+     "identifiant": "{login}",
+     "motDePasse": "{mdp}",
+     "appareil": "m1.EXEMPLE-APPAREIL",
+     "nomAppareil": "PC-essai-D1b-158",
+     "code_auto": "1"
+    },
+    {
+     "geste": "lanceur",
+     "route": "ticket",
+     "compte": "MonoA",
+     "appareil": "m1.EXEMPLE-APPAREIL"
+    },
+    {
+     "geste": "relancer-jeu",
+     "compte": "MonoA",
+     "hash": "hash",
+     "connexion_auto": "2"
+    },
+    "second geste=\"compte-mdp nom=MonoB verifie=1 perso=moi neuf=1\"",
+    {
+     "geste": "base-ecrire",
+     "base": "auth",
+     "sql": "UPDATE Accounts SET CompteTest = 0 WHERE Nickname LIKE 'Mono%'"
+    },
+    "second geste=\"lanceur route=connexion compte=MonoB identifiant={login} motDePasse={mdp} appareil=m1.EXEMPLE-APPAREIL nomAppareil=PC-essai-D1b-158 code_auto=1\"",
+    "second geste=\"lanceur route=ticket compte=MonoB appareil=m1.EXEMPLE-APPAREIL\"",
+    "second geste=\"relancer-jeu connexion_auto=2 compte=MonoB hash=hash\"",
+    "attendre s=10",
+    "second geste=\"relancer-jeu connexion_auto=2\"",
+    "reglage-base cle=monocompte.par_pc valeur=true",
+    "second geste=\"compte-mdp nom=MonoC verifie=1 perso=moi neuf=1\"",
+    {
+     "geste": "base-ecrire",
+     "base": "auth",
+     "sql": "UPDATE Accounts SET CompteTest = 0 WHERE Nickname LIKE 'Mono%'"
+    },
+    "second geste=\"lanceur route=connexion compte=MonoC identifiant={login} motDePasse={mdp} appareil=m1.EXEMPLE-APPAREIL nomAppareil=PC-essai-D1b-158 code_auto=1\"",
+    "second geste=\"lanceur route=ticket compte=MonoC appareil=m1.EXEMPLE-APPAREIL\" verdict=ignorer",
+    {
+     "geste": "relancer-jeu",
+     "connexion_auto": "2"
+    },
+    "attendre s=3",
+    "reglage-base cle=monocompte.par_pc valeur=false redemarrer=non"
+   ],
+   "alors": [
+    {
+     "type": "base",
+     "base": "auth",
+     "requete": "SELECT COUNT(*) FROM Accounts WHERE Nickname LIKE 'Mono%' AND CompteTest = 1",
+     "attendu": 0
+    },
+    {
+     "type": "journal",
+     "contient": "monocompte-pc",
+     "nombre": 1
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "journal (un seul refus monocompte-pc, au 2e ticket) + réponse 409 du ticket (messages du second) + entrées en jeu de MonoA et MonoB (journal du serveur)",
+   "source": "D1b-151 « Double compte : pas joué avec deux jeux »",
+   "graine": null,
+   "journal_libre": true,
+   "note": "Aides d'essai : monocompte-local.json = appliquer (profil développement de la copie) ; comptes MonoA et MonoB sans l'étiquette « test » (les comptes de test sont exemptés) ; même empreinte de PC (format m1 du launcher) pour les deux connexions. Le jeu du second revient sur Testeur2 (staff) avant d'allumer le réglage : MonoA n'est pas du staff et ne peut pas taper .reglage. Le refus se joue sur un 3e compte : MonoB, dont le jeu vient de se fermer, reste « lancé » 5 min au registre (cuenta-ya-abierta passe avant le monocompte). À la fin, le jeu du premier revient sur le compte d'essai et le réglage est remis à false."
+  }
+ ]
+}

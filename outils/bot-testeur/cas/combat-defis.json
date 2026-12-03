@@ -1,0 +1,1714 @@
+{
+  "schema": 1,
+  "categorie": "combat-defis",
+  "section": "base-combat.defis",
+  "titre": "Défis de combat : les 15 du cahier, le choix, les gains",
+  "fabrique": {
+    "par": "developpement\\D1a-60-reprise-combat-defis\\essais\\outils\\fiche.py",
+    "le": "2026-11-17",
+    "source": "ChallengeWatcher.cs, réglage defis.bonus, bilans D1a-27 et D1a-60",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "combat-defis-0001",
+      "titre": "Hors donjon, un seul défi est proposé et il est fixé au plus tard après 15 s",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=972 nombre=2 grade=3 jouer=non defis=ouvrir pret_apres=16"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] Se ofrecen .* en el combate #\\d+)|(?:\\[Défis\\] Proposés : .* dans le combat #\\d+)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] Fijado «.+» \\(\\+\\d+ % de experiencia, \\+\\d+ % de botín\\))|(?:\\[Défis\\] Fixé « .+ » \\(\\+\\d+ % d'expérience, \\+\\d+ % de butin\\))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Par_defaut_un_hors_donjon_deux_en_donjon_quinze_secondes",
+      "source": "bilan D1a-27 (réglages defis.nombre_hors_donjon, defis.duree_choix)",
+      "graine": null,
+      "etiquettes": [
+        "choix"
+      ],
+      "quand_origine": [
+        "lancer un combat contre un groupe de monstres hors donjon",
+        "attendre s=16"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). le panneau des défis est ouvert par le joueur (kwr) : sans lui, rien n'est proposé (aucun kwr dans 300 journaux du vrai jeu)"
+    },
+    {
+      "id": "combat-defis-0002",
+      "titre": "En donjon, deux défis sont fixés dans chaque salle",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 101193728,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "salle boss=3306 jouer=non",
+        "attendre s=32",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] El combate #\\d+ se pelea con )|(?:\\[Défis\\] Le combat #\\d+ se joue avec )",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Par_defaut_un_hors_donjon_deux_en_donjon_quinze_secondes",
+      "source": "bilan D1a-27 (donjon 90, rapport du bot du 30/10, « 2/2 » à l'écran)",
+      "graine": null,
+      "etiquettes": [
+        "choix",
+        "donjon"
+      ],
+      "note": "Le journal liste les défis fixés : vérifier qu'il y en a deux.",
+      "quand_origine": [
+        "entrer dans une salle de donjon et lancer le combat",
+        "attendre s=32"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "note_d1a76": "salle d'un donjon : le Potager d'Halouine (101193728, boss 3306), deux défis y sont proposés",
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0003",
+      "titre": "Le défi marqué pendant le délai est celui qui est fixé",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=972 nombre=2 grade=3 jouer=non defis=marquer:second pret_apres=17"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] Se acabó el plazo de elegir: se queda «.+»)|(?:\\[Défis\\] Fin du délai de choix : on garde « .+ »)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.A_la_fin_du_delai_ce_qui_est_marque_passe",
+      "source": "bilan D1a-27",
+      "graine": null,
+      "etiquettes": [
+        "choix"
+      ],
+      "quand_origine": [
+        "lancer un combat hors donjon",
+        "marquer le second défi proposé sans valider",
+        "attendre s=16"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine). le joueur reste en placement jusqu'à la fin du temps de choix (16 s)"
+    },
+    {
+      "id": "combat-defis-0004",
+      "titre": "Le défi choisi est annoncé dans le chat avec son bonus d'XP et de butin",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=972 nombre=2 grade=3 jouer=non defis=valider:premier"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "Défi choisi"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ Fijado|\\[Défis\\]\\ Fixé)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Le_cable_porte_l_xp_et_le_butin_a_part",
+      "source": "bilan D1a-27 (ligne de chat defi.choisi)",
+      "graine": null,
+      "etiquettes": [
+        "choix"
+      ],
+      "quand_origine": [
+        "lancer un combat hors donjon",
+        "valider le défi proposé"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine)."
+    },
+    {
+      "id": "combat-defis-0005",
+      "titre": "Statue (défi 2) réussi donne +40 % d'XP et +15 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:2 jouer=fin immobile=1 placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Estatua»\\ CUMPLIDO\\ \\(\\+40\\ %\\ de\\ experiencia,\\ \\+15\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Statue\\ »\\ RÉUSSI\\ \\(\\+40\\ %\\ d'expérience,\\ \\+15\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Statue_rate_si_le_personnage_finit_ailleurs",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-2",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Statue (2) est proposé et le choisir",
+        "finir chaque tour sur sa case de départ",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0006",
+      "titre": "Statue (défi 2) raté : finir un tour sur une autre case",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Statue (2) est proposé et le choisir",
+        "finir un tour sur une autre case",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Estatua»\\ ROTO:|\\[Défis\\]\\ «\\ Statue\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Estatua» CUMPLIDO",
+            "[Défis] « Statue » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Statue_rate_si_le_personnage_finit_ailleurs",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-2",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0007",
+      "titre": "Pusillanime (défi 40) réussi donne +25 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:40 jouer=fin immobile=1 placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Prudente»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Prudent\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Hardi_tient_au_contact_d_un_ennemi_et_Pusillanime_y_rate",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-40",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Pusillanime (40) est proposé et le choisir",
+        "ne jamais finir un tour au contact d'un ennemi",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Prudente»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Prudent\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0008",
+      "titre": "Pusillanime (défi 40) raté : finir un tour au contact d'un ennemi",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Pusillanime (40) est proposé et le choisir",
+        "finir un tour au contact d'un ennemi",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Prudente»\\ ROTO:|\\[Défis\\]\\ «\\ Prudent\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Prudente» CUMPLIDO",
+            "[Défis] « Prudent » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Hardi_tient_au_contact_d_un_ennemi_et_Pusillanime_y_rate",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-40",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0009",
+      "titre": "Anachorète (défi 39) réussi donne +25 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Anachorète (39) est proposé et le choisir",
+        "à deux joueurs, ne jamais finir au contact de l'autre joueur",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Anacoreta»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Misanthrope\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Anachorete_ne_regarde_que_les_autres_joueurs",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-39",
+        "groupe",
+        "reussi"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul."
+    },
+    {
+      "id": "combat-defis-0010",
+      "titre": "Anachorète (défi 39) raté : finir un tour au contact de l'autre joueur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Anachorète (39) est proposé et le choisir",
+        "finir un tour au contact de l'autre joueur",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Anacoreta»\\ ROTO:|\\[Défis\\]\\ «\\ Misanthrope\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Anacoreta» CUMPLIDO",
+            "[Défis] « Misanthrope » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Anachorete_ne_regarde_que_les_autres_joueurs",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-39",
+        "groupe",
+        "rate"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul."
+    },
+    {
+      "id": "combat-defis-0011",
+      "titre": "Collant (défi 37) réussi donne +25 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat passif=1 fin=contact:joueur-allie",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:37 jouer=non",
+        "conduite fin=contact:joueur-allie"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Pegajoso»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Collant\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Collant_rate_sans_allie_au_contact",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "combat-ecran",
+        "defi-37",
+        "groupe",
+        "reussi"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul.",
+      "fiche_origine": "combat-defis.json",
+      "groupe_ecran": "combat",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "lancer un combat où le défi Collant (37) est proposé et le choisir",
+        "à deux joueurs, finir chaque tour au contact d'un allié",
+        "gagner le combat"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Pegajoso»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Collant\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduction": "D1a-78 (morceau 3, combat) : gestes de combat (gestes_combat.py et D1a-57/64/76) ; phrase d'origine : quand_origine.",
+      "quand_t2": [
+        "groupe",
+        "second-combat passif=1",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:37 jouer=non",
+        "conduite fin=contact:joueur-allie"
+      ],
+      "note_tour3": "1re passe : second bot pas lancé ; rejoué avec le second bot sans jeu (--sans-client --second) qui finit ses tours au contact du premier (fin=, mission « bot »)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\cas\\tour3-lot1\\rejeux-t3b.json"
+    },
+    {
+      "id": "combat-defis-0012",
+      "titre": "Collant (défi 37) raté : finir un tour sans allié au contact",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Collant (37) est proposé et le choisir",
+        "finir un tour sans allié au contact",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Pegajoso»\\ ROTO:|\\[Défis\\]\\ «\\ Collant\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Pegajoso» CUMPLIDO",
+            "[Défis] « Collant » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Collant_rate_sans_allie_au_contact",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-37",
+        "groupe",
+        "rate"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul."
+    },
+    {
+      "id": "combat-defis-0013",
+      "titre": "Versatile (défi 6) réussi donne +25 % d'XP et +25 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:6 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Versátil»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+25\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Versatile\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+25\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Versatile_rate_au_meme_sort_deux_fois_dans_le_tour_et_Econome_dans_le_combat",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-6",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Versatile (6) est proposé et le choisir",
+        "ne lancer chaque sort qu'une fois par tour",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Versátil»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+25\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Versatile\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+25\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0014",
+      "titre": "Versatile (défi 6) raté : lancer deux fois le même sort dans un tour",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Versatile (6) est proposé et le choisir",
+        "lancer deux fois le même sort dans un tour",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Versátil»\\ ROTO:|\\[Défis\\]\\ «\\ Versatile\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Versátil» CUMPLIDO",
+            "[Défis] « Versatile » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Versatile_rate_au_meme_sort_deux_fois_dans_le_tour_et_Econome_dans_le_combat",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-6",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0015",
+      "titre": "Zombie (défi 1) réussi donne +15 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Zombie (1) est proposé et le choisir",
+        "marcher d'exactement une case à chaque tour",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Zombi»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Zombie\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Zombi_rate_a_zero_ou_deux_pas",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-1",
+        "reussi"
+      ]
+    },
+    {
+      "id": "combat-defis-0016",
+      "titre": "Zombie (défi 1) raté : ne pas marcher pendant un tour, ou marcher de deux cases",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:1 jouer=fin immobile=1 placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Zombi»\\ ROTO:|\\[Défis\\]\\ «\\ Zombie\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Zombi» CUMPLIDO",
+            "[Défis] « Zombie » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Zombi_rate_a_zero_ou_deux_pas",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-1",
+        "rate"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Zombie (1) est proposé et le choisir",
+        "ne pas marcher pendant un tour, ou marcher de deux cases",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0017",
+      "titre": "Nomade (défi 8) réussi donne +15 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Nomade (8) est proposé et le choisir",
+        "utiliser tous ses PM à chaque tour sans se faire tacler",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Nómada»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Nomade\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Nomade_tenu_a_zero_PM_sans_tacle_et_rate_s_il_en_reste",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-8",
+        "reussi"
+      ]
+    },
+    {
+      "id": "combat-defis-0018",
+      "titre": "Nomade (défi 8) raté : finir un tour avec des PM, ou se faire tacler",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:8 jouer=fin immobile=1 placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Nómada»\\ ROTO:|\\[Défis\\]\\ «\\ Nomade\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Nómada» CUMPLIDO",
+            "[Défis] « Nomade » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Nomade_tenu_a_zero_PM_sans_tacle_et_rate_s_il_en_reste",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-8",
+        "rate"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Nomade (8) est proposé et le choisir",
+        "finir un tour avec des PM, ou se faire tacler",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0019",
+      "titre": "Survivant (défi 33) réussi donne +25 % d'XP et +25 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "groupe",
+        "second-combat",
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:33 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Superviviente»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+25\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Survivant\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+25\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Survivant_ne_regarde_pas_les_invocations",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-33",
+        "groupe",
+        "reussi"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul.",
+      "quand_origine": [
+        "lancer un combat où le défi Survivant (33) est proposé et le choisir",
+        "à deux joueurs, aucun joueur ne meurt",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Superviviente»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+25\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Survivant\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+25\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0020",
+      "titre": "Survivant (défi 33) raté : un joueur meurt",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Survivant (33) est proposé et le choisir",
+        "un joueur meurt",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Superviviente»\\ ROTO:|\\[Défis\\]\\ «\\ Survivant\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Superviviente» CUMPLIDO",
+            "[Défis] « Survivant » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Survivant_ne_regarde_pas_les_invocations",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-33",
+        "groupe",
+        "rate"
+      ],
+      "note": "Combat de groupe (2 joueurs) nécessaire : ce défi n'est pas proposé à un joueur seul."
+    },
+    {
+      "id": "combat-defis-0021",
+      "titre": "Premier (défi 3) réussi donne +15 % d'XP et +15 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=2 grade=1 defis=choisir:3 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Primero»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+15\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Premier\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+15\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Premier_rate_si_un_autre_tombe_d_abord_de_la_main_du_joueur",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-3",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Premier (3) est proposé et le choisir",
+        "achever le monstre désigné en premier",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Primero»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+15\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Premier\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+15\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0022",
+      "titre": "Premier (défi 3) raté : achever un autre monstre avant le désigné",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Premier (3) est proposé et le choisir",
+        "achever un autre monstre avant le désigné",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Primero»\\ ROTO:|\\[Défis\\]\\ «\\ Premier\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Primero» CUMPLIDO",
+            "[Défis] « Premier » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Premier_rate_si_un_autre_tombe_d_abord_de_la_main_du_joueur",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-3",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0023",
+      "titre": "Dernier (défi 4) réussi donne +15 % d'XP et +15 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=2 grade=1 defis=choisir:4 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Último»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+15\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Dernier\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+15\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Dernier_rate_si_le_designe_tombe_avant_les_autres",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-4",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Dernier (4) est proposé et le choisir",
+        "achever le monstre désigné en dernier",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Último»\\ CUMPLIDO\\ \\(\\+15\\ %\\ de\\ experiencia,\\ \\+15\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Dernier\\ »\\ RÉUSSI\\ \\(\\+15\\ %\\ d'expérience,\\ \\+15\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0024",
+      "titre": "Dernier (défi 4) raté : achever le désigné alors que d'autres sont debout",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Dernier (4) est proposé et le choisir",
+        "achever le désigné alors que d'autres sont debout",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Último»\\ ROTO:|\\[Défis\\]\\ «\\ Dernier\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Último» CUMPLIDO",
+            "[Défis] « Dernier » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Dernier_rate_si_le_designe_tombe_avant_les_autres",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-4",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0025",
+      "titre": "Élitiste (défi 32) réussi donne +20 % d'XP et +20 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=2 grade=1 defis=choisir:32 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Elitista»\\ CUMPLIDO\\ \\(\\+20\\ %\\ de\\ experiencia,\\ \\+20\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Élitiste\\ »\\ RÉUSSI\\ \\(\\+20\\ %\\ d'expérience,\\ \\+20\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Elitiste_rate_en_touchant_un_autre_que_le_designe_et_pas_apres_sa_mort",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-32",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Élitiste (32) est proposé et le choisir",
+        "ne frapper que le monstre désigné jusqu'à sa mort",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Elitista»\\ CUMPLIDO\\ \\(\\+20\\ %\\ de\\ experiencia,\\ \\+20\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Élitiste\\ »\\ RÉUSSI\\ \\(\\+20\\ %\\ d'expérience,\\ \\+20\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0026",
+      "titre": "Élitiste (défi 32) raté : frapper un autre monstre tant que le désigné vit",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Élitiste (32) est proposé et le choisir",
+        "frapper un autre monstre tant que le désigné vit",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Elitista»\\ ROTO:|\\[Défis\\]\\ «\\ Élitiste\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Elitista» CUMPLIDO",
+            "[Défis] « Élitiste » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Elitiste_rate_en_touchant_un_autre_que_le_designe_et_pas_apres_sa_mort",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-32",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0027",
+      "titre": "Focus (défi 31) réussi donne +30 % d'XP et +30 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=2 grade=1 defis=choisir:31 jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Focalización»\\ CUMPLIDO\\ \\(\\+30\\ %\\ de\\ experiencia,\\ \\+30\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Focus\\ »\\ RÉUSSI\\ \\(\\+30\\ %\\ d'expérience,\\ \\+30\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Focus_rate_en_touchant_un_autre_monstre_avant_d_achever",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-31",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Focus (31) est proposé et le choisir",
+        "achever chaque monstre touché avant d'en frapper un autre",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Focalización»\\ CUMPLIDO\\ \\(\\+30\\ %\\ de\\ experiencia,\\ \\+30\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Focus\\ »\\ RÉUSSI\\ \\(\\+30\\ %\\ d'expérience,\\ \\+30\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0028",
+      "titre": "Focus (défi 31) raté : frapper un deuxième monstre avant d'achever le premier",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Focus (31) est proposé et le choisir",
+        "frapper un deuxième monstre avant d'achever le premier",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Focalización»\\ ROTO:|\\[Défis\\]\\ «\\ Focus\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Focalización» CUMPLIDO",
+            "[Défis] « Focus » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Focus_rate_en_touchant_un_autre_monstre_avant_d_achever",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-31",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0029",
+      "titre": "Hardi (défi 36) réussi donne +25 % d'XP et +10 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:36 jouer=fin placement=pres"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Audaz»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Hardi\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Hardi_tient_au_contact_d_un_ennemi_et_Pusillanime_y_rate",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-36",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Hardi (36) est proposé et le choisir",
+        "finir chaque tour au contact d'un ennemi",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Audaz»\\ CUMPLIDO\\ \\(\\+25\\ %\\ de\\ experiencia,\\ \\+10\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Hardi\\ »\\ RÉUSSI\\ \\(\\+25\\ %\\ d'expérience,\\ \\+10\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0030",
+      "titre": "Hardi (défi 36) raté : finir un tour loin de tout ennemi",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:36 jouer=fin immobile=1 placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Audaz»\\ ROTO:|\\[Défis\\]\\ «\\ Hardi\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Audaz» CUMPLIDO",
+            "[Défis] « Hardi » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Hardi_tient_au_contact_d_un_ennemi_et_Pusillanime_y_rate",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-36",
+        "rate"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Hardi (36) est proposé et le choisir",
+        "finir un tour loin de tout ennemi",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Audaz»\\ ROTO:|\\[Défis\\]\\ «\\ Hardi\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Audaz» CUMPLIDO",
+            "[Défis] « Hardi » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0031",
+      "titre": "Barbare (défi 9) réussi donne +5 % d'XP et +5 % de butin",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Barbare (9) est proposé et le choisir",
+        "achever chaque monstre au corps à corps (groupe au-dessus du niveau 40)",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Bárbaro»\\ CUMPLIDO\\ \\(\\+5\\ %\\ de\\ experiencia,\\ \\+5\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Barbare\\ »\\ RÉUSSI\\ \\(\\+5\\ %\\ d'expérience,\\ \\+5\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Barbare_tenu_au_corps_a_corps_rate_a_distance",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-9",
+        "reussi"
+      ]
+    },
+    {
+      "id": "combat-defis-0032",
+      "titre": "Barbare (défi 9) raté : achever un monstre à distance",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=3 grade=5 defis=choisir:9 jouer=fin immobile=1 placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Bárbaro»\\ ROTO:|\\[Défis\\]\\ «\\ Barbare\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Bárbaro» CUMPLIDO",
+            "[Défis] « Barbare » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Barbare_tenu_au_corps_a_corps_rate_a_distance",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-9",
+        "rate"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Barbare (9) est proposé et le choisir",
+        "achever un monstre à distance",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Bárbaro»\\ ROTO:|\\[Défis\\]\\ «\\ Barbare\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Bárbaro» CUMPLIDO",
+            "[Défis] « Barbare » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0033",
+      "titre": "Intouchable (défi 17) réussi donne +60 % d'XP et +60 % de butin",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=choisir:17 jouer=fin immobile=1 placement=loin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Intocable»\\ CUMPLIDO\\ \\(\\+60\\ %\\ de\\ experiencia,\\ \\+60\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Intouchable\\ »\\ RÉUSSI\\ \\(\\+60\\ %\\ d'expérience,\\ \\+60\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Intouchable_ne_regarde_que_le_personnage",
+      "source": "cahier 6.5 (tableau des défis), réglage defis.bonus, bilans D1a-27 et D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-17",
+        "reussi"
+      ],
+      "quand_origine": [
+        "lancer un combat où le défi Intouchable (17) est proposé et le choisir",
+        "ne perdre aucun point de vie",
+        "gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Intocable»\\ CUMPLIDO\\ \\(\\+60\\ %\\ de\\ experiencia,\\ \\+60\\ %\\ de\\ botín\\)\\.|\\[Défis\\]\\ «\\ Intouchable\\ »\\ RÉUSSI\\ \\(\\+60\\ %\\ d'expérience,\\ \\+60\\ %\\ de\\ butin\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    },
+    {
+      "id": "combat-defis-0034",
+      "titre": "Intouchable (défi 17) raté : perdre des points de vie",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "lancer un combat où le défi Intouchable (17) est proposé et le choisir",
+        "perdre des points de vie",
+        "gagner le combat"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\]\\ «Intocable»\\ ROTO:|\\[Défis\\]\\ «\\ Intouchable\\ »\\ ÉCHOUÉ)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Retos] «Intocable» CUMPLIDO",
+            "[Défis] « Intouchable » RÉUSSI"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Intouchable_ne_regarde_que_le_personnage",
+      "source": "bilan D1a-27 (preuves en jeu essais\\preuve-*.txt), D1a-60",
+      "graine": null,
+      "etiquettes": [
+        "defi-17",
+        "rate"
+      ]
+    },
+    {
+      "id": "combat-defis-0035",
+      "titre": "Une défaite fait rater tous les défis en jeu",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=972 nombre=2 grade=3 jouer=non defis=valider:premier",
+        "abandon"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:fallado\\ \\(se\\ ha\\ perdido\\ el\\ combate\\)\\.|ÉCHOUÉ\\ \\(combat\\ perdu\\)\\.)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Une_defaite_ne_donne_rien",
+      "source": "bilan D1a-27",
+      "graine": null,
+      "etiquettes": [
+        "fin"
+      ],
+      "quand_origine": [
+        "lancer un combat et choisir un défi",
+        "perdre le combat"
+      ],
+      "note": "D1a-57 : phrases traduites en gestes du bot (phrase d'origine : quand_origine)."
+    },
+    {
+      "id": "combat-defis-0036",
+      "titre": "Les défis réussis ajoutent leur bonus à l'XP, pas aux kamas",
+      "etant_donne": {
+        "personnage": "admin:iop:150",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "combat monstre=2336 nombre=1 grade=1 defis=valider:premier jouer=fin"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] Los retos cumplidos suman \\+\\d+ % de experiencia)|(?:\\[Défis\\] Les défis réussis ajoutent \\+\\d+ % d'expérience et)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau",
+          "si_echec": "bot"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Combat.Defis.DefisTests.Les_gains_prennent_chacun_son_bonus_et_pas_les_kamas",
+      "source": "bilan D1a-27 (« Kamas : aucun bonus de défi »), règle 40 (RegistreTaux, couche Defis)",
+      "graine": null,
+      "etiquettes": [
+        "gains"
+      ],
+      "note": "Le montant exact (XP x bonus, kamas x1) se compare à la main avec la commande .taux.",
+      "quand_origine": [
+        "lancer un combat et choisir un défi",
+        "réussir le défi et gagner le combat"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Retos\\] Los retos cumplidos suman \\+\\d+ % de experiencia)|(?:\\[Défis\\] Les défis réussis ajoutent \\+\\d+ % d'expérience et)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "xp",
+          "hausse": true
+        }
+      ],
+      "traduit_par": "D1a-76"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "categorie": "combat-boss",
+  "section": "base-monstres.boss",
+  "titre": "Boss (2) : coups critiques des monstres, Supervizœuf rendu vulnérable par ses Zœufs",
+  "fabrique": {
+    "par": "à la main, étape D1a-67",
+    "le": "2026-11-17",
+    "source": "code de l'atelier D1a-67, world.db SpellLevels, bancs Astresang Rejeu",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "boss-0006",
+      "titre": "Un monstre fait des coups critiques au taux de son sort (Larve Bleue, sort 10198 à 10 %)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [
+          31
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "reglage-base",
+          "cle": "essai.ouvert",
+          "valeur": "true"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai oui"
+        },
+        "combat monstre=31 nombre=4 grade=1 jouer=non soins=0",
+        "fin-de-tour tours=15",
+        {
+          "geste": "chat",
+          "texte": ".annuler"
+        },
+        {
+          "geste": "chat",
+          "texte": ".essai non"
+        }
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ lanza \\d+: ¡CRÍTICO! \\(\\d+ %\\))|(?:\\[IA\\] -?\\d+ lance \\d+ : CRITIQUE ! \\(\\d+ %\\))",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "tests Astresang.Tests.Combat.Effets.CritiquesDesMonstresTests (taux, dé du combat, mesure sur 20 000 lancers) ; banc --autotest-donjons --donjon 163 : 56 critiques sur 200 lancers de monstres pour 49,5 attendus (essais\\mesure-critiques-donjon163.txt)",
+      "source": "bilan D1a-25 (« les monstres ne font jamais de critique ») ; world.db SpellLevels 10198 grade 1 : CriticalHitProbability 10, dégâts 13-16, 19-24 en critique",
+      "graine": null,
+      "etiquettes": [
+        "critique",
+        "ia"
+      ],
+      "note": "Au hasard : 4 Larves lancent une dizaine de sorts par combat, un critique sort presque toujours ; s'il n'en sort aucun, rejouer avant de conclure (a-voir). Réglage combat.critiques_monstres allumé (défaut).",
+      "note_tour2": "tour 2 : rejoué avec le personnage d'essai solide (niveau 200, 300 000 vitalité, copie) pour que le combat dure assez pour voir la mécanique du boss",
+      "quand_t2": [
+        "combat monstre=31 nombre=4 grade=1 jouer=fin soins=0"
+      ],
+      "note_tour3": "tour 3 : mode essai du staff (V249 : 100 000 PV, 1 % des dégâts) ; personnage solide de la copie ; les 4 Larves jouent 15 tours (une soixantaine de sorts)",
+      "id_copie": "t3-b0006",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour3-lot2\\fiches\\boss-tour3.json"
+    },
+    {
+      "id": "boss-0007",
+      "titre": "Un sort de monstre à 0 % de critique ne sort jamais en critique (Supervizœuf, Carapabz 31093 et Invokabombz 31406)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          8052
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon 163, salle du Supervizœuf",
+        "jouer le combat jusqu'au bout"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "absent": [
+            "\\[IA\\] -?\\d+ lanza (31093|31406|31089): ¡CRÍTICO!",
+            "\\[IA\\] -?\\d+ lance (31093|31406|31089) : CRITIQUE"
+          ],
+          "_d1a48": "absent : ancien et nouveau texte"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "test Astresang.Tests.Combat.Effets.CritiquesDesMonstresTests.Zero_ne_tire_pas_le_de_et_cent_sort_toujours ; banc donjon 163 : 0 critique sur 39 lancers de 31089, 31093 et 31406",
+      "source": "world.db SpellLevels (CriticalHitProbability 0 pour 31089, 31093, 31406)",
+      "graine": null,
+      "etiquettes": [
+        "critique",
+        "supervizoeuf"
+      ],
+      "note": "Humain tant que le bot ne sait pas entrer dans un donjon à vagues ; se juge aussi au banc."
+    },
+    {
+      "id": "boss-0008",
+      "titre": "Le Supervizœuf perd son invulnérabilité quand le 4e Zœuf explose contre lui, même tard dans le combat",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          8052
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon 163, salle du Supervizœuf",
+        "attendre au moins la ronde 3",
+        "achever 4 Zœufs à 2 cases du Supervizœuf ou moins"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Buff \\d+ sobre -?\\d+: efecto 950, estado 6279)|(?: Envoûtement \\d+ sur -?\\d+ : effet 950, estado 6279)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:Buff \\d+ sobre -?\\d+: efecto 950, estado 6275)|(?: Envoûtement \\d+ sur -?\\d+ : effet 950, estado 6275)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "tests Astresang.Tests.Combat.Effets.SupervizoeufVulnerableTests ; banc Astresang Rejeu --autotest-donjons --donjon 163 : gagné à la ronde 16 (essais\\donjon-163-essai5.log), rejoué IDENTIQUE (essais\\rejeu-supervizoeuf-gagne.log)",
+      "source": "bilan D1a-25 (« Supervizœuf jamais gagné ») ; world.db 31078 → 1160 31079 (EON6279) → 31081 grade 2 (952 sur l'état 56, état 6275)",
+      "graine": 1700965637,
+      "etiquettes": [
+        "supervizoeuf",
+        "zoeuf"
+      ],
+      "note": "Graine du combat gagné au banc (joueur du banc, pas un vrai groupe). Avant D1a-67, le crochet EON6279 expirait après la ronde 2 : le boss gardait ses 4 états et restait invulnérable."
+    },
+    {
+      "id": "boss-0009",
+      "titre": "En phase 2, le Supervizœuf a 20 % de critique en plus (115) sur ses sorts",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [
+          8052
+        ],
+        "objets": [],
+        "quete": null
+      },
+      "quand": [
+        "donjon 163, salle du Supervizœuf",
+        "le rendre vulnérable (cas boss-0008)",
+        "le laisser jouer quelques tours"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:Buff \\d+ sobre -?\\d+: efecto 115, característica 18 \\+20)|(?: Envoûtement \\d+ sur -?\\d+ : effet 115, característica 18 \\+20)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[IA\\] -?\\d+ lanza 310(8[4-9]|9[0-5]): ¡CRÍTICO! \\(\\d+ %\\))|(?:\\[IA\\] -?\\d+ lance 310(8[4-9]|9[0-5]) : CRITIQUE ! \\(\\d+ %\\))",
+          "si_echec": "a-voir",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "test Astresang.Tests.Combat.Effets.CritiquesDesMonstresTests.Allume_le_taux_est_celui_du_sort_plus_le_287_et_la_caracteristique_18",
+      "source": "guide DofusPourLesNoobs du Poste de contrôle du Supervizœuf (« il gagne 20 % de critique ») ; world.db 31081 grade 2 (115, 20)",
+      "graine": null,
+      "etiquettes": [
+        "critique",
+        "supervizoeuf"
+      ],
+      "note": "Le % affiché dans le journal est celui du sort plus les 20 de la phase 2. Si la ligne 115 ne s'écrit pas « característica 18 », le critique de phase 2 n'est pas compté : à signaler."
+    }
+  ]
+}

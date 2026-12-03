@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "categorie": "combat-boss",
+ "section": "base-monstres.boss",
+ "titre": "Boss : invisibilité lue par les monstres, partage des dommages (1061), Kralamoure et Père Fwetar",
+ "fabrique": {
+  "par": "à la main, étape D1a-66",
+  "le": "2026-11-17",
+  "source": "code de l'atelier D1a-66, world.db SpellLevels, bancs Astresang Rejeu",
+  "fige": true
+ },
+ "cas": [
+  {
+   "id": "boss-0001",
+   "titre": "Un Sram invisible (sort 12913) qui lance un sort est revu sur la case d'où il le lance",
+   "etant_donne": {
+    "personnage": "admin:sram",
+    "carte": 153879300,
+    "monstres": [
+     2336
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat monstre=2336 nombre=1 grade=3 jouer=non",
+    "sort sort=12913 cible=moi",
+    "sort sort=12907 cible=ennemi"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[Combate\\] \\d+, invisible, lanza el hechizo 12907: se le ve en la casilla \\d+)|(?:\\[Combat\\] \\d+, invisible, lance le sort 12907 : visible sur la case \\d+)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "test Astresang.Tests.Combat.Effets.InvisibiliteEtPartageTests.An_invisible_caster_is_seen_where_he_casts_from",
+   "source": "bilan D1a-66 ; world.db : 12913 grade 1 porte l'effet 150 (Sram)",
+   "graine": null,
+   "etiquettes": [
+    "invisibilite"
+   ],
+   "note": "Si 12913 est la seconde moitié d'une paire de variantes, choisir la variante avant le combat (voir le cas effets-006, D1a-65)."
+  },
+  {
+   "id": "boss-0002",
+   "titre": "Un monstre ne vise pas un invisible qui a quitté la case où il a été vu ; il frappe le visible",
+   "etant_donne": {
+    "personnage": "admin:sram",
+    "carte": 153879300,
+    "monstres": [
+     2336
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat monstre=2336 nombre=1 grade=3 jouer=non",
+    "sort sort=12913 cible=moi",
+    "deplacer pas=2",
+    "fin-de-tour tours=1"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:\\[IA\\] -?\\d+ en \\d+ elige a)|(?:\\[IA\\] -?\\d+ en \\d+ choisit)",
+     "_d1a48": "l'ancien texte ou le nouveau"
+    },
+    {
+     "type": "journal",
+     "absent": [
+      "Origen del daño: \\d+ a <id du Sram> de -",
+      "Origine des dégâts : \\d+ à <id du Sram> de -"
+     ],
+     "si_echec": "a-voir",
+     "_d1a48": "absent : ancien et nouveau texte"
+    }
+   ],
+   "mode": "avec-jeu",
+   "preuve_serveur": "tests Astresang.Tests.Combat.Effets.InvisibiliteEtPartageTests.A_monster_does_not_go_for_an_invisible_enemy_who_moved_away et Between_a_hidden_invisible_and_a_visible_one_it_goes_for_the_visible",
+   "source": "bilan D1a-66 (MonsterTactics.Seen)",
+   "graine": null,
+   "etiquettes": [
+    "invisibilite",
+    "ia"
+   ],
+   "note": "Humain tant que le bot ne sait pas marcher en combat sans lancer de sort ; un sort de zone du monstre peut encore le toucher (voulu).",
+   "quand_humain": [
+    "combat monstre=2336 nombre=1 grade=3 jouer=non",
+    "sort sort=12913 cible=moi",
+    "marche (2 cases, sans lancer de sort)",
+    "fin-de-tour tours=1"
+   ],
+   "humain_reste": "qui le monstre a visé et frappé : le journal ne prouve que son choix",
+   "note_d1a89": "D1a-89 : écrit en phrase « humain » alors qu'il se joue seul ; réécrit en gestes du bot"
+  },
+  {
+   "id": "boss-0003",
+   "titre": "Le coup qui allait tuer le porteur d'un partage (1061, Père Ver, sort 2981) est partagé avant de tomber",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": null,
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat contre le Père Ver et un allié qui porte le même sort de partage",
+    "frapper le porteur d'un coup supérieur à sa vie"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:El golpe de \\d+ que iba a matar a -?\\d+ se reparte antes de caer entre \\d+ \\(efecto 1061\\))|(?:Le coup de \\d+ qui allait tuer -?\\d+ est partagé avant de tomber entre \\d+ \\(effet 1061\\))",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "tests Astresang.Tests.Combat.Effets.InvisibiliteEtPartageTests.A_blow_that_would_kill_the_bearer_is_split_before_it_lands, A_blow_too_big_even_shared_still_kills_and_the_others_take_their_part, A_D_after_a_blow_already_shared_does_not_split_it_again",
+   "source": "bilan D1a-17 (reste : rien n'est partagé quand le porteur meurt du coup), D1a-66",
+   "graine": null,
+   "etiquettes": [
+    "1061"
+   ]
+  },
+  {
+   "id": "boss-0004",
+   "titre": "Kralamoure Géant (423) : sa vulnérabilité (1106) ne s'ouvre qu'avec l'état 34 donné par le dernier tentacule",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 26740736,
+    "monstres": [
+     423
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "salle 3 de l'Antre du Kralamoure Géant (donjon 31)",
+    "frapper le Kralamoure dans chaque élément pour faire venir les 4 tentacules",
+    "faire passer la chaîne d'états des tentacules (guide DofusPourLesNoobs)"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?:lance(r)? .*1106|hechizo 1106)|(?:lance(r)? .*1106|sort 1106)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "humain",
+   "preuve_serveur": "tests Astresang.Tests.Combat.Effets.KralamoureVulnerableTests ; banc Astresang Rejeu --autotest-salles --donjon 31 (PAS GAGNÉ : le joueur du banc ne fait pas l'énigme)",
+   "source": "bilan D1a-18 (combats sans fin), D1a-66 ; world.db : 1096 -> 31, 1097 -> 32, 1098 -> 33, 1099 -> 34, 1106 HS=34",
+   "graine": null,
+   "etiquettes": [
+    "kralamoure",
+    "enigme"
+   ],
+   "note": "Sans l'énigme, le combat ne finit pas : c'est l'officiel (900 % de résistances). Seul un humain (ou un bot qui sait placer les tentacules) peut le juger."
+  },
+  {
+   "id": "boss-0005",
+   "titre": "Père Fwetar (1194) : la salle 5 de la Maison du Papa Nowel se gagne",
+   "etant_donne": {
+    "personnage": "admin",
+    "carte": 66326528,
+    "monstres": [
+     1194,
+     3107,
+     906,
+     3108
+    ],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "combat groupe=grand jouer=fin"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "(?i)(?:fin del combate|ganan|gagn)|(?:fin du combat|gagn)",
+     "_d1a48": "motif d'avant la console en français, ou le nouveau"
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "banc Astresang Rejeu --autotest-salles --donjon 38 : salle 5/5 gagnée à la ronde 1 (essais\\salles-38-apres.log)",
+   "source": "bilan D1a-18 (combats sans fin contre le Père Fwetar), D1a-66",
+   "graine": null,
+   "etiquettes": [
+    "fwetar"
+   ],
+   "note": "Le combat sans fin vu par le bot en D1a-18 tient au bot (dégâts trop faibles contre 9 600 à 14 000 PV qui se soignent), pas au serveur. Le motif de fin de combat est à aligner sur la ligne réelle du journal par la conversation principale."
+  }
+ ]
+}

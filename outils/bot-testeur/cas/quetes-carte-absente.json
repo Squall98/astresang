@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "categorie": "quetes-carte-absente",
+  "section": "base-quetes.objectifs",
+  "titre": "Objectifs « aller voir un PNJ » dont la carte du catalogue n'est pas dans le monde (D1b-90)",
+  "fabrique": {"par": "à la main (D1b-90)", "le": "2026-11-19", "source": "datos/quests_3.6.10.10.json, world.db MapPositions, datos/npcs_reales.json", "fige": true},
+  "cas": [
+    {
+      "id": "quetes-carte-absente-0001",
+      "titre": "Parler à Draconiros (PNJ 4638) dans sa salle ferme l'objectif 15191 de la quête 2097, dont la carte 195559424 n'est pas dans le monde",
+      "etant_donne": {"personnage": "admin, niveau 50 ou plus, quête 2064 finie", "carte": 238553348, "monstres": [], "objets": [], "quete": "2097 à l'étape 2750, objectif 15190 fait"},
+      "quand": ["parler au PNJ 4638 sur la carte 238553348"],
+      "alors": [
+        {"type": "base", "requete": "SELECT Objectives FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 2097", "attendu": "contient 15191"}
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Quests.CarteAbsenteObjectifTests (règle Quests.CarteDeLObjectifVaut)",
+      "source": "D1b-90 : essais/objectifs-carte-absente.txt (obj 15191, carte 195559424 absente, PNJ 4638 capturé en 238553348) ; accès à pied à la salle de Draconiros non vérifié (content/npcs/spawns.json)",
+      "graine": null
+    },
+    {
+      "id": "quetes-carte-absente-0002",
+      "titre": "Tutoriel « L'anneau de tous les dangers » (1629) : parler au PNJ 2895 en salle des métiers ferme l'objectif 9656",
+      "etant_donne": {"personnage": "neuf, tutoriel joué (réglage depart.carte sur le tutoriel)", "carte": 241440769, "monstres": [], "objets": [], "quete": "1629 à l'étape 2249, objectif 9655 fait"},
+      "quand": ["parler au PNJ 2895 sur la carte 241440769"],
+      "alors": [
+        {"type": "base", "requete": "SELECT Objectives FROM CharacterQuests WHERE CharacterId = :perso AND QuestId = 1629", "attendu": "contient 9656"}
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Quests.CarteAbsenteObjectifTests.Etape_2249_les_objectifs_du_pnj_2895_visent_une_carte_absente_et_le_pnj_est_en_salle_des_metiers",
+      "source": "D1b-90 : seulement si le tutoriel est joué ; par défaut un personnage naît à Incarnam sans tutoriel (ReglagesDepart), et la quête 1629 demande la quête 2502 du tutoriel",
+      "graine": null
+    }
+  ]
+}

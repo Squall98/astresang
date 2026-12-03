@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "categorie": "d228-v321",
+  "section": "socle.v1",
+  "titre": "D1b-228 : ce qui est arrivé de V312 à V321, joué par le bot",
+  "fabrique": {
+    "par": "à la main (D1b-228)",
+    "le": "2026-11-26",
+    "source": "bilans D1b-211 à D1b-224",
+    "fige": true
+  },
+  "cas": [
+    {
+      "id": "d228-v321-0001",
+      "titre": "D1b-216 : .level 300 passe (niveau Oméga), le niveau est écrit",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026
+      },
+      "quand": [
+        "chat texte=\".level 300\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+          "attendu": 300
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Characters.Level",
+      "source": "D1b-216 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-216"
+      ]
+    },
+    {
+      "id": "d228-v321-0002",
+      "titre": "D1b-211 : .level 2000 refusé avec le texte (maximum 1889), le niveau ne bouge pas",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026
+      },
+      "quand": [
+        "chat texte=\".level 2000\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "message",
+          "contient": "le niveau maximum est 1889"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Level < 2000 FROM Characters WHERE Id = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Characters.Level",
+      "source": "D1b-211 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-211"
+      ]
+    },
+    {
+      "id": "d228-v321-0003",
+      "titre": "D1b-211 : .level 200 puis .carac vitalité 500 : la vitalité répartie vaut 500",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026
+      },
+      "quand": [
+        "chat texte=\".level 200\"",
+        "attendre s=2",
+        "chat texte=\".carac vitalité 500\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT Level FROM Characters WHERE Id = :perso",
+          "attendu": 200
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Vitality FROM Characters WHERE Id = :perso",
+          "attendu": 500
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Characters.Vitality",
+      "source": "D1b-211 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-211"
+      ]
+    },
+    {
+      "id": "d228-v321-0004",
+      "titre": "D1b-211 : .capital 50 ajoute 50 points de capital",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026
+      },
+      "quand": [
+        "chat texte=\".capital 50\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "base",
+          "requete": "SELECT RemainingPoints FROM Characters WHERE Id = :perso",
+          "difference": 50
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Characters.RemainingPoints",
+      "source": "D1b-211 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-211"
+      ]
+    },
+    {
+      "id": "d228-v321-0005",
+      "titre": "D1b-214 : au démarrage, des groupes de monstres sont écartés des PNJ (ligne du journal)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026
+      },
+      "quand": [
+        "attendre s=1"
+      ],
+      "journal_depuis": "demarrage",
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Monstres\\] \\d+ groupe\\(s\\) écarté\\(s\\) d'un PNJ"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Monstres] (D1b-214)",
+      "source": "D1b-214 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-214"
+      ]
+    },
+    {
+      "id": "d228-v321-0006",
+      "titre": "D1b-217 : un personnage neuf naît dans le tutoriel ; .tutoriel passer l'envoie à Incarnam avec le kit, une seule fois",
+      "etant_donne": {
+        "personnage": {
+          "type": "neuf",
+          "recreer": true
+        }
+      },
+      "journal_depuis": "preparation",
+      "quand": [
+        "chat texte=\".tutoriel passer\"",
+        "attendre s=3",
+        "chat texte=\".tutoriel passer\"",
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Tutoriel\\] Personnage \\d+ : naît dans le tutoriel"
+        },
+        {
+          "type": "journal",
+          "motif": "\\[Tutoriel\\] .+ sort du tutoriel .+ objet\\(s\\) du kit donnés",
+          "nombre": 1
+        },
+        {
+          "type": "message",
+          "contient": "Te voici à Incarnam"
+        },
+        {
+          "type": "message",
+          "contient": "Tu n'es pas dans le tutoriel"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT KitDonne FROM TutorielPersonnage WHERE CharacterId = :perso",
+          "attendu": 1
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Tutoriel] + TutorielPersonnage",
+      "source": "D1b-217 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-217"
+      ]
+    },
+    {
+      "id": "d228-v321-0007",
+      "titre": "D1b-212 : banque ouverte puis un pas : la fenêtre se ferme et le personnage marche",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191105026
+      },
+      "quand": [
+        "banque",
+        "marche case=300"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Fenêtres\\] Perso \\d+, .*premier pas.* fermé"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "journal [Fenêtres] (FenetresAuChangementDeCarte)",
+      "source": "D1b-212 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-212"
+      ]
+    },
+    {
+      "id": "d228-v321-0008",
+      "titre": "D1b-215 : un compte neuf sans PIN doit choisir son code avant de jouer (le bot le pose et passe)",
+      "etant_donne": {
+        "personnage": {
+          "type": "neuf",
+          "recreer": true
+        }
+      },
+      "journal_depuis": "preparation",
+      "quand": [
+        "attendre s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[PIN\\]"
+        }
+      ],
+      "mode": "humain",
+      "preuve_serveur": "journal [PIN] (PinEnJeu)",
+      "source": "D1b-215 BILAN",
+      "graine": null,
+      "etiquettes": [
+        "D1b-215"
+      ],
+      "note": "Le compte « Novice » du bot a déjà un PIN et une IP de confiance (copie des bases du 26/11) : pas de fenêtre, et c'est juste. Un compte vraiment neuf : test du responsable (page D1b-228)."
+    }
+  ]
+}

@@ -1,0 +1,2520 @@
+{
+  "schema": 1,
+  "categorie": "hdv-forge-banque-familiers",
+  "section": "ecran.hdv-forge-banque-familiers",
+  "titre": "Ce qui se voit à l'écran : HDV, forge et ateliers, banque et coffre de guilde, familiers (D1a-78)",
+  "fabrique": {
+    "par": "essais\\scripts-hfbf\\ecrire_cas.py (D1a-78, morceau 3)",
+    "le": "2026-11-21",
+    "source": "fiches de outils\\bot-testeur\\cas + essais\\cas-ecran-prepa.json",
+    "fige": false,
+    "reporte_par": "developpement\\D1a-79-bot-report-des-fiches-ecran-et-defauts-du\\essais\\scripts\reporter.py",
+    "reporte_le": "2026-11-21"
+  },
+  "cas": [
+    {
+      "id": "base-eco-0001",
+      "titre": "Mettre en vente un objet du sac à l'HDV : l'objet quitte le sac, la taxe de 2 % (arrondie au kama supérieur) est prélevée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=5000 f2=uid:2414 f3=1 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "met en vente 1 × 2414"
+        },
+        {
+          "type": "journal",
+          "contient": "taxe 100"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414 AND Prix = 5000",
+          "attendu": 1
+        },
+        {
+          "type": "kamas",
+          "difference": -100
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "lbl_itemPrice",
+          "dans": "gd_itemList",
+          "nombre": {
+            "egal": 5000
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "item_main",
+          "dans": "gd_itemList",
+          "compte": {
+            "min": 1
+          }
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "contient": "Cape Bouffante"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Un_objet_a_lignes_cachees_vendu_puis_achete_arrive_identique ; journal [HDV] … met en vente",
+      "source": "bilan D1b-13 (essai en jeu du 08/11/2026), GestesHdv.VendreAsync",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "vendre",
+        "taxe"
+      ],
+      "quand_origine": [
+        "ouvrir l'HDV des équipements (élément d'HDV 1262, compétence 98 « Vendre »)",
+        "mettre en vente la Coiffe du Bouftou (2414) en lot de 1 à 5 000 kamas, Valider"
+      ],
+      "fiche_origine": "base-eco.json",
+      "note_ecran": "Ouverture de l'HDV par le message du clic (iwo) : le geste « utiliser » attend un atelier (kgq) et referme (kla), il ne sert pas pour un HDV (à proposer au bot : utiliser … ouvert=kby fermer=0). Instance : voir essais\\scripts-hfbf\\conf.py. Nom affiché de 2414 relevé en jeu le 21/11 : « Cape Bouffante [2414] » (la fiche d origine dit Coiffe du Bouftou).",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0002",
+      "titre": "Changer le prix d'une de ses offres coûte 1 % du nouveau prix, l'offre garde sa durée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "objets": [],
+        "quete": null,
+        "note": "après base-eco-0001 (une offre à 5 000)"
+      },
+      "quand": [
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=VENTE apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=lbl_itemName contient=2414 dans=gd_itemList apres_ms=800",
+        "ecran-taper fenetre=hdv element=inputPrice saisie=\"4 500\" apres_ms=800",
+        "ecran-cliquer fenetre=hdv element=btn_modify puis=AuctionHouseSell",
+        "ecran-cliquer fenetre=AuctionHouseSell element=btn_yes apres_ms=2000"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "de 5000 à 4500 kamas, taxe 45"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Prix FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "attendu": 4500
+        },
+        {
+          "type": "kamas",
+          "difference": -45
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "lbl_itemPrice",
+          "dans": "gd_itemList",
+          "nombre": {
+            "egal": 4500
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "lbl_storeTime",
+          "dans": "gd_itemList",
+          "motif": "\\d",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Une_part_de_pile_prend_un_uid_neuf_et_revient_au_sac_quand_on_la_retire",
+      "source": "bilan D1b-13, GestesHdv.ChangerPrixAsync (kch)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "souris-par-le-mod",
+        "taxe"
+      ],
+      "quand_origine": [
+        "onglet Vendre de l'HDV des équipements",
+        "modifier le prix de la Coiffe du Bouftou à 4 500, Valider"
+      ],
+      "fiche_origine": "base-eco.json",
+      "note_ecran": "Ouverture de l'HDV par le message du clic (iwo) : le geste « utiliser » attend un atelier (kgq) et referme (kla), il ne sert pas pour un HDV (à proposer au bot : utiliser … ouvert=kby fermer=0). Instance : voir essais\\scripts-hfbf\\conf.py. Geste kch en phrase (🤖) : il faut au bot une valeur « uid d'offre » (hdv_offres).",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0003",
+      "titre": "Retirer une offre : l'objet revient au sac, identique, et la taxe n'est pas rendue",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "objets": [],
+        "quete": null,
+        "note": "après base-eco-0002"
+      },
+      "quand": [
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=VENTE apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=lbl_itemName contient=2414 dans=gd_itemList apres_ms=800",
+        "ecran-cliquer fenetre=hdv element=btn_delete puis=AuctionHouseSell",
+        "ecran-cliquer fenetre=AuctionHouseSell element=btn_yes apres_ms=2000"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "retire l'offre"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "attendu": 0
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 2414",
+          "attendu": 1
+        },
+        {
+          "type": "kamas",
+          "difference": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "item_main",
+          "dans": "gd_itemList",
+          "compte": {
+            "egal": 0
+          },
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Une_part_de_pile_prend_un_uid_neuf_et_revient_au_sac_quand_on_la_retire",
+      "source": "bilan D1b-13, GestesHdv.RetirerAsync (kcr négatif)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "retirer",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "onglet Vendre de l'HDV des équipements",
+        "retirer la Coiffe du Bouftou de la vente"
+      ],
+      "fiche_origine": "base-eco.json",
+      "note_ecran": "Ouverture de l'HDV par le message du clic (iwo) : le geste « utiliser » attend un atelier (kgq) et referme (kla), il ne sert pas pour un HDV (à proposer au bot : utiliser … ouvert=kby fermer=0). Instance : voir essais\\scripts-hfbf\\conf.py. Geste kcr en phrase (🤖), même raison que base-eco-0002.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0004",
+      "titre": "Mettre en vente une part de pile (10 Plumes de Piou sur 37) : la part prend un uid neuf, le reste reste au sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 37
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=500 f2=uid:289 f3=10 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "met en vente 10 × 289 \\(uid \\d+ → offre \\d+\\) .*reste \\d+ dans le sac"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289 AND Position = 63",
+          "difference": -10
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 289 AND Quantite = 10",
+          "hausse": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Une_part_de_pile_prend_un_uid_neuf_et_revient_au_sac_quand_on_la_retire",
+      "source": "bilan D1b-13 (lots de 10 et 100 prouvés par tests seulement), VentesHdv.MettreEnVente",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "lots",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 37
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=500 f2=uid:289 f3=10 apres_s=1.5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "met en vente 10 × 289"
+        },
+        {
+          "type": "journal",
+          "contient": "reste 27 dans le sac"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Quantite FROM hdv_offres WHERE Personnage = :perso AND Gid = 289",
+          "attendu": 10
+        }
+      ],
+      "tour2": "attendus fixes (« reste 27 », Quantite = 10 de la 1re offre) faux quand des Blés restent d'un cas d'avant : le sac baisse de 10 exactement et une offre de 10 de plus",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0005",
+      "titre": "Acheter un lot : l'objet arrive au sac avec ses effets, l'acheteur paie, la banque du vendeur reçoit le prix, la vente est notée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "acheteur : le compte d'essai ; vendeur : le compte du second bot (offre posée en base)"
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "INSERT INTO hdv_offres (Hdv, Compte, Personnage, Uid, Gid, Quantite, Prix, Effets, MiseEnVente, Expire) VALUES (1261, :compte_second, :perso_second, 990000005, 289, 1, 7, '[]', CAST(strftime('%s','now') AS INTEGER), CAST(strftime('%s','now') AS INTEGER) + 86400)",
+          "lignes": "1"
+        },
+        "chat texte=\".kamas 100000\"",
+        "fermer",
+        "fermer-fenetres",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "hdv-onglet onglet=acheter",
+        "hdv-acheter objet=289 lot=1 prix_max=7"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "kamas versés en banque"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_ventes WHERE AcheteurPerso = :perso AND Gid = 289 AND Prix = 7 AND Vendeur <> :compte",
+          "hausse": true
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 289",
+          "difference": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvVentesTests.Un_objet_a_lignes_cachees_vendu_puis_achete_arrive_identique",
+      "source": "bilan D1b-13 (essai à deux comptes), GestesHdv.AcheterAsync (kbm)",
+      "graine": null,
+      "etiquettes": [
+        "acheter",
+        "hdv",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "neuf",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "un autre compte que le vendeur, avec assez de kamas ; une offre d'un autre compte en vente"
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+        "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+        "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+        "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+        "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "kamas versés en banque"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_ventes WHERE AcheteurPerso = :perso",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid IN (SELECT Gid FROM hdv_ventes WHERE AcheteurPerso = :perso)",
+          "attendu": 1
+        }
+      ],
+      "tour2": "un neuf ne se téléporte pas : l'acheteur devient le compte d'essai, le vendeur le compte du second (offre de 1 Blé à 7 kamas posée par base-ecrire, relue en base par VentesHdv à chaque ouverture) ; attendus visent cette vente (prix 7, vendeur ≠ acheteur)",
+      "quand_tour2": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "INSERT INTO hdv_offres (Hdv, Compte, Personnage, Uid, Gid, Quantite, Prix, Effets, MiseEnVente, Expire) VALUES (1261, :compte_second, :perso_second, 990000005, 289, 1, 7, '[]', CAST(strftime('%s','now') AS INTEGER), CAST(strftime('%s','now') AS INTEGER) + 86400)",
+          "lignes": "1"
+        },
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+        "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+        "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000"
+      ],
+      "tour3": "le clic sur l'onglet ACHAT était couvert (RootPopup : fenêtre LevelUp laissée par .level 200 de prereglages-fin-0005, relevé geste-base-eco-0005-1-apres.json) et le compte d'essai n'avait plus de kamas (aiguillage-banque-0002) : kamas donnés, fenêtres fermées, achat par le geste hdv-acheter (kbm) au lieu des clics",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0008",
+      "titre": "Un objet au-dessus du niveau maximum de l'HDV est refusé par le serveur",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191106052,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "réglage hdv.niveau_max_objet mis à 10 dans le cas puis remis à 200 (la Coiffe du Bouftou est niveau 20)"
+      },
+      "quand": [
+        "reglage-base cle=hdv.niveau_max_objet valeur=10",
+        "fermer",
+        "marche case=339",
+        "envoyer op=iwo f1=525222 f2=515221 apres_s=1.5",
+        "envoyer op=kge f1=5000 f2=recent:2414 f3=1 apres_s=1.5",
+        "reglage-base cle=hdv.niveau_max_objet valeur=200 redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "niveau 20 > 10"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "difference": 0
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.Le_niveau_maximum_de_l_hdv_est_controle_par_le_serveur",
+      "source": "étape D1b-66, GestesHdv.VendreAsync (TropHaut)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "vendre",
+        "refus"
+      ],
+      "quand_origine": [
+        "ouvrir l'HDV des équipements (« Vendre »)",
+        "mettre en vente la Coiffe du Bouftou à 5 000 kamas"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "niveau 20 > 10"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_offres WHERE Personnage = :perso AND Gid = 2414",
+          "attendu": 0
+        }
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [
+          {
+            "objet": 2414,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "réglage hdv.niveau_max_objet mis à 10 dans la copie (la Coiffe du Bouftou est niveau 20)"
+      },
+      "tour2": "phrases traduites : HDV des équipements de base-eco-0001 (191106052, case 339, iwo 525222/515221), kge de la coiffe du cas ; réglage posé puis remis ; attendu « 0 offre » remplacé par « difference 0 » (base-eco-0001 en laisse une)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0009",
+      "titre": "La fenêtre « Historique des ventes » reçoit les ventes du compte (onglet Vendus)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "cas indépendant (rejeu final D1a-78) : il fait lui-même sa vente (un compte peut acheter sa propre offre, comme hdv-historique-0001) ; plus de dépendance à base-eco-0005"
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "hdv-onglet onglet=acheter",
+        "hdv-acheter objet=289 lot=1",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "met en vente 1 × 289"
+        },
+        {
+          "type": "journal",
+          "motif": "achète l'offre \\d+ \\(1 × 289\\) à 100 kamas"
+        },
+        {
+          "type": "journal",
+          "motif": "Historique du compte \\d+ : [1-9]\\d* vente\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) > 0 FROM hdv_ventes WHERE Vendeur = :compte",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SalesHistory",
+          "element": "lbl_item_name",
+          "compte": {
+            "min": 1
+          },
+          "attente_s": 5,
+          "si_echec": "bot"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SalesHistory",
+          "capture": true,
+          "si_echec": "bot"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.L_historique_montre_ventes_et_invendus_du_compte_seulement_les_plus_recents_d_abord ; HdvMessagesHistoriqueTests.Las_porte_les_lignes_en_f3_avec_date_iso_statut_objet_et_hdv",
+      "source": "étape D1b-66 (lar → las, lu par REA : emz.nec, SalesHistoryUI)",
+      "graine": null,
+      "etiquettes": [
+        "autonome",
+        "hdv",
+        "historique",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "ouvrir la fenêtre « Historique des ventes » (bouton de l'HDV ou lien du chat) : le jeu envoie lar"
+      ],
+      "fiche_origine": "base-eco.json",
+      "note_ecran": "Ouverture de l'HDV par le message du clic (iwo) : le geste « utiliser » attend un atelier (kgq) et referme (kla), il ne sert pas pour un HDV (à proposer au bot : utiliser … ouvert=kby fermer=0). Instance : voir essais\\scripts-hfbf\\conf.py. Geste hdv-historique = lar puis las ; la fenêtre elle-même ne s'ouvre qu'à la souris.",
+      "quand_avant_rejeu_final": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ouvrir la fenêtre « Historique des ventes » (bouton A-RELEVER de l'HDV ; le jeu envoie lar)",
+        "ecran fenetre=hdv-historique attendre=5"
+      ],
+      "note_rejeu_final": "D1a-78 (rejeu final) : ❌ « cas enchaîné » (attendait la vente de base-eco-0005, 🤖 : personnage neuf qui ne se téléporte pas). Corrigé : la vente est faite dans le cas. L'ouverture de la fenêtre « Historique des ventes » est une souris : attendus écran étiquetés « bot ».",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0010",
+      "titre": "Un invendu rendu en banque apparaît dans l'onglet « Invendus » de l'historique",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "cas indépendant (rejeu final D1a-78) : il met lui-même en vente 1 Blé (289), puis une préparation en base passe la date de fin de l'offre dans le passé ; la réouverture de l'HDV rend l'invendu à la banque"
+      },
+      "quand": [
+        "chat texte=\".kamas 100000\"",
+        "fermer-fenetres",
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+          "lignes": "1"
+        },
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "Invendu rendu à la banque du compte"
+        },
+        {
+          "type": "journal",
+          "motif": "Historique du compte \\d+ : \\d+ vente\\(s\\), [1-9]\\d* invendu\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) > 0 FROM hdv_invendus WHERE Compte = :compte",
+          "attendu": 1
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests.L_historique_montre_ventes_et_invendus_du_compte_seulement_les_plus_recents_d_abord ; HdvVentesTests.Les_invendus_reviennent_en_banque_identiques",
+      "source": "étape D1b-66 (table hdv_invendus, laq.f4 = 1)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "historique",
+        "invendus",
+        "souris-par-le-mod"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "objets": [],
+        "quete": null,
+        "note": "une offre du compte dont la date de fin est passée (Expire mis dans le passé dans la copie)"
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        "préparation en base (geste à créer : le bot ne sait que lire les bases) : UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        "préparation en base (geste à créer : le bot ne sait que lire les bases) : UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "tour2": "la phrase « préparation en base » devient base-ecrire (hdv_offres.Expire relu en base à l'ouverture : GestesHdv.RendreInvendus → VentesHdv.RendreInvendus, « Expire <= maintenant »)",
+      "quand_tour2": [
+        "fermer",
+        "chat texte=\".reglage pin.actif false\"",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "fermer",
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE hdv_offres SET Expire = 1 WHERE Compte = :compte AND Gid = 289",
+          "lignes": "1"
+        },
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "tour3": "la vente du Blé était refusée (PasAssezDeKamas, serveur.log 04:07:17 : kamas mis à 0 par aiguillage-banque-0002), d'où 0 ligne à expirer : .kamas 100000 au départ",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-eco.json",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-eco-0012",
+      "titre": "Le prix proposé avant de vendre (kbz) donne le prix moyen et le meilleur prix de chaque lot",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kbz f1=289 apres_s=1.5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Prix de 289 : moyen \\d+, meilleurs \\["
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "lbl_averagePriceValue",
+          "dans": "basicItemCard",
+          "nombre": {
+            "min": 1
+          },
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "element": "A-RELEVER:meilleur prix d'un lot dans la case de vente",
+          "compte": {
+            "min": 1
+          },
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvMessagesVenteTests.Kcq_porte_le_prix_moyen_et_les_meilleurs_prix_en_f5",
+      "source": "bilan D1b-13 (kbz → kcq), réglage hdv.prix_moyen_ventes (D1b-66)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "prix-moyen"
+      ],
+      "quand_origine": [
+        "ouvrir l'HDV des ressources (« Vendre »)",
+        "poser le Blé (289) dans la case de vente (le jeu envoie kbz)"
+      ],
+      "fiche_origine": "base-eco.json",
+      "note_ecran": "Ouverture de l'HDV par le message du clic (iwo) : le geste « utiliser » attend un atelier (kgq) et referme (kla), il ne sert pas pour un HDV (à proposer au bot : utiliser … ouvert=kby fermer=0). Instance : voir essais\\scripts-hfbf\\conf.py. kbz envoyé par le bot (le jeu l'envoie en posant l'objet dans la case de vente). Le format ne compare pas une valeur de l'écran à une ligne du journal : nombre min 1 + capture ; comparer à la ligne « Prix de 289 : moyen N » du rapport.",
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "hdv-historique-0001",
+      "titre": "Un objet vendu à l'HDV apparaît dans l'onglet « Vendus » de la fenêtre « Historique des ventes »",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "on peut acheter sa propre offre (permis comme l'officiel) : un seul compte suffit"
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525221 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "envoyer op=kge f1=100 f2=uid:289 f3=1 apres_s=1.5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500",
+        "ecran-cliquer fenetre=AuctionHouseItemsList1 element=btn_buy index=0 puis=AuctionHouseConfirmPurchase",
+        "ecran-cliquer fenetre=AuctionHouseConfirmPurchase element=btn_confirm apres_ms=2000",
+        "hdv-historique",
+        "ecran-cliquer fenetre=hdv element=btn_sales puis=SalesHistory",
+        "ecran fenetre=SalesHistory attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "met en vente 1 × 289"
+        },
+        {
+          "type": "journal",
+          "motif": "achète l'offre \\d+ \\(1 × 289\\) à 100 kamas"
+        },
+        {
+          "type": "journal",
+          "motif": "Historique du compte \\d+ : [1-9]\\d* vente\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM hdv_ventes WHERE Vendeur = :compte AND Gid = 289",
+          "hausse": true
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SalesHistory",
+          "element": "lbl_item_name",
+          "compte": {
+            "min": 1
+          },
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SalesHistory",
+          "contient": "100",
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests (historique : ventes et invendus du compte) ; journal [HDV] Historique du compte … ; table hdv_ventes",
+      "source": "ETAPE D1b-47 (preuve attendue : historique d'une vente affiché) ; message las lu par REA (D1b-66)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "historique",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "ouvrir l'HDV des ressources (compétence 98 « Vendre »), mettre en vente 1 Blé (289) à 100 kamas, Valider",
+        "onglet Acheter (compétence 97) : catégorie céréales, Blé, acheter le lot de 1 à 100 kamas",
+        "ouvrir la fenêtre « Historique des ventes » (le jeu envoie lar)"
+      ],
+      "fiche_origine": "hdv-historique.json",
+      "note_ecran": "Ouverture de l'HDV par le message du clic (iwo) : le geste « utiliser » attend un atelier (kgq) et referme (kla), il ne sert pas pour un HDV (à proposer au bot : utiliser … ouvert=kby fermer=0). Instance : voir essais\\scripts-hfbf\\conf.py.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "hdv-historique-0002",
+      "titre": "À l'ouverture d'un HDV, le serveur envoie au jeu le prix moyen des objets déjà vendus (ivi)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 191104004,
+        "monstres": [],
+        "objets": [],
+        "quete": null,
+        "note": "après hdv-historique-0001 (au moins une vente du Blé notée)"
+      },
+      "quand": [
+        "fermer",
+        "marche case=354",
+        "envoyer op=iwo f1=525220 f2=515220 apres_s=1.5",
+        "ecran fenetre=AuctionHouse attendre=5",
+        "ecran-cliquer fenetre=hdv element=tab_label texte=ACHAT apres_ms=1000",
+        "ecran-cliquer fenetre=hdv element=checkboxLine_labelRight texte=Céréale apres_ms=1500",
+        "ecran-cliquer fenetre=hdv element=lbl_name contient=\"Blé [289]\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "Prix moyens envoyés au compte \\d+ : [1-9]\\d* objet\\(s\\)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) > 0 FROM hdv_ventes WHERE Gid = 289",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouseItemsList1",
+          "element": "lbl_itemAveragePrice",
+          "nombre": {
+            "min": 1
+          },
+          "absent": [
+            "-----"
+          ],
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "AuctionHouse",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.Hdv.HdvHistoriqueTests (prix moyen par unité, réglage hdv.prix_moyen_ventes) ; journal [HDV] Prix moyens envoyés (ligne ajoutée par D1b-47)",
+      "source": "ETAPE D1b-47 (prix moyen) ; ivi lu par REA (D1b-66 : elx.znr → AuctionHouseBuy.OnBidObjectListUpdate)",
+      "graine": null,
+      "etiquettes": [
+        "hdv",
+        "prix-moyen",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "ouvrir l'HDV des ressources (compétence 97 « Acheter »)"
+      ],
+      "fiche_origine": "hdv-historique.json",
+      "note_ecran": "Ouverture de l'HDV par le message du clic (iwo) : le geste « utiliser » attend un atelier (kgq) et referme (kla), il ne sert pas pour un HDV (à proposer au bot : utiliser … ouvert=kby fermer=0). Instance : voir essais\\scripts-hfbf\\conf.py. Avant D1b-47 la colonne montrait « ----- » (bilan D1b-13).",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "note_d1a89_pin": "D1a-89 : le code PIN n'est plus coupé, le bot le tape (protections.py)"
+    },
+    {
+      "id": "base-metiers-0003",
+      "titre": "Le four d'Incarnam ouvre toujours ses recettes et fabrique le Pain d'Incarnam",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54531091,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 4
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "marche case=317",
+        "envoyer op=iwo f1=499621 f2=489621 apres_s=1.5",
+        "ecran fenetre=Craft attendre=5",
+        "ecran-taper fenetre=Craft element=inp_recipeName saisie=\"Incarnam\" apres_ms=800",
+        "ecran-verifier fenetre=Craft element=lbl_name contient=\"Pain d'Incarnam\" si_echec=a-voir",
+        "envoyer op=kew f2=468",
+        "envoyer op=kep f1=1 f2=1 attendre=kdr"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:opened\\ with\\ skill|ouvert\\ avec\\ la\\ compétence)"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:Crafted|Fabriqué) 1 x 468\\b"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity), 0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 468",
+          "hausse": true,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Workshop] (essai D1a-34 : « Crafted 2 x 468 … +40 xp »)",
+      "source": "bilan D1a-34, essai au four",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "metiers": 200,
+        "monstres": [],
+        "objets": [],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "marche case=317",
+        "envoyer op=iwo f1=499621 f2=489621 apres_s=1.5",
+        "ecran fenetre=Craft attendre=5",
+        "ecran-verifier fenetre=Craft element=lbl_name contient=\"Pain d'Incarnam\" si_echec=a-voir",
+        "envoyer op=kew f2=468",
+        "envoyer op=kep f1=1 f2=1 attendre=kdr"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_avant_tour2": [
+        "fermer",
+        "marche case=317",
+        "envoyer op=iwo f1=499621 f2=489621 apres_s=1.5",
+        "ecran fenetre=Craft attendre=5",
+        "ecran-verifier fenetre=Craft element=lbl_name contient=\"Pain d'Incarnam\" si_echec=a-voir",
+        "envoyer op=kew f2=468",
+        "envoyer op=kep f1=1 f2=1 attendre=kdr"
+      ],
+      "tour2": "liste des recettes virtuelle (~30 lignes visibles sur 70) : le champ de recherche de la fenêtre Craft (inp_recipeName, relevé ecran-base-metiers-0003-1.json) filtre « Incarnam » avant ecran-verifier",
+      "alors_avant_jeu": [
+        {
+          "type": "journal",
+          "motif": "(?:opened\\ with\\ skill|ouvert\\ avec\\ la\\ compétence)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "contient": "Crafted"
+        },
+        {
+          "type": "objet",
+          "objet": 468,
+          "min": 1
+        }
+      ],
+      "tour2_jeu": "joué le 22/11 04:18 : le serveur a fabriqué (« [Atelier] Fabriqué 1 x 468 (recette niveau 1, métier 28 niveau 200) ») ; « Crafted » est l'ancienne ligne anglaise et le résultat n'arrive pas par itn (LISEZ-MOI, D1b-76) : motif français/anglais et la pile en base",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\base-metiers.json"
+    },
+    {
+      "id": "forge-0001",
+      "titre": "Sur la table de forgemagie, « Fusionner tout » demande un nombre de runes au serveur (kdx), qui le note",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=10 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=10 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "si_echec": "a-voir",
+          "motif": "(?:\\[Workshop\\]\\ Magus\\ table:\\ kdx\\ asks|\\[Atelier\\]\\ Table\\ de\\ forgemagie\\ :)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\]\\ Merge\\ all\\ 1519|\\[Atelier\\]\\ Tout\\ fusionner\\ 1519)",
+          "_d1a48": "contient d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "button_label",
+          "dans": "btn_mergeAll",
+          "texte": "FUSIONNER TOUT",
+          "visible": true
+        },
+        {
+          "type": "ecran",
+          "fenetre": "SmithMagic",
+          "element": "lbl_relicats",
+          "motif": "reliquat : \\d+ / 101"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "contient": "Forge : « Fusionner tout » :",
+          "si_echec": "a-voir",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "journal [Workshop] Magus table: kdx asks n rune(s) (merge all) ; si absent, le jeu envoie autre chose pour ce bouton : à capturer (doute noté au bilan D1b-64)",
+      "source": "bilan D1b-64 (manques.md, doute « ce que le jeu envoie »)",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout"
+      ],
+      "quand_origine": [
+        "ouvrir la table des cordomages (élément 520559, case 298)",
+        "poser la ceinture 6812 sur la table",
+        "glisser 10 runes Fo (1519) dans la case de la rune",
+        "cliquer « Fusionner tout »"
+      ],
+      "fiche_origine": "forge.json",
+      "note_ecran": "« utiliser » marche jusqu'à l'atelier et vérifie qu'il s'ouvre, puis le referme (kla) ; le iwo suivant le rouvre et le laisse ouvert pour l'écran (à proposer au bot : utiliser … fermer=0). Pose de l'objet et des runes (kcr) et « Fusionner tout » (kdx) envoyés comme le jeu ; si kdx n'est pas ce que le bouton envoie (doute D1b-64), un clic réel au bureau séparé tranchera."
+    },
+    {
+      "id": "forge-0002",
+      "titre": "« Fusionner tout » s'arrête quand la ligne atteint son maximum (ligne partie en dessous)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 100
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        {
+          "geste": "base-ecrire",
+          "base": "world",
+          "sql": "UPDATE CharacterItems SET Effects = replace(Effects, '[118,35,0,0]', '[118,25,0,0]') WHERE CharacterId = :perso AND Uid = (SELECT MAX(Uid) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 6812 AND Position = 63)",
+          "lignes": "1"
+        },
+        "deconnexion s=2",
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1519 x\\d+: \\d+ laid, \\d+ entered, stopped: maximum atteint)|(?:\\[Atelier\\] Tout fusionner 1519 x\\d+ : \\d+ posée\\(s\\), \\d+ entrée\\(s\\), arrêt : maximum atteint)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Forge : « Fusionner tout » :"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_s_arrete_au_maximum_de_la_ligne",
+      "source": "MoteurForge.FusionnerTout (atelier, cahier 6.6) ; réglage forge.fusion_tout_arret_max",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod",
+        "sans-jeu-seul"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant) ; c'est la cause probable de l'absence de « maximum atteint » : FusionTout.Arret ne s'arrête au maximum que si la ligne Force partait sous son maximum (35), faux pour une ceinture déjà forgée",
+      "quand_tour2": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=100 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=100 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "tour3": "fiche fausse, pas un défaut du jeu : .item donne l'objet avec le jet maximum de son modèle (Equipment.GrantAsync : TryGetItemTemplateEffects ; base de l'atelier : chaque ceinture 6812 neuve a [118,35,0,0] et j=118:35, Force 21 à 35) ; la ligne Force part donc AU maximum, et FusionTout.Arret ne dit « maximum atteint » que si elle partait dessous (partiSousLeMax, FusionTout.cs:43 ; « une ligne déjà au maximum continue en over »). Préparation : Force de la ceinture du cas mise à 25 en base, puis reconnexion pour que le serveur relise le sac (inventaire gardé en mémoire) : sans jeu",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0003",
+      "titre": "« Fusionner tout » s'arrête dès qu'une ligne baisse quand la case « S'arrêter si une ligne baisse » est cochée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1545,
+            "quantite": 30
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret oui\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=30 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1545 x\\d+: \\d+ laid, \\d+ entered, stopped: (arrêt : .+ a baissé|maximum atteint))|(?:\\[Atelier\\] Tout fusionner 1545 x\\d+ : \\d+ posée\\(s\\), \\d+ entrée\\(s\\), arrêt : (?!arrêt)(.+ a baissé|maximum atteint))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "message",
+          "contient": "Forge : « Fusionner tout » :"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_s_arrete_si_une_ligne_baisse_quand_la_case_est_cochee",
+      "source": "bilan D1b-25 (case gardée par ForgeServeur.Cocher, pas branchée) ; FusionTout.Arret",
+      "graine": null,
+      "note": "Hasard du serveur : l'arrêt vient d'une baisse ou du maximum ; la ligne de journal dit lequel.",
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret oui\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=30 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret oui\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=30 f2=uid:1545 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=30 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0004",
+      "titre": "Case décochée : « Fusionner tout » continue après une ligne qui baisse",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1519,
+            "quantite": 5
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=5 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=5 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1519 x\\d+: \\d+ laid)|(?:\\[Atelier\\] Tout fusionner 1519 x\\d+ : \\d+ posée\\(s\\),)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "a baissé."
+          ]
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_continue_si_la_case_est_decochee",
+      "source": "FusionTout.Arret (arretSiBaisse faux)",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=5 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=5 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "chat texte=\".forge arret non\"",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=5 f2=uid:1519 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=5 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0005",
+      "titre": "Une rune refusée arrête « Fusionner tout » sans être dépensée (rune Ra sous le niveau 60 du métier)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 50,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1551,
+            "quantite": 3
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=3 f2=uid:1551 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=3 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "1551 (?:refused on|refusée sur) 6812 ?: .*60"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1551 x\\d+: 0 laid, 0 entered, stopped: rune bloquée)|(?:\\[Atelier\\] Tout fusionner 1551 x\\d+ : 0 posée\\(s\\), 0 entrée\\(s\\), arrêt : rune bloquée)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1551",
+          "difference": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Fusionner_tout_s_arrete_sur_une_rune_refusee_sans_la_depenser",
+      "source": "MoteurForge.EtatRune (niveau Ra 60) ; FusionTout.Arret",
+      "graine": null,
+      "etiquettes": [
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=3 f2=uid:1551 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=3 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=3 f2=uid:1551 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=3 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "1551 (?:refused on|refusée sur) 6812 ?: .*60"
+        },
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1551 x\\d+: 0 laid, 0 entered, stopped: rune bloquée)|(?:\\[Atelier\\] Tout fusionner 1551 x\\d+ : 0 posée\\(s\\), 0 entrée\\(s\\), arrêt : rune bloquée)",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantity) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1551",
+          "attendu": 3
+        }
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant) ; attendu « 3 runes Ra » → « difference 0 » (aucune rune dépensée)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "forge-0006",
+      "titre": "« Fusionner tout » avec des runes Ga PA s'arrête dès que l'exo est posée",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 54530069,
+        "metiers": 200,
+        "objets": [
+          {
+            "objet": 6812,
+            "quantite": 1
+          },
+          {
+            "objet": 1557,
+            "quantite": 40
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=recent:6812 attendre=kfb",
+        "envoyer op=kcr f1=40 f2=uid:1557 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=40 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4",
+        "envoyer op=kla apres_s=2"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "(?:\\[Workshop\\] Merge all 1557 x\\d+: \\d+ laid, 1 entered, stopped: (exo posée|rune bloquée))|(?:\\[Atelier\\] Tout fusionner 1557 x\\d+ : \\d+ posée\\(s\\), 1 entrée\\(s\\), arrêt : (exo posée|rune bloquée))",
+          "_d1a48": "motif d'avant la console en français, ou le nouveau"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "test xUnit Astresang.Tests.Economy.FusionToutTests.Une_ligne_deja_au_maximum_continue_en_over_et_une_exo_posee_arrete",
+      "source": "FusionTout.Arret (exo posée) ; garantie au 30e essai (forge.exo_garantie)",
+      "graine": null,
+      "note": "« rune bloquée » si la limite des 101 refuse l'exo avant qu'elle passe (objet déjà chargé en over).",
+      "etiquettes": [
+        "exo",
+        "fusionner-tout",
+        "souris-par-le-mod"
+      ],
+      "quand_origine": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=40 f2=uid:1557 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=40 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "utiliser element=520559 competence=164",
+        "envoyer op=iwo f1=530559 f2=520559 attendre=kgq",
+        "ecran fenetre=SmithMagic attendre=5",
+        "envoyer op=kcr f1=1 f2=uid:6812 attendre=kfb",
+        "envoyer op=kcr f1=40 f2=uid:1557 attendre=kfb",
+        "ecran fenetre=SmithMagic",
+        "envoyer op=kdx f1=40 apres_s=1",
+        "envoyer op=kep f1=1 f2=1 apres_s=4"
+      ],
+      "tour2": "cas indépendant : fermer + fermer-fenetres au début, table fermée à la fin (kla → khd : la V247 la ferme à l'écran) ; la ceinture posée est celle du cas (recent:6812 ; uid: prenait la plus ancienne, déjà forgée par un cas d'avant)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\forge.json"
+    },
+    {
+      "id": "banque-coffre-0004",
+      "titre": "Le menu « Déplacer l'objet vers › Coffre 2 » n'est plus grisé et déplace la pile",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          },
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer-fenetres",
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "reglage-base cle=coffre_guilde.niveaux_onglets valeur=1,1,1,1",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-survoler fenetre=contextMenuRoot element=listElement_content avec=\"Déplacer l'objet vers\" ms=1500",
+        "ecran-verifier fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" apres_ms=1500"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ déplace 289×10 de l'onglet 1 à l'onglet 2\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantite) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 2",
+          "attendu": 10
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Kgy_deplace_un_objet_vers_un_autre_onglet_avec_les_deux_droits",
+      "source": "bilan D1b-17 (menu grisé) ; D1b-73 (ito.f1 = types acceptés, kgy)",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "kgy",
+        "souris-par-le-mod"
+      ],
+      "note": "À voir à l'écran : le menu n'est pas grisé ; la pile quitte l'onglet 1.",
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=Déplacer apres_ms=1200",
+        "ecran-verifier fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" apres_ms=1500"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "quand_tour1": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=Déplacer apres_ms=1200",
+        "ecran-verifier fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" apres_ms=1500"
+      ],
+      "tour2": "le relevé du 1er tour montre le menu principal sans sous-menu après le clic sur « Déplacer l'objet vers » : le sous-menu s'ouvre au survol ; clic remplacé par ecran-survoler (1,2 s)",
+      "quand_tour2": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisMenu\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "deposer objet=289 quantite=10",
+        "ecran-cliquer fenetre=coffre-guilde element=itemSlot_itemTile dans=guildChestWindow droit=1 puis=contextMenuRoot",
+        "ecran-survoler fenetre=contextMenuRoot element=listElement_label contient=Déplacer ms=1200",
+        "ecran-verifier fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" actif=true si_echec=bot",
+        "ecran-cliquer fenetre=contextMenuRoot element=listElement_label contient=\"Coffre 2\" apres_ms=1500"
+      ],
+      "tour3": "survol du libellé : le sous-menu ctr_subMenu reste vide (rect [697,583,277,0], relevé geste-banque-coffre-0004-2-apres.json) alors que les onglets 1,1,1,1 sont appliqués ; dernier essai : survol de la ligne entière (listElement_content). Si toujours vide : défaut du jeu probable (le jeu ne remplit pas « Déplacer l'objet vers »)",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\banque-coffre.json"
+    },
+    {
+      "id": "banque-coffre-0005",
+      "titre": "Le meneur renomme l'onglet 1 (clic droit sur l'onglet) : le nouveau nom s'affiche et reste en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisNom\"",
+        "chat texte=\".coffre 1\"",
+        "ecran fenetre=GuildChest attendre=5",
+        "envoyer op=jlp f1=\"Ressources\" f2=1 f4=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ modifie l'onglet 1 : « Ressources »"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT o.Nom FROM CoffreGuildeOnglets o JOIN Guilds g ON g.Id = o.Guilde WHERE g.Name = 'EssaisNom' AND o.Onglet = 1",
+          "attendu": "Ressources"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "GuildChest",
+          "element": "header_titleLabel",
+          "dans": "guildChestWindow",
+          "texte": "Ressources",
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "contient": "Onglet 1 du coffre modifié.",
+          "si_echec": "ko",
+          "attente_s": 5
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests (renommage avec et sans droit, nom trop long)",
+      "source": "bilan D1b-17 (renommer non fait) ; D1b-73 (jlp ; ordre f2 onglet / f4 icône à confirmer à l'écran)",
+      "graine": null,
+      "note": "À voir à l'écran : l'onglet 1 s'appelle « Ressources ». si le journal dit « modifie l'onglet » avec un autre numéro ou une icône bizarre, l'ordre f2/f4 de jlp est inversé (ESSAIS-BETA D1b-73)",
+      "etiquettes": [
+        "coffre",
+        "jlp"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisNom\"",
+        "chat texte=\".coffre 1\"",
+        "clic droit sur l'onglet 1 › Modifier, nom « Ressources », Valider (jlp)"
+      ],
+      "fiche_origine": "banque-coffre.json",
+      "note_ecran": "jlp envoyé par le bot (f4 = icône 1, choix prudent) : prouve l'affichage du nom ; l'ordre f2/f4 du vrai menu (Modifier › Valider) reste à voir par un clic réel (ESSAIS-BETA D1b-73)."
+    },
+    {
+      "id": "guilde-0003",
+      "titre": "Le meneur déplace une pile de l'onglet 1 à l'onglet 2 (kgy) : même objet, autre onglet",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          },
+          {
+            "objet": 289,
+            "quantite": 10
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisDeplacer\"",
+        "reglage-base cle=coffre_guilde.niveaux_onglets valeur=1,1,1,1",
+        "chat texte=\".coffre 1\"",
+        "deposer objet=289 quantite=10",
+        "coffre-deplacer objet=289 onglet=2 de=1 quantite=10",
+        "attendre s=1",
+        "reglage-base cle=coffre_guilde.niveaux_onglets valeur=defaut redemarrer=non"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ déplace 289×10 de l'onglet 1 à l'onglet 2\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantite) FROM CoffreGuildeObjets WHERE Guilde = (SELECT GuildId FROM GuildMembers WHERE CharacterId = :perso) AND Gid = 289 AND Onglet = 2",
+          "attendu": 10
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Kgy_deplace_un_objet_vers_un_autre_onglet_avec_les_deux_droits",
+      "source": "bilan D1b-17 « Ce qui reste » (menu grisé) ; REA D1b-73 (kgy, dropTypeLimitation)",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "kgy"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisDeplacer\"",
+        "chat texte=\".reglage coffre_guilde.niveaux_onglets 1,1,1,1\"",
+        "chat texte=\".coffre 1\"",
+        "dépose 10 objets 289 (kcr { f1: 10, f2: uid })",
+        "clic droit sur la pile › Déplacer l'objet vers › Coffre 2 (kgy { f1: uid, f2: 2, f3: 10 })"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ déplace 289×10 de l'onglet 1 à l'onglet 2\\."
+        },
+        {
+          "type": "base",
+          "requete": "SELECT SUM(Quantite) FROM CoffreGuildeObjets WHERE Gid = 289 AND Onglet = 2",
+          "attendu": 10
+        }
+      ],
+      "tour2": "Phrases → deposer + coffre-deplacer (kgy) ; .guilde quitter d'abord ; somme limitée à sa guilde ; réglage des onglets remis.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\guilde-d1b73.json"
+    },
+    {
+      "id": "guilde-0004",
+      "titre": "Le meneur renomme l'onglet 1 et le limite aux ressources (jlp) : le nom est gardé en base",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 154010883,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1575,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "chat texte=\".guilde quitter\"",
+        "chat texte=\".guilde créer EssaisNom\"",
+        "chat texte=\".coffre 1\"",
+        "envoyer op=jlp f1=\"Ressources\" f2=1 f3=34 f4=76",
+        "attendre s=1"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Coffre de guilde\\] .+ modifie l'onglet 1 : « Ressources »"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT Nom FROM CoffreGuildeOnglets WHERE Onglet = 1 AND Nom = 'Ressources'",
+          "attendu": "Ressources"
+        }
+      ],
+      "mode": "sans-jeu",
+      "preuve_serveur": "Astresang.Tests.CoffreGuilde.CoffreGuildeRepriseTests.Jlp_renomme_un_onglet_avec_le_droit_de_gerer_seulement",
+      "source": "bilan D1b-17 « Ce qui reste » (renommer un onglet) ; REA D1b-73 (jlp)",
+      "graine": null,
+      "etiquettes": [
+        "coffre",
+        "jlp"
+      ],
+      "quand_origine": [
+        "chat texte=\".guilde créer EssaisNom\"",
+        "chat texte=\".coffre 1\"",
+        "clic droit sur l'onglet 1 › nom « Ressources », icône, types cochés › Enregistrer (jlp { f1: \"Ressources\", f2: 1, f3: types, f4: icône })"
+      ],
+      "tour2": "Phrase → envoyer op=jlp f1=\"Ressources\" f2=1 (onglet) f3=34 (type du blé 289) f4=76 (icône de départ) ; .guilde quitter d'abord.",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\guilde-d1b73.json"
+    },
+    {
+      "id": "familiers-naissance-0002",
+      "titre": "Le familier neuf porté prend l'XP du combat (il n'est plus compté complet)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.xpfamilier 30",
+        "combat monstre=31 nombre=4 grade=1 jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne",
+          "si_echec": "bot"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Chat",
+          "element": "content",
+          "contient": "Votre familier gagne",
+          "attente_s": 5,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NaissanceFamiliersTests.Un_familier_neuf_part_du_niveau_0_sans_bonus_et_au_niveau_regle_sinon (ServiceFamiliers.Calculer : neuf → don, modèle complet → rien)",
+      "source": "bilan D1b-63 (« Familiers neufs au niveau 0 : en attente »), D1b-68",
+      "graine": null,
+      "quand_origine": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "tour2": "même correction que familiers-0003 : groupe posé par .monstre sur 153879300 ; le Chacha neuf du cas équipé (recent=1)",
+      "alors_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne"
+        }
+      ],
+      "tour3": "le serveur donne l'XP (journal [Familiers] Combat #… niveau 0 → 61) et envoie le message (trafic S>C lqn 84 octets à la même milliseconde) : le bot ne note pas un lqn reçu pendant le combat → attendu message en 🤖, preuve écran (chat) en 👀",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\familiers-naissance.json"
+    },
+    {
+      "id": "familiers-0003",
+      "titre": "Un combat gagné donne 30 % de l'XP au familier porté remis au niveau 0, qui passe des paliers",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": 153879300,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 0",
+        "chat texte=.xpfamilier 30",
+        "combat monstre=31 nombre=4 grade=1 jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne",
+          "si_echec": "bot"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Position = 8 AND Effects LIKE '%2819%' AND Effects LIKE '%2821%'",
+          "attendu": 1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "Chat",
+          "element": "content",
+          "contient": "Votre familier gagne",
+          "attente_s": 5,
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "ReglesFamiliersTests.Trente_pourcent_du_gain_font_monter_le_familier_et_recalculent_ses_bonus ; prouvé en jeu par D1b-10 (niveau 0 → 30 → 35)",
+      "source": "bilan D1b-10, D1b-10-03",
+      "graine": null,
+      "quand_origine": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "quand_tour1": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "chat texte=.xpfamilier 30",
+        "combat groupe=petit jouer=fin",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "tour2": "« combat groupe=petit » sur une carte sans groupe → groupe posé par .monstre (Larves 31, carte 153879300 comme les fiches de combat) ; Chacha équipé par le geste equiper recent=1 (le plus récent, celui du cas)",
+      "alors_tour2": [
+        {
+          "type": "journal",
+          "motif": "\\[Familiers\\] Combat #\\d+ : le personnage \\d+ donne \\d+ XP \\(30 % de \\d+\\) à son familier 1728"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Position = 8 AND Effects LIKE '%2819%' AND Effects LIKE '%2821%'",
+          "attendu": 1
+        }
+      ],
+      "tour3": "le serveur donne l'XP (journal [Familiers] Combat #… niveau 0 → 61) et envoie le message (trafic S>C lqn 84 octets à la même milliseconde) : le bot ne note pas un lqn reçu pendant le combat → attendu message en 🤖, preuve écran (chat) en 👀",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\familiers-xp.json"
+    },
+    {
+      "id": "familiers-0004",
+      "titre": "Une Croquette enrichie donne 500 XP au familier porté (niveau 0 → 38)",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 20125,
+            "quantite": 3
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Familiers] Nourriture : l'objet 20125 donne 500 XP au familier 1728"
+        },
+        {
+          "type": "journal",
+          "contient": "niveau 0 → 38"
+        },
+        {
+          "type": "message",
+          "contient": "Votre familier gagne 500 XP et passe au niveau 38 !"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 1728 AND Position = 8 AND Effects LIKE '%2819,%500%'",
+          "attendu": 1
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20125",
+          "difference": -1
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "contient": "Votre familier gagne 500 XP et passe au niveau 38 !",
+          "si_echec": "a-voir",
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "inventaire",
+          "element": "A-RELEVER:quantité d'une case d'objet du sac (Croquette enrichie)",
+          "nombre": {
+            "egal": 2
+          },
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "inventaire",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.Une_croquette_donne_500_XP_et_fait_passer_les_paliers",
+      "source": "D1b-63 (effet 2820, base de référence 3.7 : Croquette enrichie +500 XP)",
+      "graine": null,
+      "note": "Si le jeu n'envoie pas « utiliser » (iuu) pour une ressource : rien au journal [Familiers], un message inconnu au journal ; voir ESSAIS-BETA D1b-63.",
+      "quand_origine": [
+        "équiper le Chacha (1728) dans la case du familier",
+        "chat texte=.familiermj 0",
+        "utiliser une Croquette enrichie (20125) : double-clic, sinon la glisser sur le familier"
+      ],
+      "fiche_origine": "familiers-xp.json",
+      "note_ecran": "Texte : textes_familiers.json fr.gain.niveau.",
+      "quand_avant_d1a79": [
+        "fermer",
+        "équiper le Chacha (1728) dans la case du familier (isi { f1: uid, f2: 1, f3: 8 } : envoyé par le bot le 21/11, le serveur le reçoit mais ne répond pas ; glisser à la souris à faire)",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=20125",
+        "ouvrir l'inventaire (touche I)",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "quand_avant_rejeu_final": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=20125",
+        "ouvrir l'inventaire (touche I)",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "note_rejeu_final": "D1a-78 (rejeu final) : compte des croquettes en relatif (−1 par rapport au départ) : les croquettes laissées par d'autres cas ne faussent plus le cas.",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "familiers-0005",
+      "titre": "Un familier obtenu en jeu (complet, sans niveau) refuse la croquette, qui reste dans le sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 20125,
+            "quantite": 1
+          }
+        ],
+        "quete": null,
+        "note": "familier complet = niveau 100, obtenu par .familiermj 100 (pas par .item, qui donne un familier neuf de niveau 0)"
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 100",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "l'objet 20125 refusé (message 1/1)"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Familiers] Nourriture"
+          ]
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20125",
+          "difference": 0
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.Une_croquette_ne_depasse_pas_le_niveau_100_et_un_familier_complet_la_refuse",
+      "source": "D1b-10 (ancien familier sans niveau = complet), D1b-63",
+      "graine": null,
+      "etant_donne_origine": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 20125,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand_origine": [
+        "fermer",
+        "fermer-fenetres",
+        "equiper objet=1728 position=familier recent=1",
+        "chat texte=.familiermj 100",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "gestes de la fiche regroupée hdv-forge-banque-familiers.json (même cas)"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ],
+      "alors_origine": [
+        {
+          "type": "journal",
+          "contient": "l'objet 20125 refusé (message 1/1)"
+        },
+        {
+          "type": "journal",
+          "absent": [
+            "[Familiers] Nourriture"
+          ]
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20125",
+          "attendu": 1
+        }
+      ],
+      "tour2": "attendu « 1 croquette au sac » (faux : 2 restent de familiers-0004) remplacé par « difference 0 » : la croquette donnée à la préparation n'est pas mangée",
+      "reporte_de": "<notes>\\D1a-82-valider-par-le-bot-les-61-etapes-a-debogue\\essais\\tour2-bot\\fiches\\familiers-xp.json"
+    },
+    {
+      "id": "familiers-0006",
+      "titre": "Sans familier porté, la croquette est refusée et reste dans le sac",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 20125,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "fermer-fenetres",
+        "desequiper objet=1728 absent=ok",
+        "utiliser-objet objet=20125",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "l'objet 20125 refusé (message 1/1)"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COUNT(*) FROM CharacterItems WHERE CharacterId = :perso AND Position = 8",
+          "attendu": 0,
+          "si_echec": "bot"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 20125",
+          "difference": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "inventaire",
+          "element": "itemSlot_itemTile",
+          "absent": [
+            "Chacha"
+          ],
+          "si_echec": "a-voir",
+          "dans": "slot_8"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "source": "ocr",
+          "contient": "conditions",
+          "si_echec": "a-voir"
+        },
+        {
+          "type": "ecran",
+          "fenetre": "inventaire",
+          "capture": true
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.L_effet_2820_est_traite_et_sans_familier_porte_l_objet_reste_dans_le_sac",
+      "source": "D1b-63",
+      "graine": null,
+      "quand_origine": [
+        "retirer le familier ou la monture de la case 8",
+        "utiliser la Croquette enrichie (20125)"
+      ],
+      "fiche_origine": "familiers-xp.json",
+      "note_ecran": "Le geste « retirer le familier de la case 8 » est remplacé par une vérification en base (case 8 vide, sinon 🤖 : état de départ pas tenu) ; le compte admin d'essai n'y porte rien d'habitude.",
+      "quand_avant_rejeu_final": [
+        "fermer",
+        "utiliser-objet objet=20125",
+        "ouvrir l'inventaire (touche I)",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "note_rejeu_final": "D1a-78 (rejeu final) : ❌ « fiche et bot ». Corrigé : le familier est retiré par le geste desequiper (absent=ok) au lieu de compter sur l'état laissé par les cas d'avant ; croquettes comptées en relatif (0) au lieu de 1 absolu (les cas 0004 et 0005 en laissaient) ; l'attendu « message conditions » est retiré (le message n° 1 du client n'existe qu'à l'écran, il n'est jamais envoyé au bot) : le texte reste jugé par l'attendu écran OCR (👀).",
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    },
+    {
+      "id": "familiers-0007",
+      "titre": "La Potion d'expérience pour monture donne 4 000 XP au familier ou montilier porté",
+      "etant_donne": {
+        "personnage": "admin",
+        "carte": null,
+        "monstres": [],
+        "objets": [
+          {
+            "objet": 1728,
+            "quantite": 1
+          },
+          {
+            "objet": 28294,
+            "quantite": 1
+          }
+        ],
+        "quete": null
+      },
+      "quand": [
+        "fermer",
+        "envoyer op=iuk f1=1 f2=uid:1728 f3=8 apres_s=1",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=28294",
+        "ecran-ouvrir fenetre=inventaire",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "alors": [
+        {
+          "type": "journal",
+          "contient": "[Familiers] Nourriture : l'objet 28294 donne 4000 XP au familier 1728"
+        },
+        {
+          "type": "base",
+          "requete": "SELECT COALESCE(SUM(Quantity),0) FROM CharacterItems WHERE CharacterId = :perso AND Gid = 28294",
+          "attendu": 0
+        },
+        {
+          "type": "ecran",
+          "fenetre": "*",
+          "contient": "Votre familier gagne 4000 XP",
+          "si_echec": "a-voir",
+          "attente_s": 5
+        },
+        {
+          "type": "ecran",
+          "fenetre": "inventaire",
+          "absent": [
+            "Potion d'expérience pour monture"
+          ],
+          "si_echec": "a-voir"
+        }
+      ],
+      "mode": "avec-jeu",
+      "preuve_serveur": "NourritureFamiliersTests.Une_croquette_donne_500_XP_et_fait_passer_les_paliers (même règle, autre montant) ; ItemUseHandler (iuu)",
+      "source": "D1b-63 (effet 2820 de 28294 : 4 000)",
+      "graine": null,
+      "quand_origine": [
+        "équiper le Chacha (1728)",
+        "chat texte=.familiermj 0",
+        "utiliser la Potion d'expérience pour monture (28294)"
+      ],
+      "fiche_origine": "familiers-xp.json",
+      "note_ecran": "XP +4 000 : lue en base/journal ; à l'écran par le chat (fr.gain « Votre familier gagne {0} XP »).",
+      "quand_avant_d1a79": [
+        "fermer",
+        "équiper le Chacha (1728) dans la case du familier (isi { f1: uid, f2: 1, f3: 8 } : envoyé par le bot le 21/11, le serveur le reçoit mais ne répond pas ; glisser à la souris à faire)",
+        "chat texte=.familiermj 0",
+        "utiliser-objet objet=28294",
+        "ouvrir l'inventaire (touche I)",
+        "ecran fenetre=inventaire attendre=5"
+      ],
+      "traduit_souris": {
+        "par": "developpement\\D1a-81-…\\essais\\souris-tout\\scripts\\traduire.py",
+        "le": "2026-11-21",
+        "quoi": "phrases souris (et geste « inventaire », vraie souris) traduites en gestes ecran-*"
+      },
+      "etiquettes": [
+        "souris-par-le-mod"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "le": "2026-11-21",
+      "par": "D1a-79",
+      "quoi": "forge-0003 : motif « arrêt : » une seule fois (D1b-98 point 8) ; banque-coffre-0005 : la phrase « Onglet 1 du coffre modifié. » existe (D1b-98 point 5), si_echec ko"
+    },
+    {
+      "le": "2026-11-21",
+      "par": "D1a-79",
+      "quoi": "5 geste(s) « équiper le familier » joués par iuk { f1 1, f2 uid, f3 8 } (D1b-98 point 7 : isi n'existe plus)"
+    },
+    {
+      "le": "2026-11-21",
+      "par": "D1a-79",
+      "quoi": "base-eco-0004 : « reste 27 dans le sac » remplacé par un motif (le sac de départ peut déjà avoir du Blé, piles regroupées depuis D1b-98) ; vu au rejeu"
+    }
+  ]
+}
