@@ -1,0 +1,1926 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 86,
+  "id_world_db": 86,
+  "nom": "Horologium de XLII",
+  "nom_world_db": "Relojarium de XLII (es)",
+  "niveau": 170,
+  "boss": [
+   3849
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 143917569
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Horologium de XLII (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\donjons\\horologium-de-xlii.md",
+   "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+  }
+ },
+ "monstres": [
+  {
+   "id": 3849,
+   "nom": "XLII",
+   "nom_world_db": "XLII (es)",
+   "role": "boss",
+   "pv": [
+    8800,
+    9700,
+    11000,
+    12000,
+    13000,
+    13000
+   ],
+   "sorts": [
+    5121,
+    5122,
+    5123
+   ],
+   "passifs": [
+    {
+     "sort": 5106,
+     "grade": 1,
+     "nom": "Buff de Hora (es)",
+     "source": "grades[].startingSpellId"
+    },
+    {
+     "sort": 5106,
+     "grade": 2,
+     "nom": "Buff de Hora (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3850,
+   "nom": "Auroraire",
+   "nom_world_db": "Aurorario (es)",
+   "role": "objet_de_combat",
+   "pv": [
+    4200,
+    4200,
+    4200,
+    4200,
+    4200,
+    4200
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 5104,
+     "grade": 1,
+     "nom": "Hora del Tiempo (es)",
+     "source": "grades[].startingSpellId"
+    },
+    {
+     "sort": 5104,
+     "grade": 2,
+     "nom": "Hora del Tiempo (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3840,
+   "nom": "Trezz",
+   "nom_world_db": "Trezz (es)",
+   "role": "monstre",
+   "pv": [
+    3900,
+    4000,
+    4100,
+    4100,
+    4200,
+    4200
+   ],
+   "sorts": [
+    5035,
+    5036
+   ],
+   "passifs": [
+    {
+     "sort": 5050,
+     "grade": 1,
+     "nom": "Ira Cional (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3841,
+   "nom": "Vindeux",
+   "nom_world_db": "Vintydós (es)",
+   "role": "monstre",
+   "pv": [
+    3900,
+    4000,
+    4100,
+    4100,
+    4200,
+    4200
+   ],
+   "sorts": [
+    5039,
+    5040
+   ],
+   "passifs": [
+    {
+     "sort": 5050,
+     "grade": 1,
+     "nom": "Ira Cional (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3842,
+   "nom": "Trantroa",
+   "nom_world_db": "Trentytrés (es)",
+   "role": "monstre",
+   "pv": [
+    3900,
+    4000,
+    4100,
+    4100,
+    4200,
+    4200
+   ],
+   "sorts": [
+    5042,
+    5043
+   ],
+   "passifs": [
+    {
+     "sort": 5050,
+     "grade": 1,
+     "nom": "Ira Cional (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3843,
+   "nom": "Seith",
+   "nom_world_db": "Sieth (es)",
+   "role": "monstre",
+   "pv": [
+    3900,
+    4000,
+    4100,
+    4100,
+    4200,
+    4200
+   ],
+   "sorts": [
+    5045,
+    5046
+   ],
+   "passifs": [
+    {
+     "sort": 5050,
+     "grade": 1,
+     "nom": "Ira Cional (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3844,
+   "nom": "Soissanth",
+   "nom_world_db": "Sesenth (es)",
+   "role": "monstre",
+   "pv": [
+    3900,
+    4000,
+    4100,
+    4100,
+    4200
+   ],
+   "sorts": [
+    5048,
+    5049
+   ],
+   "passifs": [
+    {
+     "sort": 5050,
+     "grade": 1,
+     "nom": "Ira Cional (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "XLI-1",
+   "porteur": 3843,
+   "nom": "Tourbête",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tourbête : Frappe du 100 dans l'élément air et du 100 dans l'élément eau. Se lance jusqu'à 3PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 75
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5045,
+     "nom": "Tourbête",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-2",
+   "porteur": 3843,
+   "nom": "Massue",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Massue : Frappe du 100 dans l'élément terre, du 100 dans l'élément feu et du 100 dans l'élément neutre. Se lance uniquement en mêlée (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 76
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5046,
+     "nom": "Massue",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-3",
+   "porteur": 3844,
+   "nom": "Poinzon",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Poinzon : Met un poison de 45 dommages neutre (frappe environ 250) pour 2 tours (cumulable 2 fois maximum) qui se déclenche à chaque début de tour du personnage ciblé. Se lance de 5 à 10PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 84
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5048,
+     "nom": "Poinzon",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-4",
+   "porteur": 3844,
+   "nom": "Taplaudissement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Taplaudissement : Met un poison de 1PA font perdre 5PV air pour 2 tours (non cumulable). Se lance uniquement en ligne de 5 à 10PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 85
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5049,
+     "nom": "Taplaudissement",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-5",
+   "porteur": 3842,
+   "nom": "Brute Haleine",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Brute Haleine : Frappe du 250 dans l'élément neutre en zone croix de taille 1 et frappe une seconde ligne en fonction de ses PV manquants dans l'élément neutre (33% des PV manquants de Trantroa). Se lance uniquement en ligne jusqu'à 3PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 91
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5042,
+     "nom": "Brute Haleine",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-6",
+   "porteur": 3842,
+   "nom": "Poing terne",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Poing terne : Frappe du 250 dans l'élément feu en zone croix de taille 1 et frappe une seconde ligne en fonction de ses PV manquants dans l'élément feu (33% des PV manquants de Trantroa). Se lance uniquement en diagonale jusqu'à 3PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 92
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5043,
+     "nom": "Poing terne",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-7",
+   "porteur": 3840,
+   "nom": "Rayons entravants",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Rayons entravants : Frappe du 350 dans l'élément feu et vole 4PM pour 1 tour. Se lance uniquement en ligne jusqu'à 5PO sans ligne de vue (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 98
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5035,
+     "nom": "Rayons entravants",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-8",
+   "porteur": 3840,
+   "nom": "Rebond manqué",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Rebond manqué : Frappe du 400 dans l'élément terre en vol de vie et met l'état Insoignable pour 1 tour. Se lance uniquement en mêlée (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 99
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5036,
+     "nom": "Rebond manqué",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-9",
+   "porteur": 3841,
+   "nom": "Massurance",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Massurance : Frappe du 300 dans l'élément air et met l'état Pesanteur pour 1 tour. Se lance uniquement en ligne jusqu'à 6PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 105
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5039,
+     "nom": "Massurance",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-10",
+   "porteur": 3841,
+   "nom": "Mécontentement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Mécontentement : Frappe du 300 dans l'élément eau et retire 3PA pour 1 tour (non cumulable). Se lance uniquement en ligne de 2 à 5PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 106
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5040,
+     "nom": "Mécontentement",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-11",
+   "porteur": 3849,
+   "nom": "Coquetterie",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Coquetterie : Frappe du 500 dans l'élément air en zone cercle de rayon 2 et retire 1 à la durée des effets des personnages dans la zone d'effet. Se lance uniquement autour de lui ou à 1PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 115
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5121,
+     "nom": "Coquetterie",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-12",
+   "porteur": 3849,
+   "nom": "Souffle démoniaque",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Souffle démoniaque : Frappe du 650 dans l'élément eau et met l'état Pacifiste pour 1 tour. Se lance jusqu'à 3PO sans ligne de vue (lançable 3 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 116
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5122,
+     "nom": "Souffle démoniaque",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-13",
+   "porteur": 3849,
+   "nom": "Dérèglement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Dérèglement : Échange de position avec un de ses alliés. Se lance à une portée infinie (lançable 2 fois par tour). Ce sort ne peut être lancé uniquement si XLII est dans l'état Dérèglement (obtenu si il a été déplacé).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 117
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5123,
+     "nom": "Dérèglement",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-14",
+   "porteur": 3843,
+   "nom": "Rage Mahal : Seith",
+   "declencheur": {
+    "type": "lignes_de_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Si sa vitalité est supérieure à 50% il attire son attaquant de 1 case, à l'inverse si sa vitalité est inférieure à 50% il se boost de 50 dommages critiques par ligne de dommages reçue.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 58
+    },
+    {
+     "source": "G1",
+     "ligne": 60
+    },
+    {
+     "source": "G1",
+     "ligne": 61
+    },
+    {
+     "source": "G1",
+     "ligne": 62
+    },
+    {
+     "source": "G1",
+     "ligne": 80
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5050,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 5044,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-15",
+   "porteur": 3844,
+   "nom": "Rage Mahal : Soissanth",
+   "declencheur": {
+    "type": "lignes_de_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Si sa vitalité est supérieure à 50% il retire 2PO à son attaquant, à l'inverse si sa vitalité est inférieure à 50% il se boost de 1PM et 10 Fuite par ligne de dommages reçue.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 58
+    },
+    {
+     "source": "G1",
+     "ligne": 60
+    },
+    {
+     "source": "G1",
+     "ligne": 61
+    },
+    {
+     "source": "G1",
+     "ligne": 62
+    },
+    {
+     "source": "G1",
+     "ligne": 89
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5050,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 5047,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-16",
+   "porteur": 3842,
+   "nom": "Rage Mahal : Trantroa",
+   "declencheur": {
+    "type": "lignes_de_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Si sa vitalité est supérieure à 50% il se boost de 1PM et 10 Tacle par ligne de dommages reçue, à l'inverse si sa vitalité est inférieure à 50% il se boost de 10% de Vitalité par ligne de dommages reçue.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 58
+    },
+    {
+     "source": "G1",
+     "ligne": 60
+    },
+    {
+     "source": "G1",
+     "ligne": 61
+    },
+    {
+     "source": "G1",
+     "ligne": 62
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5050,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 5041,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-17",
+   "porteur": 3840,
+   "nom": "Rage Mahal : Trezz",
+   "declencheur": {
+    "type": "lignes_de_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Si sa vitalité est supérieure à 50% il se boost de 3% de Résistance par ligne de dommages subie, à l'inverse si sa vitalité est inférieure à 50% il se boost de 50 Puissance par ligne de dommages reçue.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 58
+    },
+    {
+     "source": "G1",
+     "ligne": 60
+    },
+    {
+     "source": "G1",
+     "ligne": 61
+    },
+    {
+     "source": "G1",
+     "ligne": 62
+    },
+    {
+     "source": "G1",
+     "ligne": 103
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5050,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 5034,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-18",
+   "porteur": 3841,
+   "nom": "Rage Mahal : Vindeux",
+   "declencheur": {
+    "type": "lignes_de_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Vindeux frappe dans l'élément air et met l'état Pensanteur uniquement en ligne mais à distance moyenne. Toujours en ligne et à distance moyenne, il frappe dans l'élément eau et retire des PA.Si sa vitalité est supérieure à 50% il soigne ses alliés autour de lui pour chaque ligne de dommages reçue, à l'inverse si sa vitalité est inférieure à 50% l'attaquant repartit 50% des dommages qu'il lui inflige autour de lui (ennemis comme alliés).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 58
+    },
+    {
+     "source": "G1",
+     "ligne": 60
+    },
+    {
+     "source": "G1",
+     "ligne": 61
+    },
+    {
+     "source": "G1",
+     "ligne": 62
+    },
+    {
+     "source": "G1",
+     "ligne": 108
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5050,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 5038,
+     "nom": "Ira Cional (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-19",
+   "porteur": 3849,
+   "nom": "Buff heure",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Invoque Auroraire ; Lourd permanent ; déplacement de XLII ouvre Dérèglement.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 113
+    },
+    {
+     "source": "G1",
+     "ligne": 120
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5106,
+     "nom": "Buff de Hora (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 63,
+     "nom": "Lourd"
+    },
+    {
+     "id": 237,
+     "nom": "Feinte (État serveur associé au Dérèglement)"
+    }
+   ]
+  },
+  {
+   "id": "XLI-20",
+   "porteur": 3850,
+   "nom": "Cycle des douze heures",
+   "declencheur": {
+    "type": "debut_tour_cible"
+   },
+   "effet": "Départ à 12 ; avance d’une heure à chaque tour de jeu allié. Heures 12 à 5 : dégâts réduits pour les deux camps ; heures 6 à 11 : augmentés.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 124
+    },
+    {
+     "source": "G1",
+     "ligne": 126
+    },
+    {
+     "source": "G1",
+     "ligne": 128
+    },
+    {
+     "source": "G1",
+     "ligne": 130
+    },
+    {
+     "source": "G1",
+     "ligne": 135
+    },
+    {
+     "source": "G1",
+     "ligne": 136
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5104,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 5099,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-21",
+   "porteur": 3850,
+   "nom": "Protection de l’Auroraire",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Invulnérable et Indéplaçable ; son fonctionnement ne peut être modifié.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 142
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5104,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 56,
+     "nom": "Invulnérable"
+    },
+    {
+     "id": 97,
+     "nom": "Indéplaçable"
+    }
+   ]
+  },
+  {
+   "id": "XLI-22",
+   "porteur": 3850,
+   "nom": "Cellule de destination occupée",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Échange sa place avec l’occupant de la cellule suivante.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 144
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5099,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-23",
+   "porteur": 3850,
+   "nom": "Frapper l’Auroraire",
+   "declencheur": {
+    "type": "subit_degats"
+   },
+   "effet": "Téléporte l’attaquant symétriquement ; aucun dommage reçu.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 146
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5101,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4997,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 5100,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "XLI-24",
+   "porteur": 3849,
+   "nom": "Mort de XLII",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Auroraire et tous ses bonus et malus disparaissent à la mort de XLII.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 148
+    }
+   ]
+  },
+  {
+   "id": "XLI-25",
+   "porteur": 3849,
+   "nom": "Pesanteur bloque la coopération",
+   "declencheur": {
+    "type": "etat"
+   },
+   "effet": "Sous Pesanteur, XLII ne peut pas coopérer ses alliés.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 158
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5123,
+     "nom": "Dérèglement",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 7,
+     "nom": "Pesanteur"
+    }
+   ]
+  },
+  {
+   "id": "XLI-26",
+   "porteur": null,
+   "nom": "Modificateurs du Xélorium",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "10 modificateurs ; changement à la fin du donjon niveau 200 (Vortex).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 53
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "C'est très vague ! (spécial)",
+   "condition": "(Tous les ennemis d'une vague doivent être achevés avant l'arrivée d'une nouvelle vague).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 181
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Durée des bonus Rage Mahal",
+   "guide": "Bonus uniques et infinis (ligne 60).",
+   "donnees": "5034 résistance : 2 tours ; 5041 PM/tacle : 1 tour, vitalité : 2 tours ; 5044 critiques : 1 tour ; 5047 PM/fuite/PO : 1 tour.",
+   "accord": false
+  },
+  {
+   "quoi": "État Dérèglement",
+   "guide": "État Dérèglement après déplacement.",
+   "donnees": "5106 pose 237 (nom public Feinte) sur déclencheur M ; 5123 Échange la position.",
+   "accord": false
+  },
+  {
+   "quoi": "PV par grade",
+   "guide": "Pas de chiffres de PV dans le texte exporté.",
+   "donnees": {
+    "3849": [
+     8800,
+     9700,
+     11000,
+     12000,
+     13000,
+     13000
+    ],
+    "3850": [
+     4200,
+     4200,
+     4200,
+     4200,
+     4200,
+     4200
+    ],
+    "3840": [
+     3900,
+     4000,
+     4100,
+     4100,
+     4200,
+     4200
+    ],
+    "3841": [
+     3900,
+     4000,
+     4100,
+     4100,
+     4200,
+     4200
+    ],
+    "3842": [
+     3900,
+     4000,
+     4100,
+     4100,
+     4200,
+     4200
+    ],
+    "3843": [
+     3900,
+     4000,
+     4100,
+     4100,
+     4200,
+     4200
+    ],
+    "3844": [
+     3900,
+     4000,
+     4100,
+     4100,
+     4200
+    ]
+   },
+   "accord": null
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Tours exacts d’arrivée des cinq vagues",
+   "consequence": "Le texte ne donne aucun intervalle numérique : tours=[] et tour omis ; ne pas importer 1/6/11/16/21 du modèle."
+  },
+  {
+   "quoi": "Composition précise, ordre et multiplicité de chaque vague",
+   "consequence": "Pool tiré de world.db (DungeonRooms/MapMobs), tableaux non exportés ; ce pool commun ne prouve pas chaque vague."
+  },
+  {
+   "quoi": "Pourcentages par heure de l’Auroraire",
+   "consequence": "Tableau image non exporté ; seules les plages réduction/augmentation sont décrites."
+  },
+  {
+   "quoi": "PV du guide, PV réduits aux nouvelles vagues, cases d’apparition et ordre de timeline",
+   "consequence": "Non précisés dans le texte."
+  },
+  {
+   "quoi": "Seuil Rage Mahal exactement à 50 %",
+   "consequence": "Le guide dit supérieur ou inférieur ; égalité non définie."
+  },
+  {
+   "quoi": "Barbare",
+   "consequence": "évoqué ligne 152 mais condition complète absente ; pas de succès reconstitué."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  },
+  {
+   "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+   "consequence": "Les autres dimensions : souvent tous les 5 tours ; ce calendrier ne vaut pas preuve ici. Tours conservés : []."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [],
+  "taille": "Boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; autant de monstres que de combattants aux vagues suivantes.",
+  "liste": [
+   {
+    "numero": 1,
+    "avec_boss": true,
+    "pool": [
+     3840,
+     3841,
+     3842,
+     3843,
+     3844
+    ]
+   },
+   {
+    "numero": 2,
+    "avec_boss": false,
+    "pool": [
+     3840,
+     3841,
+     3842,
+     3843,
+     3844
+    ]
+   },
+   {
+    "numero": 3,
+    "avec_boss": false,
+    "pool": [
+     3840,
+     3841,
+     3842,
+     3843,
+     3844
+    ]
+   },
+   {
+    "numero": 4,
+    "avec_boss": false,
+    "pool": [
+     3840,
+     3841,
+     3842,
+     3843,
+     3844
+    ]
+   },
+   {
+    "numero": 5,
+    "avec_boss": false,
+    "pool": [
+     3840,
+     3841,
+     3842,
+     3843,
+     3844
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "XLI-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [],
+     "detail": "Calendrier absent du texte ; image ou timeline."
+    },
+    "effet": "Le combat comporte cinq vagues ; leur calendrier n’est pas écrit dans le texte du guide.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": []
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 49
+     }
+    ]
+   },
+   {
+    "id": "XLI-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 49
+     }
+    ]
+   },
+   {
+    "id": "XLI-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 49
+     },
+     {
+      "source": "G1",
+      "ligne": 49
+     }
+    ]
+   },
+   {
+    "id": "XLI-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Une vague arrivante est invulnérable pendant un tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 49
+     }
+    ]
+   }
+  ]
+ },
+ "variantes": [
+  {
+   "format": "meca-donjon/0.1",
+   "donjon": {
+    "id_donjon": 178,
+    "id_world_db": 178,
+    "nom": "Expédition de l’Audace",
+    "nom_world_db": "Expedición de Audacia - Relojarium de XLII (es)",
+    "niveau": 170,
+    "boss": [
+     3849
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+     {
+      "position": 0,
+      "map": 239608855
+     }
+    ]
+   },
+   "sources": {
+    "G1": {
+     "titre": "Expédition de l’Audace (DofusPourLesNoobs)",
+     "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\donjons\\horologium-de-xlii.md",
+     "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+    }
+   },
+   "monstres": [
+    {
+     "id": 3849,
+     "nom": "XLII",
+     "nom_world_db": "XLII (es)",
+     "role": "boss",
+     "pv": [
+      8800,
+      9700,
+      11000,
+      12000,
+      13000,
+      13000
+     ],
+     "sorts": [
+      5121,
+      5122,
+      5123
+     ],
+     "passifs": [
+      {
+       "sort": 5106,
+       "grade": 1,
+       "nom": "Buff de Hora (es)",
+       "source": "grades[].startingSpellId"
+      },
+      {
+       "sort": 5106,
+       "grade": 2,
+       "nom": "Buff de Hora (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3850,
+     "nom": "Auroraire",
+     "nom_world_db": "Aurorario (es)",
+     "role": "objet_de_combat",
+     "pv": [
+      4200,
+      4200,
+      4200,
+      4200,
+      4200,
+      4200
+     ],
+     "sorts": [],
+     "passifs": [
+      {
+       "sort": 5104,
+       "grade": 1,
+       "nom": "Hora del Tiempo (es)",
+       "source": "grades[].startingSpellId"
+      },
+      {
+       "sort": 5104,
+       "grade": 2,
+       "nom": "Hora del Tiempo (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3840,
+     "nom": "Trezz",
+     "nom_world_db": "Trezz (es)",
+     "role": "monstre",
+     "pv": [
+      3900,
+      4000,
+      4100,
+      4100,
+      4200,
+      4200
+     ],
+     "sorts": [
+      5035,
+      5036
+     ],
+     "passifs": [
+      {
+       "sort": 5050,
+       "grade": 1,
+       "nom": "Ira Cional (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3841,
+     "nom": "Vindeux",
+     "nom_world_db": "Vintydós (es)",
+     "role": "monstre",
+     "pv": [
+      3900,
+      4000,
+      4100,
+      4100,
+      4200,
+      4200
+     ],
+     "sorts": [
+      5039,
+      5040
+     ],
+     "passifs": [
+      {
+       "sort": 5050,
+       "grade": 1,
+       "nom": "Ira Cional (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3842,
+     "nom": "Trantroa",
+     "nom_world_db": "Trentytrés (es)",
+     "role": "monstre",
+     "pv": [
+      3900,
+      4000,
+      4100,
+      4100,
+      4200,
+      4200
+     ],
+     "sorts": [
+      5042,
+      5043
+     ],
+     "passifs": [
+      {
+       "sort": 5050,
+       "grade": 1,
+       "nom": "Ira Cional (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3843,
+     "nom": "Seith",
+     "nom_world_db": "Sieth (es)",
+     "role": "monstre",
+     "pv": [
+      3900,
+      4000,
+      4100,
+      4100,
+      4200,
+      4200
+     ],
+     "sorts": [
+      5045,
+      5046
+     ],
+     "passifs": [
+      {
+       "sort": 5050,
+       "grade": 1,
+       "nom": "Ira Cional (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3844,
+     "nom": "Soissanth",
+     "nom_world_db": "Sesenth (es)",
+     "role": "monstre",
+     "pv": [
+      3900,
+      4000,
+      4100,
+      4100,
+      4200
+     ],
+     "sorts": [
+      5048,
+      5049
+     ],
+     "passifs": [
+      {
+       "sort": 5050,
+       "grade": 1,
+       "nom": "Ira Cional (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    }
+   ],
+   "mecaniques": [
+    {
+     "id": "XLI-178A",
+     "porteur": null,
+     "nom": "Puissance liée à l’heure",
+     "declencheur": {
+      "type": "autre"
+     },
+     "effet": "Plus la valeur de l’Auroraire augmente, plus les monstres gagnent en puissance.",
+     "preuves": [
+      {
+       "source": "G1",
+       "ligne": 189
+      }
+     ]
+    }
+   ],
+   "succes": [],
+   "controles": [
+    {
+     "quoi": "Fenêtre conseillée de frappe",
+     "guide": "Audace conseille heures 10 ou 12 ; base réduit à 12 (135, 163).",
+     "donnees": "Pas de formule du boost d’expédition identifiée.",
+     "accord": false
+    }
+   ],
+   "non_dit": [
+    {
+     "quoi": "Calendrier, formule et sorts spécifiques d’expédition",
+     "consequence": "Pas d’intervalle de vague ni de sort spécifique identifié ; aucune formule inventée."
+    },
+    {
+     "quoi": "Pool observé en world.db",
+     "consequence": "[3840, 3841, 3842, 3843, 3844] ; carte expédition [{'position': 0, 'map': 239608855}]. Tableau non exporté : exhaustivité non prouvée."
+    },
+    {
+     "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+     "consequence": "Les autres dimensions : souvent tous les 5 tours ; aucun calendrier complet ne figure ici, y compris dans la section expédition. Tours conservés : []."
+    },
+    {
+     "quoi": "Réduction des PV non prouvée dans cette variante",
+     "consequence": "La section de cette expédition ne dit pas si les vagues ont des PV réduits ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction ajoutée."
+    },
+    {
+     "quoi": "Règles de base conservées pour l’expédition",
+     "consequence": "Les règles communes proviennent du combat classique du même guide ; la section expédition ne les redécrit pas toutes. Distinguer cette base conservée d’une preuve spécifique de variante."
+    }
+   ],
+   "vagues": {
+    "nombre": 5,
+    "tours": [],
+    "taille": "Boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; autant de monstres que de combattants aux vagues suivantes.",
+    "liste": [
+     {
+      "numero": 1,
+      "avec_boss": true,
+      "pool": [
+       3840,
+       3841,
+       3842,
+       3843,
+       3844
+      ]
+     },
+     {
+      "numero": 2,
+      "avec_boss": false,
+      "pool": [
+       3840,
+       3841,
+       3842,
+       3843,
+       3844
+      ]
+     },
+     {
+      "numero": 3,
+      "avec_boss": false,
+      "pool": [
+       3840,
+       3841,
+       3842,
+       3843,
+       3844
+      ]
+     },
+     {
+      "numero": 4,
+      "avec_boss": false,
+      "pool": [
+       3840,
+       3841,
+       3842,
+       3843,
+       3844
+      ]
+     },
+     {
+      "numero": 5,
+      "avec_boss": false,
+      "pool": [
+       3840,
+       3841,
+       3842,
+       3843,
+       3844
+      ]
+     }
+    ],
+    "regles": [
+     {
+      "id": "XLI-178V1",
+      "porteur": null,
+      "nom": "Calendrier des vagues",
+      "declencheur": {
+       "type": "tour_global",
+       "tours": [],
+       "detail": "Calendrier absent du texte ; image ou timeline."
+      },
+      "effet": "Le combat comporte cinq vagues ; leur calendrier n’est pas écrit dans le texte du guide.",
+      "parametres": {
+       "nombre_vagues": 5,
+       "tours": []
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     },
+     {
+      "id": "XLI-178V2",
+      "porteur": null,
+      "nom": "Vague suivante en avance",
+      "declencheur": {
+       "type": "vague_videe"
+      },
+      "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+      "parametres": {
+       "avance_si_vague_videe": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     },
+     {
+      "id": "XLI-178V3",
+      "porteur": null,
+      "nom": "Taille des vagues et place du boss",
+      "declencheur": {
+       "type": "debut_combat"
+      },
+      "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+      "parametres": {
+       "monstres_par_vague": "nombre de combattants",
+       "boss_vague": 1
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       },
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     },
+     {
+      "id": "XLI-178V4",
+      "porteur": null,
+      "nom": "Invulnérabilité à l’arrivée",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Arrivée d’une vague."
+      },
+      "effet": "Une vague arrivante est invulnérable pendant un tour.",
+      "parametres": {
+       "invulnerable_a_l_arrivee": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "format": "meca-donjon/0.1",
+   "donjon": {
+    "id_donjon": 194,
+    "id_world_db": 194,
+    "nom": "Expédition de la Bravoure",
+    "nom_world_db": "Expedición de Bravura - Relojarium de XLII (es)",
+    "niveau": 170,
+    "boss": [
+     3849
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+     {
+      "position": 0,
+      "map": 239619607
+     }
+    ]
+   },
+   "sources": {
+    "G1": {
+     "titre": "Expédition de la Bravoure (DofusPourLesNoobs)",
+     "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\donjons\\horologium-de-xlii.md",
+     "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+    }
+   },
+   "monstres": [
+    {
+     "id": 3849,
+     "nom": "XLII",
+     "nom_world_db": "XLII (es)",
+     "role": "boss",
+     "pv": [
+      8800,
+      9700,
+      11000,
+      12000,
+      13000,
+      13000
+     ],
+     "sorts": [
+      5121,
+      5122,
+      5123
+     ],
+     "passifs": [
+      {
+       "sort": 5106,
+       "grade": 1,
+       "nom": "Buff de Hora (es)",
+       "source": "grades[].startingSpellId"
+      },
+      {
+       "sort": 5106,
+       "grade": 2,
+       "nom": "Buff de Hora (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3850,
+     "nom": "Auroraire",
+     "nom_world_db": "Aurorario (es)",
+     "role": "objet_de_combat",
+     "pv": [
+      4200,
+      4200,
+      4200,
+      4200,
+      4200,
+      4200
+     ],
+     "sorts": [],
+     "passifs": [
+      {
+       "sort": 5104,
+       "grade": 1,
+       "nom": "Hora del Tiempo (es)",
+       "source": "grades[].startingSpellId"
+      },
+      {
+       "sort": 5104,
+       "grade": 2,
+       "nom": "Hora del Tiempo (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3842,
+     "nom": "Trantroa",
+     "nom_world_db": "Trentytrés (es)",
+     "role": "monstre",
+     "pv": [
+      3900,
+      4000,
+      4100,
+      4100,
+      4200,
+      4200
+     ],
+     "sorts": [
+      5042,
+      5043
+     ],
+     "passifs": [
+      {
+       "sort": 5050,
+       "grade": 1,
+       "nom": "Ira Cional (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    }
+   ],
+   "mecaniques": [
+    {
+     "id": "XLI-194A",
+     "porteur": 3849,
+     "nom": "Pacifiste après frappe",
+     "declencheur": {
+      "type": "lignes_de_degats"
+     },
+     "effet": "Chaque frappe sur XLII met l’attaquant Pacifiste jusqu’à son prochain tour ; seule la première ligne d’une arme multiple est prise en compte.",
+     "preuves": [
+      {
+       "source": "G1",
+       "ligne": 193
+      }
+     ],
+     "etats": [
+      {
+       "id": 218,
+       "nom": "Pacifiste"
+      }
+     ]
+    }
+   ],
+   "succes": [],
+   "controles": [],
+   "non_dit": [
+    {
+     "quoi": "Calendrier, formule et sorts spécifiques d’expédition",
+     "consequence": "Pas d’intervalle de vague ni de sort spécifique identifié ; aucune formule inventée."
+    },
+    {
+     "quoi": "Pool observé en world.db",
+     "consequence": "[3842] ; carte expédition [{'position': 0, 'map': 239619607}]. Tableau non exporté : exhaustivité non prouvée."
+    },
+    {
+     "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+     "consequence": "Les autres dimensions : souvent tous les 5 tours ; aucun calendrier complet ne figure ici, y compris dans la section expédition. Tours conservés : []."
+    },
+    {
+     "quoi": "Réduction des PV non prouvée dans cette variante",
+     "consequence": "La section de cette expédition ne dit pas si les vagues ont des PV réduits ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction ajoutée."
+    },
+    {
+     "quoi": "Règles de base conservées pour l’expédition",
+     "consequence": "Les règles communes proviennent du combat classique du même guide ; la section expédition ne les redécrit pas toutes. Distinguer cette base conservée d’une preuve spécifique de variante."
+    }
+   ],
+   "vagues": {
+    "nombre": 5,
+    "tours": [],
+    "taille": "Boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; autant de monstres que de combattants aux vagues suivantes.",
+    "liste": [
+     {
+      "numero": 1,
+      "avec_boss": true,
+      "pool": [
+       3842
+      ]
+     },
+     {
+      "numero": 2,
+      "avec_boss": false,
+      "pool": [
+       3842
+      ]
+     },
+     {
+      "numero": 3,
+      "avec_boss": false,
+      "pool": [
+       3842
+      ]
+     },
+     {
+      "numero": 4,
+      "avec_boss": false,
+      "pool": [
+       3842
+      ]
+     },
+     {
+      "numero": 5,
+      "avec_boss": false,
+      "pool": [
+       3842
+      ]
+     }
+    ],
+    "regles": [
+     {
+      "id": "XLI-194V1",
+      "porteur": null,
+      "nom": "Calendrier des vagues",
+      "declencheur": {
+       "type": "tour_global",
+       "tours": [],
+       "detail": "Calendrier absent du texte ; image ou timeline."
+      },
+      "effet": "Le combat comporte cinq vagues ; leur calendrier n’est pas écrit dans le texte du guide.",
+      "parametres": {
+       "nombre_vagues": 5,
+       "tours": []
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     },
+     {
+      "id": "XLI-194V2",
+      "porteur": null,
+      "nom": "Vague suivante en avance",
+      "declencheur": {
+       "type": "vague_videe"
+      },
+      "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+      "parametres": {
+       "avance_si_vague_videe": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     },
+     {
+      "id": "XLI-194V3",
+      "porteur": null,
+      "nom": "Taille des vagues et place du boss",
+      "declencheur": {
+       "type": "debut_combat"
+      },
+      "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+      "parametres": {
+       "monstres_par_vague": "nombre de combattants",
+       "boss_vague": 1
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       },
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     },
+     {
+      "id": "XLI-194V4",
+      "porteur": null,
+      "nom": "Invulnérabilité à l’arrivée",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Arrivée d’une vague."
+      },
+      "effet": "Une vague arrivante est invulnérable pendant un tour.",
+      "parametres": {
+       "invulnerable_a_l_arrivee": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 49
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

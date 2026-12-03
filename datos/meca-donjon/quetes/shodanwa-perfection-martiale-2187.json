@@ -1,0 +1,291 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2187,
+    "nom": "Shodanwa : Perfection martiale"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Shodanwa : Perfection martiale (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/shodanwa-perfection-martiale.md",
+      "url": "https://www.dofuspourlesnoobs.com/shodanwa-perfection-martiale.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6441,
+      "nom": "Fantôme de guerrier captivé",
+      "role": "monstre",
+      "pv": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "sorts": [
+        3324,
+        3323,
+        3320,
+        288
+      ]
+    },
+    {
+      "id": 6440,
+      "nom": "Fantôme de baroudeur captivé",
+      "role": "monstre",
+      "pv": [
+        3800,
+        3800,
+        3800,
+        3800,
+        3800
+      ],
+      "sorts": [
+        3336,
+        3335,
+        3334,
+        3325
+      ]
+    },
+    {
+      "id": 6439,
+      "nom": "Fantôme de chasseur captivé",
+      "role": "monstre",
+      "pv": [
+        3100,
+        3100,
+        3100,
+        3100,
+        3100
+      ],
+      "sorts": [
+        3322,
+        3321,
+        3320
+      ],
+      "sorts_references_absents": [
+        460
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "SHO-C1",
+      "nom": "Protéger la forge de Nasumara",
+      "etape": 2843,
+      "objectifs": [
+        16837
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 5876,
+        "reponse": 55467,
+        "reponse_texte": "Sortir votre arme en rétorquant qu'il ne verra pas le bout de ce tunnel-là.",
+        "carte": 207095303,
+        "position": "[39,-40]",
+        "detail": "Sortir de la forge après avoir remis les composants.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 93
+          },
+          {
+            "source": "G1",
+            "ligne": 95
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          2,
+          4
+        ],
+        "taille": "4, 4, 5 fantômes",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              6441,
+              6440,
+              6439
+            ],
+            "composition": [
+              {
+                "monstre": 6441,
+                "nom": "Fantôme de guerrier captivé",
+                "nombre": 1
+              },
+              {
+                "monstre": 6440,
+                "nom": "Fantôme de baroudeur captivé",
+                "nombre": 1
+              },
+              {
+                "monstre": 6439,
+                "nom": "Fantôme de chasseur captivé",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 99
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 2,
+            "dans_tours": 1,
+            "pool": [
+              6441,
+              6440,
+              6439
+            ],
+            "composition": [
+              {
+                "monstre": 6441,
+                "nom": "Fantôme de guerrier captivé",
+                "nombre": 1
+              },
+              {
+                "monstre": 6440,
+                "nom": "Fantôme de baroudeur captivé",
+                "nombre": 1
+              },
+              {
+                "monstre": 6439,
+                "nom": "Fantôme de chasseur captivé",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 100
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 4,
+            "dans_tours": 2,
+            "pool": [
+              6441,
+              6440,
+              6439
+            ],
+            "composition": [
+              {
+                "monstre": 6441,
+                "nom": "Fantôme de guerrier captivé",
+                "nombre": 2
+              },
+              {
+                "monstre": 6440,
+                "nom": "Fantôme de baroudeur captivé",
+                "nombre": 2
+              },
+              {
+                "monstre": 6439,
+                "nom": "Fantôme de chasseur captivé",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 101
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "SHO-V1",
+            "porteur": null,
+            "nom": "Trois vagues de fantômes",
+            "declencheur": {
+              "type": "tour_global",
+              "tours": [
+                1,
+                2,
+                4
+              ]
+            },
+            "effet": "Deuxième vague un tour après la première, troisième deux tours après la deuxième.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                2,
+                4
+              ],
+              "monstres_par_vague": [
+                4,
+                4,
+                5
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 99
+              },
+              {
+                "source": "G1",
+                "ligne": 100
+              },
+              {
+                "source": "G1",
+                "ligne": 101
+              }
+            ]
+          }
+        ]
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 97
+        }
+      ],
+      "objectif_texte": "Protéger les alentours pendant que Nasumara forge la lame"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "Dans 1 tour puis dans 2 tours.",
+      "fiche": "Lecture relative : 1, 2, 4.",
+      "accord": true
+    },
+    {
+      "quoi": "PNJ et réponse",
+      "guide": "Fantôme de guerrier captivé et phrase « Sortir votre arme… ».",
+      "world_db": "5876 / 55467 ; les PNJ chasseur 5874 et baroudeur 5875 portent aussi cette phrase.",
+      "accord": true
+    },
+    {
+      "quoi": "Sort orphelin du chasseur",
+      "world_db": "MonsterTemplates 6439 référence 460, absent de SpellLevels.",
+      "accord": false,
+      "note": "460 conservé dans sorts_references_absents, pas dans les sorts connus. Aucun effet inventé et aucune origine 3.7 supposée."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Anticipation",
+      "detail": "Non indiquée."
+    },
+    {
+      "quoi": "Porteurs des sorts et invocations",
+      "detail": "Les listes de sorts ne sont pas rattachées à des en-têtes textuels ; ne pas attribuer arbitrairement les invocations."
+    }
+  ]
+}

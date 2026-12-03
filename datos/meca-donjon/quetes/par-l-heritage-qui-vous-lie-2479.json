@@ -1,0 +1,405 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2479,
+    "nom": "Par l'héritage qui vous lie",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Par l'héritage qui vous lie (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/par-l-heritage-qui-vous-lie.md",
+      "url": "https://www.dofuspourlesnoobs.com/par-l-heritage-qui-vous-lie.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 7270,
+      "nom": "Belilith ritualiste",
+      "role": "monstre",
+      "pv": [
+        4900,
+        4900,
+        4900,
+        4900,
+        4900,
+        4900
+      ],
+      "sorts": [
+        19791,
+        19781,
+        19784,
+        19787
+      ]
+    },
+    {
+      "id": 7269,
+      "nom": "Bwariok ritualiste",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        19791,
+        19788,
+        19789,
+        19790
+      ]
+    },
+    {
+      "id": 7267,
+      "nom": "Krâradia ritualiste",
+      "role": "monstre",
+      "pv": [
+        3300,
+        3300,
+        3300,
+        3300,
+        3300
+      ],
+      "sorts": [
+        19791,
+        19771,
+        19775,
+        19776
+      ]
+    },
+    {
+      "id": 7268,
+      "nom": "Porkzebuth ritualiste",
+      "role": "monstre",
+      "pv": [
+        4400,
+        4400,
+        4400,
+        4400,
+        4400
+      ],
+      "sorts": [
+        19791,
+        19816,
+        19817,
+        19818
+      ]
+    },
+    {
+      "id": 7265,
+      "nom": "Edgard Cœur de Dragon",
+      "role": "allie",
+      "pv": [
+        7100,
+        7100,
+        7100,
+        7100,
+        7100
+      ],
+      "sorts": [
+        24580,
+        24582,
+        24583
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "PHL-C1",
+      "nom": "Interrompre le rituel des Possédés",
+      "etape": 3136,
+      "objectifs": [
+        18898
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6976,
+        "reponse": 69902,
+        "reponse_texte": "Se préparer au combat.",
+        "carte": 224920580,
+        "detail": "Sur l'Atoll des Possédés, monter les escaliers et parler au Krâradia ritualiste qui protège la Sentinelle Noire.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 192
+          },
+          {
+            "source": "G1",
+            "ligne": 194
+          }
+        ]
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          5
+        ],
+        "taille": "3 ennemis par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              7270,
+              7269,
+              7267
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 203
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7270,
+                "nom": "Belilith ritualiste",
+                "nombre": 1
+              },
+              {
+                "monstre": 7269,
+                "nom": "Bwariok ritualiste",
+                "nombre": 1
+              },
+              {
+                "monstre": 7267,
+                "nom": "Krâradia ritualiste",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              7270,
+              7268,
+              7267
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 204
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7270,
+                "nom": "Belilith ritualiste",
+                "nombre": 1
+              },
+              {
+                "monstre": 7268,
+                "nom": "Porkzebuth ritualiste",
+                "nombre": 1
+              },
+              {
+                "monstre": 7267,
+                "nom": "Krâradia ritualiste",
+                "nombre": 1
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2
+          },
+          {
+            "numero": 3,
+            "pool": [
+              7268,
+              7269,
+              7267
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 205
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7268,
+                "nom": "Porkzebuth ritualiste",
+                "nombre": 1
+              },
+              {
+                "monstre": 7269,
+                "nom": "Bwariok ritualiste",
+                "nombre": 1
+              },
+              {
+                "monstre": 7267,
+                "nom": "Krâradia ritualiste",
+                "nombre": 1
+              }
+            ],
+            "tour": 5,
+            "dans_tours": 2
+          }
+        ],
+        "regles": [
+          {
+            "id": "PHL-V1",
+            "porteur": null,
+            "nom": "Trois vagues de ritualistes",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Trois ennemis par vague, deux tours entre les vagues.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 203
+              },
+              {
+                "source": "G1",
+                "ligne": 204
+              },
+              {
+                "source": "G1",
+                "ligne": 205
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": 3,
+              "intervalle_tours": 2,
+              "tours": [
+                1,
+                3,
+                5
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [
+        {
+          "id": "PHL-M1",
+          "porteur": 7265,
+          "nom": "Céléridé",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Céléridé : Se téléporte sur la cible et frappe du 600 dans l'élément air en zone croix de taille 1 autour de sa cellule d'arrivée. Se lance jusqu'à 15PO sans ligne de vue (lançable 1 fois par tour).",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 199
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 24580,
+              "certitude": "sûr",
+              "role": "Sort porté par Edgard 7265 ; concordance de nom avec le guide."
+            }
+          ]
+        },
+        {
+          "id": "PHL-M2",
+          "porteur": 7265,
+          "nom": "Descendance",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Descendance : Frappe du 700 dans l'élément eau et vole 100 Puissance pour 2 tours. Se lance jusqu'à 5PO sans ligne de vue (lançable 2 fois par tour).",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 200
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 24582,
+              "certitude": "sûr",
+              "role": "Sort porté par Edgard 7265 ; concordance de nom avec le guide."
+            }
+          ]
+        },
+        {
+          "id": "PHL-M3",
+          "porteur": 7265,
+          "nom": "Lance Ancestrale",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Lance Ancestrale : Frappe du 300 dans l'élément eau et du 300 dans l'élément air. Se met 10% de ses PV en bouclier pour 1 tour. Se lance uniquement en ligne jusqu'à 2PO (lançable 2 fois par tour).",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 201
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 24583,
+              "certitude": "sûr",
+              "role": "Sort porté par Edgard 7265 ; concordance de nom avec le guide."
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 196
+        }
+      ],
+      "allies": [
+        {
+          "monstre": 7265,
+          "nom": "Edgard Cœur de Dragon",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 192
+            },
+            {
+              "source": "G1",
+              "ligne": 209
+            }
+          ]
+        }
+      ],
+      "objectif_texte": "Interrompre le rituel des Possédés"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "dans 2 tours",
+      "fiche": "Tours 1, 3, 5, à confirmer.",
+      "accord": true
+    },
+    {
+      "quoi": "Allié Edgard",
+      "guide": "porter assistance à Edgard (192), lui reparler après le combat (209) ; sorts lignes 198–201",
+      "world_db": "Monstre 7265 Edgard Cœur de Dragon, à recouper avec les sorts et l'essai en jeu.",
+      "accord": true,
+      "note": "Le texte ne dit pas explicitement « en compagnie de » ; présence comme allié déduite du contexte, à valider par Claude."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Contrôle et arrivée d'Edgard",
+      "detail": "Non précisés ; présence alliée déduite du contexte, à valider en jeu."
+    },
+    {
+      "quoi": "Postérité",
+      "detail": "L'effet est « ??? » dans le guide ; aucun effet inventé."
+    },
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Non précisée."
+    },
+    {
+      "quoi": "Sorts des ritualistes",
+      "detail": "Renvoi au guide du Rituel de Kabahal, non repris."
+    }
+  ]
+}

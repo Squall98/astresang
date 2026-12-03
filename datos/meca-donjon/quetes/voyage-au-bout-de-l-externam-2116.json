@@ -1,0 +1,286 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2116,
+    "nom": "Voyage au bout de l'Externam",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Voyage au bout de l'Externam (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/voyage-au-bout-de-l-externam.md",
+      "url": "https://www.dofuspourlesnoobs.com/voyage-au-bout-de-l-externam.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6023,
+      "nom": "Olgoth",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5600,
+        5800,
+        5900,
+        6000
+      ],
+      "sorts": [
+        15354,
+        15357,
+        15358
+      ]
+    },
+    {
+      "id": 6025,
+      "nom": "Trancharnier",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5600,
+        5800,
+        5900,
+        6000
+      ],
+      "sorts": [
+        15375,
+        15377,
+        15379
+      ]
+    },
+    {
+      "id": 6021,
+      "nom": "Ravalame",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5600,
+        5800,
+        5900,
+        6000
+      ],
+      "sorts": [
+        15342,
+        15344,
+        15345
+      ]
+    },
+    {
+      "id": 6022,
+      "nom": "Fléaunide",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5600,
+        5800,
+        5900,
+        6000
+      ],
+      "sorts": [
+        15346,
+        15349,
+        15350
+      ]
+    },
+    {
+      "id": 6024,
+      "nom": "Macabrateur",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5600,
+        5800,
+        5900,
+        6000
+      ],
+      "sorts": [
+        15366,
+        15367,
+        15368
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "EXT-C1",
+      "nom": "Bataille des lyéros",
+      "etape": 2771,
+      "objectifs": [
+        15813
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 87
+          },
+          {
+            "source": "G1",
+            "ligne": 89
+          }
+        ],
+        "pnj": 5326,
+        "reponse": 51884,
+        "position": "[1,1]",
+        "carte": 201589249
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [],
+        "taille": "6, puis 5, puis 6 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6023,
+              6025,
+              6021,
+              6022
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 93
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6023,
+                "nom": "Olgoth",
+                "nombre": 1
+              },
+              {
+                "monstre": 6025,
+                "nom": "Trancharnier",
+                "nombre": 2
+              },
+              {
+                "monstre": 6021,
+                "nom": "Ravalame",
+                "nombre": 2
+              },
+              {
+                "monstre": 6022,
+                "nom": "Fléaunide",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6023,
+              6022,
+              6024
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 94
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6023,
+                "nom": "Olgoth",
+                "nombre": 2
+              },
+              {
+                "monstre": 6022,
+                "nom": "Fléaunide",
+                "nombre": 2
+              },
+              {
+                "monstre": 6024,
+                "nom": "Macabrateur",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6024,
+              6021,
+              6022,
+              6025
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 95
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6024,
+                "nom": "Macabrateur",
+                "nombre": 2
+              },
+              {
+                "monstre": 6021,
+                "nom": "Ravalame",
+                "nombre": 2
+              },
+              {
+                "monstre": 6022,
+                "nom": "Fléaunide",
+                "nombre": 1
+              },
+              {
+                "monstre": 6025,
+                "nom": "Trancharnier",
+                "nombre": 1
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "EXT-C1-V1",
+            "porteur": null,
+            "nom": "Trois vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Combat de trois vagues réalisable à plusieurs.",
+            "parametres": {
+              "nombre_vagues": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 91
+              }
+            ]
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 91
+        }
+      ],
+      "objectif_texte": "Jouer du tambour de guerre sur un lieu propice et survivre à la bataille "
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Réponse de lancement",
+      "guide": "Démarrer le bataille",
+      "donnees": "51884 Démarrer la bataille. chez 5326",
+      "accord": false
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Calendrier, avance si vague vidée et placements non précisés."
+    },
+    {
+      "quoi": "Aucun allié du combat décrit explicitement ; le commandant est le PNJ de lancement."
+    }
+  ]
+}

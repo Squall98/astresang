@@ -1,0 +1,36 @@
+{
+  "_comment": [
+    "Etape D1b-235 : les quetes de la competition Kohrog / Lantamai (Vulkania).",
+    "Chaque etape porte un objectif par clan (le meme geste chez Franklin Gon pour Kohrog, chez Elmouth Arde",
+    "pour Lantamai) et un objectif-repere en texte libre « Engagez-vous aupres de l'equipe de Lantamai ou Kohrog ».",
+    "Le moteur veut TOUS les objectifs d'une etape : sans regle, l'objectif de l'autre clan et le repere",
+    "ne se ferment jamais et l'etape reste bloquee.",
+    "Regle (Managers/QuetesDeCamp.cs) : le camp se lit dans la quete finie (934 Kapla ! = Kohrog,",
+    "935 Survivant ! = Lantamai) ; le repere et l'objectif de l'autre camp se ferment des que la quete est en cours.",
+    "Sources : datos/quests_3.6.10.10.json (conditions « (Qf=934&Pm=76284416)|(Qf=935&Pm=76286989) »,",
+    "objectifs de chaque etape, givers 1607 sur 76284416 et 1606 sur 76286989 ; quete 934 donnee par 1607",
+    "seul, quete 935 finie chez 1606) ; guides dofuspourlesnoobs « Gare aux krokilles juveniles/novices/",
+    "matures/venerables », « Cueillette Vulkaine » etc. (outil chercher.py) : la quete se fait pour son clan,",
+    "aupres de son chef seul ; non_lies des lots S1 et S4 (essais/liaisons) : aucun geste ne ferme le repere."
+  ],
+  "camps": [
+    { "camp": "Kohrog",   "quete": 934, "chef": 1607, "carte": 76284416 },
+    { "camp": "Lantamai", "quete": 935, "chef": 1606, "carte": 76286989 }
+  ],
+  "quetes": [
+    { "quete": 926,  "nom": "Kilukru pour touriste",          "repere": 8631,  "parCamp": { "934": 5661,  "935": 5662 } },
+    { "quete": 927,  "nom": "Kilukru pour amateur",           "repere": 8628,  "parCamp": { "934": 5655,  "935": 5656 } },
+    { "quete": 928,  "nom": "Kilukru pour specialiste",       "repere": 8630,  "parCamp": { "934": 5659,  "935": 5660 } },
+    { "quete": 929,  "nom": "Kilukru pour expert",            "repere": 8629,  "parCamp": { "934": 5657,  "935": 5658 } },
+    { "quete": 930,  "nom": "Gare aux krokilles juveniles",   "repere": 8618,  "parCamp": { "934": 8616,  "935": 8617 } },
+    { "quete": 931,  "nom": "Gare aux krokilles novices",     "repere": 8624,  "parCamp": { "934": 8622,  "935": 8623 } },
+    { "quete": 932,  "nom": "Gare aux krokilles matures",     "repere": 8621,  "parCamp": { "934": 8619,  "935": 8620 } },
+    { "quete": 933,  "nom": "Gare aux krokilles venerables",  "repere": 8627,  "parCamp": { "934": 8625,  "935": 8626 } },
+    { "quete": 937,  "nom": "Cristal Rasha",                  "repere": 8632,  "parCamp": { "934": 5688,  "935": 5689 } },
+    { "quete": 2457, "nom": "Cueillette Vulkaine",            "repere": 18604, "parCamp": { "934": 18596, "935": 18603 } },
+    { "quete": 2458, "nom": "Deboisement Vulkain",            "repere": 18609, "parCamp": { "934": 18597, "935": 18605 } },
+    { "quete": 2459, "nom": "Ecremage Vulkain",               "repere": 18610, "parCamp": { "934": 18598, "935": 18606 } },
+    { "quete": 2460, "nom": "Recolte Vulkaine",               "repere": 18611, "parCamp": { "934": 18599, "935": 18607 } },
+    { "quete": 2461, "nom": "Peche Vulkaine",                 "repere": 18612, "parCamp": { "934": 18600, "935": 18608 } }
+  ]
+}

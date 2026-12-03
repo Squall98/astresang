@@ -1,0 +1,1657 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 83,
+  "id_world_db": 83,
+  "nom": "Trône de la Cour Sombre",
+  "nom_world_db": "Trono de la Corte Tenebrosa (es)",
+  "niveau": 200,
+  "boss": [
+   3726
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 137101312
+   },
+   {
+    "position": 1,
+    "map": 137102336
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Trône de la Cour Sombre (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\trone-de-la-cour-sombre.md",
+   "remarque": "Export Markdown local du guide 3.7 ; images non exportées. Serveur 3.6.10.11."
+  }
+ },
+ "monstres": [
+  {
+   "id": 3725,
+   "nom": "Bonbombe",
+   "role": "objet_de_combat",
+   "pv": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "4690:1"
+    }
+   ]
+  },
+  {
+   "id": 3726,
+   "nom": "Reine des Voleurs",
+   "role": "boss",
+   "pv": [
+    15000,
+    17000,
+    19000,
+    20000,
+    22000
+   ],
+   "sorts": [
+    4694,
+    4697,
+    4698
+   ],
+   "passifs": [
+    {
+     "sort": 4693,
+     "nom": "Peccata Minuta (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "4693:1"
+    }
+   ]
+  },
+  {
+   "id": 3746,
+   "nom": "Mâchassin",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    4765,
+    4766
+   ]
+  },
+  {
+   "id": 3747,
+   "nom": "Terristocrate",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    4771,
+    4774,
+    4775
+   ]
+  },
+  {
+   "id": 3748,
+   "nom": "Doublure",
+   "role": "monstre",
+   "pv": [
+    3000,
+    3100,
+    3200,
+    3200,
+    3300
+   ],
+   "sorts": [
+    4777,
+    4861,
+    4862
+   ],
+   "passifs": [
+    {
+     "sort": 4777,
+     "nom": "Doublage",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "4777:2"
+    }
+   ]
+  },
+  {
+   "id": 3749,
+   "nom": "Bourôliste",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    4778,
+    4779,
+    4781
+   ]
+  },
+  {
+   "id": 3750,
+   "nom": "Magouille",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    4782,
+    4784,
+    4787
+   ]
+  },
+  {
+   "id": 3745,
+   "nom": "Bombe Illicale",
+   "role": "invocation",
+   "pv": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 4773,
+     "nom": "Acercamiento Peligroso (es)",
+     "source": "startingSpellId",
+     "racine_arbre": "4773:1"
+    }
+   ]
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [],
+  "taille": "Autant de monstres que de combattants ; boss compris en vague 1, boss + 3 à quatre joueurs.",
+  "liste": [
+   {
+    "numero": 1,
+    "avec_boss": true,
+    "pool": [
+     3746,
+     3747,
+     3748,
+     3749,
+     3750
+    ]
+   },
+   {
+    "numero": 2,
+    "avec_boss": false,
+    "pool": [
+     3746,
+     3747,
+     3748,
+     3749,
+     3750
+    ]
+   },
+   {
+    "numero": 3,
+    "avec_boss": false,
+    "pool": [
+     3746,
+     3747,
+     3748,
+     3749,
+     3750
+    ]
+   },
+   {
+    "numero": 4,
+    "avec_boss": false,
+    "pool": [
+     3746,
+     3747,
+     3748,
+     3749,
+     3750
+    ]
+   },
+   {
+    "numero": 5,
+    "avec_boss": false,
+    "pool": [
+     3746,
+     3747,
+     3748,
+     3749,
+     3750
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "RVO-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [],
+     "detail": "Calendrier absent du texte ; image ou timeline."
+    },
+    "effet": "Le combat comporte cinq vagues ; leur calendrier n’est pas écrit dans le texte du guide.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": []
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "RVO-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "RVO-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     },
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "RVO-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Une vague arrivante est invulnérable pendant un tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "RVO-V5",
+    "porteur": null,
+    "nom": "Composition partielle des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "La deuxième vague contient deux Doublures.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 194
+     }
+    ]
+   },
+   {
+    "id": "RVO-V6",
+    "porteur": null,
+    "nom": "Composition partielle des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "La troisième vague contient deux Terristocrates et une Magouille.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 194
+     }
+    ]
+   },
+   {
+    "id": "RVO-V7",
+    "porteur": null,
+    "nom": "Composition partielle des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "La quatrième vague contient deux Magouilles, trois à partir de six personnages, et un Terristocrate.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 194
+     }
+    ]
+   },
+   {
+    "id": "RVO-V8",
+    "porteur": null,
+    "nom": "Composition partielle des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "La cinquième vague contient une Magouille, avec un Terristocrate supplémentaire à cinq personnages.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 194
+     }
+    ]
+   }
+  ]
+ },
+ "mecaniques": [
+  {
+   "id": "RVO-1",
+   "porteur": 3749,
+   "nom": "Coupable",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Coupable : Inflige environ 1000 de dégâts eau et réduit de 2 tours la durée des effets. Tue la cible si c'est une invocation. Se lance uniquement au càc (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 69
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4779,
+     "nom": "Coupable",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-2",
+   "porteur": 3749,
+   "nom": "Tournoyade",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tournoyade : Enlève 10PM esquivable et fixe l'état Pesanteur pour 2 tours. Si la cible subit un déplacement dans les deux tours suivants, elle subit 500 de dégâts air. Se lance uniquement au càc (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 70
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4781,
+     "nom": "Tournoyade",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-3",
+   "porteur": 3749,
+   "nom": "Vers la Lumière",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Vers la Lumière : Attire la cible de 6 cases. Se lance uniquement en ligne de 2 à 7PO maximum (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 71
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4778,
+     "nom": "Vers la lumière",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-4",
+   "porteur": 3748,
+   "nom": "Doublage",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Doublage : Crée un double de la Doublure et rend la Doublure invisible pour 1 tour (ce sort est lancé au début du combat ou de la vague). Le double et la Doublure partagent les dommages et gagnent 100 de puissance infini à chaque fois qu'on les tape. Au bout de 3 tours, le double meurt et inflige 600 de dommages terre en zone cercle de rayon 2 autour de lui. Se lance jusqu’à 2PO maximum (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4777,
+     "nom": "Doublage",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-5",
+   "porteur": 3748,
+   "nom": "Coupe Circulaire",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Coupe Circulaire : Inflige 600 de dégâts feu, vole 2PM esquivable et retire 3PA esquivables pour 1 tour en zone cercle de rayon 2 autour d’elle. Le double répète ce sort à la fin de son tour. (Lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 74
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4861,
+     "nom": "Coupe Circulaire",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-6",
+   "porteur": 3748,
+   "nom": "Subtilité",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Subtilité : Échange de position avec le double jusqu'à 6PO, si un personnage se trouve dans une zone de rayon 2 autour de la doublure (qui a changé de place) il subit environ 500 de dégât neutre et est repoussé de 2 cases. Si le personnage se trouve dans une zone de taille 3 autour du double (qui a changé de place), il subit 500 de dommages neutre et est attiré de 3 cases. Le double relance ce sort au début de son tour. Se lance jusqu’à 6 PO maximum (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 75
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4862,
+     "nom": "Subtilité",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-7",
+   "porteur": 3746,
+   "nom": "Piège à Le Ours",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Piège à Le Ours : Inflige 500 de dommages feu et pose un piège sur les 4 cases autour de la cible qui inflige également 500 de dégâts feu dès qu’il est déclenché. Se lance jusqu’à 8PO maximum (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 77
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4765,
+     "nom": "Piège à Le Ours",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-8",
+   "porteur": 3746,
+   "nom": "Sans se Mouiller",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Sans se Mouiller : Inflige environ 600 de dommages eau et retire 3PA esquivables pour 1 tour. Se lance uniquement en ligne de 4 à 10PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 78
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4766,
+     "nom": "Sans se mouiller",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-9",
+   "porteur": 3750,
+   "nom": "Avertissement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Avertissement : Applique un envoûtement sur la Magouille et sur tous ses alliés à 3PO autour d’elle (pour 1 tour) qui applique un poison qui inflige 300 de dégâts eau (pour 2 tours) au début du prochain tour du personnage qui tape un des monstres ayant l'envoûtement (envoutement sur les monstres debuffable). (Cumul max des effets de 3, Relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 80
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4784,
+     "nom": "Avertissement",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-10",
+   "porteur": 3750,
+   "nom": "Crâmes",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Crâmes : Inflige 650 de dégâts neutre et pose un piège de taille 2 en diagonale qui enlève 10PM esquivables pour 1 tour et soigne de 10% de la vie maximale les personnages et monstres qui se trouvent dans un rayon de 2 autour de l'entité qui marche dans le piège. Se lance de 4 à 8PO maximum (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 81
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4787,
+     "nom": "Crâmes",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-11",
+   "porteur": 3750,
+   "nom": "Crânéantissement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Crânéantissement : Inflige 550 de dégâts terre à la cible et soigne toutes les entités dans un rayon de 2 autour de la cible de 15% des PV max (alliés ou ennemis). Se lance de 3 à 7PO maximum (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 82
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4782,
+     "nom": "Crânéantissement",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-12",
+   "porteur": 3747,
+   "nom": "Attentat",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Attentat : Inflige 750 de dommages neutre dans une zone cercle de rayon 4 autour de lui. (Lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 84
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4775,
+     "nom": "Attentat",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-13",
+   "porteur": 3747,
+   "nom": "Bombe Illicale",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bombe Illicale : Inflige 500 de dommages neutre en vol de vie et invoque une bombe illicale au CàC de votre personnage (indéplaçable). Cette bombe explose au prochain tour du Terristocrate ou dès que le Terristocrate meurt, en tuant les personnages et invocations situés dans un rayon de 2 autour d’elle. Quand un allié tape un monstre, la bombe se rapproche de lui de 3 cases. Se lance jusqu’à 6PO maximum (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 85
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4771,
+     "nom": "Bombe Illicale",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-14",
+   "porteur": 3747,
+   "nom": "Fumérus",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Fumérus : Se téléporte jusqu'à 4PO en ligne et inflige environ 700 de dégâts air en vol de vie et retire 4PO pour 1 tour dans une zone de rayon 2 autour de sa case d'arrivée. Se lance uniquement en ligne jusqu’à 4PO (relance de 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 86
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4774,
+     "nom": "Fumérus",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-15",
+   "porteur": 3726,
+   "nom": "Coup Critique",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Coup Critique : Ce sort à 50% de chance de faire un cc. En coup normal, inflige environ 900 de dégâts eau et chaque PM utilisé par la cible lui fera perdre 20 PV pendant 1 tour (environ 200 de dégâts eau par PM utilisé). En coup critique, réduit la durée des effets de la cible de 4 tours, inflige environ 1500 de dommages dans tous les éléments et applique le même poison qu'en coup normal. Se lance uniquement au càc (2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 93
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4698,
+     "nom": "Coup critique",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-16",
+   "porteur": 3726,
+   "nom": "Mort en Sursis",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Mort en Sursis : La Reine s’attire sur la cible (allié ou ennemi) puis échange de position avec. Applique également l'état « Mort en sursis » à la cible (ennemi) qui vous tuera dans 6 tours si vous n'avez pas été soigné par une Bonbombe ou si vous n’avez pas tué la Reine d’ici là (icône tête de mort au-dessus de votre personnage). Inflige également des dégâts équivalents à 20% des PV érodés de la Reine en dommages air. Se lance uniquement en ligne jusqu’à 5PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 94
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4694,
+     "nom": "Mort en Sursis",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-17",
+   "porteur": 3726,
+   "nom": "Brume",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Brume : À la fin de son tour, pose un glyphe noir de rayon 3 autour d'elle et la rend invisible tant qu’elle est dans ce glyphe. Bien que le glyphe comporte 25 cases, la Reine se trouve obligatoirement sur une des 3 cellules du rayon supérieur du glyphe (explications plus bas). Tous monstres présents dans le glyphe sera également invisible. (Ne peut pas être lancé avant le tour 4, relance de 3 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4697,
+     "nom": "Brume",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "RVO-18",
+   "porteur": 3726,
+   "nom": "Réduction des dommages par Bonbombe",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Durant tout le combat vos personnages vont invoquer des Bombes (dangereuses). Pour chaque Bombe présente sur le terrain, la Reine des Voleurs subit 10% de dégâts en moins. Une partie expliquant plus précisément le fonctionnement des Bombes se trouve un peu plus bas dans l’article.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 91
+    }
+   ]
+  },
+  {
+   "id": "RVO-19",
+   "porteur": 3726,
+   "nom": "Péché mignon à la mort",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Péché Mignon : Lorsque la reine meurt, vous subissez 50% de dommages en plus pour le reste du combat.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 95
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4693,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Passif initial : déclenche 4693 grade 2 sur X (mort)."
+    }
+   ]
+  },
+  {
+   "id": "RVO-20",
+   "porteur": 3725,
+   "nom": "Invocation et explosions en chaîne",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Chaque tour, votre personnage invoque un Bonbombe à 2PO devant lui, quand un personnage a 2 Bonbombes invoquées sur le terrain, la première invoquée explose à son tour faisant également exploser celles en ligne avec elle et ainsi de suite.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-21",
+   "porteur": 3725,
+   "nom": "Couleurs des Bonbombes",
+   "declencheur": {
+    "type": "etat"
+   },
+   "effet": "**Les Bonbombes peuvent prendre deux couleurs. Rouge la couleur de base de la bombe à son invocation et bleue la couleur obtenue si une autre bombe a explosé en diagonale :**",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 111
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-22",
+   "porteur": 3725,
+   "nom": "Explosion rouge",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Si ces Bonbombes sont rouges, elles OS tous les personnages (invocations comprises) en ligne à 10PO lorsqu’elles explosent et frappent environ du 1200 feu vos ennemis dans cette même zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 112
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-23",
+   "porteur": 3725,
+   "nom": "Explosion bleue",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Si la Bonbombe est bleue elle reconstitue vos personnages dans la zone en ligne de 10PO et elles infligent également environ 1200 de dégâts feu aux monstres dans cette même zone lorsqu’elles explosent.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 113
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-24",
+   "porteur": 3725,
+   "nom": "Immunité de la Reine, ordre et déplacement des bombes",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Il faut noter que la Reine des Voleurs est immunisée aux dégâts des bombes, elle ne peut donc pas perdre de PV lors de l’explosion de bombes. Pour ce qui concerne l'ordre d'explosion des bombes, une fois que la première a explosé c'est la bombe la plus proche d’elle qui explose et ainsi de suite. Toutes les Bonbombes sont invulnérables et ne peuvent donc pas être tuées. Il est cependant possible de les déplacer via une poussée mais pas via un porter/jeter (état Lourd). Lorsqu'une Bonbombe explose, toutes les Bonbombes en diagonale de celle qui explose deviennent bleues, elles ne sont alors plus un danger pour vos personnages, au contraire !",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 115
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-25",
+   "porteur": 3725,
+   "nom": "Priorité des cellules à 2 PO",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Les Bonbombes seront toujours invoqués à 2PO de votre personnage, en ligne devant lui à 2PO, si il n'y a pas de place devant vous à 2PO, elle sera invoqué dans votre diagonale à droite, si de nouveau la cellule est occupé elle sera invoqué en ligne à 2PO à droite et ainsi de suite dans le sens des aiguilles d'une montre.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 128
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-26",
+   "porteur": 3725,
+   "nom": "Invocation au début du tour",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Votre personnage invoquera au début de son tour la Bonbombe en 1, si la case est occupée il l’invoquera en 2 et ainsi de suite dans le sens des aiguilles d’une montre.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 130
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-27",
+   "porteur": 3725,
+   "nom": "Repli à 1 PO",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "NOTE : Si les 8 cases sont occupées (ce qui est presque impossible) il l’invoquera à 1PO avec le même schéma.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 132
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4690,
+     "nom": "Nova (es)",
+     "certitude": "sûr",
+     "role": "Passif de Bonbombe : X déclenche 4689, qui pose 198 sur les Bonbombes."
+    },
+    {
+     "sort": 4691,
+     "nom": "Peccata Minuta (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort de 4693 via TB/4692 : invoque 3725 ; grade 2 pose 195."
+    }
+   ]
+  },
+  {
+   "id": "RVO-28",
+   "porteur": 3747,
+   "nom": "Bombe Illicale : invocation et explosion",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bombe Illicale : Inflige 500 de dommages neutre en vol de vie et invoque une bombe illicale au CàC de votre personnage (indéplaçable). Cette bombe explose au prochain tour du Terristocrate ou dès que le Terristocrate meurt, en tuant les personnages et invocations situés dans un rayon de 2 autour d’elle. Quand un allié tape un monstre, la bombe se rapproche de lui de 3 cases. Se lance jusqu’à 6PO maximum (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 85
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4771,
+     "nom": "Bombe Illicale",
+     "certitude": "sûr",
+     "role": "Effet d’invocation de 3745 observé dans l’arbre de 4771."
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Collant",
+   "condition": "(Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d'un autre combattant allié).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 199
+    }
+   ]
+  },
+  {
+   "nom": "Premier",
+   "condition": "(Reine des Voleurs doit être achevé en premier).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 225
+    }
+   ]
+  },
+  {
+   "nom": "La vie est une chausse-trappe",
+   "condition": "(Les alliés ne doivent pas être soignés par le biais des Bonbombes bleues).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 230
+    },
+    {
+     "source": "G1",
+     "ligne": 234
+    },
+    {
+     "source": "G1",
+     "ligne": 242
+    }
+   ]
+  },
+  {
+   "nom": "Trio",
+   "condition": "(Vaincre tous les monstres avec 3 personnages maximum et en moins de 80 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 288
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Pool de famille, pas composition par vague",
+   "donnees": [
+    {
+     "map": 137101312,
+     "groupes": [
+      [
+       {
+        "id": 3747,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3748,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3746,
+        "grade": 0,
+        "level": 200
+       },
+       {
+        "id": 3748,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 3747,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3750,
+        "grade": 4,
+        "level": 212
+       }
+      ],
+      [
+       {
+        "id": 3746,
+        "grade": 4,
+        "level": 212
+       }
+      ],
+      [
+       {
+        "id": 3749,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 3746,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 3747,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3726,
+        "grade": 2,
+        "level": 220
+       }
+      ]
+     ]
+    },
+    {
+     "map": 137102336,
+     "groupes": [
+      [
+       {
+        "id": 3726,
+        "grade": 4,
+        "level": 220
+       },
+       {
+        "id": 3748,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3747,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3748,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3747,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 3747,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3746,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 3746,
+        "grade": 3,
+        "level": 209
+       }
+      ],
+      [
+       {
+        "id": 3746,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3749,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 3726,
+        "grade": 4,
+        "level": 220
+       },
+       {
+        "id": 3747,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3750,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 3750,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3749,
+        "grade": 2,
+        "level": 206
+       }
+      ],
+      [
+       {
+        "id": 3748,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 3726,
+        "grade": 4,
+        "level": 220
+       },
+       {
+        "id": 3750,
+        "grade": 0,
+        "level": 200
+       },
+       {
+        "id": 3750,
+        "grade": 0,
+        "level": 200
+       },
+       {
+        "id": 3750,
+        "grade": 0,
+        "level": 200
+       }
+      ],
+      [
+       {
+        "id": 3726,
+        "grade": 0,
+        "level": 220
+       },
+       {
+        "id": 3747,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3747,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 3746,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3747,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3748,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 3746,
+        "grade": 0,
+        "level": 200
+       }
+      ]
+     ]
+    }
+   ],
+   "methode": "Union des identifiants placés dans MapMobs via DungeonRooms, boss exclu. Le tableau du guide est une image ; le même pool de candidats est fourni pour chaque vague, sans affirmer que chaque espèce apparaît à chaque vague."
+  },
+  {
+   "quoi": "PV de Bonbombe",
+   "donnees": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Reine des Voleurs",
+   "donnees": [
+    15000,
+    17000,
+    19000,
+    20000,
+    22000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Mâchassin",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Terristocrate",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Doublure",
+   "donnees": [
+    3000,
+    3100,
+    3200,
+    3200,
+    3300
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Bourôliste",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Magouille",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "Nombre de salles",
+   "guide": "Une seule salle, ligne 48",
+   "donnees": 2,
+   "accord": false
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte par vague, multiplicité et adaptation au nombre de joueurs non lisibles dans les images. Pool tiré de world.db, pas une reconstitution du tableau du guide."
+  },
+  {
+   "quoi": "Calendrier complet des vagues non établi par le texte ; tours=[] signifie inconnu, pas absence de vagues."
+  },
+  {
+   "quoi": "Positions exactes des trois cellules de la Brume et orientation absolue de la priorité des Bonbombes : schémas absents."
+  },
+  {
+   "quoi": "Modificateurs de dimension : effets dans des icônes non exportées."
+  },
+  {
+   "quoi": "Identité de la copie créée par Doublage : pas d’invocation numérotée reconnue dans l’arbre 4777 ; ne pas inventer de monsterId pour le double."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  },
+  {
+   "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+   "consequence": "Les autres dimensions : souvent tous les 5 tours ; ce calendrier ne vaut pas preuve ici. Tours conservés : []."
+  }
+ ],
+ "variantes": [],
+ "arbre_sorts_world_db": {
+  "lecture": "Nœuds dédupliqués identifiés sort:grade ; extrait de outils/arbre_sorts.py, profondeur limitée à 6. Les liens et états prouvent les chaînes observées, pas l’exécution du moteur.",
+  "noeuds": {
+   "4690:1": {
+    "grade": 1,
+    "nom": "Nova (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 365,
+      "nom": "état n° 365 (sans nom public)",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 4690,
+    "sous_sorts": [
+     {
+      "sort": 4689,
+      "grade": 1,
+      "declencheur": "X",
+      "condition": "C"
+     }
+    ]
+   },
+   "4689:1": {
+    "grade": 1,
+    "nom": "Nova (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 198,
+      "nom": "état n° 198 (sans nom public)",
+      "condition": "a,F3725"
+     }
+    ],
+    "invocations": [],
+    "sort": 4689,
+    "sous_sorts": []
+   },
+   "4693:1": {
+    "grade": 1,
+    "nom": "Peccata Minuta (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 4693,
+    "sous_sorts": [
+     {
+      "sort": 4693,
+      "grade": 2,
+      "declencheur": "X",
+      "condition": "C"
+     },
+     {
+      "sort": 4692,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "L"
+     }
+    ]
+   },
+   "4693:2": {
+    "grade": 2,
+    "nom": "Peccata Minuta (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 4693,
+    "sous_sorts": []
+   },
+   "4692:1": {
+    "grade": 1,
+    "nom": "Peccata Minuta (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 4692,
+    "sous_sorts": [
+     {
+      "sort": 4691,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "4691:1": {
+    "grade": 1,
+    "nom": "Peccata Minuta (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 3725,
+      "nom": "Bonbombe"
+     }
+    ],
+    "sort": 4691,
+    "sous_sorts": [
+     {
+      "sort": 4691,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "4691:2": {
+    "grade": 2,
+    "nom": "Peccata Minuta (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 195,
+      "nom": "état n° 195 (sans nom public)",
+      "condition": "a,P,F3725"
+     }
+    ],
+    "invocations": [],
+    "sort": 4691,
+    "sous_sorts": []
+   },
+   "4777:2": {
+    "grade": 2,
+    "nom": "Doublage",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 4777,
+    "sous_sorts": [
+     {
+      "sort": 4776,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A,U"
+     }
+    ]
+   },
+   "4776:1": {
+    "grade": 1,
+    "nom": "Desdoble (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 4776,
+    "sous_sorts": []
+   },
+   "4773:1": {
+    "grade": 1,
+    "nom": "Acercamiento Peligroso (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 4773,
+    "sous_sorts": [
+     {
+      "sort": 4772,
+      "grade": 1,
+      "declencheur": "X",
+      "condition": "C"
+     }
+    ]
+   },
+   "4772:1": {
+    "grade": 1,
+    "nom": "Desate de Cordón (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 4772,
+    "sous_sorts": []
+   }
+  }
+ }
+}

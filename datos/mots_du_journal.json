@@ -1,0 +1,79 @@
+{
+  "_lisez_moi": "Étape D1b-109 : les mots que le journal du serveur écrit à la place d'un nom interne (lignes lues par le bot testeur). Une table par objet ; à gauche le nom interne (ne pas changer), à droite le mot écrit. Ce qui manque prend le mot de repli du code (Astresang/Commun/MotsDuJournal.cs). Changer un mot peut casser un motif des fiches de cas du bot : les chercher avant.",
+  "deplacement": {
+    "empuje": "poussée",
+    "teletransporte": "téléportation",
+    "intercambio": "échange"
+  },
+  "origine_degats": {
+    "Direct": "Direct",
+    "Glyph": "Glyphe",
+    "Poison": "Poison",
+    "Reaction": "Réaction",
+    "Collision": "Collision",
+    "Splash": "Éclaboussure",
+    "Share": "Partage",
+    "Reflection": "Renvoi"
+  },
+  "mode_degats": {
+    "Normal": "normal",
+    "VidaDelLanzador": "vie du lanceur",
+    "Fijo": "fixe",
+    "VidaDelObjetivo": "vie de la cible",
+    "DanoSufrido": "dégâts subis",
+    "PorPuntos": "par point utilisé",
+    "VidaErosionada": "PV érodés"
+  },
+  "aspect_sort": {
+    "Nada": "rien",
+    "DanoBase": "dégâts de base",
+    "AlcanceMinimo": "portée minimale",
+    "AlcanceMaximo": "portée maximale",
+    "AlcanceModificable": "portée modifiable",
+    "ObjetivoVisible": "cible visible requise",
+    "Curas": "soins",
+    "CostePa": "coût en PA",
+    "Relance": "délai de relance",
+    "Critico": "coups critiques",
+    "SinLinea": "sans lancer en ligne",
+    "SinVista": "sans ligne de vue",
+    "PorTurno": "lancers par tour",
+    "PorObjetivo": "lancers par cible"
+  },
+  "etat_combat": {
+    "Placement": "placement",
+    "Ongoing": "en cours",
+    "Ended": "fini"
+  },
+  "fin_raid": {
+    "Running": "en cours",
+    "TimeUp": "temps écoulé",
+    "Captain": "fermé par le capitaine",
+    "Beaten": "coffre pris"
+  },
+  "resultat_rune": {
+    "Clean": "réussite",
+    "Partial": "réussite partielle",
+    "Failure": "échec"
+  },
+  "puits_forge": {
+    "Same": "stable",
+    "Up": "monte",
+    "Down": "baisse"
+  },
+  "sens_carte": {
+    "None": "nulle part",
+    "Right": "à droite",
+    "Left": "à gauche",
+    "Up": "en haut",
+    "Down": "en bas"
+  },
+  "trame_chat": {
+    "Aplicacion": "application",
+    "Ping": "ping",
+    "Pong": "pong",
+    "Latido": "battement",
+    "AplicacionComprimida": "application compressée",
+    "Capacidades": "capacités"
+  }
+}

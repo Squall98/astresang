@@ -1,0 +1,31 @@
+{
+ "_comment": "Étape D1b-313 : capture des montures sauvages. Client 3.6.10.11 : sort 32260 « Domestication de monture » (« consomme un filet de capture pour attraper la monture visée à la fin du combat ; une seule fois par combat »), états « <monture> capturée » 6734-6736, 6785-6788, 6853-6857 posés sur les 12 monstres ci-dessous, filets de capture (type 99) 32521-32530. Monture donnée = le modèle 331-333 du même nom sans « sauvage » (les 12 objectifs HD des succès 95, 1488, 9015). Le sort n'est donné par aucun objet du client 3.6 (les filets donnent les sorts 19269…, absents du client) : la capture se fait à la victoire, avec un filet dans le sac (supposée). Chance, filet consommé, « multiplicateur » = toutes les montures de son espèce : supposés, réglables ici.",
+ "active": true,
+ "chance_pourcent": 100,
+ "montures": {
+  "171": {"objet": 33001, "espece": "dragodinde"},
+  "200": {"objet": 33063, "espece": "dragodinde"},
+  "666": {"objet": 33011, "espece": "dragodinde"},
+  "4434": {"objet": 33088, "espece": "muldo"},
+  "4435": {"objet": 33080, "espece": "muldo"},
+  "4436": {"objet": 33096, "espece": "muldo"},
+  "4437": {"objet": 33101, "espece": "muldo"},
+  "4438": {"objet": 33072, "espece": "muldo"},
+  "5308": {"objet": 33199, "espece": "volkorne"},
+  "5309": {"objet": 33176, "espece": "volkorne"},
+  "5311": {"objet": 33166, "espece": "volkorne"},
+  "5313": {"objet": 33202, "espece": "volkorne"}
+ },
+ "filets": {
+  "32521": {"especes": ["dragodinde", "muldo", "volkorne"], "multiplie": false},
+  "32522": {"especes": ["dragodinde"], "multiplie": false},
+  "32523": {"especes": ["volkorne"], "multiplie": false},
+  "32524": {"especes": ["muldo"], "multiplie": false},
+  "32525": {"especes": ["dragodinde"], "multiplie": true},
+  "32526": {"especes": ["volkorne"], "multiplie": true},
+  "32527": {"especes": ["muldo"], "multiplie": true},
+  "32528": {"especes": ["dragodinde"], "multiplie": true},
+  "32529": {"especes": ["volkorne"], "multiplie": true},
+  "32530": {"especes": ["muldo"], "multiplie": true}
+ }
+}

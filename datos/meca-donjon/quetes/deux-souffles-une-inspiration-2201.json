@@ -1,0 +1,355 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2201,
+    "nom": "Deux souffles, une inspiration",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Deux souffles, une inspiration (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/deux-souffles-une-inspiration.md",
+      "url": "https://www.dofuspourlesnoobs.com/deux-souffles-une-inspiration.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6548,
+      "nom": "Piétaille crocodaille",
+      "role": "monstre",
+      "pv": [
+        3300,
+        3300,
+        3300,
+        3300,
+        3300
+      ],
+      "sorts": [
+        18808
+      ]
+    },
+    {
+      "id": 6549,
+      "nom": "Asssasssin aveugle",
+      "role": "monstre",
+      "pv": [
+        4400,
+        4400,
+        4400,
+        4400,
+        4400
+      ],
+      "sorts": [
+        18814,
+        18815
+      ]
+    },
+    {
+      "id": 6547,
+      "nom": "Traître Jiangshi-Nobi",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        18811,
+        18812
+      ]
+    },
+    {
+      "id": 6546,
+      "nom": "Sssicaire du Sssaigneur",
+      "role": "monstre",
+      "pv": [
+        6600,
+        6600,
+        6600,
+        6600,
+        6600
+      ],
+      "sorts": [
+        18806,
+        18807
+      ]
+    },
+    {
+      "id": 6545,
+      "nom": "Tareo Dokodo",
+      "role": "allie",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        18816,
+        18818,
+        18821
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "DSI-C1",
+      "nom": "Les spectres terrassés par Musashwan",
+      "etape": 2859,
+      "objectifs": [
+        17023
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6013,
+        "reponse": 57470,
+        "reponse_texte": "Dégainer votre arme et combattre les fantômes du passé.",
+        "carte": 211293190,
+        "position": "[38,-40]",
+        "detail": "Entrer dans la crypte et parler à Tareo Dokodo.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 64
+          }
+        ]
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [],
+        "taille": "2, 3, 3 puis 4 ennemis",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6548,
+              6549
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 68
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6548,
+                "nom": "Piétaille crocodaille",
+                "nombre": 1
+              },
+              {
+                "monstre": 6549,
+                "nom": "Asssasssin aveugle",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6547,
+              6548
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6547,
+                "nom": "Traître Jiangshi-Nobi",
+                "nombre": 1
+              },
+              {
+                "monstre": 6548,
+                "nom": "Piétaille crocodaille",
+                "nombre": 2
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6547,
+              6548,
+              6549
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 70
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6547,
+                "nom": "Traître Jiangshi-Nobi",
+                "nombre": 1
+              },
+              {
+                "monstre": 6548,
+                "nom": "Piétaille crocodaille",
+                "nombre": 1
+              },
+              {
+                "monstre": 6549,
+                "nom": "Asssasssin aveugle",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 4,
+            "pool": [
+              6546,
+              6547,
+              6548,
+              6549
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 71
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6546,
+                "nom": "Sssicaire du Sssaigneur",
+                "nombre": 1
+              },
+              {
+                "monstre": 6547,
+                "nom": "Traître Jiangshi-Nobi",
+                "nombre": 1
+              },
+              {
+                "monstre": 6548,
+                "nom": "Piétaille crocodaille",
+                "nombre": 1
+              },
+              {
+                "monstre": 6549,
+                "nom": "Asssasssin aveugle",
+                "nombre": 1
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "DSI-V1",
+            "porteur": null,
+            "nom": "Quatre vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Quatre vagues de spectres.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 68
+              },
+              {
+                "source": "G1",
+                "ligne": 69
+              },
+              {
+                "source": "G1",
+                "ligne": 70
+              },
+              {
+                "source": "G1",
+                "ligne": 71
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 4,
+              "monstres_par_vague": [
+                2,
+                3,
+                3,
+                4
+              ]
+            }
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [
+        {
+          "id": "DSI-M1",
+          "porteur": 6546,
+          "nom": "Malédiction du Sssicaire",
+          "declencheur": {
+            "type": "subit_degats"
+          },
+          "effet": "Frapper le Sssicaire en mêlée renvoie 250% des dommages (infini).",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 87
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 18803,
+              "nom": "Maldición de Sssicario (es)",
+              "certitude": "sûr",
+              "role": "Passif de départ déclenchant 18804 sur DBE."
+            },
+            {
+              "sort": 18804,
+              "certitude": "sûr",
+              "role": "Sous-sort de la malédiction."
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 66
+        }
+      ],
+      "allies": [
+        {
+          "monstre": 6545,
+          "nom": "Tareo Dokodo",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 64
+            },
+            {
+              "source": "G1",
+              "ligne": 66
+            }
+          ]
+        }
+      ],
+      "objectif_texte": "Vaincre les spectres terrassés par Musashwan"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [],
+  "non_dit": [
+    {
+      "quoi": "Calendrier et avance des vagues",
+      "detail": "Aucun tour, intervalle ni condition d'avance n'est donné."
+    },
+    {
+      "quoi": "Contrôle de Tareo Dokodo",
+      "detail": "Allié monstre identifié, mais le texte ne précise pas s'il est contrôlable ni sa vague d'arrivée."
+    },
+    {
+      "quoi": "Autres sorts",
+      "detail": "En-têtes de porteurs absents pour les lignes 73–86 ; attribution non déduite des images."
+    }
+  ]
+}

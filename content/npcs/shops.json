@@ -1,0 +1,1750 @@
+{
+  "_comment": [
+    "Shop catalogues decided by hand, on top of the 51 measured in datos/npc_shops.json, which a",
+    "tool regenerates. A vendor written here sells what is written here, in this order, and a",
+    "price written here is the price of that item wherever it is sold.",
+    "",
+    "  { \"npc\": 7580, \"items\": [ { \"gid\": 1575, \"price\": 1 }, { \"gid\": 30810 } ] }",
+    "",
+    "An item with no price costs what datos/npc_shops.json says, or one kama.",
+    "",
+    "GREMIA, the vendor outside the Guild Temple (NPC 7580 on 106168320). Measured in the capture",
+    "'comprar gremialogema-crear gremio-...': her kbd lists the guildalogem 1575 at 30,000, the",
+    "book 30810 'Acerca de los gremios' at 500 and the guild shield 13240 at 100,000. This server",
+    "sells the guildalogem for one kama so that anyone can found a guild; the other two keep the",
+    "price the capture shows.",
+    "",
+    "D1b-140 : 63 marchands posés sans catalogue reçoivent le leur. _statut dit d'où vient chaque objet :",
+    "« sûr » = un guide ou une source permise le nomme chez ce PNJ ; « supposé » = choisi prudemment d'après son métier",
+    "et sa zone, à confirmer en jeu. Liste et sources : developpement/D1b-140-marchands-vides/catalogues.tsv.",
+    "Les prix des boutiques payées en objet (Orichor, Avitons...) sont dans datos/tiendas_en_fichas.json."
+  ],
+  "shops": [
+    {
+      "npc": 7580,
+      "items": [
+        {
+          "gid": 1575,
+          "price": 1
+        },
+        {
+          "gid": 30810,
+          "price": 500
+        },
+        {
+          "gid": 13240,
+          "price": 100000
+        }
+      ]
+    },
+    {
+      "_quien": "Hel Munster",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 176,
+      "items": [
+        {
+          "gid": 1634,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Uba Tessé",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 166,
+      "items": [
+        {
+          "gid": 1459,
+          "_statut": "sûr",
+          "price": 5000
+        }
+      ]
+    },
+    {
+      "_quien": "Seth Sourcet",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 502,
+      "items": [
+        {
+          "gid": 19708,
+          "_statut": "supposé",
+          "price": 100
+        },
+        {
+          "gid": 6765,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Nacf Virgil",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 730,
+      "items": [
+        {
+          "gid": 7361,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 7359,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7360,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7371,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7362,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7372,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7363,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7364,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7365,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Nibé Lulle",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 4344,
+      "items": [
+        {
+          "gid": 21747,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Jean Balle",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1573,
+      "items": [
+        {
+          "gid": 13013,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12899,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12900,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12902,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12904,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12907,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12908,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12909,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12910,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12911,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12912,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12913,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12914,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Tek Abir",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 4361,
+      "items": [
+        {
+          "gid": 6857,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 6765,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Sirea",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 4353,
+      "items": [
+        {
+          "gid": 1339,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 1324,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Aisling",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 4310,
+      "items": [
+        {
+          "gid": 20329,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 19701,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 20328,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 20675,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Nek Feubuk",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 240,
+      "items": [
+        {
+          "gid": 1895,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Drenba",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 3865,
+      "items": [
+        {
+          "gid": 18811,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Moub Reicifitra",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 221,
+      "items": [
+        {
+          "gid": 6601,
+          "_statut": "sûr",
+          "price": 20
+        }
+      ]
+    },
+    {
+      "_quien": "Lambik",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 4504,
+      "items": [
+        {
+          "gid": 19954,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 19962,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Mamée Talika",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 3877,
+      "items": [
+        {
+          "gid": 18810,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Garret Abass",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 244,
+      "items": [
+        {
+          "gid": 2085,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 21675,
+          "_statut": "supposé",
+          "price": 20
+        }
+      ]
+    },
+    {
+      "_quien": "Connie Vini",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 236,
+      "items": [
+        {
+          "gid": 6765,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 19708,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Gobibine",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 7092,
+      "items": [
+        {
+          "gid": 28329,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28334,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28304,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28327,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28325,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28347,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28314,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28318,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28323,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28296,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28306,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28303,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Urakoru",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 5992,
+      "items": [
+        {
+          "gid": 7053,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 23972,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 24007,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 23179,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 24021,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 23844,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 7047,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Malicia Misère",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 326,
+      "items": [
+        {
+          "gid": 16839,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Jean-Sol Patre",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 6383,
+      "items": [
+        {
+          "gid": 7879,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12772,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12773,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Aldir Atolmond",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 328,
+      "items": [
+        {
+          "gid": 16837,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Bruli Ounim",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 312,
+      "items": [
+        {
+          "gid": 2044,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 19119,
+          "_statut": "sûr",
+          "price": 100
+        }
+      ]
+    },
+    {
+      "_quien": "Walter Aygo",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1244,
+      "items": [
+        {
+          "gid": 11370,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Ernest Laye",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1272,
+      "items": [
+        {
+          "gid": 1334,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Sotsiah Peh",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 280,
+      "items": [
+        {
+          "gid": 10067,
+          "_statut": "sûr",
+          "price": 2000
+        }
+      ]
+    },
+    {
+      "_quien": "Kro Burk",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 322,
+      "items": [
+        {
+          "gid": 16840,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Ovée Hasch",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 3517,
+      "items": [
+        {
+          "gid": 18535,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Larry Poller",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 201,
+      "items": [
+        {
+          "gid": 7359,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7360,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7361,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7371,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Agatha Lakarte",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 293,
+      "items": [
+        {
+          "gid": 2086,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Chef Pinchaut",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 295,
+      "items": [
+        {
+          "gid": 2089,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Tavernier du Ripate",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 711,
+      "items": [
+        {
+          "gid": 7517,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Jemas Kooc",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1600,
+      "items": [
+        {
+          "gid": 6765,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 19708,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Docteur Hou",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1590,
+      "items": [
+        {
+          "gid": 7359,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7360,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 7361,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Pikmama",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 3627,
+      "items": [
+        {
+          "gid": 18336,
+          "_statut": "sûr",
+          "price": 50
+        },
+        {
+          "gid": 18536,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Linda Malibou",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 81,
+      "items": [
+        {
+          "gid": 351,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Harry Stote",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 127,
+      "items": [
+        {
+          "gid": 2173,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Hintikou",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 5595,
+      "items": [
+        {
+          "gid": 7055,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 23482,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 7045,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Narber Rihen Levihawa",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 704,
+      "items": [
+        {
+          "gid": 23127,
+          "_statut": "sûr",
+          "price": 1000
+        }
+      ]
+    },
+    {
+      "_quien": "Stayfun Bonnawa",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 681,
+      "items": [
+        {
+          "gid": 7147,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 7149,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 7148,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Otto Brikenbrok",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1447,
+      "items": [
+        {
+          "gid": 12585,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12582,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12584,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12587,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Sakwaba",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 5678,
+      "items": [
+        {
+          "gid": 25097,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Peltifera",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 3816,
+      "items": [
+        {
+          "gid": 12737,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12738,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 29444,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 12740,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Mollie",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 2346,
+      "items": [
+        {
+          "gid": 15233,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15232,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15231,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15234,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 32403,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 32434,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Collecteur Sup",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 2666,
+      "items": [
+        {
+          "gid": 15978,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 7707,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Collectrice Megisthe",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 2350,
+      "items": [
+        {
+          "gid": 15254,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15249,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15243,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Collectrice Tramsandy",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 7738,
+      "items": [
+        {
+          "gid": 31584,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 31653,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 31852,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 31850,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 31862,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 31886,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Collecteur Hystik",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 2349,
+      "items": [
+        {
+          "gid": 17523,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 31885,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15214,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15209,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15211,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Ness Gessé",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 2002,
+      "items": [
+        {
+          "gid": 20963,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 34376,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Pandako Shazaki",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 5643,
+      "items": [
+        {
+          "gid": 23337,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Kirke Pintenlèr",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 6851,
+      "items": [
+        {
+          "gid": 27643,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Bob l'Enutrof",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1230,
+      "items": [
+        {
+          "gid": 28235,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Éner Brelloq",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 2487,
+      "items": [
+        {
+          "gid": 15394,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15395,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15396,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15397,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 15398,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Pinke Tada",
+      "_statut": "mêlé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 3253,
+      "items": [
+        {
+          "gid": 17864,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 28294,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 17867,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 17868,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 17869,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 17870,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Chonayu",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 5562,
+      "items": [
+        {
+          "gid": 23150,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Mage Dédo",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 7590,
+      "items": [
+        {
+          "gid": 30850,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 30851,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 30552,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 30848,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 30551,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 30847,
+          "_statut": "sûr"
+        },
+        {
+          "gid": 30849,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Yennefer Ayeur",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 6304,
+      "items": [
+        {
+          "gid": 2090,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Jiaye Djaul",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 6442,
+      "items": [
+        {
+          "gid": 16838,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Jykel",
+      "_statut": "sûr",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 6670,
+      "items": [
+        {
+          "gid": 26280,
+          "_statut": "sûr"
+        }
+      ]
+    },
+    {
+      "_quien": "Baron d'Ouillard",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1999,
+      "items": [
+        {
+          "gid": 683,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 686,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 798,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 802,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 806,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 809,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 795,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 815,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 799,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 803,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 807,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 811,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 796,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 816,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 800,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 804,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 808,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 812,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 797,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 817,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 801,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 805,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 810,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 814,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 15271,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 11366,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 10856,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Baka Laïve",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1281,
+      "items": [
+        {
+          "gid": 683,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 686,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 798,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 802,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 806,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 809,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 795,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 815,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 799,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 803,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 807,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 811,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 796,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 816,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 800,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 804,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 808,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 812,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 797,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 817,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 801,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 805,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 810,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 814,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 15271,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 11366,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 10856,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Lesson",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 1378,
+      "items": [
+        {
+          "gid": 683,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 686,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 798,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 802,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 806,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 809,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 795,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 815,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 799,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 803,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 807,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 811,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 796,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 816,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 800,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 804,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 808,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 812,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 797,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 817,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 801,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 805,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 810,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 814,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 15271,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 11366,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 10856,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Tokie Walker",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 3605,
+      "items": [
+        {
+          "gid": 683,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 686,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 798,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 802,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 806,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 809,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 795,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 815,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 799,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 803,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 807,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 811,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 796,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 816,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 800,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 804,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 808,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 812,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 797,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 817,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 801,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 805,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 810,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 814,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 15271,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 11366,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 10856,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Krosmoglob du Colonel",
+      "_statut": "supposé",
+      "_sources": "developpement/D1b-140-marchands-vides/catalogues.tsv",
+      "npc": 2358,
+      "items": [
+        {
+          "gid": 683,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 686,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 798,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 802,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 806,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 809,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 795,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 815,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 799,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 803,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 807,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 811,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 796,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 816,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 800,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 804,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 808,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 812,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 797,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 817,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 801,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 805,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 810,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 814,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 15271,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 11366,
+          "_statut": "supposé"
+        },
+        {
+          "gid": 10856,
+          "_statut": "supposé"
+        }
+      ]
+    },
+    {
+      "_quien": "Tuf Debiayr",
+      "_statut": "D1b-218, décision DV.174",
+      "_sources": "developpement/D1b-210-suite-v1/etudes/cosmetiques/LISTE.md",
+      "npc": 5765,
+      "items": [
+        { "gid": 23543, "price": 100000, "_statut": "sûr" },
+        { "gid": 7045, "price": 40, "_statut": "supposé" }
+      ]
+    },
+    {
+      "_quien": "Niki Minawa",
+      "_statut": "D1b-218, décision DV.174",
+      "_sources": "developpement/D1b-210-suite-v1/etudes/cosmetiques/LISTE.md",
+      "npc": 5994,
+      "items": [
+        { "gid": 23823, "price": 2000, "_statut": "sûr" },
+        { "gid": 23732, "price": 80, "_statut": "supposé" }
+      ]
+    },
+    {
+      "_quien": "Gobribe, Marché onirique",
+      "_statut": "D1b-284 : catalogue du devblog du Puits des Songes infinis (partie 2) ; prix en Bribes de rêve dans npcs/tiendas_en_fichas.json (supposés)",
+      "npc": 8000,
+      "items": [
+        { "gid": 32079 },
+        { "gid": 32078 }
+      ]
+    }
+  ]
+}

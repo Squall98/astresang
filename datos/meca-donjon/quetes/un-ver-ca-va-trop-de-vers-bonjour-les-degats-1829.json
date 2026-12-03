@@ -1,0 +1,255 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1829,
+    "nom": "Un ver ça va, trop de vers, bonjour les dégâts"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Un ver, ça va, trop de vers, bonjour les dégâts (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/un-ver-ca-va-trop-de-vers-bonjour-les-degats.md",
+      "url": "https://www.dofuspourlesnoobs.com/un-ver-ca-va-trop-de-vers-bonjour-les-degats.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 4729,
+      "nom": "Masticroc",
+      "role": "monstre",
+      "pv": [
+        3900,
+        4000,
+        4100,
+        4100,
+        4200
+      ],
+      "sorts": [
+        7395,
+        7396,
+        7398,
+        7399
+      ]
+    },
+    {
+      "id": 4731,
+      "nom": "Cycloporth",
+      "role": "monstre",
+      "pv": [
+        3900,
+        4000,
+        4100,
+        4100,
+        4200
+      ],
+      "sorts": [
+        7855,
+        7856,
+        7857
+      ]
+    },
+    {
+      "id": 4730,
+      "nom": "Morsquale",
+      "role": "monstre",
+      "pv": [
+        3900,
+        4000,
+        4100,
+        4100,
+        4200
+      ],
+      "sorts": [
+        7847,
+        7848,
+        7849
+      ]
+    },
+    {
+      "id": 4758,
+      "nom": "Mercenaire de la Corporation",
+      "role": "allie",
+      "pv": [
+        8400,
+        8400,
+        8400,
+        8400,
+        8400
+      ],
+      "sorts": [
+        8175,
+        8216,
+        8256,
+        8257
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "VER-C1",
+      "nom": "Défense du tamiseur",
+      "etape": 2468,
+      "objectifs": [
+        12066
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 3673,
+        "carte": 174854148,
+        "position": "[11,-68]",
+        "detail": "Aider le Mercenaire de la Corporation à repousser les vers.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 27
+          },
+          {
+            "source": "G1",
+            "ligne": 29
+          }
+        ]
+      },
+      "groupe": "seul",
+      "allies": [
+        {
+          "monstre": 4758,
+          "nom": "Mercenaire de la Corporation",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 29
+            }
+          ]
+        }
+      ],
+      "vagues": {
+        "nombre": 3,
+        "tours": [],
+        "taille": "2, puis 1, puis 1 monstre",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              4729,
+              4731
+            ],
+            "composition": [
+              {
+                "monstre": 4729,
+                "nom": "Masticroc",
+                "nombre": 1
+              },
+              {
+                "monstre": 4731,
+                "nom": "Cycloporth",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 30
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [
+              4731
+            ],
+            "composition": [
+              {
+                "monstre": 4731,
+                "nom": "Cycloporth",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 31
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [
+              4730
+            ],
+            "composition": [
+              {
+                "monstre": 4730,
+                "nom": "Morsquale",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 32
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "VER-V1",
+            "porteur": null,
+            "nom": "Trois vagues de vers",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Deux vers en première vague, un dans chacune des suivantes.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": [
+                2,
+                1,
+                1
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 29
+              },
+              {
+                "source": "G1",
+                "ligne": 30
+              },
+              {
+                "source": "G1",
+                "ligne": 31
+              },
+              {
+                "source": "G1",
+                "ligne": 32
+              }
+            ]
+          }
+        ]
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 29
+        }
+      ],
+      "objectif_texte": "Défendre le tamiseur contre la vague de vers des sables"
+    }
+  ],
+  "controles": [],
+  "non_dit": [
+    {
+      "quoi": "Calendrier et anticipation",
+      "detail": "Aucun tour ni intervalle des vagues donné."
+    },
+    {
+      "quoi": "Réponse de lancement",
+      "detail": "Le texte du guide ne cite aucune réponse ; le PNJ 3673 propose deux réponses distinctes « Protéger le tamiseur. » (31876 et 31873), aucune sélection arbitraire."
+    },
+    {
+      "quoi": "Contrôle de la mercenaire",
+      "detail": "Présence attestée, caractère contrôlable non indiqué."
+    }
+  ]
+}

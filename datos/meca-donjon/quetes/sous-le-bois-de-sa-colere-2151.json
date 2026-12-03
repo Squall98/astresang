@@ -1,0 +1,272 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2151,
+    "nom": "Sous le bois de sa colère",
+    "niveau": 110
+  },
+  "sources": {
+    "G1": {
+      "titre": "Sous le bois de sa colère (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/sous-le-bois-de-sa-colere.md",
+      "url": "https://www.dofuspourlesnoobs.com/sous-le-bois-de-sa-colere.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6270,
+      "nom": "Bambouto rentiel",
+      "role": "monstre",
+      "pv": [
+        1800,
+        2100,
+        2500,
+        2100,
+        2100
+      ],
+      "sorts": [
+        17156,
+        17157,
+        17158,
+        17159
+      ]
+    },
+    {
+      "id": 6268,
+      "nom": "Bambouto maturge",
+      "role": "monstre",
+      "pv": [
+        2100,
+        2500,
+        2700,
+        2500,
+        2500
+      ],
+      "sorts": [
+        17149,
+        17150,
+        17152
+      ]
+    },
+    {
+      "id": 6269,
+      "nom": "Bambouto nitruant",
+      "role": "monstre",
+      "pv": [
+        1800,
+        2100,
+        2500,
+        2100,
+        2100
+      ],
+      "sorts": [
+        17153,
+        17155
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "SBC-C1",
+      "nom": "Bamboutos belliqueux",
+      "etape": 2807,
+      "objectifs": [
+        16392
+      ],
+      "lancement": {
+        "type": "agression",
+        "carte": 205521925,
+        "position": "[26,-30]",
+        "detail": "Agression dès l'arrivée devant la Bambusaie de Damadrya.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 42
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          4,
+          9
+        ],
+        "taille": "3, 2 puis 1 monstre",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6270,
+              6268,
+              6269
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6270,
+                "nom": "Bambouto rentiel",
+                "nombre": 1
+              },
+              {
+                "monstre": 6268,
+                "nom": "Bambouto maturge",
+                "nombre": 1
+              },
+              {
+                "monstre": 6269,
+                "nom": "Bambouto nitruant",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6268,
+              6269
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 47
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6268,
+                "nom": "Bambouto maturge",
+                "nombre": 1
+              },
+              {
+                "monstre": 6269,
+                "nom": "Bambouto nitruant",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6270
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 48
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6270,
+                "nom": "Bambouto rentiel",
+                "nombre": 1
+              }
+            ],
+            "tour": 9,
+            "dans_tours": 5
+          }
+        ],
+        "regles": [
+          {
+            "id": "SBC-V1",
+            "porteur": null,
+            "nom": "Trois vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Effectifs 3, 2 puis 1.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              },
+              {
+                "source": "G1",
+                "ligne": 47
+              },
+              {
+                "source": "G1",
+                "ligne": 48
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": [
+                3,
+                2,
+                1
+              ]
+            }
+          },
+          {
+            "id": "SBC-V2",
+            "porteur": null,
+            "nom": "Calendrier relatif",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Vague 2 dans 3 tours ; vague 3 dans 5 tours.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 47
+              },
+              {
+                "source": "G1",
+                "ligne": 48
+              }
+            ],
+            "parametres": {
+              "tours": [
+                1,
+                4,
+                9
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 44
+        }
+      ],
+      "objectif_texte": "Se débarrasser des bamboutos belliqueux"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "Vague 2 dans 3 tours, vague 3 dans 5 tours",
+      "fiche": "Lecture relative à la précédente : tours 1, 4, 9. Une lecture depuis le départ donnerait un autre calendrier ; à confirmer en jeu.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Calendrier à confirmer",
+      "detail": "La portée de « dans 5 tours » n'est pas explicitée ; la fiche suit la lecture relative à la vague précédente imposée par la mission."
+    },
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Non précisée."
+    },
+    {
+      "quoi": "Sorts",
+      "detail": "Le guide indique seulement « Sorts à venir... »."
+    }
+  ]
+}

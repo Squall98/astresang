@@ -1,0 +1,36 @@
+{
+  // Textes des rapports du launcher (étape DL-15), par clé. Un fichier du même nom à côté de l'exe les remplace.
+  "rapports": {
+    "signaler": {
+      "titre": "Le jeu ne se lance pas ?",
+      "explication": "Envoie à l'équipe la version du launcher et du jeu et les derniers journaux (sans ton nom d'utilisateur Windows). Le formulaire s'ouvre ensuite dans ton navigateur.",
+      "bouton": "Signaler un problème",
+      "envoi": "Envoi en cours…",
+      "ouvert": "Le formulaire s'ouvre dans ton navigateur : il ne reste qu'à le compléter.",
+      "adresse": "Le formulaire n'a pas pu s'ouvrir : réessaie dans un moment.",
+      "separateur": "── dernier journal du jeu ({0}) ──"
+    },
+    "motif": {
+      "session": "Connecte-toi d'abord dans le launcher.",
+      "limite": "Tu as déjà envoyé plusieurs signalements cette heure-ci : réessaie plus tard.",
+      "coupe": "Le signalement est fermé pour le moment : passe par le site.",
+      "panel": "Le suivi des bugs ne répond pas : réessaie dans un moment.",
+      "injoignable": "Le serveur ne répond pas : réessaie quand il sera en ligne.",
+      "autre": "Le signalement n'est pas parti : réessaie dans un moment."
+    },
+    "plantage": {
+      "envoye": "Le jeu s'est arrêté brusquement : l'équipe a reçu un rapport.",
+      "garde": "Le jeu s'est arrêté brusquement : le rapport partira au prochain lancement."
+    },
+    "retour": {
+      "fait": "La dernière mise à jour ({0}) empêchait le jeu de démarrer : le launcher est revenu à la version {1}. L'équipe est prévenue.",
+      "motif": "{0} lancements ratés de suite après la mise à jour ({1})."
+    },
+    "journal": {
+      "unity": "── fin du journal Unity ({0}) ──",
+      "sans_journal": "Le jeu s'est fermé après {0} s sans écrire de journal (le mod n'a pas démarré).",
+      "fin_anormale": "Le jeu s'est arrêté sans se fermer normalement (dernier signe de vie à {0}).",
+      "gel": "Le jeu ne répondait plus ({0}) et a été fermé."
+    }
+  }
+}

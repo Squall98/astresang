@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Astresang (DL-03) : l'outil de publication [S9.19, S7.39]. Toujours lancé à la main par le
+       responsable du projet (la clé demande son mot de passe). Il nettoie (anonymat), signe,
+       fabrique les listes, revient en arrière, vérifie un dépôt et le sert en local.
+       Il lit les noms interdits au coffre par Securite/Secrets.cs du serveur : d'où la référence
+       au serveur (et net10.0-windows). Rien n'est envoyé en ligne : l'envoi viendra à la fin. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Astresang.Publication</RootNamespace>
+    <AssemblyName>Astresang.Publication</AssemblyName>
+    <Company>Astresang</Company>
+    <Authors>Astresang</Authors>
+    <Product>Astresang</Product>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Astresang.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Astresang.Manifeste\Astresang.Manifeste.csproj" />
+    <ProjectReference Include="..\Astresang.Server\Astresang.Server.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="publication.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="textes-publication.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- DL-11 : ce qui va dans chaque paquet joueur (commande « preparer »). -->
+    <None Update="paquets-joueur.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

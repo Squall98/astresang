@@ -1,0 +1,33 @@
+{
+  "_note": "Phrases de l'hôtel de vente (Astresang, étapes D1b-13 et D1b-66). {0}, {1} : les valeurs (quantité, kamas, niveau). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code (TextesHdv).",
+  "fr": {
+    "refus.kamas": "Hôtel de vente : vous n'avez pas assez de kamas.",
+    "refus.place": "Hôtel de vente : vous n'avez plus de place de vente ici.",
+    "refus.prix": "Hôtel de vente : ce lot n'est plus en vente à ce prix.",
+    "refus.niveau": "Hôtel de vente : cet hôtel ne prend pas les objets au-dessus du niveau {0}.",
+    "refus.son_lot": "Hôtel de vente : vous ne pouvez pas acheter un lot que vous avez mis en vente.",
+    "impossible": "Hôtel de vente : cette action n'est pas possible.",
+    "vendu": "Hôtel de vente : un lot de {0} vendu {1} kamas, versés à votre banque.",
+    "absence": "Hôtel de vente : pendant votre absence, {0} lot(s) vendu(s) pour {1} kamas, versés à votre banque."
+  },
+  "es": {
+    "refus.kamas": "Mercadillo: no tienes suficientes kamas.",
+    "refus.place": "Mercadillo: no te quedan huecos de venta aquí.",
+    "refus.prix": "Mercadillo: este lote ya no está en venta a ese precio.",
+    "refus.niveau": "Mercadillo: este mercadillo no acepta objetos de nivel superior a {0}.",
+    "refus.son_lot": "Mercadillo: no puedes comprar un lote que has puesto a la venta.",
+    "impossible": "Mercadillo: esta acción no es posible.",
+    "vendu": "Mercadillo: un lote de {0} vendido por {1} kamas, ingresados en tu banco.",
+    "absence": "Mercadillo: durante tu ausencia, {0} lote(s) vendido(s) por {1} kamas, ingresados en tu banco."
+  },
+  "en": {
+    "refus.kamas": "Auction house: you do not have enough kamas.",
+    "refus.place": "Auction house: you have no free selling slot left here.",
+    "refus.prix": "Auction house: this lot is no longer for sale at this price.",
+    "refus.niveau": "Auction house: this one does not take items above level {0}.",
+    "refus.son_lot": "Auction house: you cannot buy a lot you put up for sale.",
+    "impossible": "Auction house: this action is not possible.",
+    "vendu": "Auction house: a lot of {0} sold for {1} kamas, paid into your bank.",
+    "absence": "Auction house: while you were away, {0} lot(s) sold for {1} kamas, paid into your bank."
+  }
+}

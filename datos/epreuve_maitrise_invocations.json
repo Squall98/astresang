@@ -1,0 +1,33 @@
+{
+  "_comment": [
+    "Étape D1b-235 (DV.210) : l'épreuve qui fait gagner la paire « Maîtrise des Invocations » (sort de base 18646), comme à l'officiel.",
+    "Guide : base de référence 3.7, guides/quetes/obtenir-le-sort-maitrise-des-invocations.md (DofusPourLesNoobs) :",
+    "  Abrazelon Sixgriffe en [2,-15] (« Évoquer l'art de la Maîtrise des invocations ») téléporte sur l'Îlot sacré ;",
+    "  Marissa Domaseau y propose le duel ; dans ce combat le joueur n'a QUE 2 sorts (Invocation de Pichon Bleu et",
+    "  Maîtrise des invocations) ; gagné, le Pentacle de contrôle tombe ; la stèle de la carte apprend le sort et prend le",
+    "  Pentacle ; Marissa renvoie ensuite sur Astrub.",
+    "Données du client (bases/world.db, lecture seule) :",
+    "  pnj 7584 « Marisa Domaso » : phrases 57161 (le duel), 57163 (« Has superado la prueba... la estela »), 57169 (après) ;",
+    "  réponses 77765 « acepto la prueba », 77771 « esperar », 77768 « acercarte a la piedra », 77766/77778/77779 « Astrub ».",
+    "  monstre 8021 « Marisa Domaso » (niveau 25, sorts 30850 et 30855), butin 24053 « Pentáculo de control » à 100 %.",
+    "  carte 190055682 « Sacred Isle » [8,-31] (nom 1113456 « Islote sagrado ») ; son seul élément : 520751, case 231, gfx 67615 = la stèle.",
+    "  sorts du combat : 30851 « Invocación de Pischis Azul » et 30852 « Dominio de Invocaciones », adminName « Joueur » dans",
+    "  SpellTemplates (ceux de Marisa, 30850 et 30855, sont « Adversaire ») ; grade 1, le seul qui se lance (les autres",
+    "  grades sont les effets déclenchés : 30851 g2/g3, 30852 g2 = la bascule par l'effet 792).",
+    "  retour_astrub : la carte d'Abrazolargo Sixgarras (pnj 4326), 188744199 [2,-15], sous-zone 95 « Ciudad de Astrub »",
+    "  (la carte d'Astrub où l'on arrive n'est pas dite par le guide : celle d'où l'on part)."
+  ],
+  "sort": 18646,
+  "pnj": 7584,
+  "carte": 190055682,
+  "phrases": { "duel": 57161, "reussie": 57163, "apres": 57169 },
+  "reponses": { "accepter": 77765, "attendre": 77771, "stele": 77768, "astrub": [77766, 77778, 77779] },
+  "retour_astrub": 188744199,
+  "monstre": 8021,
+  "pentacle": 24053,
+  "stele": { "element": 520751, "case": 231, "gfx": 67615 },
+  "sorts_du_combat": [
+    { "sort": 30851, "grade": 1, "nom": "Invocation de Pichon Bleu" },
+    { "sort": 30852, "grade": 1, "nom": "Maîtrise des invocations (épreuve)" }
+  ]
+}

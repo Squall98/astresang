@@ -1,0 +1,254 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2097,
+    "nom": "Cauchemars prémonitoires"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Cauchemars prémonitoires (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/cauchemars-premonitoires.md",
+      "url": "https://www.dofuspourlesnoobs.com/cauchemars-premonitoires.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 5964,
+      "nom": "Ralag Vivargent",
+      "role": "allie",
+      "pv": [
+        2700,
+        3700,
+        5300,
+        7200,
+        9200,
+        11000,
+        14000,
+        16000
+      ],
+      "sorts": [
+        10341,
+        10342
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "CAP-C1",
+      "nom": "Secourir Ralag Vivargent",
+      "etape": 2750,
+      "objectifs": [
+        15196
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 5266,
+        "position": "[-5,9]",
+        "detail": "Rejoindre Ralag assailli par les Bworks dans le cauchemar.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 77
+          },
+          {
+            "source": "G1",
+            "ligne": 79
+          },
+          {
+            "source": "G1",
+            "ligne": 81
+          }
+        ]
+      },
+      "groupe": "seul",
+      "allies": [
+        {
+          "monstre": 5964,
+          "nom": "Ralag Vivargent",
+          "controlable": true,
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 77
+            },
+            {
+              "source": "G1",
+              "ligne": 79
+            },
+            {
+              "source": "G1",
+              "ligne": 81
+            }
+          ]
+        }
+      ],
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          4,
+          7
+        ],
+        "taille": "3 puis 2 puis 2 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "taille": "3 monstres",
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 81
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 4,
+            "taille": "2 monstres",
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 81
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 7,
+            "taille": "2 monstres",
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 81
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "CAP-V1",
+            "porteur": null,
+            "nom": "Trois vagues de Bworks",
+            "declencheur": {
+              "type": "tour_global",
+              "tous_les": 3,
+              "tours": [
+                4,
+                7
+              ]
+            },
+            "effet": "Trois monstres puis deux puis deux ; renforts aux tours 4 et 7.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                4,
+                7
+              ],
+              "intervalle_tours": 3,
+              "monstres_par_vague": [
+                3,
+                2,
+                2
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 81
+              }
+            ]
+          }
+        ]
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 81
+        }
+      ],
+      "objectif_texte": "Veiller à ce que le fils de Valdi parvienne sain et sauf aux portes du camp des Bworks"
+    },
+    {
+      "id": "CAP-C2",
+      "nom": "Rencontre aléatoire avec les Bworks",
+      "etape": 2750,
+      "objectifs": [
+        15196
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 5266,
+        "reponse": 50348,
+        "reponse_texte": "Rester prudent et tenter de contourner le groupe.",
+        "position": "[-4,8]",
+        "detail": "Combat pouvant se déclencher aléatoirement en tentant de contourner le groupe.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 102
+          },
+          {
+            "source": "G1",
+            "ligne": 104
+          }
+        ]
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [],
+        "taille": "Non donnée pour ce second combat",
+        "liste": [],
+        "regles": []
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 102
+        },
+        {
+          "source": "G1",
+          "ligne": 104
+        }
+      ],
+      "objectif_texte": "Veiller à ce que le fils de Valdi parvienne sain et sauf aux portes du camp des Bworks"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Deuxième combat",
+      "guide": "Un autre combat à vague peut se lancer aléatoirement.",
+      "fiche": "CAP-C2 distinct ; pas de copie de la composition ni du calendrier de CAP-C1.",
+      "accord": true
+    },
+    {
+      "quoi": "Carte du combat",
+      "guide": "Dans le rêve, [-5,9] puis [-4,8].",
+      "catalogue": "L'objectif 15196 indique 99352588, carte extérieure de Valdi en [3,29].",
+      "accord": false,
+      "note": "Carte numérique volontairement omise pour éviter de placer le combat sur la carte extérieure."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Pool des Bworks",
+      "detail": "En-têtes en image ; 3/2/2 ennemis indiqués mais pas leurs noms."
+    },
+    {
+      "quoi": "CAP-C2 : nombre, tours, taille et allié",
+      "detail": "Le guide ne détaille pas ce combat aléatoire ; nombre omis (le schéma n'admet pas null). Mode seul lu dans la continuité du cauchemar solo, à confirmer ; présence de Ralag en combat non affirmée."
+    },
+    {
+      "quoi": "Réponse CAP-C1",
+      "detail": "Le guide ne cite pas la réponse du combat ; aucune affectation arbitraire parmi celles du PNJ."
+    },
+    {
+      "quoi": "Anticipation des vagues",
+      "detail": "Non indiquée."
+    }
+  ]
+}

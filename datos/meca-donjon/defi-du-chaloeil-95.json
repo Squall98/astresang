@@ -1,0 +1,2638 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 95,
+  "id_world_db": 95,
+  "nom": "Défi du Chaloeil",
+  "nom_world_db": "Reto de Miauvizor (es)",
+  "niveau": 200,
+  "boss": [
+   4263
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 160564224
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Défi du Chaloeil (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\defi-du-chaloeil.md",
+   "remarque": "Export Markdown local du guide 3.7 ; images non exportées. Serveur 3.6.10.11."
+  }
+ },
+ "monstres": [
+  {
+   "id": 4263,
+   "nom": "Chalœil",
+   "role": "boss",
+   "pv": [
+    15000,
+    17000,
+    19000,
+    20000,
+    22000,
+    22000
+   ],
+   "sorts": [
+    6298,
+    6299,
+    6300
+   ],
+   "passifs": [
+    {
+     "sort": 6231,
+     "nom": "Juego de Miauvizor (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "6231:1"
+    },
+    {
+     "sort": 31807,
+     "nom": "Aberración de Miauvizor (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "31807:1"
+    }
+   ]
+  },
+  {
+   "id": 4282,
+   "nom": "Dé",
+   "role": "invocation",
+   "pv": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "sorts": []
+  },
+  {
+   "id": 4283,
+   "nom": "Soldat de Fortune",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    6302,
+    6303
+   ],
+   "passifs": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "6301:1"
+    }
+   ]
+  },
+  {
+   "id": 4284,
+   "nom": "Cavalier Chanceux",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    6306,
+    6307
+   ],
+   "passifs": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "6301:3"
+    }
+   ]
+  },
+  {
+   "id": 4285,
+   "nom": "Valet Veinard",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    6304,
+    6305
+   ],
+   "passifs": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "6301:2"
+    }
+   ]
+  },
+  {
+   "id": 4286,
+   "nom": "Dame du Hasard",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    6308,
+    6310
+   ],
+   "passifs": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "6301:4"
+    }
+   ]
+  },
+  {
+   "id": 4287,
+   "nom": "Roi Joueur",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    6312,
+    6313
+   ],
+   "passifs": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "6301:5"
+    }
+   ]
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [
+   1,
+   6,
+   11,
+   16,
+   21
+  ],
+  "taille": "Autant de monstres que de combattants ; boss compris dans la première vague.",
+  "liste": [
+   {
+    "numero": 1,
+    "avec_boss": true,
+    "pool": [
+     4283,
+     4284,
+     4285,
+     4286,
+     4287
+    ],
+    "tour": 1
+   },
+   {
+    "numero": 2,
+    "avec_boss": false,
+    "pool": [
+     4283,
+     4284,
+     4285,
+     4286,
+     4287
+    ],
+    "tour": 6
+   },
+   {
+    "numero": 3,
+    "avec_boss": false,
+    "pool": [
+     4283,
+     4284,
+     4285,
+     4286,
+     4287
+    ],
+    "tour": 11
+   },
+   {
+    "numero": 4,
+    "avec_boss": false,
+    "pool": [
+     4283,
+     4284,
+     4285,
+     4286,
+     4287
+    ],
+    "tour": 16
+   },
+   {
+    "numero": 5,
+    "avec_boss": false,
+    "pool": [
+     4283,
+     4284,
+     4285,
+     4286,
+     4287
+    ],
+    "tour": 21
+   }
+  ],
+  "regles": [
+   {
+    "id": "CHA-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "tous_les": 5,
+     "a_partir_du_tour": 1
+    },
+    "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "intervalle_tours": 5
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 213
+     }
+    ]
+   },
+   {
+    "id": "CHA-V2",
+    "porteur": null,
+    "nom": "Avance interdite avec le boss vivant",
+    "declencheur": {
+     "type": "vague_videe",
+     "detail": "Règle générique inapplicable tant que le Chaloeil reste vivant."
+    },
+    "effet": "Le Chaloeil reste présent jusqu’à la cinquième vague et empêche toute arrivée anticipée.",
+    "parametres": {
+     "avance_si_vague_videe": false,
+     "avance_interdite": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 274
+     }
+    ]
+   },
+   {
+    "id": "CHA-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 51
+     },
+     {
+      "source": "G1",
+      "ligne": 51
+     }
+    ]
+   },
+   {
+    "id": "CHA-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Une vague arrivante est invulnérable pendant un tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 51
+     }
+    ]
+   }
+  ]
+ },
+ "mecaniques": [
+  {
+   "id": "CHA-1",
+   "porteur": 4284,
+   "nom": "Carreausillon",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Carreausillon : Frappe du 300 dans l'élément neutre en ligne tout en poussant votre personnage de 6 cases puis l'attirant de nouveau de 6 cases. Les dommages de poussée peuvent être assez violents avec le boost de la Routourne (possibilité de prendre du -2000). En cc, ce sort vous met un malus de 400 résistances à la poussée. Se lance uniquement en ligne jusqu’à 4PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 98
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6306,
+     "nom": "Carreausillon",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-2",
+   "porteur": 4284,
+   "nom": "Carreautage",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Carreautage : Frappe du 300 dans l'élément feu en ligne, repousse la cible de 4 cases tout en s'attirant à elle et vous met l'état Pesanteur pour 1 tour. En cc, rend le monstre Indéplaçable pour 1 tour. Se lance uniquement en ligne jusqu’à 6PO (relance de 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 99
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6307,
+     "nom": "Carreautage",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-3",
+   "porteur": 4286,
+   "nom": "Crève-cœur",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Crève-cœur : Frappe en ligne du 500 dans l'élément terre. Met l'effet Crève-coeur pour 1 tour qui a pour effet que si le personnage ayant l'effet se fait attaquer en mêlée par un autre monstre la Dame sera soignée de 100% des dommages subis. En cc, frappe une ligne supplémentaire d'environ 300 dans l'élément air et le soin de l'effet est de 200% des dommages subis. Se lance jusqu’à 4PO (lançable 3 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 101
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6310,
+     "nom": "Crève-cœur",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-4",
+   "porteur": 4286,
+   "nom": "Tourne-Griffe",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tourne-Griffe : Frappe du 500 dans l'élément eau et met l'effet Tourne-Friffe pour 1 tour qui fait que lorsque la cible se fait frapper, alors les ennemis dans une zone de 4PO autour du personnage cible seront soignés de 100% des dommages subis tandis que vos alliés dans une zone de rayon 2 à 4PO se répartissent 100% des dommage subis. Se lance jusqu’à 5PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 102
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6308,
+     "nom": "Tourne-Griffe",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-5",
+   "porteur": 4287,
+   "nom": "Adoubement brutal",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Adoubement brutal : Frappe du 500 dans l'élément neutre et met un poison qui se déclenche dans 2 tours et frappe du 500 dans l'élément neutre (impossible à débuff). En cc, les dommages et le poison sont en vol de vie. Se lance uniquement en ligne jusqu’à 9PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 104
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6313,
+     "nom": "Adoubement brutal",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-6",
+   "porteur": 4287,
+   "nom": "Lueur royale",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Lueur royale : Frappe du 500 dans l'élément feu en mêlée et met un poison indébuffable qui se déclenche au tour suivant et frappe du 500 dans l'élément feu. En cc, les dommages et le poison sont en vol de vie. Se lance uniquement en mêlée (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 105
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6312,
+     "nom": "Lueur royale",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-7",
+   "porteur": 4283,
+   "nom": "En plein cœur",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "En plein cœur : Frappe du 300 dans l'élément eau et met l'état Pacifiste à la cible pour 1 tour. L'état Pacifiste peut être retiré en étant soigné. En cc, il met l'état Insoignable pour 1 tour à la cible plutôt que l'état Pacifiste. Se lance uniquement en ligne de 3 à 8PO (relance de 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6303,
+     "nom": "En plein cœur",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-8",
+   "porteur": 4283,
+   "nom": "Jet de Pique",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Jet de Pique : Frappe du 250 dans l'élément feu et retire 3PA esquivables pour 1 tour (non cumulable). En cc, le sort retire 2 à la durée des effets au lieu des PA. Se lance jusqu’à 6PO (lançable 2 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 108
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6302,
+     "nom": "Jet de Pique",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-9",
+   "porteur": 4285,
+   "nom": "Épique",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Épique : Frappe du 450 dans l'élément terre, vous attire à sa mêlée et vous met l'état Intacleur 1 tour. En cc, il augmente aussi vos dommages subis de 50% pour 1 tour. Se lance uniquement en ligne jusqu’à 3PO (lançable 3 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 110
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6305,
+     "nom": "Épique",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-10",
+   "porteur": 4285,
+   "nom": "Piquepocket",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Piquepocket : Se téléporte tout en frappant du 280 dans l'élément air en zone cercle de rayon 2PO autour de sa case d’arrivée et de voler 3PM esquivables pour 1 tour. En cc, il réduit aussi les dommages finaux occasionnés des personnages dans la zone de 50% pour 1 tour. Se lance jusqu’à 4PO (relance de 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 111
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6304,
+     "nom": "Piquepocket",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-11",
+   "porteur": 4263,
+   "nom": "Farce et Attrape",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Farce et Attrape : Échange de place avec un allié ou un ennemi. Si la cible est un ennemi, le frappe du 1000 dans l'élément terre et lui applique l’état Pesanteur pour 1 tour. Se lance jusqu’à 6PO sans ligne de vue. Ce sort n’est lançable qu’à partir du tour 2 (lançable 3 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 116
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6299,
+     "nom": "Farce et Attrape",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-12",
+   "porteur": 4263,
+   "nom": "Toilette Ecaflip",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Toilette Ecaflip : Frappe du 1000 dans l'élément eau, repousse la cible de 3 cases et lui retire 4PM esquivable pour 1 tour. Se lance uniquement en ligne jusqu’à 2PO (lançable 3 fois par tour et 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 117
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6298,
+     "nom": "Toilette Ecaflip",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "CHA-13",
+   "porteur": null,
+   "nom": "Routourne commune",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Tous les monstres de la famille « Grand Jeu » ont une mécanique en commun via un sort à effets lancé dès le début du combat : « La Routourne ».",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 60
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Passifs des cinq monstres, grades 1 à 5 ; effets de bonus et relance du même grade via 792."
+    }
+   ]
+  },
+  {
+   "id": "CHA-14",
+   "porteur": null,
+   "nom": "Cycle de trois tours",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Ce sort permet de donner un bonus différents à chaque tour pendant 1 tour à chacun des monstres de manière cyclique. Le cycle est de 3 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 62
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Passifs des cinq monstres, grades 1 à 5 ; effets de bonus et relance du même grade via 792."
+    }
+   ]
+  },
+  {
+   "id": "CHA-15",
+   "porteur": null,
+   "nom": "Désenvoûtement du bonus en cours",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Vous pouvez uniquement désenvoûter le bonus en cours mais pas ceux à venir tant qu'ils n'ont pas été déclenchés par le monstre. Les bonus apportés sont différents en fonction du type de monstre.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 71
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Passifs des cinq monstres, grades 1 à 5 ; effets de bonus et relance du même grade via 792."
+    }
+   ]
+  },
+  {
+   "id": "CHA-16",
+   "porteur": 4284,
+   "nom": "Routourne : Cavalier Chanceux",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Bonus 1 : 2PM. Bonus 2 : 100% Critique. Bonus 3 : 1000 Dommages de Poussée.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 74
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Grade 3 vérifié : les trois effets du bonus correspondent au triplet du guide."
+    }
+   ],
+   "parametres": {
+    "cycle_tours": 3,
+    "grade_world_db": 3
+   }
+  },
+  {
+   "id": "CHA-17",
+   "porteur": 4286,
+   "nom": "Routourne : Dame du Hasard",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Bonus 1 : 4PA. Bonus 2 : 100% Critique. Bonus 3 : 200 Dommages.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 76
+    },
+    {
+     "source": "G1",
+     "ligne": 77
+    },
+    {
+     "source": "G1",
+     "ligne": 78
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Grade 4 vérifié : les trois effets du bonus correspondent au triplet du guide."
+    }
+   ],
+   "parametres": {
+    "cycle_tours": 3,
+    "grade_world_db": 4
+   }
+  },
+  {
+   "id": "CHA-18",
+   "porteur": 4287,
+   "nom": "Routourne : Roi Joueur",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Bonus 1 : 2000 PB. Bonus 2 : 400 Puissance. Bonus 3 : 100% Critique.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 79
+    },
+    {
+     "source": "G1",
+     "ligne": 80
+    },
+    {
+     "source": "G1",
+     "ligne": 81
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Grade 5 vérifié : les trois effets du bonus correspondent au triplet du guide."
+    }
+   ],
+   "parametres": {
+    "cycle_tours": 3,
+    "grade_world_db": 5
+   }
+  },
+  {
+   "id": "CHA-19",
+   "porteur": 4283,
+   "nom": "Routourne : Soldat de Fortune",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Bonus 1 : 100% Critique. Bonus 2 : 100 Fuite. Bonus 3 : 5PO.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 82
+    },
+    {
+     "source": "G1",
+     "ligne": 83
+    },
+    {
+     "source": "G1",
+     "ligne": 84
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Grade 1 vérifié : les trois effets du bonus correspondent au triplet du guide."
+    }
+   ],
+   "parametres": {
+    "cycle_tours": 3,
+    "grade_world_db": 1
+   }
+  },
+  {
+   "id": "CHA-20",
+   "porteur": 4285,
+   "nom": "Routourne : Valet Veinard",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Bonus 1 : 100 Esquive PM. Bonus 2 : Dommages subis x80%. Bonus 3 : 100% Critique.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 85
+    },
+    {
+     "source": "G1",
+     "ligne": 86
+    },
+    {
+     "source": "G1",
+     "ligne": 87
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6301,
+     "nom": "En el Candelabro (es)",
+     "certitude": "sûr",
+     "role": "Grade 2 vérifié : les trois effets du bonus correspondent au triplet du guide."
+    }
+   ],
+   "parametres": {
+    "cycle_tours": 3,
+    "grade_world_db": 2
+   }
+  },
+  {
+   "id": "CHA-21",
+   "porteur": 4263,
+   "nom": "Gros Yeux selon état de Dé",
+   "declencheur": {
+    "type": "tour_global",
+    "a_partir_du_tour": 3,
+    "tous_les": 3
+   },
+   "effet": "**Gros Yeux : Boost le Chaloeil et ses alliés pour 1 tour en fonction de leur état de « Dé » :** État « Dé 1 » : 200 Esquive PM. État « Dé 2 » : 5 PO. État « Dé 3 » : État « Indéplaçable ». État « Dé 4 » : 3PM. État « Dé 5 » : Soin de 20% des PV maximum. État « Dé 6 » : 600 Puissance. Se lance uniquement à partir du tour 3 puis tous les 3 tours. (3, 6, 9, 12, etc …)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 119
+    },
+    {
+     "source": "G1",
+     "ligne": 120
+    },
+    {
+     "source": "G1",
+     "ligne": 121
+    },
+    {
+     "source": "G1",
+     "ligne": 122
+    },
+    {
+     "source": "G1",
+     "ligne": 123
+    },
+    {
+     "source": "G1",
+     "ligne": 124
+    },
+    {
+     "source": "G1",
+     "ligne": 125
+    },
+    {
+     "source": "G1",
+     "ligne": 127
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6300,
+     "nom": "Gros Yeux",
+     "certitude": "sûr",
+     "role": "Effets vérifiés : 200 esquive PM, 5 PO, état 97, 3 PM, soin 20%, 600 puissance ; durée 1."
+    }
+   ]
+  },
+  {
+   "id": "CHA-22",
+   "porteur": 4263,
+   "nom": "Retrait de tacle",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "NOTE : Le Chaloeil a aussi un effet qui lui permet à partir du tour 2 puis tous les tours de retirer 50 de tacle à tous les ennemis dans une zone cercle de rayon 2 autour de lui pendant 5 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 129
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6234,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "Grade 4 : effet 755 valeur 50 durée 5, via le passif de début de tour."
+    }
+   ]
+  },
+  {
+   "id": "CHA-23",
+   "porteur": 4263,
+   "nom": "Valeur fixe des cellules",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Toutes les cellules de cette map sont des face de Dés avec une valeur prédéfinie de 1 à 6.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 136
+    }
+   ]
+  },
+  {
+   "id": "CHA-24",
+   "porteur": 4263,
+   "nom": "Glyphes blancs soignants",
+   "declencheur": {
+    "type": "fin_tour_sur_glyphe"
+   },
+   "effet": "Poser des glyphes blancs qui soignent intégralement les personnages qui terminent leur tour dessus.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 150
+    }
+   ]
+  },
+  {
+   "id": "CHA-25",
+   "porteur": 4263,
+   "nom": "Durée de vie des Dés",
+   "declencheur": {
+    "type": "fin_tour_porteur"
+   },
+   "effet": "Les Dés apparaissent à la fin du tour du Chaloeil et disparaissent au début de son tour. Il n’y a donc aucun Dé sur la map quand le Chaloeil joue son tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 157
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6231,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "Passif TE -> grade 2 -> grade 5 -> 6235/6330, invoquent 4282."
+    }
+   ]
+  },
+  {
+   "id": "CHA-26",
+   "porteur": 4263,
+   "nom": "Dés : caractéristiques et déplacement",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Les Dés sont indéplaçables, ils ne taclent pas et ils ont 2000PV (3000PV sous Puissance Cyclique) et 0% de résistances.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 158
+    }
+   ]
+  },
+  {
+   "id": "CHA-27",
+   "porteur": 4263,
+   "nom": "Dés : camp et ciblage",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Ils sont considérés comme des invocations ennemies et ne peuvent pas être tapés par les monstres. Cependant, un personnage peut les taper et en éliminer pour débloquer une ligne de vue, pour se boost, etc…",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 159
+    }
+   ]
+  },
+  {
+   "id": "CHA-28",
+   "porteur": 4263,
+   "nom": "Dés sur cellules paires de même valeur",
+   "declencheur": {
+    "type": "fin_tour_porteur"
+   },
+   "effet": "Les Dés sont tout le temps invoqués à une distance paire du Chaloeil sur chaque cellule possédant le même chiffre que celle où il se trouve (donc son état lorsqu'il termine son tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 160
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6235,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "Six grades invoquent 4282 ; également 6330, atteints par 6231 grade 5."
+    }
+   ]
+  },
+  {
+   "id": "CHA-29",
+   "porteur": 4263,
+   "nom": "Glyphes sur cellules impaires de même valeur",
+   "declencheur": {
+    "type": "fin_tour_porteur"
+   },
+   "effet": "Les glyphes blanc sont eux posés à une distance impaire du Chaloeil. Toujours sur les cellules du même chiffre que celle du Chaloeil (donc son état lorsqu'il termine son tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 161
+    }
+   ]
+  },
+  {
+   "id": "CHA-30",
+   "porteur": 4263,
+   "nom": "Cellule occupée : pas de Dé",
+   "declencheur": {
+    "type": "fin_tour_porteur"
+   },
+   "effet": "Si une entité est présente sur une case où devrait apparaître un Dé, ce dernier n’est pas invoqué.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 162
+    }
+   ]
+  },
+  {
+   "id": "CHA-31",
+   "porteur": 4263,
+   "nom": "État de Dé actualisé par cellule",
+   "declencheur": {
+    "type": "etat"
+   },
+   "effet": "Chaque entité dans le combat possède un état de Dé en fonction de la cellule sur laquelle il a terminé son tour (si il est déplacé au cours du combat il change d'état en fonction de la cellule sur laquelle il est déplacé).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 164
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6448,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "États 313-318 et 346/347, lancé par 6231 et 6234."
+    }
+   ]
+  },
+  {
+   "id": "CHA-32",
+   "porteur": 4263,
+   "nom": "Érosion et dommages à même valeur de Dé",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Dans un second temps, à partir du tour 2 puis tous les tours, chaque monstre (sauf le Chaloeil) va appliquer 20% d'érosion pour 1 tour et frapper du 450 dans un élément aléatoire tous les personnages et invocations qui sont dans le même état de Dé qu'eux.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 205
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6234,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "Grade 3 -> 6241 grade 2 selon état 313-318 ; déclenché via TB sur les monstres."
+    }
+   ]
+  },
+  {
+   "id": "CHA-33",
+   "porteur": 4263,
+   "nom": "Invulnérabilité jusqu’au tour 21",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Après avoir vu l'ensemble des mécaniques inhérentes au combat, on peut enfin parler du Chaloeil et de son état Invulnérable. Il n'y a pas de moyen de retirer son état invulnérable autre que faire de la survie. En effet, le Chaloeil devient vulnérable automatiquement après 20 tours de jeu (donc au tour 21) en même temps que l’arrivée de la cinquième et dernière vague de monstres.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 209
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6231,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "Grade 1 pose Invulnérable 56 pour 20 tours."
+    }
+   ]
+  },
+  {
+   "id": "CHA-34",
+   "porteur": 4263,
+   "nom": "Bonus à la vulnérabilité",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "Quand il devient vulnérable, il gagne 200 d’esquive PM et l’état « Inébranlable » pour tout le reste du combat. Pour rappel, l’état « Inébranlable » empêche le Chaloeil d’être poussé ou attiré.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 211
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6231,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "Grade 1 : Inébranlable 157 et 200 esquive PM à durée infinie ; date d’effet à recouper."
+    }
+   ]
+  },
+  {
+   "id": "CHA-35",
+   "porteur": 4263,
+   "nom": "Fuite et retrait de tacle",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Le Chaloeil est quasiment impossible à tacler, en effet il a plus de 350 de Fuite et à chaque début de tour à partir du tour 2, il retire 50 de tacle à tous les ennemis dans une zone cercle de rayon 2 autour de lui pendant 5 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 217
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6234,
+     "nom": "Juego de Miauvizor (es)",
+     "certitude": "sûr",
+     "role": "Grade 4 : retrait tacle 50 pendant 5 tours."
+    }
+   ]
+  },
+  {
+   "id": "CHA-36",
+   "porteur": 4263,
+   "nom": "Pesanteur de la cible bloque l’échange",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Un monstre ou un personnage dans l’état « Pesanteur » n’est pas affecté par l’échange de place du Chaloeil.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 271
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6299,
+     "nom": "Farce et Attrape",
+     "certitude": "probable",
+     "role": "Sort Farce et Attrape ; restriction moteur à vérifier."
+    }
+   ]
+  },
+  {
+   "id": "CHA-37",
+   "porteur": 4263,
+   "nom": "Pesanteur du Chalœil ne bloque pas l’échange",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Mais si le Chaloeil est dans l’état « Pesanteur », il peut échanger de place avec un monstre ou un personnage.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 272
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6299,
+     "nom": "Farce et Attrape",
+     "certitude": "probable",
+     "role": "Sort Farce et Attrape ; restriction moteur à vérifier."
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Liberté",
+   "condition": "(Ne pas tenter de retirer de PM ou de PO aux adversaires pendant toute la durée du combat).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 285
+    }
+   ]
+  },
+  {
+   "nom": "Prudent",
+   "condition": "(Les combattants alliés ne doivent jamais finir leur tour sur une cellule adjacente à celle d'un ennemi).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 321
+    }
+   ]
+  },
+  {
+   "nom": "Les bons comptes font les bons ennemis",
+   "condition": "(Les combattants doivent toujours terminer leur tour sur une cellule correspondant au numéro de leur cellule de début de combat).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 326
+    }
+   ]
+  },
+  {
+   "nom": "Trio",
+   "condition": "(Vaincre tous les monstres avec 3 personnages maximum et en moins de 80 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 371
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Pool de famille, pas composition par vague",
+   "donnees": [
+    {
+     "map": 160564224,
+     "groupes": [
+      [
+       {
+        "id": 4263,
+        "grade": 4,
+        "level": 220
+       },
+       {
+        "id": 4283,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 4285,
+        "grade": 2,
+        "level": 206
+       }
+      ],
+      [
+       {
+        "id": 4287,
+        "grade": 2,
+        "level": 206
+       }
+      ],
+      [
+       {
+        "id": 4287,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 4263,
+        "grade": 5,
+        "level": 220
+       },
+       {
+        "id": 4263,
+        "grade": 2,
+        "level": 220
+       },
+       {
+        "id": 4286,
+        "grade": 2,
+        "level": 206
+       }
+      ]
+     ]
+    }
+   ],
+   "methode": "Union des identifiants placés dans MapMobs via DungeonRooms, boss exclu. Le tableau du guide est une image ; le même pool de candidats est fourni pour chaque vague, sans affirmer que chaque espèce apparaît à chaque vague."
+  },
+  {
+   "quoi": "PV de Chalœil",
+   "donnees": [
+    15000,
+    17000,
+    19000,
+    20000,
+    22000,
+    22000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Dé",
+   "donnees": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Soldat de Fortune",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Cavalier Chanceux",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Valet Veinard",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Dame du Hasard",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Roi Joueur",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "Pool complété avec Cavalier Chanceux",
+   "guide": "Carreausillon et Carreautage, lignes 98-99 ; nom explicite ligne 238",
+   "donnees": "4284 présent dans Monsters ; absent des groupes MapMobs de cette salle.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 238
+    }
+   ]
+  },
+  {
+   "quoi": "Dé : PV",
+   "guide": "2000 PV (3000 sous Puissance Cyclique)",
+   "donnees": [
+    2000,
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "accord": true,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 158
+    }
+   ]
+  },
+  {
+   "quoi": "Bonus de vulnérabilité : temporalité",
+   "guide": "200 esquive PM et Inébranlable à partir de la vulnérabilité (211)",
+   "donnees": "6231 grade 1 possède déjà 157 et 200 esquive PM en effets initiaux (I), durée infinie.",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 211
+    }
+   ]
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte par vague, multiplicité et adaptation au nombre de joueurs non lisibles dans les images. Pool tiré de world.db, pas une reconstitution du tableau du guide."
+  },
+  {
+   "quoi": "Le rappel générique ligne 51 évoque une arrivée anticipée ; le texte propre au Chalœil (213, 274) l’exclut avant le tour 21. Appliquer la règle spécifique."
+  },
+  {
+   "quoi": "Table cellule -> face de Dé et placements absolus des 12 schémas : images absentes ; aucune cellule inventée."
+  },
+  {
+   "quoi": "Modificateurs : liste dans des icônes non exportées."
+  },
+  {
+   "quoi": "Second passif 31807 du Chalœil à certains grades : variante Aberración (es), non décrite par ce guide ; ne pas assimiler au combat normal."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  }
+ ],
+ "variantes": [],
+ "arbre_sorts_world_db": {
+  "lecture": "Nœuds dédupliqués identifiés sort:grade ; extrait de outils/arbre_sorts.py, profondeur limitée à 6. Les liens et états prouvent les chaînes observées, pas l’exécution du moteur.",
+  "noeuds": {
+   "6231:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 157,
+      "nom": "Inébranlable",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 6231,
+    "sous_sorts": [
+     {
+      "sort": 6234,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     },
+     {
+      "sort": 6231,
+      "grade": 2,
+      "declencheur": "TE",
+      "condition": "C"
+     },
+     {
+      "sort": 6455,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "6234:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6234,
+    "sous_sorts": [
+     {
+      "sort": 6234,
+      "grade": 2,
+      "declencheur": "TB",
+      "condition": "a,f4282"
+     },
+     {
+      "sort": 6234,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "A"
+     }
+    ]
+   },
+   "6234:2": {
+    "grade": 2,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6234,
+    "sous_sorts": [
+     {
+      "sort": 6448,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 6234,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 6448,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "6448:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 313,
+      "nom": "état n° 313 (sans nom public)",
+      "condition": "c"
+     },
+     {
+      "action": "pose",
+      "id": 314,
+      "nom": "état n° 314 (sans nom public)",
+      "condition": "c"
+     },
+     {
+      "action": "pose",
+      "id": 315,
+      "nom": "état n° 315 (sans nom public)",
+      "condition": "c"
+     },
+     {
+      "action": "pose",
+      "id": 316,
+      "nom": "état n° 316 (sans nom public)",
+      "condition": "c"
+     },
+     {
+      "action": "pose",
+      "id": 317,
+      "nom": "état n° 317 (sans nom public)",
+      "condition": "c"
+     },
+     {
+      "action": "pose",
+      "id": 318,
+      "nom": "état n° 318 (sans nom public)",
+      "condition": "c"
+     },
+     {
+      "action": "pose",
+      "id": 347,
+      "nom": "état n° 347 (sans nom public)",
+      "condition": "c"
+     },
+     {
+      "action": "pose",
+      "id": 346,
+      "nom": "état n° 346 (sans nom public)",
+      "condition": "c"
+     }
+    ],
+    "invocations": [],
+    "sort": 6448,
+    "sous_sorts": []
+   },
+   "6234:3": {
+    "grade": 3,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6234,
+    "sous_sorts": [
+     {
+      "sort": 6241,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "A,*E313,f4282"
+     }
+    ]
+   },
+   "6241:2": {
+    "grade": 2,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6241,
+    "sous_sorts": []
+   },
+   "6448:2": {
+    "grade": 2,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6448,
+    "sous_sorts": []
+   },
+   "6234:4": {
+    "grade": 4,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6234,
+    "sous_sorts": []
+   },
+   "6231:2": {
+    "grade": 2,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6231,
+    "sous_sorts": [
+     {
+      "sort": 6448,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 6231,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 6448,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "6231:5": {
+    "grade": 5,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6231,
+    "sous_sorts": [
+     {
+      "sort": 6235,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*E313,*E347"
+     },
+     {
+      "sort": 6235,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C,*E314,*E347"
+     },
+     {
+      "sort": 6235,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C,*E315,*E347"
+     },
+     {
+      "sort": 6235,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C,*E316,*E347"
+     },
+     {
+      "sort": 6235,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C,*E317,*E347"
+     },
+     {
+      "sort": 6235,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "C,*E318,*E347"
+     },
+     {
+      "sort": 6330,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*E313,*E346"
+     },
+     {
+      "sort": 6330,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C,*E314,*E346"
+     },
+     {
+      "sort": 6330,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C,*E315,*E346"
+     },
+     {
+      "sort": 6330,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C,*E316,*E346"
+     },
+     {
+      "sort": 6330,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C,*E317,*E346"
+     },
+     {
+      "sort": 6330,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "C,*E318,*E346"
+     }
+    ]
+   },
+   "6235:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6235,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6474:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6474,
+    "sous_sorts": []
+   },
+   "6235:2": {
+    "grade": 2,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6235,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6235:3": {
+    "grade": 3,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6235,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6235:4": {
+    "grade": 4,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6235,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6235:5": {
+    "grade": 5,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6235,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6235:6": {
+    "grade": 6,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6235,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6330:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6330,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6330:2": {
+    "grade": 2,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6330,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6330:3": {
+    "grade": 3,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6330,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6330:4": {
+    "grade": 4,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6330,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6330:5": {
+    "grade": 5,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6330,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6330:6": {
+    "grade": 6,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 4282,
+      "nom": "Dé"
+     }
+    ],
+    "sort": 6330,
+    "sous_sorts": [
+     {
+      "sort": 6474,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "6455:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6455,
+    "sous_sorts": [
+     {
+      "sort": 6459,
+      "grade": 2,
+      "declencheur": "TE",
+      "condition": "a,A,f4282"
+     },
+     {
+      "sort": 6459,
+      "grade": 1,
+      "declencheur": "TE",
+      "condition": "a,A,f4282"
+     }
+    ]
+   },
+   "6459:2": {
+    "grade": 2,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6459,
+    "sous_sorts": []
+   },
+   "6459:1": {
+    "grade": 1,
+    "nom": "Juego de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 367,
+      "nom": "état n° 367 (sans nom public)",
+      "condition": "a,A,f4282"
+     },
+     {
+      "action": "pose",
+      "id": 368,
+      "nom": "état n° 368 (sans nom public)",
+      "condition": "a,A,f4282"
+     },
+     {
+      "action": "pose",
+      "id": 369,
+      "nom": "état n° 369 (sans nom public)",
+      "condition": "a,A,f4282"
+     },
+     {
+      "action": "pose",
+      "id": 370,
+      "nom": "état n° 370 (sans nom public)",
+      "condition": "a,A,f4282"
+     },
+     {
+      "action": "pose",
+      "id": 371,
+      "nom": "état n° 371 (sans nom public)",
+      "condition": "a,A,f4282"
+     },
+     {
+      "action": "pose",
+      "id": 372,
+      "nom": "état n° 372 (sans nom public)",
+      "condition": "a,A,f4282"
+     }
+    ],
+    "invocations": [],
+    "sort": 6459,
+    "sous_sorts": []
+   },
+   "31807:1": {
+    "grade": 1,
+    "nom": "Aberración de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 31807,
+    "sous_sorts": [
+     {
+      "sort": 31807,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C,m"
+     }
+    ]
+   },
+   "31807:2": {
+    "grade": 2,
+    "nom": "Aberración de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 31807,
+    "sous_sorts": [
+     {
+      "sort": 31807,
+      "grade": 3,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "31807:3": {
+    "grade": 3,
+    "nom": "Aberración de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 6504,
+      "nom": "état n° 6504 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 6505,
+      "nom": "état n° 6505 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 6506,
+      "nom": "état n° 6506 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 6507,
+      "nom": "état n° 6507 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 6508,
+      "nom": "état n° 6508 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 6509,
+      "nom": "état n° 6509 (sans nom public)",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 31807,
+    "sous_sorts": [
+     {
+      "sort": 31807,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "31807:4": {
+    "grade": 4,
+    "nom": "Aberración de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 6526,
+      "nom": "état n° 6526 (sans nom public)",
+      "condition": "C,*E6504,*e6526"
+     },
+     {
+      "action": "pose",
+      "id": 6527,
+      "nom": "état n° 6527 (sans nom public)",
+      "condition": "C,*E6504,*E6526"
+     },
+     {
+      "action": "pose",
+      "id": 6504,
+      "nom": "état n° 6504 (sans nom public)",
+      "condition": "C,*e6504"
+     },
+     {
+      "action": "pose",
+      "id": 6526,
+      "nom": "état n° 6526 (sans nom public)",
+      "condition": "C,*E6505,*e6526"
+     },
+     {
+      "action": "pose",
+      "id": 6527,
+      "nom": "état n° 6527 (sans nom public)",
+      "condition": "C,*E6505,*E6526"
+     },
+     {
+      "action": "pose",
+      "id": 6505,
+      "nom": "état n° 6505 (sans nom public)",
+      "condition": "C,*e6505"
+     },
+     {
+      "action": "pose",
+      "id": 6526,
+      "nom": "état n° 6526 (sans nom public)",
+      "condition": "C,*E6506,*e6526"
+     },
+     {
+      "action": "pose",
+      "id": 6527,
+      "nom": "état n° 6527 (sans nom public)",
+      "condition": "C,*E6506,*E6526"
+     },
+     {
+      "action": "pose",
+      "id": 6506,
+      "nom": "état n° 6506 (sans nom public)",
+      "condition": "C,*e6506"
+     },
+     {
+      "action": "pose",
+      "id": 6526,
+      "nom": "état n° 6526 (sans nom public)",
+      "condition": "C,*E6507,*e6526"
+     },
+     {
+      "action": "pose",
+      "id": 6527,
+      "nom": "état n° 6527 (sans nom public)",
+      "condition": "C,*E6507,*E6526"
+     },
+     {
+      "action": "pose",
+      "id": 6507,
+      "nom": "état n° 6507 (sans nom public)",
+      "condition": "C,*e6507"
+     },
+     {
+      "action": "pose",
+      "id": 6526,
+      "nom": "état n° 6526 (sans nom public)",
+      "condition": "C,*E6508,*e6526"
+     },
+     {
+      "action": "pose",
+      "id": 6527,
+      "nom": "état n° 6527 (sans nom public)",
+      "condition": "C,*E6508,*E6526"
+     },
+     {
+      "action": "pose",
+      "id": 6508,
+      "nom": "état n° 6508 (sans nom public)",
+      "condition": "C,*e6508"
+     },
+     {
+      "action": "pose",
+      "id": 6526,
+      "nom": "état n° 6526 (sans nom public)",
+      "condition": "C,*E6509,*e6526"
+     },
+     {
+      "action": "pose",
+      "id": 6527,
+      "nom": "état n° 6527 (sans nom public)",
+      "condition": "C,*E6509,*E6526"
+     },
+     {
+      "action": "pose",
+      "id": 6509,
+      "nom": "état n° 6509 (sans nom public)",
+      "condition": "C,*e6509"
+     }
+    ],
+    "invocations": [],
+    "sort": 31807,
+    "sous_sorts": [
+     {
+      "sort": 31807,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "31807:5": {
+    "grade": 5,
+    "nom": "Aberración de Miauvizor (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 6510,
+      "nom": "état n° 6510 (sans nom public)",
+      "condition": "C,*E6504,*E6505"
+     },
+     {
+      "action": "pose",
+      "id": 6511,
+      "nom": "état n° 6511 (sans nom public)",
+      "condition": "C,*E6504,*E6506"
+     },
+     {
+      "action": "pose",
+      "id": 6512,
+      "nom": "état n° 6512 (sans nom public)",
+      "condition": "C,*E6505,*E6506"
+     },
+     {
+      "action": "pose",
+      "id": 6512,
+      "nom": "état n° 6512 (sans nom public)",
+      "condition": "C,*E6504,*E6507"
+     },
+     {
+      "action": "pose",
+      "id": 6513,
+      "nom": "état n° 6513 (sans nom public)",
+      "condition": "C,*E6504,*E6508"
+     },
+     {
+      "action": "pose",
+      "id": 6513,
+      "nom": "état n° 6513 (sans nom public)",
+      "condition": "C,*E6505,*E6507"
+     },
+     {
+      "action": "pose",
+      "id": 6514,
+      "nom": "état n° 6514 (sans nom public)",
+      "condition": "C,*E6504,*E6509"
+     },
+     {
+      "action": "pose",
+      "id": 6514,
+      "nom": "état n° 6514 (sans nom public)",
+      "condition": "C,*E6505,*E6508"
+     },
+     {
+      "action": "pose",
+      "id": 6514,
+      "nom": "état n° 6514 (sans nom public)",
+      "condition": "C,*E6506,*E6507"
+     },
+     {
+      "action": "pose",
+      "id": 6515,
+      "nom": "état n° 6515 (sans nom public)",
+      "condition": "C,*E6506,*E6508"
+     },
+     {
+      "action": "pose",
+      "id": 6515,
+      "nom": "état n° 6515 (sans nom public)",
+      "condition": "C,*E6505,*E6509"
+     },
+     {
+      "action": "pose",
+      "id": 6516,
+      "nom": "état n° 6516 (sans nom public)",
+      "condition": "C,*E6506,*E6509"
+     },
+     {
+      "action": "pose",
+      "id": 6517,
+      "nom": "état n° 6517 (sans nom public)",
+      "condition": "C,*E6507,*E6509"
+     },
+     {
+      "action": "pose",
+      "id": 6518,
+      "nom": "état n° 6518 (sans nom public)",
+      "condition": "C,*E6508,*E6509"
+     },
+     {
+      "action": "pose",
+      "id": 6519,
+      "nom": "état n° 6519 (sans nom public)",
+      "condition": "C,*E6504,*e6505,*e6506,*e6507,*e6508,*e6509"
+     },
+     {
+      "action": "pose",
+      "id": 6518,
+      "nom": "état n° 6518 (sans nom public)",
+      "condition": "C,*e6504,*E6505,*e6506,*e6507,*e6508,*e6509"
+     },
+     {
+      "action": "pose",
+      "id": 6521,
+      "nom": "état n° 6521 (sans nom public)",
+      "condition": "C,*e6504,*e6505,*E6506,*e6507,*e6508,*e6509"
+     },
+     {
+      "action": "pose",
+      "id": 6522,
+      "nom": "état n° 6522 (sans nom public)",
+      "condition": "C,*e6504,*e6505,*e6506,*E6507,*e6508,*e6509"
+     },
+     {
+      "action": "pose",
+      "id": 6523,
+      "nom": "état n° 6523 (sans nom public)",
+      "condition": "C,*e6504,*e6505,*e6506,*e6507,*E6508,*e6509"
+     },
+     {
+      "action": "pose",
+      "id": 6524,
+      "nom": "état n° 6524 (sans nom public)",
+      "condition": "C,*e6504,*e6505,*e6506,*e6507,*e6508,*E6509"
+     },
+     {
+      "action": "pose",
+      "id": 6525,
+      "nom": "état n° 6525 (sans nom public)",
+      "condition": "C,*E6527"
+     },
+     {
+      "action": "retire",
+      "id": 6504,
+      "nom": "état n° 6504 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 6505,
+      "nom": "état n° 6505 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 6506,
+      "nom": "état n° 6506 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 6507,
+      "nom": "état n° 6507 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 6508,
+      "nom": "état n° 6508 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 6509,
+      "nom": "état n° 6509 (sans nom public)",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 6526,
+      "nom": "état n° 6526 (sans nom public)",
+      "condition": "C,*E6527"
+     },
+     {
+      "action": "retire",
+      "id": 6527,
+      "nom": "état n° 6527 (sans nom public)",
+      "condition": "C,*E6527"
+     }
+    ],
+    "invocations": [],
+    "sort": 31807,
+    "sous_sorts": []
+   },
+   "6301:1": {
+    "grade": 1,
+    "nom": "En el Candelabro (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6301,
+    "sous_sorts": [
+     {
+      "sort": 6301,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "a,F4263"
+     }
+    ]
+   },
+   "6301:6": {
+    "grade": 6,
+    "nom": "En el Candelabro (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6301,
+    "sous_sorts": [
+     {
+      "sort": 6234,
+      "grade": 3,
+      "declencheur": "D",
+      "condition": "C"
+     }
+    ]
+   },
+   "6301:3": {
+    "grade": 3,
+    "nom": "En el Candelabro (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6301,
+    "sous_sorts": [
+     {
+      "sort": 6301,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "a,F4263"
+     }
+    ]
+   },
+   "6301:2": {
+    "grade": 2,
+    "nom": "En el Candelabro (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6301,
+    "sous_sorts": [
+     {
+      "sort": 6301,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "a,F4263"
+     }
+    ]
+   },
+   "6301:4": {
+    "grade": 4,
+    "nom": "En el Candelabro (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6301,
+    "sous_sorts": [
+     {
+      "sort": 6301,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "a,F4263"
+     }
+    ]
+   },
+   "6301:5": {
+    "grade": 5,
+    "nom": "En el Candelabro (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 6301,
+    "sous_sorts": [
+     {
+      "sort": 6301,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "a,F4263"
+     }
+    ]
+   }
+  }
+ }
+}

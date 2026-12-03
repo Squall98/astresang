@@ -1,0 +1,305 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2418,
+    "nom": "La loi du plus faible"
+  },
+  "sources": {
+    "G1": {
+      "titre": "La loi du plus faible (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/la-loi-du-plus-faible.md",
+      "url": "https://www.dofuspourlesnoobs.com/la-loi-du-plus-faible.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6727,
+      "nom": "Gladiatrice Belilith",
+      "role": "monstre",
+      "pv": [
+        4900,
+        4900,
+        4900,
+        4900,
+        4900,
+        4900
+      ],
+      "sorts": [
+        19791,
+        19781,
+        19784,
+        19787
+      ]
+    },
+    {
+      "id": 6726,
+      "nom": "Gladiateur Bwariok",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        19791,
+        19788,
+        19789,
+        19790
+      ]
+    },
+    {
+      "id": 6724,
+      "nom": "Gladiatrice Krâradia",
+      "role": "monstre",
+      "pv": [
+        3300,
+        3300,
+        3300,
+        3300,
+        3300
+      ],
+      "sorts": [
+        19791,
+        19771,
+        19775,
+        19776
+      ]
+    },
+    {
+      "id": 6725,
+      "nom": "Gladiateur Porkzebuth",
+      "role": "monstre",
+      "pv": [
+        4400,
+        4400,
+        4400,
+        4400,
+        4400
+      ],
+      "sorts": [
+        19791,
+        19816,
+        19817,
+        19818
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "LOI-C1",
+      "nom": "L'épreuve des Possédés",
+      "etape": 3076,
+      "objectifs": [
+        18249
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6248,
+        "reponse": 62068,
+        "reponse_texte": "Affirmer être prêt à prouver votre valeur.",
+        "carte": 214962689,
+        "position": "[41,-58]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 57
+          },
+          {
+            "source": "G1",
+            "ligne": 61
+          },
+          {
+            "source": "G1",
+            "ligne": 63
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          3,
+          7
+        ],
+        "taille": "4 puis 5 puis 5 gladiateurs",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              6727,
+              6726,
+              6724
+            ],
+            "composition": [
+              {
+                "monstre": 6727,
+                "nom": "Gladiatrice Belilith",
+                "nombre": 1
+              },
+              {
+                "monstre": 6726,
+                "nom": "Gladiateur Bwariok",
+                "nombre": 1
+              },
+              {
+                "monstre": 6724,
+                "nom": "Gladiatrice Krâradia",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 67
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 3,
+            "dans_tours": 2,
+            "pool": [
+              6725,
+              6727,
+              6724
+            ],
+            "composition": [
+              {
+                "monstre": 6725,
+                "nom": "Gladiateur Porkzebuth",
+                "nombre": 2
+              },
+              {
+                "monstre": 6727,
+                "nom": "Gladiatrice Belilith",
+                "nombre": 2
+              },
+              {
+                "monstre": 6724,
+                "nom": "Gladiatrice Krâradia",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 68
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 7,
+            "dans_tours": 4,
+            "pool": [
+              6727,
+              6726,
+              6724,
+              6725
+            ],
+            "composition": [
+              {
+                "monstre": 6727,
+                "nom": "Gladiatrice Belilith",
+                "nombre": 2
+              },
+              {
+                "monstre": 6726,
+                "nom": "Gladiateur Bwariok",
+                "nombre": 1
+              },
+              {
+                "monstre": 6724,
+                "nom": "Gladiatrice Krâradia",
+                "nombre": 1
+              },
+              {
+                "monstre": 6725,
+                "nom": "Gladiateur Porkzebuth",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "LOI-V1",
+            "porteur": null,
+            "nom": "Trois vagues de gladiateurs",
+            "declencheur": {
+              "type": "tour_global",
+              "tours": [
+                1,
+                3,
+                7
+              ]
+            },
+            "effet": "Trois vagues ; renforts deux puis quatre tours après la précédente.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                3,
+                7
+              ],
+              "monstres_par_vague": [
+                4,
+                5,
+                5
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 67
+              },
+              {
+                "source": "G1",
+                "ligne": 68
+              },
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ]
+          }
+        ]
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 65
+        }
+      ],
+      "objectif_texte": "Survivre à l'épreuve des Possédés"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "Dans 2 tours puis dans 4 tours.",
+      "fiche": "Lecture relative : 1, 3, 7.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Anticipation des vagues",
+      "detail": "Non indiquée."
+    },
+    {
+      "quoi": "Sorts",
+      "detail": "Renvoi externe au Rituel de Kabahal non exploité ; sorts de world.db fournis seulement comme catalogue."
+    }
+  ]
+}

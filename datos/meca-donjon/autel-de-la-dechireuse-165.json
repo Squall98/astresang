@@ -1,0 +1,986 @@
+{
+  "format": "meca-donjon/0.1",
+  "donjon": {
+    "id_donjon": 165,
+    "id_world_db": 165,
+    "nom": "Autel de la Déchireuse",
+    "nom_world_db": "Altar de la Despedazadora",
+    "niveau": 200,
+    "sous_zone": 1046,
+    "entree": [
+      12,
+      2
+    ],
+    "boss": [
+      8037
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+      {
+        "position": 0,
+        "map": 236717056
+      }
+    ]
+  },
+  "sources": {
+    "G1": {
+      "titre": "Temple de Gargandyas, encadré « Rappel des mécaniques de la Déchireuse »",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/donjons/temple-de-gargandyas.md",
+      "url": "https://www.dofuspourlesnoobs.com/temple-de-gargandyas.html"
+    },
+    "G2": {
+      "titre": "Quarante rugissants (quête)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/quarante-rugissants.md",
+      "url": "https://www.dofuspourlesnoobs.com/quarante-rugissants.html"
+    },
+    "G3": {
+      "titre": "Autel de la Déchireuse (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/donjons/autel-de-la-dechireuse.md",
+      "url": "https://www.dofuspourlesnoobs.com/autel-de-la-dechireuse.html",
+      "remarque": "page récupérée le 25/10/2026 (étape D1a-07) ; remplace les 12 résumés web du 15/10 (étape D1a-08)"
+    }
+  },
+  "monstres": [
+    {
+      "id": 8037,
+      "nom": "Déchireuse",
+      "role": "boss",
+      "pv": [
+        13000,
+        14000,
+        15000,
+        17000,
+        18000,
+        18000
+      ],
+      "sorts": [
+        30921,
+        30922,
+        30923,
+        30924,
+        30930,
+        30931
+      ],
+      "passif": {
+        "sort": 30919,
+        "nom": "La Temporada del Más Fuerte (es)",
+        "role": "Invulnérable + Inérodable ; compteur de coups (D) ; Matriarche (TB) ; téléportation / Espèce Menacée (TB) ; délock ; seuil (TR30932)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8038,
+      "nom": "Ébourifauve",
+      "role": "monstre",
+      "pv": [
+        8200,
+        8400,
+        8600,
+        8800,
+        9000,
+        9000
+      ],
+      "sorts": [
+        30911,
+        30912,
+        30913
+      ],
+      "passif": {
+        "sort": 30910,
+        "nom": "La Temporada del Más Fuerte (es)",
+        "role": "saison + Réaction saisonnière de l'Ébourifauve",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8039,
+      "nom": "Domptueuse",
+      "role": "monstre",
+      "pv": [
+        7100,
+        7300,
+        7500,
+        7700,
+        7800,
+        7800
+      ],
+      "sorts": [
+        30907,
+        30908,
+        30909
+      ],
+      "passif": {
+        "sort": 30906,
+        "nom": "La Temporada del Más Fuerte (es)",
+        "role": "saison + Réaction saisonnière de la Domptueuse",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8040,
+      "nom": "Voracle",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6200,
+        6300,
+        6500,
+        6600,
+        6600
+      ],
+      "sorts": [
+        30902,
+        30903,
+        30904
+      ],
+      "passif": {
+        "sort": 30900,
+        "nom": "La Temporada del Más Fuerte (es)",
+        "role": "saison + Réaction saisonnière du Voracle (D)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8041,
+      "nom": "Autel de la Chasse",
+      "role": "objet_de_combat",
+      "pv": [
+        100000,
+        110000,
+        110000,
+        110000,
+        110000
+      ],
+      "sorts": [],
+      "passif": {
+        "sort": 30933,
+        "nom": "Repercusión (es)",
+        "role": "Invulnérable ; au début du tour (TB) lance 31390 et 30933 grade 3",
+        "source": "grades[].startingSpellId"
+      }
+    }
+  ],
+  "vagues": {
+    "nombre": 5,
+    "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+    ],
+    "taille": "Récit du Trio : Déchireuse et 3 monstres en vague 1, puis 4 monstres en vague 2 ; formule générale non précisée.",
+    "liste": [
+      {
+        "numero": 1,
+        "tour": 1,
+        "pv_pourcent": 100,
+        "avec_boss": true,
+        "pool": [
+          8038,
+          8039,
+          8040
+        ]
+      },
+      {
+        "numero": 2,
+        "tour": 6,
+        "pv_pourcent": 75,
+        "pool": [
+          8038,
+          8039,
+          8040
+        ]
+      },
+      {
+        "numero": 3,
+        "tour": 11,
+        "pv_pourcent": 75,
+        "pool": [
+          8038,
+          8039,
+          8040
+        ]
+      },
+      {
+        "numero": 4,
+        "tour": 16,
+        "pv_pourcent": 75,
+        "pool": [
+          8038,
+          8039,
+          8040
+        ]
+      },
+      {
+        "numero": 5,
+        "tour": 21,
+        "pv_pourcent": 75,
+        "pool": [
+          8038,
+          8039,
+          8040
+        ]
+      }
+    ],
+    "regles": [
+      {
+        "id": "DEC-V1",
+        "porteur": null,
+        "nom": "Calendrier des vagues",
+        "declencheur": {
+          "type": "tour_global",
+          "tours": [
+            1,
+            6,
+            11,
+            16,
+            21
+          ],
+          "tous_les": 5,
+          "a_partir_du_tour": 1
+        },
+        "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+        "parametres": {
+          "nombre_vagues": 5,
+          "tours": [
+            1,
+            6,
+            11,
+            16,
+            21
+          ],
+          "intervalle_tours": 5
+        },
+        "preuves": [
+          {
+            "source": "G3",
+            "ligne": 49
+          }
+        ]
+      },
+      {
+        "id": "DEC-V2",
+        "porteur": null,
+        "nom": "Vague suivante en avance",
+        "declencheur": {
+          "type": "vague_videe"
+        },
+        "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+        "parametres": {
+          "avance_si_vague_videe": true
+        },
+        "preuves": [
+          {
+            "source": "G3",
+            "ligne": 49
+          }
+        ]
+      },
+      {
+        "id": "DEC-V3",
+        "porteur": null,
+        "nom": "Invulnérabilité à l’arrivée",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "Arrivée d’une nouvelle vague."
+        },
+        "effet": "Chaque monstre d’une nouvelle vague est invulnérable jusqu’à la fin de son premier tour.",
+        "parametres": {
+          "invulnerable_a_l_arrivee": true
+        },
+        "preuves": [
+          {
+            "source": "G3",
+            "ligne": 51
+          }
+        ],
+        "etats": [
+          {
+            "id": 56,
+            "nom": "Invulnérable"
+          }
+        ]
+      },
+      {
+        "id": "DEC-V4",
+        "porteur": null,
+        "nom": "PV réduits dès la vague 2",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "Arrivée des vagues 2 à 5."
+        },
+        "effet": "Les monstres des vagues 2 à 5 ont 25 % de PV en moins.",
+        "parametres": {
+          "pv_pourcent_des_vague": {
+            "a_partir_de": 2,
+            "pv_pourcent": 75
+          }
+        },
+        "preuves": [
+          {
+            "source": "G3",
+            "ligne": 51
+          }
+        ]
+      },
+      {
+        "id": "DEC-V5",
+        "porteur": null,
+        "nom": "Taille observée et place du boss",
+        "declencheur": {
+          "type": "debut_combat",
+          "detail": "Récit du succès Trio : première vague et arrivée de la deuxième."
+        },
+        "effet": "Le récit du Trio situe la Déchireuse en première vague avec trois monstres et compte quatre monstres en deuxième vague.",
+        "parametres": {
+          "boss_vague": 1,
+          "monstres_par_vague": "récit du Trio : 3 monstres et la Déchireuse en vague 1 ; 4 monstres en vague 2"
+        },
+        "preuves": [
+          {
+            "source": "G3",
+            "ligne": 449
+          }
+        ]
+      },
+      {
+        "id": "DEC-V6",
+        "porteur": null,
+        "nom": "Avance interdite selon la note sur l’Autel",
+        "declencheur": {
+          "type": "vague_videe",
+          "detail": "Note spécifique : l’Autel reste présent jusqu’à l’élimination de toutes les vagues."
+        },
+        "effet": "La note sur l’Autel impose les tours fixes et exclut l’avance des vagues. Elle contredit la règle générale du même guide.",
+        "parametres": {
+          "avance_interdite": true
+        },
+        "preuves": [
+          {
+            "source": "G3",
+            "ligne": 151
+          }
+        ]
+      }
+    ]
+  },
+  "mecaniques": [
+    {
+      "id": "DEC-01",
+      "porteur": 8037,
+      "nom": "Invulnérable et inérodable (passif)",
+      "declencheur": {
+        "type": "debut_combat"
+      },
+      "effet": "La Déchireuse est invulnérable tant qu'elle n'est pas « délockée » (voir DEC-07), ne peut pas être érodée ni rendue Insoignable.",
+      "etats": [
+        {
+          "id": 56,
+          "nom": "Invulnérable"
+        },
+        {
+          "id": 6258,
+          "nom": "Inérodable"
+        },
+        {
+          "id": 76,
+          "nom": "Insoignable (impossible)"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30919,
+          "nom": "La Temporada del Más Fuerte (es)",
+          "role": "passif de la Déchireuse : pose Invulnérable (56) et Inérodable (6258), lance la saison (30992), la Réaction saisonnière (30901) et Matriarca (30920)",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 351
+        },
+        {
+          "source": "G3",
+          "ligne": 176
+        },
+        {
+          "source": "G3",
+          "ligne": 178
+        },
+        {
+          "source": "G3",
+          "ligne": 184
+        },
+        {
+          "source": "G3",
+          "ligne": 185
+        },
+        {
+          "source": "G3",
+          "ligne": 186
+        }
+      ]
+    },
+    {
+      "id": "DEC-02",
+      "porteur": 8037,
+      "nom": "Téléportation et Espèce Menacée",
+      "declencheur": {
+        "type": "debut_tour_porteur",
+        "code_world_db": "TB"
+      },
+      "effet": "Au début de son tour : se téléporte sur le personnage le plus proche dans sa ligne de vue (pas sur une invocation ; Pesanteur ne l'en empêche pas), 500 feu et état Espèce Menacée (pour le reste du combat en donjon). Si la cible a déjà l'état : OS. Personne en ligne de vue : pas de téléportation.",
+      "parametres": {
+        "degats_feu": 500
+      },
+      "etats": [
+        {
+          "id": 6160,
+          "nom": "Espèce Menacée (probable : posé au début du tour par 30919 grade 4 sur les cibles qui ne l'ont pas)"
+        }
+      ],
+      "comment_jouer": "Couper ses lignes de vue ; ne pas laisser un personnage déjà marqué être le plus proche.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 348
+        },
+        {
+          "source": "G3",
+          "ligne": 165
+        },
+        {
+          "source": "G3",
+          "ligne": 167
+        },
+        {
+          "source": "G3",
+          "ligne": 170
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30919,
+          "nom": "La Temporada del Más Fuerte (es)",
+          "role": "grades 3-4 au début du tour (TB) : états 6314 / 6319 / 6160",
+          "certitude": "probable"
+        }
+      ]
+    },
+    {
+      "id": "DEC-03",
+      "porteur": 8037,
+      "nom": "Effet Matriarche",
+      "declencheur": {
+        "type": "debut_tour_porteur",
+        "code_world_db": "TB"
+      },
+      "effet": "Au début de son tour, +1 PM permanent par monstre allié en ligne avec elle.",
+      "parametres": {
+        "pm_par_allie_en_ligne": 1,
+        "duree": "infinie"
+      },
+      "world_db": [
+        {
+          "sort": 30920,
+          "nom": "Matriarca (es)",
+          "role": "lancé au début du tour (TB) par le passif 30919, zone 63 (tout le terrain), cible les alliés",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 347
+        }
+      ]
+    },
+    {
+      "id": "DEC-04",
+      "porteur": 8037,
+      "nom": "Seuil 1 PV : Barbarisme (phase 2)",
+      "declencheur": {
+        "type": "seuil_pv",
+        "seuil": "1 PV"
+      },
+      "effet": "À 1 PV, elle regagne tous ses PV, passe en état Barbarisme (état Lourd) et change de sorts : phase 1 = Atermoiement, Brutank, Hémorasoir ; phase 2 = Musculot, Proxicaire, Recentrage.",
+      "etats": [
+        {
+          "id": 6161,
+          "nom": "Barbarisme (probable : posé au seuil par 30919 grade 5)"
+        },
+        {
+          "id": 63,
+          "nom": "Lourd"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30919,
+          "nom": "La Temporada del Más Fuerte (es)",
+          "role": "grade 5, au seuil (TR30932) : pose 6161, lance 31367 grades 1-3",
+          "certitude": "probable"
+        },
+        {
+          "sort": 30923,
+          "nom": "Atermoiement",
+          "role": "phase 1",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 30922,
+          "nom": "Brutank",
+          "role": "phase 1",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 30921,
+          "nom": "Hémorasoir",
+          "role": "phase 1",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 30931,
+          "nom": "Musculot",
+          "role": "phase 2",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 30930,
+          "nom": "Proxicaire",
+          "role": "phase 2",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 30924,
+          "nom": "Recentrage",
+          "role": "phase 2",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 349
+        },
+        {
+          "source": "G1",
+          "ligne": 350
+        },
+        {
+          "source": "G3",
+          "ligne": 126
+        },
+        {
+          "source": "G3",
+          "ligne": 127
+        },
+        {
+          "source": "G3",
+          "ligne": 128
+        },
+        {
+          "source": "G3",
+          "ligne": 129
+        },
+        {
+          "source": "G3",
+          "ligne": 131
+        },
+        {
+          "source": "G3",
+          "ligne": 132
+        },
+        {
+          "source": "G3",
+          "ligne": 133
+        },
+        {
+          "source": "G3",
+          "ligne": 134
+        }
+      ]
+    },
+    {
+      "id": "DEC-05",
+      "porteur": 8041,
+      "nom": "Autel de la Chasse : Répercussion",
+      "declencheur": {
+        "type": "fin_tour_porteur",
+        "detail": "le guide dit tantôt « pendant son tour », tantôt « à la fin du tour »"
+      },
+      "effet": "Invoqué au début du combat, invulnérable, 100 000 PV, reste jusqu'à la fin des vagues. Copie pendant le tour les sorts et effets déclenchés des monstres et les rejoue, réduits (ex. 10 % de critique → 6 %), sur l'entité la plus proche de lui.",
+      "etats": [
+        {
+          "id": 56,
+          "nom": "Invulnérable"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30933,
+          "nom": "Repercusión (es)",
+          "role": "passif de départ de l'Autel : Invulnérable ; au début du tour (TB) lance 31390 et 30933 grade 3",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 30936,
+          "nom": "Repercusión (es)",
+          "role": "accroché à CHAQUE sort de la Déchireuse et des Rhoarims : enregistre le sort (états compteurs 6163-6165, sous-sort 31391)",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Placer l'entité voulue (Déchireuse ou personnage) au plus près de l'Autel en fin de tour.",
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 139
+        },
+        {
+          "source": "G3",
+          "ligne": 141
+        },
+        {
+          "source": "G3",
+          "ligne": 143
+        },
+        {
+          "source": "G3",
+          "ligne": 144
+        },
+        {
+          "source": "G3",
+          "ligne": 147
+        },
+        {
+          "source": "G3",
+          "ligne": 149
+        },
+        {
+          "source": "G3",
+          "ligne": 151
+        }
+      ]
+    },
+    {
+      "id": "DEC-06",
+      "porteur": null,
+      "nom": "Réaction saisonnière (5 lignes de dégâts)",
+      "declencheur": {
+        "type": "lignes_de_degats",
+        "detail": "à la 5e ligne de dégâts subie"
+      },
+      "effet": "Voracle : Naissance = invisible jusqu'à être touché + soin 10 % ; Chasse = +10 % critique aux monstres 3 tours ; Repos = repousse de 3 cases à 3 PO. Domptueuse : Naissance = fait passer le tour de l'attaquant ; Chasse = échange avec l'entité la plus proche à 4 PO ou plus ; Repos = téléporte symétriquement l'entité la plus proche en ligne. Ébourifauve : Naissance = -1 PO à tous les personnages 2 tours ; Chasse = glyphe 50 % des PV actuels en air en fin de tour ; Repos = Pesanteur + Ripochet, renvoie le prochain sort subi.",
+      "parametres": {
+        "lignes": 5
+      },
+      "etats": [
+        {
+          "id": 6340,
+          "nom": "Réaction Saisonnière 1"
+        },
+        {
+          "id": 6341,
+          "nom": "Réaction Saisonnière 2"
+        },
+        {
+          "id": 6155,
+          "nom": "Réaction Saisonnière 3"
+        },
+        {
+          "id": 6156,
+          "nom": "Réaction Saisonnière 4"
+        },
+        {
+          "id": 6157,
+          "nom": "Réaction Saisonnière 5"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30901,
+          "nom": "La Temporada del Más Fuerte (es)",
+          "role": "sur dégâts subis (D) : fait monter les états Réaction Saisonnière 1 → 5",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 30981,
+          "nom": "Reacción de Temporada (es)",
+          "role": "30981 / 30982 / 30983, lancés par 30919 grade 2 quand l'état 5 s'active (EACT6157) ; un par saison (probable)",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G2",
+          "ligne": 48
+        },
+        {
+          "source": "G3",
+          "ligne": 76
+        },
+        {
+          "source": "G3",
+          "ligne": 81
+        },
+        {
+          "source": "G3",
+          "ligne": 82
+        },
+        {
+          "source": "G3",
+          "ligne": 83
+        },
+        {
+          "source": "G3",
+          "ligne": 87
+        },
+        {
+          "source": "G3",
+          "ligne": 88
+        },
+        {
+          "source": "G3",
+          "ligne": 89
+        },
+        {
+          "source": "G3",
+          "ligne": 93
+        },
+        {
+          "source": "G3",
+          "ligne": 94
+        },
+        {
+          "source": "G3",
+          "ligne": 95
+        },
+        {
+          "source": "G3",
+          "ligne": 96
+        }
+      ]
+    },
+    {
+      "id": "DEC-07",
+      "porteur": 8037,
+      "nom": "Délock selon la saison (combo Réaction + Autel)",
+      "declencheur": {
+        "type": "saison"
+      },
+      "effet": "Naissance : frapper 5 fois le Voracle (invisible), mettre la Déchireuse au plus près de l'Autel qui la rend invisible, la frapper au tour suivant. Chasse : 5 coups sur la Domptueuse (échange à 4 PO+), Domptueuse ou personnage au plus près de l'Autel, Déchireuse à exactement 4 PO : l'échange rejoué la délocke. Repos : 5 coups sur l'Ébourifauve (renvoi), un personnage au plus près de l'Autel en ligne de vue de la Déchireuse : elle se téléporte sur lui, son sort est renvoyé, elle perd l'invulnérabilité.",
+      "etats": [
+        {
+          "id": 56,
+          "nom": "Invulnérable"
+        }
+      ],
+      "comment_jouer": "C'est LA mécanique du donjon : préparer le placement autour de l'Autel le tour d'avant.",
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 190
+        },
+        {
+          "source": "G3",
+          "ligne": 192
+        },
+        {
+          "source": "G3",
+          "ligne": 196
+        },
+        {
+          "source": "G3",
+          "ligne": 207
+        },
+        {
+          "source": "G3",
+          "ligne": 213
+        },
+        {
+          "source": "G3",
+          "ligne": 225
+        },
+        {
+          "source": "G3",
+          "ligne": 229
+        },
+        {
+          "source": "G3",
+          "ligne": 231
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30919,
+          "nom": "La Temporada del Más Fuerte (es)",
+          "role": "grade 7 : retire Invulnérable (56) et pose 6307 : le délock",
+          "certitude": "probable"
+        }
+      ]
+    },
+    {
+      "id": "DEC-08",
+      "porteur": 8037,
+      "nom": "Hémorasoir : poison selon les PM utilisés",
+      "declencheur": {
+        "type": "fin_tour_cible"
+      },
+      "effet": "500 feu puis poison de fin de tour (1 tour) : 90 feu par PM utilisé pendant le tour de la cible (108 en critique), débuffable, non cumulable.",
+      "parametres": {
+        "degats_par_pm": 90,
+        "degats_par_pm_critique": 108
+      },
+      "etats": [
+        {
+          "id": 6214,
+          "nom": "Hémorasoir de la Déchireuse - Niv.1"
+        },
+        {
+          "id": 6215,
+          "nom": "Hémorasoir de la Déchireuse - Niv.2"
+        },
+        {
+          "id": 6216,
+          "nom": "Hémorasoir de la Déchireuse - Niv.3"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30921,
+          "nom": "Hémorasoir",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 129
+        }
+      ]
+    },
+    {
+      "id": "DEC-09",
+      "porteur": 8037,
+      "nom": "Réductions de soin (maintenance du 12 août)",
+      "declencheur": {
+        "type": "permanent"
+      },
+      "effet": "Les réductions de soin fonctionnent sur elle depuis la maintenance du 12 août (probable bogue côté Ankama).",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 352
+        }
+      ]
+    }
+  ],
+  "succes": [
+    {
+      "nom": "Nomade",
+      "condition": "utiliser tous ses PM à chaque tour",
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 369
+        }
+      ]
+    },
+    {
+      "nom": "En ligne de mire",
+      "condition": "finir son tour en ligne de vue d'un ennemi",
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 382
+        }
+      ]
+    },
+    {
+      "nom": "Autelière (spécial)",
+      "condition": "seule la Déchireuse (ou un allié) peut subir l'Autel",
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 391
+        },
+        {
+          "source": "G3",
+          "ligne": 404
+        }
+      ]
+    },
+    {
+      "nom": "Trio",
+      "condition": "3 personnages maximum, moins de 80 tours",
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 415
+        }
+      ]
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Compteur de 5 coups",
+      "guide": "réaction après 5 lignes de dégâts",
+      "donnees": "sort 30901 : états Réaction Saisonnière 1 → 5",
+      "accord": true
+    },
+    {
+      "quoi": "Autel invulnérable, 100 000 PV",
+      "guide": "invulnérable, 100 000 PV",
+      "donnees": "8041 : 100 000 → 110 000 PV ; sort 30933 pose l'état 56",
+      "accord": true
+    },
+    {
+      "quoi": "Inérodable",
+      "guide": "ne peut pas être érodée",
+      "donnees": "sort 30919 pose l'état 6258 Inérodable",
+      "accord": true
+    },
+    {
+      "quoi": "Groupes de la salle (MapMobs)",
+      "guide": "une Déchireuse",
+      "donnees": "world.db : groupes avec jusqu'à 4 Déchireuses (8037)",
+      "accord": false
+    },
+    {
+      "quoi": "Déclencheurs EACT (état activé)",
+      "guide": "5e coup → réaction",
+      "donnees": "30919 utilise EACT6157 / EACT76, non gérés par le moteur actuel d'après le bilan des boss (page 70)",
+      "accord": true
+    },
+    {
+      "quoi": "Calendrier et avance des vagues",
+      "guide": "G3 ligne 49 : avance immédiate si la vague est vidée ; ligne 151 : tours 1, 6, 11, 16, 21 imposés par la présence de l’Autel.",
+      "donnees": "Contradiction interne du guide ; DEC-V2 et DEC-V6 conservées sans arbitrage.",
+      "accord": false
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Le texte exact du guide",
+      "consequence": "réglé le 25/10/2026 : page récupérée (D1a-07, source G3) et les 12 résumés web remplacés par des citations exactes (D1a-08)"
+    },
+    {
+      "quoi": "Le guide ne dit pas comment la taille des vagues varie avec le nombre de personnages ni combien de monstres composent les vagues 3 à 5.",
+      "consequence": "Le récit du Trio décrit seulement les vagues 1 et 2 ; les autres dimensions, comme Nidas, donnent un monstre par combattant. Ne pas généraliser cette formule ici sans confirmation."
+    },
+    {
+      "quoi": "Identifiants des états Espèce Menacée et Barbarisme",
+      "consequence": "non nommés dans les données ; world.db suggère 6160 (Espèce Menacée) et 6161 (Barbarisme), à confirmer en jeu"
+    },
+    {
+      "quoi": "Moment exact de la Répercussion (pendant ou fin du tour)",
+      "consequence": "le guide se contredit ; world.db accroche 30936 à chaque sort lancé (enregistrement au lancer)"
+    },
+    {
+      "quoi": "Durée et fin de l'invulnérabilité après délock (le reste du combat ?)",
+      "consequence": "non précisé"
+    }
+  ]
+}

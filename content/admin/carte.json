@@ -1,0 +1,12 @@
+{
+  "lisez-moi": "Textes et réglages des routes « plan » et « monde » de l'API d'administration (étape DP-25, Admin/Carte/RoutesCarte.cs). Une clé absente ou vide prend la phrase de repli écrite dans le code. {0} : la valeur glissée.",
+  "version": 1,
+  "textes": {
+    "carte-inconnue": "La carte {0} n'existe pas dans le monde.",
+    "personnage-inconnu": "Ce personnage n'existe pas.",
+    "monde-inconnu": "Le monde {0} n'a aucune carte connue."
+  },
+  "reglages": {
+    "monde_par_defaut": 1
+  }
+}

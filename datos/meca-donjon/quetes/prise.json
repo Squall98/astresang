@@ -1,0 +1,1445 @@
+{
+ "format": "meca-quete-prise/0.1",
+ "_comment": [
+  "Prendre les 43 quêtes à vagues chez leur donneur et les finir (étape D1b-43).",
+  "Fait par developpement/D1b-43-quetes-a-vagues-les-prendre-chez-leur-donn/essais/faire_prise.py : ne pas éditer",
+  "à la main sans le dire dans « pourquoi ».",
+  "",
+  "  donneurs               qui donne la quête, où, la phrase qu'il dit et la réponse qui la donne (la réponse",
+  "                         est celle que le guide fait choisir en dernier ; sinon un « accepter » du modèle).",
+  "  quetes_d_avant_levees  quêtes d'avant demandées par la condition et qui ne se jouent pas sur ce serveur :",
+  "                         tenues pour faites, pour cette quête seulement (réglage quetes.vagues.quetes_d_avant).",
+  "  succes_leves           succès demandés par la condition, tenus pour faits (même réglage) : leurs quêtes",
+  "                         ne se jouent pas ici non plus.",
+  "  a_passer               objectifs que le serveur ne voit pas (texte libre, objet de quête que seule une",
+  "                         action non codée donne, PNJ introuvable…) : passés dès que tous ceux d'avant sont faits."
+ ],
+ "quetes": {
+  "1572": {
+   "nom": "Énergie renouvelable",
+   "donneurs": [
+    {
+     "pnj": 2655,
+     "nom": "Maître des zaaps",
+     "carte": 145229319,
+     "phrase": 19225,
+     "reponse": 22897,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Faire déguerpir les corailleurs. » : rien de mieux dans le modèle (première réponse)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1571
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "9253": "Trouver l'endroit indiqué par l'orichomètre — texte libre : le serveur ne voit pas l'action",
+    "9254": "Ouvrir le coffre — texte libre : le serveur ne voit pas l'action",
+    "9257": "Montrer à Maître des zaaps : 1 Orichor Instable — objet de quête 15851 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "9258": "Escorter le maître des zaaps jusqu'au temple du temps — texte libre : le serveur ne voit pas l'action",
+    "9259": "Aider le maître à fabriquer la batterie — texte libre : le serveur ne voit pas l'action",
+    "9260": "Chercher de l'aide à l'avant-poste du Xélorium — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "1585": {
+   "nom": "De fil en aiguille",
+   "donneurs": [
+    {
+     "pnj": 2652,
+     "nom": "Doc Emiette Borgne",
+     "carte": 145229323,
+     "phrase": 19364,
+     "reponse": 23216,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1584
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "9105": "Trouver le surveillant du temps — texte libre : le serveur ne voit pas l'action",
+    "9319": "Récupérer des feuilles d'Éphémûrier — texte libre : le serveur ne voit pas l'action",
+    "9314": "Ramener à Henual : x4 Fil de Soie du Temps — objet de quête 15894 non échangeable : seule une action que le serveur ne voit pas le donne"
+   }
+  },
+  "1590": {
+   "nom": "Déchirures temporelles",
+   "donneurs": [
+    {
+     "pnj": 2646,
+     "nom": "Caporale Tarte",
+     "carte": 145229323,
+     "phrase": 19108,
+     "reponse": 22758,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter la mission. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1589
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "9131": "Combattre aux côtés du sergent Zetroc puis lui parler à nouveau — texte libre : le serveur ne voit pas l'action",
+    "9133": "Récupérer un Cristal de bois dans les lendemains incertains — texte libre : le serveur ne voit pas l'action",
+    "9134": "Récupérer une Flamme temporelle dans les lendemains incertains — texte libre : le serveur ne voit pas l'action",
+    "9135": "Ramener à Gardienne du Muséum : x1 Cristal de bois — objet de quête 15895 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "9136": "Ramener à Gardienne du Muséum : x1 Flamme temporelle — objet de quête 15896 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "9137": "Traquer les créatures d'autre-temps — texte libre : le serveur ne voit pas l'action",
+    "9139": "Traquer les créatures d'autre-temps — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "1610": {
+   "nom": "Secret de fabrication",
+   "donneurs": [
+    {
+     "pnj": 2823,
+     "nom": "Gein le Silencieux",
+     "carte": 183768068,
+     "phrase": 20005,
+     "reponse": 23993,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter la mission, puis choisir un autre message. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1609
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "9420": "Interroger les Voyageurs de la tour — texte libre : le serveur ne voit pas l'action",
+    "9421": "Activer le Krosmoglob de l'agent Bloude dans la prison — texte libre : le serveur ne voit pas l'action",
+    "9423": "Se servir de l'alambic dans le laboratoire — texte libre : le serveur ne voit pas l'action",
+    "9426": "Utiliser la Potion de transparence totale pour emprunter le portail en toute discrétion — texte libre : le serveur ne voit pas l'action",
+    "9427": "Chercher les traces du passage du convoi — texte libre : le serveur ne voit pas l'action",
+    "9428": "Essayer d'entrer dans la raffinerie — texte libre : le serveur ne voit pas l'action",
+    "9429": "Chercher où le code a été caché — texte libre : le serveur ne voit pas l'action",
+    "9430": "Essayer le code pour entrer dans la raffinerie — texte libre : le serveur ne voit pas l'action",
+    "9431": "Découvrir où a été transporté l'orichor — texte libre : le serveur ne voit pas l'action",
+    "9440": "Montrer à Gein le Silencieux : 1 Échantillon d'orichor raffiné — objet de quête 16059 non échangeable : seule une action que le serveur ne voit pas le donne"
+   }
+  },
+  "1611": {
+   "nom": "S'emparer des commandes",
+   "donneurs": [
+    {
+     "pnj": 2823,
+     "nom": "Gein le Silencieux",
+     "carte": 183768068,
+     "phrase": 20006,
+     "reponse": 23993,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter la mission, puis choisir un autre message. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1609
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "9442": "Enquêter sur la récente présence de Gein à Srambad — texte libre : le serveur ne voit pas l'action",
+    "9443": "Acheter une Potion de transformation en sirène au marché de Srambad — texte libre : le serveur ne voit pas l'action",
+    "9465": "Ramener à Arielle : x1 Potion de transformation en sirène — objet de quête 16064 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "9445": "Chercher des traces du passage de Gein — texte libre : le serveur ne voit pas l'action",
+    "9454": "Chercher un témoin du vol des documents dans la prison de Srambad — texte libre : le serveur ne voit pas l'action",
+    "9455": "Chercher les hommes de main d'Al Capote récemment sortis de la prison de Srambad — texte libre : le serveur ne voit pas l'action",
+    "9456": "Interroger les commerçants du marché de Srambad — texte libre : le serveur ne voit pas l'action",
+    "9457": "Apporter 1 Anneau du Bandit ou 100000 kamas à Grima Fandanga — texte libre : le serveur ne voit pas l'action",
+    "9458": "Chercher le Râtelier Gris dans les Catacombres — texte libre : le serveur ne voit pas l'action",
+    "9459": "Chercher des traces du passage du Râtelier Gris — texte libre : le serveur ne voit pas l'action",
+    "9460": "Chercher un moyen de passer à travers les grilles — texte libre : le serveur ne voit pas l'action",
+    "9461": "Écouter la conversation entre le Râtelier Gris et Morora — texte libre : le serveur ne voit pas l'action",
+    "9463": "Retourner au marché pour retrouver la piste du Râtelier Gris — texte libre : le serveur ne voit pas l'action",
+    "9464": "Chercher la personne qui vous attend — texte libre : le serveur ne voit pas l'action",
+    "9466": "Montrer à Gein le Silencieux : 1 Rapports d'espionnage — objet de quête 16063 non échangeable : seule une action que le serveur ne voit pas le donne"
+   }
+  },
+  "1695": {
+   "nom": "Matou vu",
+   "donneurs": [
+    {
+     "pnj": 3093,
+     "nom": "Sergent Baste",
+     "carte": 161218564,
+     "phrase": 22815,
+     "reponse": 27082,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1694
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "10589": "Aller voir Kantik — PNJ absent du monde et carte inconnue",
+    "10590": "Rapporter 3 étincelles divines à Kantik — texte libre : le serveur ne voit pas l'action",
+    "10592": "S'équiper de la loupe d'improbabilité et explorer le temple — texte libre : le serveur ne voit pas l'action",
+    "10593": "S'approcher de Chester — texte libre : le serveur ne voit pas l'action",
+    "10594": "S'approcher à nouveau de Chester — texte libre : le serveur ne voit pas l'action",
+    "10595": "Parler au Major Qiu ou à son Krosmoglob — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "1829": {
+   "nom": "Un ver ça va, trop de vers, bonjour les dégâts",
+   "donneurs": [
+    {
+     "pnj": 3511,
+     "nom": "Eole Suk",
+     "carte": 173277701,
+     "phrase": 26534,
+     "reponse": 30204,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter de se mettre au service d'Otomaï. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1807
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "12068": "Récupérer des pièces détachées sur le premier tamiseur endommagé — texte libre : le serveur ne voit pas l'action",
+    "12069": "Récupérer des pièces détachées sur le deuxième tamiseur endommagé — texte libre : le serveur ne voit pas l'action",
+    "12070": "Récupérer des pièces détachées sur le troisième tamiseur endommagé — texte libre : le serveur ne voit pas l'action",
+    "12071": "Rapporter les pièces détachées à Subelba — texte libre : le serveur ne voit pas l'action",
+    "12130": "Installer le prototype de tamiseur — texte libre : le serveur ne voit pas l'action",
+    "12072": "Tester le prototype de tamiseur — texte libre : le serveur ne voit pas l'action",
+    "12131": "Installer le nouveau prototype de tamiseur — texte libre : le serveur ne voit pas l'action",
+    "12074": "Tester le nouveau prototype de tamiseur — texte libre : le serveur ne voit pas l'action",
+    "12132": "Installer le dernier prototype de tamiseur — texte libre : le serveur ne voit pas l'action",
+    "12076": "Tester le dernier prototype de tamiseur — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "1891": {
+   "nom": "L'aube des morts-vivants",
+   "donneurs": [
+    {
+     "pnj": 6309,
+     "nom": "Amayiro",
+     "carte": 217318404,
+     "phrase": 28492,
+     "reponse": 62418,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter d'aller jeter un œil. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1889
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "12847": "Chercher des traces des miliciens — texte libre : le serveur ne voit pas l'action",
+    "12848": "Chercher des traces des miliciens — texte libre : le serveur ne voit pas l'action",
+    "12849": "Chercher des traces des miliciens — texte libre : le serveur ne voit pas l'action",
+    "12851": "Vaincre les geôliers Chafers — texte libre : le serveur ne voit pas l'action",
+    "12853": "Chercher des traces de l'individu encapuchonné — texte libre : le serveur ne voit pas l'action",
+    "12854": "Chercher des traces de l'individu encapuchonné — texte libre : le serveur ne voit pas l'action",
+    "12855": "Chercher des traces de l'individu encapuchonné — texte libre : le serveur ne voit pas l'action",
+    "12859": "Se renseigner à la bibliothèque sur les occupants des tombes profanées — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "1892": {
+   "nom": "Le crépuscule des morts-vivants",
+   "donneurs": [
+    {
+     "pnj": 6401,
+     "nom": "Oto Mustam",
+     "carte": 216530944,
+     "phrase": 28510,
+     "reponse": 64573,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1890
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "12862": "Chercher des traces des miliciens — texte libre : le serveur ne voit pas l'action",
+    "12863": "Chercher des traces des miliciens — texte libre : le serveur ne voit pas l'action",
+    "12864": "Chercher des traces des miliciens — texte libre : le serveur ne voit pas l'action",
+    "12866": "Vaincre les geôliers Chafers — texte libre : le serveur ne voit pas l'action",
+    "12868": "Chercher des traces de l'individu encapuchonné — texte libre : le serveur ne voit pas l'action",
+    "12869": "Chercher des traces de l'individu encapuchonné — texte libre : le serveur ne voit pas l'action",
+    "12870": "Chercher des traces de l'individu encapuchonné — texte libre : le serveur ne voit pas l'action",
+    "12874": "Se renseigner à la bibliothèque sur les occupants des tombes profanées — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "1905": {
+   "nom": "Le dragon blanc",
+   "donneurs": [
+    {
+     "pnj": 2205,
+     "nom": "Mériana",
+     "carte": 122421248,
+     "phrase": 28705,
+     "reponse": 34418,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Parler du Dofus Ivoire. » : dernière réplique de la première conversation du guide avec lui (le-dragon-blanc.md, « Parler du Dofus Ivoire », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1462
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "13010": "Aller voir Joris Jurgen — PNJ absent du monde et carte inconnue",
+    "13011": "Trouver le crâne de Dardondakal — texte libre : le serveur ne voit pas l'action",
+    "13012": "En apprendre davantage sur les bougies draconiques — texte libre : le serveur ne voit pas l'action",
+    "13013": "Fabriquer 1 Cire draconique et fermer l'interface — fabrication : le serveur ne la suit pas",
+    "13014": "Fabriquer 1 Mèche draconique et fermer l'interface — fabrication : le serveur ne la suit pas",
+    "13015": "Assembler la cire et la mèche pour créer la bougie draconique — texte libre : le serveur ne voit pas l'action",
+    "13016": "Allumer la bougie draconique au temple d'Osamodas — texte libre : le serveur ne voit pas l'action",
+    "13017": "Retourner à l'endroit où se trouve le crâne de Dardondakal pour se recueillir — texte libre : le serveur ne voit pas l'action",
+    "13019": "Se recueillir devant le crâne de Dardondakal — texte libre : le serveur ne voit pas l'action",
+    "13020": "Aller voir Kerubim Crépin — PNJ absent du monde et carte inconnue",
+    "13021": "Passer le portail vers Ecaflipus — texte libre : le serveur ne voit pas l'action",
+    "13022": "Entrer dans la salle du Chalœil — texte libre : le serveur ne voit pas l'action",
+    "13024": "Entrer dans la salle du Dofus Ivoire et rencontrer le dragon blanc — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "1943": {
+   "nom": "Au-delà de la Côte",
+   "donneurs": [
+    {
+     "pnj": 4216,
+     "nom": "Sroness",
+     "carte": 54172458,
+     "phrase": 29625,
+     "reponse": 35640,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter cette tâche. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "13505": "Ramener à Gaymoff : x1 Instructions de Sroness — objet de quête 19422 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "13510": "Capturer un Submergé — texte libre : le serveur ne voit pas l'action",
+    "13513": "Parler aux Steamers — texte libre : le serveur ne voit pas l'action",
+    "13515": "Ramener à Sroness : x1 Caisse d'Ilnya Padkoi — objet de quête 19581 non échangeable : seule une action que le serveur ne voit pas le donne"
+   }
+  },
+  "2012": {
+   "nom": "Les Ninsoumis",
+   "donneurs": [
+    {
+     "pnj": 4508,
+     "nom": "Générale Antyre",
+     "carte": 194778114,
+     "phrase": 31879,
+     "reponse": 38574,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Demander où trouver le doyen des généraux. » : rien de mieux dans le modèle (première réponse)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2011
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "14304": "Se rendre sur la piste d'envol pour rencontrer les Ninsoumis — texte libre : le serveur ne voit pas l'action",
+    "14305": "Parler au chef des Ninsoumis — texte libre : le serveur ne voit pas l'action",
+    "14306": "Trouver l'endroit où les Nimbos conservent la nourriture — texte libre : le serveur ne voit pas l'action",
+    "14307": "Implorer le cuisinier de nourrir les Ninsoumis — texte libre : le serveur ne voit pas l'action",
+    "14308": "Rapporter les pains de viande avant qu'ils ne refroidissent — texte libre : le serveur ne voit pas l'action",
+    "14309": "Rapporter des couvertures aux Ninsoumis — texte libre : le serveur ne voit pas l'action",
+    "14310": "Discuter brièvement avec le général Dourak — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2044": {
+   "nom": "Un nouvel héritier",
+   "donneurs": [
+    {
+     "pnj": 2205,
+     "nom": "Mériana",
+     "carte": 122421248,
+     "phrase": 33605,
+     "reponse": 39440,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Répondre que Grougalorasalar risque de ne pas accepter d'ensorceler l'arme à nouveau. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2043
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "14563": "Assouvir la soif de Crocobur en combattant des Calcinés dans les Marches Magmatiques — texte libre : le serveur ne voit pas l'action",
+    "14574": "Calmer la faim de Crocobur en lui faisant goûter à l'âme de Solar — texte libre : le serveur ne voit pas l'action",
+    "14564": "Trouver le doyen des Aigles Célestes — texte libre : le serveur ne voit pas l'action",
+    "14566": "Libérer l'âme de Crocoburio pour qu'elle entre dans l'œuf de Crocabulia — texte libre : le serveur ne voit pas l'action",
+    "14567": "Déposer l'œuf dans un endroit propice à son éclosion — texte libre : le serveur ne voit pas l'action",
+    "14569": "Demander au petit Crocoburio à peine sorti de l'œuf de vous accompagner — texte libre : le serveur ne voit pas l'action",
+    "14570": "Rendre l'épée Crocobur à Volkaragnar — texte libre : le serveur ne voit pas l'action",
+    "14571": "Escorter Crocoburio jusqu'à son père Grougalorasalar — texte libre : le serveur ne voit pas l'action",
+    "14572": "Convaincre Grougalorasalar de respecter sa part du marché — texte libre : le serveur ne voit pas l'action",
+    "14573": "Devenir le nouveau gardien du Dofus Ébène — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2086": {
+   "nom": "Plongée dans un bain de sang",
+   "donneurs": [
+    {
+     "pnj": 4964,
+     "nom": "Expert en chronomagie",
+     "carte": 197920772,
+     "phrase": 35538,
+     "reponse": 46971,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Se tenir prêt. » : le guide ne cite pas ses répliques, mot « pret »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2085
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "15095": "Trouver des traces de Crokalcrolak aux alentours du zaap — texte libre : le serveur ne voit pas l'action",
+    "15096": "Trouver des traces de Crokalcrolak sur les crocodailles de Crokuzco — texte libre : le serveur ne voit pas l'action",
+    "15097": "Interroger les autochtones de l'île à propos du parchemin mordillé et de la pierre de lune — texte libre : le serveur ne voit pas l'action",
+    "15099": "Se défendre contre l'attaque surprise des crocodailles — texte libre : le serveur ne voit pas l'action",
+    "15127": "Escorter Crokalcrolak jusqu'au Prêtre d'Ixchelonia — texte libre : le serveur ne voit pas l'action",
+    "15107": "Suivre l'échange entre le Prêtre d'Ixchelonia et Crokalcrolak — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2091": {
+   "nom": "Le monde à l'envers",
+   "donneurs": [
+    {
+     "pnj": 5106,
+     "nom": "Ankamien préoccupé",
+     "carte": 200802304,
+     "phrase": 55307,
+     "reponse": 47918,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter. » : dernière réplique de la première conversation du guide avec lui (le-monde-a-l-envers-partie1.md, « Accepter », ressemblance 1.00)"
+    },
+    {
+     "pnj": 2014,
+     "nom": "Emmie Nansgriz",
+     "carte": 95684097,
+     "phrase": 55307,
+     "reponse": 17806,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter. » : dernière réplique de la première conversation du guide avec lui (le-monde-a-l-envers-partie1.md, « Accepter », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "15149": "Tenter de réveiller Leonzi Trool — texte libre : le serveur ne voit pas l'action",
+    "15151": "Entrer dans le rêve de Leonzi Trool — texte libre : le serveur ne voit pas l'action",
+    "15152": "Aller voir Draconiros — PNJ absent du monde et carte inconnue",
+    "15153": "Découvrir ce qui se passe en salle de réunion — texte libre : le serveur ne voit pas l'action",
+    "15154": "Veiller au bon déroulement de la réunion — texte libre : le serveur ne voit pas l'action",
+    "19130": "Participer au brainstorm sur la Foire du Trool — texte libre : le serveur ne voit pas l'action",
+    "15155": "Aider les Ankamiens dans leur quête éternelle de l'équilibre — texte libre : le serveur ne voit pas l'action",
+    "15156": "Apporter à l'Ankamien préoccupé la hache en mousse — texte libre : le serveur ne voit pas l'action",
+    "15157": "Comprendre à quoi servent les petites créatures qui roulent — texte libre : le serveur ne voit pas l'action",
+    "15158": "Nourrir les hamsters qui font tourner les serveurs de jeu — texte libre : le serveur ne voit pas l'action",
+    "15159": "Parler à un Ankamien qui en a plein les bots — texte libre : le serveur ne voit pas l'action",
+    "15160": "Ramener à Chasseur de Bots : x10 Identifiant de compte botteur — objet de quête 21430 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "15161": "Trouver des Dofus dans le monde d'Ankama — texte libre : le serveur ne voit pas l'action",
+    "15162": "Cacher les Dofus ankamiens sur le Monde des Douze — texte libre : le serveur ne voit pas l'action",
+    "19128": "Lire les notes oubliées sur une table — texte libre : le serveur ne voit pas l'action",
+    "19129": "Affronter les seigneurs de Vulkania afin de vérifier une obscure prémonition — texte libre : le serveur ne voit pas l'action",
+    "15163": "Retourner voir Draconiros — PNJ absent du monde et carte inconnue",
+    "15164": "Inciter les Ankamiens à respecter leur environnement — texte libre : le serveur ne voit pas l'action",
+    "15165": "Trouver pourquoi les Gobelins sont si importants — texte libre : le serveur ne voit pas l'action",
+    "15166": "S'assurer que les vingt Gobelins posés par un Ankamien resteront en place — texte libre : le serveur ne voit pas l'action",
+    "15167": "Réussir à entrer dans l'Ankabar — texte libre : le serveur ne voit pas l'action",
+    "15168": "Percer les mystères de l'Ankabar — texte libre : le serveur ne voit pas l'action",
+    "15169": "Goûter à la vie d'artiste — texte libre : le serveur ne voit pas l'action",
+    "15170": "Aider le responsable de la boutique — texte libre : le serveur ne voit pas l'action",
+    "19131": "Remporter un pari inattendu — texte libre : le serveur ne voit pas l'action",
+    "15171": "Retourner voir Draconiros — PNJ absent du monde et carte inconnue",
+    "15172": "Aider les Ankamiens à trouver l'inspiration — texte libre : le serveur ne voit pas l'action",
+    "15173": "Veiller à ce que tous les indicateurs soient au vert — texte libre : le serveur ne voit pas l'action",
+    "15174": "Briser la malédiction du raulebaque — texte libre : le serveur ne voit pas l'action",
+    "19107": "Explorer les rêves infinis des Douziens dans le simulateur — texte libre : le serveur ne voit pas l'action",
+    "15175": "Identifier une menace qui plane sur le Monde des Douze — texte libre : le serveur ne voit pas l'action",
+    "19132": "Combattre le stress à grands coups de sort Doom — texte libre : le serveur ne voit pas l'action",
+    "15177": "Retourner voir Draconiros — PNJ absent du monde et carte inconnue",
+    "15178": "Entrer dans la salle Eliatrope — texte libre : le serveur ne voit pas l'action",
+    "15179": "Vaincre les gardiens d'Ankama — texte libre : le serveur ne voit pas l'action",
+    "15180": "Aller voir Draconiros — PNJ absent du monde et carte inconnue",
+    "15181": "Allumer le dernier cierge dans la tente dédiée au dieu Ecaflip — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2097": {
+   "nom": "Cauchemars prémonitoires",
+   "donneurs": [
+    {
+     "pnj": 4820,
+     "nom": "Envoyée de Xélor",
+     "carte": 88081174,
+     "phrase": 38635,
+     "reponse": 50309,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Demander si les Veilleurs ont fait de nouvelles découvertes concernant l'origine des anomalies. » : dernière réplique de la première conversation du guide avec lui (cauchemars-premonitoires.md, « Demander si les Veilleurs ont fait de nouvelles découvertes concernant l’origine des anomalies », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2064
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "15192": "Entrer dans le cauchemar du chef des Pagneuls — texte libre : le serveur ne voit pas l'action",
+    "15193": "Libérer les esclaves ouginaks — texte libre : le serveur ne voit pas l'action",
+    "15195": "Entrer dans le cauchemar de la forgeuse du clan Ventrepierre — texte libre : le serveur ne voit pas l'action",
+    "15198": "Entrer dans le cauchemar du réfugié maudit — texte libre : le serveur ne voit pas l'action",
+    "15199": "Neutraliser les Troolgrodytes pour que les réfugiés puissent traverser le canyon — texte libre : le serveur ne voit pas l'action",
+    "15201": "Entrer dans le cauchemar du Protecteur d'aperirel — texte libre : le serveur ne voit pas l'action",
+    "15202": "Soigner les familiers malades — texte libre : le serveur ne voit pas l'action",
+    "15204": "Montrer les pierres de cauchemar à Draconiros — texte libre : le serveur ne voit pas l'action",
+    "15205": "Mélanger les poudres des pierres dans le creuset onirique — texte libre : le serveur ne voit pas l'action",
+    "15206": "Tenter de communiquer avec la sinistre apparition et rester en vie — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2116": {
+   "nom": "Voyage au bout de l'Externam",
+   "donneurs": [
+    {
+     "pnj": 5295,
+     "nom": "Filco Norse",
+     "carte": 201591811,
+     "phrase": 39352,
+     "reponse": 51214,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Demander à Filco Norse s'il a déjà vu une Valkyr. » : dernière réplique de la première conversation du guide avec lui (voyage-au-bout-de-l-externam.md, « Demander à Filco Norse s’il a déjà vu une Valkyr », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2115
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "15841": "Annoncer votre échec à Filco Norse — texte libre : le serveur ne voit pas l'action",
+    "15803": "S'approcher du Soldat Étrange — texte libre : le serveur ne voit pas l'action",
+    "15805": "Discuter avec les soldats du camp et retourner voir le Commandant Che Guevaria — texte libre : le serveur ne voit pas l'action",
+    "15806": "Débusquer les espions proches du camp — texte libre : le serveur ne voit pas l'action",
+    "15807": "Ramener à Commandant Che Guevaria : x1 Rapport de Fléo Dharm — objet de quête 21987 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "15808": "Ramener à Commandant Che Guevaria : x1 Rapport de Marto Dharm — objet de quête 21988 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "15809": "Ramener à Commandant Che Guevaria : x1 Rapport de Mass Dharm — objet de quête 21986 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "15810": "Glisser le Message Suspect dans les affaires des soldats aux bains de sang — texte libre : le serveur ne voit pas l'action",
+    "15811": "Saboter les machines de siège ennemies — texte libre : le serveur ne voit pas l'action",
+    "15814": "Utiliser la Potion Brisâme pour feindre la mort — texte libre : le serveur ne voit pas l'action",
+    "15815": "Observer la Valkyr s'approcher de vous — texte libre : le serveur ne voit pas l'action",
+    "15817": "Triompher du chevalier de l'automne — texte libre : le serveur ne voit pas l'action",
+    "15821": "Fabriquer 1 Pierre d'âme héroïque et fermer l'interface — fabrication : le serveur ne la suit pas",
+    "15845": "Harmoniser la pierre d'âme avec un objet possédant l'essence du Chevalier de l'Automne — texte libre : le serveur ne voit pas l'action",
+    "15823": "Reforger un corps pour le Chevalier de l'Automne avec Ralag Vivargent — texte libre : le serveur ne voit pas l'action",
+    "15950": "Faire ses adieux au Chevalier de l'Automne — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2119": {
+   "nom": "Avis de tempête",
+   "donneurs": [
+    {
+     "pnj": 5354,
+     "nom": "Mazaithe",
+     "carte": 201852929,
+     "phrase": 39441,
+     "reponse": 51423,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Raconter votre rencontre avec Misère et lui parler du marché conclu avec elle. » : dernière réplique de la première conversation du guide avec lui (avis-de-tempete.md, « Raconter votre rencontrer avec Misère et lui parler du marché conclu avec elle », ressemblance 0.99)"
+    },
+    {
+     "pnj": 5354,
+     "nom": "Mazaithe",
+     "carte": 201852416,
+     "phrase": 39441,
+     "reponse": 51423,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Raconter votre rencontre avec Misère et lui parler du marché conclu avec elle. » : dernière réplique de la première conversation du guide avec lui (avis-de-tempete.md, « Raconter votre rencontrer avec Misère et lui parler du marché conclu avec elle », ressemblance 0.99)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2118
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "15908": "Étudier la muraille pour sortir de l'Oasis sans passer par l'entrée — texte libre : le serveur ne voit pas l'action",
+    "15912": "Sortir de l'Oasis avec Mazaithe sans passer par l'entrée — texte libre : le serveur ne voit pas l'action",
+    "15913": "Ramener Mazaithe chez sa soeur Cozaithe — texte libre : le serveur ne voit pas l'action",
+    "15914": "Fouiller la maison de Cozaithe pour découvrir la raison de son absence — texte libre : le serveur ne voit pas l'action",
+    "15915": "Lire la lettre trouvée chez Cozaithe — texte libre : le serveur ne voit pas l'action",
+    "15920": "Interroger les collecteurs d'impôts présents dans l'Oasis pour recueillir des informations — texte libre : le serveur ne voit pas l'action",
+    "15925": "Chercher des indices à propos de la voleuse de Misère dans le désert — texte libre : le serveur ne voit pas l'action",
+    "15929": "Ramener à Siv Striknos : x10 Parchemin neuf — objet de quête 22131 non échangeable : seule une action que le serveur ne voit pas le donne"
+   }
+  },
+  "2121": {
+   "nom": "Les sentiers de la guerre",
+   "donneurs": [
+    {
+     "pnj": 5377,
+     "nom": "Maisial",
+     "carte": 203688196,
+     "phrase": 39388,
+     "reponse": 51489,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Lui demander ce qu'elle perçoit. » : dernière réplique de la première conversation du guide avec lui (les-sentiers-de-la-guerre.md, « Lui demander ce qu’elle perçoit », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2120
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "15945": "Rencontrer la Matriarche des Kanigs après avoir montré que vous avez du cran — texte libre : le serveur ne voit pas l'action",
+    "15946": "Vaincre les deux gardes d'élite de la Matriarche — texte libre : le serveur ne voit pas l'action",
+    "15948": "Retrouver Maisial là où le futur peut être prédit — texte libre : le serveur ne voit pas l'action",
+    "15951": "Passer le test de Yova Etna — texte libre : le serveur ne voit pas l'action",
+    "15952": "Se concentrer sur la boule de cristal — texte libre : le serveur ne voit pas l'action",
+    "15954": "Parler avec les Kanigs qui travaillent dans le bois — texte libre : le serveur ne voit pas l'action",
+    "15955": "Identifier la source de la maladie touchant les Kanigs — texte libre : le serveur ne voit pas l'action",
+    "15956": "Montrer à Maisial : 1 Source de corruption — objet de quête 22150 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "15957": "Se concentrer à nouveau sur la boule de cristal — texte libre : le serveur ne voit pas l'action",
+    "15959": "Comprendre le drame qui se noue dans les champs de Cania — texte libre : le serveur ne voit pas l'action",
+    "15960": "Tenter d'empêcher le lynchage du Kanig — texte libre : le serveur ne voit pas l'action",
+    "15961": "Montrer à Maisial : 1 Graine de misère — objet de quête 22152 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "15964": "Se concentrer une fois de plus sur la boule de cristal — texte libre : le serveur ne voit pas l'action",
+    "15966": "Rencontrer les forces en présence — texte libre : le serveur ne voit pas l'action",
+    "15969": "Se concentrer une dernière fois sur la boule de cristal — texte libre : le serveur ne voit pas l'action",
+    "15970": "Explorer le camp de prisonniers — texte libre : le serveur ne voit pas l'action",
+    "15971": "Trouver le moyen de vous libérer de la vision — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2133": {
+   "nom": "Veilleur sous surveillance",
+   "donneurs": [
+    {
+     "pnj": 4822,
+     "nom": "Martalo",
+     "carte": 203688196,
+     "phrase": 39639,
+     "reponse": 51590,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « L'interroger à propos de ce qui l'inquiète. » : dernière réplique de la première conversation du guide avec lui (veilleur-sous-surveillance.md, « L’interroger à propos de ce qui l’inquiète », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2120
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "16014": "Entrer dans le domaine de Misère en utilisant le portail — texte libre : le serveur ne voit pas l'action",
+    "16040": "Trouver le Miséreux décrit par Martalo — texte libre : le serveur ne voit pas l'action",
+    "16041": "Ramener à Miséreux famélique : x5 Entrailles incrustées de sable — objet de quête 22287 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16042": "Ramener à Martalo : x1 Signe du Chronoglob de Joullier — objet de quête 22293 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16043": "Tenter de communiquer avec Joullier à l'aide du Chronoglob — texte libre : le serveur ne voit pas l'action",
+    "16065": "Entrer dans le domaine de Guerre en utilisant le portail — texte libre : le serveur ne voit pas l'action",
+    "16066": "Récupérer l'aiguille auprès d'une recrue sanguinaire — texte libre : le serveur ne voit pas l'action",
+    "16071": "Montrer à Martalo : 1 Aiguille chronomagique — objet de quête 22306 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16072": "Entrer dans le domaine de Servitude en utilisant le portail — texte libre : le serveur ne voit pas l'action",
+    "16073": "Trouver Joullier — texte libre : le serveur ne voit pas l'action",
+    "16075": "Entrer dans le domaine de Corruption en utilisant le portail — texte libre : le serveur ne voit pas l'action",
+    "16076": "Identifier une substance capable de ronger le métal de la cage de Joullier — texte libre : le serveur ne voit pas l'action",
+    "16077": "Récupérer 3 pétales de rouille corrosive dans le Royaume Corrompu — texte libre : le serveur ne voit pas l'action",
+    "16080": "Libérer Joullier — texte libre : le serveur ne voit pas l'action",
+    "16081": "Aller voir Entropix — PNJ absent du monde et carte inconnue"
+   }
+  },
+  "2135": {
+   "nom": "La source de tous les maux",
+   "donneurs": [
+    {
+     "pnj": 4821,
+     "nom": "Entropix",
+     "carte": 88081174,
+     "phrase": 39920,
+     "reponse": 43342,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Attirer l'attention du petit chronomorphe. » : rien de mieux dans le modèle (première réponse)"
+    }
+   ],
+   "quetes_d_avant_levees": [],
+   "quetes_d_avant_gardees": [
+    2133
+   ],
+   "succes_leves": [],
+   "a_passer": {
+    "16123": "Chercher des traces de Joullier en retournant à l'arche de Vili — texte libre : le serveur ne voit pas l'action",
+    "16124": "Retrouver le Veilleur perdu dans la jungle — texte libre : le serveur ne voit pas l'action",
+    "16126": "Rendre l'aiguille chronomagique à son propriétaire — texte libre : le serveur ne voit pas l'action",
+    "16127": "Écouter les révélations de Joullier — texte libre : le serveur ne voit pas l'action",
+    "16128": "Accompagner Joullier au sanctuaire du dernier espoir — texte libre : le serveur ne voit pas l'action",
+    "16129": "Faire part à Martalo des intentions de Joullier — texte libre : le serveur ne voit pas l'action",
+    "16130": "Demander de l'aide aux voyageurs dimensionnels pour réparer le Chronoglob — texte libre : le serveur ne voit pas l'action",
+    "16131": "Aller voir Lieutenant Rynwi — PNJ absent du monde et carte inconnue",
+    "16132": "Se rendre à l'ancien atelier du Lieutenant Rynwi à la Bourgade — texte libre : le serveur ne voit pas l'action",
+    "16133": "Chercher ce qu'est devenu le contenu de l'atelier dans les archives — texte libre : le serveur ne voit pas l'action",
+    "16134": "Aller voir Richard Hue — PNJ absent du monde et carte inconnue",
+    "16135": "Vaincre x1 Mékapouvantail en un seul combat — monstre absent du monde",
+    "16136": "Ramener à Lieutenant Rynwi : x1 Spiral régulateur — objet de quête 22369 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16137": "Ramener à Lieutenant Rynwi : x1 Orichor Enrichi du Xelorium — objet de quête 22370 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16138": "Ramener à Lieutenant Rynwi : x1 Orichor Enrichi d'Enutrosor — objet de quête 22371 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16139": "Ramener à Lieutenant Rynwi : x1 Orichor Enrichi de Srambad — objet de quête 22372 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16140": "Ramener à Lieutenant Rynwi : x1 Orichor Enrichi d'Ecaflipus — objet de quête 22373 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16141": "Retrouver Joullier dans le futur pour lui rendre le Chronoglob — texte libre : le serveur ne voit pas l'action",
+    "16142": "Parler aux Veilleurs avant d'être téléporté à la source de pouvoir des Cavaliers — texte libre : le serveur ne voit pas l'action",
+    "16143": "Vaincre x1 Requin Hordelo en un seul combat — monstre absent du monde",
+    "16144": "Reprendre votre voyage vers la source de pouvoir des Cavaliers — texte libre : le serveur ne voit pas l'action",
+    "16145": "Vaincre x1 Gardien corrompu en un seul combat — monstre absent du monde",
+    "16146": "Examiner la source du pouvoir des Cavaliers — texte libre : le serveur ne voit pas l'action",
+    "16147": "Parler aux Cavaliers — texte libre : le serveur ne voit pas l'action",
+    "16148": "Raconter vos découvertes à Martalo — texte libre : le serveur ne voit pas l'action",
+    "16149": "Faire votre rapport à l'Envoyée de Xélor sur toute cette histoire — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2151": {
+   "nom": "Sous le bois de sa colère",
+   "donneurs": [
+    {
+     "pnj": 5560,
+     "nom": "Daimya Hikomi",
+     "carte": 207624194,
+     "phrase": 41239,
+     "reponse": 53700,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter cette mission qui vous permettra de rencontrer l'esprit du Bois. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2150
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "16388": "Se rendre à la bibliothèque pour lire le registre d'exploitation du bambou — texte libre : le serveur ne voit pas l'action",
+    "16389": "Sortir de la bibliothèque pour parler au scribe — texte libre : le serveur ne voit pas l'action",
+    "16390": "Retourner à l'atelier des bûcherons afin de discuter avec Kykori — texte libre : le serveur ne voit pas l'action",
+    "16391": "Découvrir le site de l‘exploitation du bambou — texte libre : le serveur ne voit pas l'action",
+    "16393": "Parler au surveillant de l'exploitation — texte libre : le serveur ne voit pas l'action",
+    "16394": "Explorer l'exploitation pour trouver des traces de Kykori — texte libre : le serveur ne voit pas l'action",
+    "16395": "Lire la page du registre — texte libre : le serveur ne voit pas l'action",
+    "16396": "Continuer l'exploration de la bambusaie — texte libre : le serveur ne voit pas l'action",
+    "16397": "Affronter la gardienne de la bambusaie — texte libre : le serveur ne voit pas l'action",
+    "16399": "Retourner au village et trouver Kykori — texte libre : le serveur ne voit pas l'action",
+    "16400": "Vaincre Kykori et son complice — texte libre : le serveur ne voit pas l'action",
+    "16401": "Montrer le registre à la Daimya — texte libre : le serveur ne voit pas l'action",
+    "16402": "Récupérer la pousse de bambou sacrée — texte libre : le serveur ne voit pas l'action",
+    "16403": "Ramener à Damadrya : x1 Pousse de bambou sacrée — objet de quête 23096 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16404": "Se rendre devant l'arbre Goroku et parler à l'un de ses fruits — texte libre : le serveur ne voit pas l'action",
+    "16405": "Réduire en pulpe les fruits pourris — texte libre : le serveur ne voit pas l'action",
+    "16406": "Planter les pépins du fruit tombé pour qu'il renaisse — texte libre : le serveur ne voit pas l'action",
+    "16407": "Manger un quartier de fruit et entrer dans l'arbre Goroku — texte libre : le serveur ne voit pas l'action",
+    "16408": "Parler à l'esprit de la forêt — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2158": {
+   "nom": "L'épopée du moine pèlerin",
+   "donneurs": [
+    {
+     "pnj": 5954,
+     "nom": "Prêtresse éméchée",
+     "carte": 211293184,
+     "phrase": 43553,
+     "reponse": 56921,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Remercier la prêtresse et aller à la rencontre de ce moine. » : la quête se lance chez elle et envoie voir Zangzang (l-epopee-du-moine-pelerin.md) ; avant (D1b-43) « S'intéresser à la Pandalousie… », pris pour le mot « pret » de « prêtresse » (corrigé D1b-77)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2149
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "16946": "Chercher le moine prénommé Zangzang — texte libre : le serveur ne voit pas l'action",
+    "16947": "Aider le jeune moine à préparer son voyage — texte libre : le serveur ne voit pas l'action",
+    "17086": "Retrouver Zangzang à l'endroit convenu avec Wanglong — texte libre : le serveur ne voit pas l'action",
+    "16948": "Découvrir le Temple en ruine accompagné de Zangzang — texte libre : le serveur ne voit pas l'action",
+    "16949": "Fouiller le temple à la recherche d'indices sur la Pandalousie — texte libre : le serveur ne voit pas l'action",
+    "16950": "Montrer à Zangzang : 1 Pancarte aux inscriptions étranges — objet de quête 23729 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16951": "Traduire la pancarte avec l'aide de Shufamukin — texte libre : le serveur ne voit pas l'action",
+    "16952": "Retourner prévenir Zangzang — texte libre : le serveur ne voit pas l'action",
+    "16953": "Retrouver la trace de votre compagnon  — texte libre : le serveur ne voit pas l'action",
+    "16954": "Aider Zangzang à calmer Shun Gokong — texte libre : le serveur ne voit pas l'action",
+    "16956": "Évoquer vos découvertes avec Zangzang — texte libre : le serveur ne voit pas l'action",
+    "16957": "Se rendre à la statue du Grand Pouddah avec vos compagnons — texte libre : le serveur ne voit pas l'action",
+    "16959": "Chercher Zhuba Jin en Akwadala — texte libre : le serveur ne voit pas l'action",
+    "16960": "Protéger le Porcos des Kwapa — texte libre : le serveur ne voit pas l'action",
+    "16961": "Faire le point avec le rescapé — texte libre : le serveur ne voit pas l'action",
+    "16962": "Se rendre à la grotte aux Calliglyphes avec vos compagnons — texte libre : le serveur ne voit pas l'action",
+    "16963": "Vaincre le gardien de la grotte — texte libre : le serveur ne voit pas l'action",
+    "16964": "Aller voir Wujinsha — PNJ absent du monde et carte inconnue",
+    "16965": "Réaliser des calques au charbon des Calliglyphes — texte libre : le serveur ne voit pas l'action",
+    "16966": "Faire le point avec Wujinsha — texte libre : le serveur ne voit pas l'action",
+    "16967": "Chercher les Portes de Padambhalla avec vos compagnons — texte libre : le serveur ne voit pas l'action",
+    "16970": "Passer les portes de Padambhalla — texte libre : le serveur ne voit pas l'action",
+    "16971": "Aller voir Pouddah — PNJ absent du monde et carte inconnue",
+    "16972": "Faire vos adieux à vos compagnons de voyage — texte libre : le serveur ne voit pas l'action",
+    "16973": "Ramener à Daimya Hikomi : x1 Le voyage en Pandalousie — objet de quête 23730 non échangeable : seule une action que le serveur ne voit pas le donne"
+   }
+  },
+  "2160": {
+   "nom": "Une bien étrange prophétie",
+   "donneurs": [
+    {
+     "pnj": 5561,
+     "nom": "Surivitna",
+     "carte": 207619072,
+     "phrase": 40499,
+     "reponse": 60893,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Dire que le maître des rêves semble penser qu'il a besoin de votre aide. » : dernière réplique de la première conversation du guide avec lui (une-bien-etrange-prophetie.md, « Dire que le maître des rêves semble penser qu’il a besoin de votre aide », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2406
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18093": "Montrer à Kwamabie : 1 Dofus Tacheté — PNJ absent du monde et carte inconnue",
+    "18094": "Informer Surivitna de la prophétie — texte libre : le serveur ne voit pas l'action",
+    "18095": "Chercher un esprit sage à qui demander conseil — texte libre : le serveur ne voit pas l'action",
+    "18096": "Entrer dans le rêve d'Urazaki — texte libre : le serveur ne voit pas l'action",
+    "18097": "Parler aux membres de l'Ordre du Silence — texte libre : le serveur ne voit pas l'action",
+    "18098": "Saluer le sage kozaru avec respect — texte libre : le serveur ne voit pas l'action",
+    "18099": "Protéger Urazaki durant son ascension spirituelle — texte libre : le serveur ne voit pas l'action",
+    "18101": "Faire vos adieux à Keiko — texte libre : le serveur ne voit pas l'action",
+    "18103": "Trouver l'Obarrepon dans le Mont des Tombeaux — texte libre : le serveur ne voit pas l'action",
+    "18183": "S'assurer que la symbiose s'est bien déroulée — texte libre : le serveur ne voit pas l'action",
+    "18108": "Ramener à Maba Kadabra : x1 Fiole de shaké millénaire — objet de quête 25117 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18109": "Montrer à l'Obareppon une pièce de théâtre d'encre — texte libre : le serveur ne voit pas l'action",
+    "18110": "Découvrir la carte : Passage de la Parade — carte nommée en texte seulement",
+    "18111": "Assister à la parade des cent Yokai — texte libre : le serveur ne voit pas l'action",
+    "18113": "S'enquérir de l'état des peintres — texte libre : le serveur ne voit pas l'action",
+    "18114": "Demander des éclaircissements à l'Obareppon — texte libre : le serveur ne voit pas l'action",
+    "18185": "Interroger Nurarihyon — texte libre : le serveur ne voit pas l'action",
+    "18115": "Faire le point avec Migouze — texte libre : le serveur ne voit pas l'action",
+    "18116": "Escorter le peintre jusqu'à son ami à Feudala — texte libre : le serveur ne voit pas l'action",
+    "18118": "Suivre Barnabé — texte libre : le serveur ne voit pas l'action",
+    "18119": "Libérer Maba Kadabra de la possession du démon — texte libre : le serveur ne voit pas l'action",
+    "18120": "S'assurer que le peintre est redevenu lui-même — texte libre : le serveur ne voit pas l'action",
+    "18121": "Escorter Maba Kadabra chez Surivitna — texte libre : le serveur ne voit pas l'action",
+    "18122": "Conclure vos découvertes avec le chaman — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2179": {
+   "nom": "Maudite disparition",
+   "donneurs": [
+    {
+     "pnj": 5834,
+     "nom": "Imagiro",
+     "carte": 207619080,
+     "phrase": 42974,
+     "reponse": 56959,
+     "pourquoi": "pas de donneur au catalogue ; le guide fait parler Imagiro devant la Statue du Réceptacle (objectif 16804, carte 207619080) ; le modèle 5834 est l'Imagiro que le catalogue fait aller voir (objectif 16921) ; provisoire ; phrase d’ouverture du modèle ; réponse « Accepter l'invitation et voyager jusqu'à l'Éther aux côtés du dragon blanc. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2197
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "16804": "Parler à Imagiro devant la Statue du Réceptacle — texte libre : le serveur ne voit pas l'action",
+    "16806": "Entrer dans la crypte secrète grâce à la magie des Spiritueurs — texte libre : le serveur ne voit pas l'action",
+    "16808": "Vaincre les fantômes qui veillent sur la crypte — texte libre : le serveur ne voit pas l'action",
+    "16810": "Chercher des indices à propos de la disparition du Dofus dans la crypte secrète — texte libre : le serveur ne voit pas l'action",
+    "16811": "Chercher des indices à propos de la disparition du Dofus dans la crypte secrète — texte libre : le serveur ne voit pas l'action",
+    "16812": "Chercher des indices à propos de la disparition du Dofus dans la crypte secrète — texte libre : le serveur ne voit pas l'action",
+    "16813": "Faire examiner les indices par un Spiritueur — texte libre : le serveur ne voit pas l'action",
+    "16814": "Ramener à Danaba Retzu : x1 Ectoplasme de Tsukinochi — objet de quête 23569 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16815": "Ramener à Danaba Retzu : x1 Ectoplasme de Tambouraï — objet de quête 23570 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16816": "Ramener à Danaba Retzu : x1 Ectoplasme de Onabu-Geisha — objet de quête 23571 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16817": "Ramener à Danaba Retzu : x1 Ectoplasme de Jiangshi-Nobi — objet de quête 23572 non échangeable : seule une action que le serveur ne voit pas le donne"
+   }
+  },
+  "2187": {
+   "nom": "Shodanwa : Perfection martiale",
+   "donneurs": [
+    {
+     "pnj": 5583,
+     "nom": "Maître du Pandawushu",
+     "carte": 207622146,
+     "phrase": 41060,
+     "reponse": 53505,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Accepter de vous soumettre à la seconde épreuve. » : le guide ne cite pas ses répliques, mot « accepter »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2186
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "16830": "Se recueillir devant l'autel des maîtres — texte libre : le serveur ne voit pas l'action",
+    "16831": "Relever le défi de Nasumara — texte libre : le serveur ne voit pas l'action",
+    "16835": "Trouver un moyen de gagner la confiance du forgeron — texte libre : le serveur ne voit pas l'action",
+    "16836": "Apporter les composants nécessaires au forgeron — texte libre : le serveur ne voit pas l'action",
+    "16838": "Reparler au forgeron pour voir le fruit de vos efforts — texte libre : le serveur ne voit pas l'action",
+    "16839": "Ramener à Nasumara : x1 Katana de Tomowe Ponzen — objet de quête 23610 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "16840": "Retourner au Dojo des immortels pour régler vos comptes — texte libre : le serveur ne voit pas l'action",
+    "16841": "Vaincre x1 Nasumara en un seul combat — monstre absent du monde",
+    "16844": "Raconter vos péripéties au Maître du Pandawushu — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2195": {
+   "nom": "Voir le Dark Vlad et mourir... ou pas",
+   "donneurs": [
+    {
+     "pnj": 6709,
+     "nom": "Lanseuft de Troille",
+     "carte": 221511680,
+     "phrase": 245,
+     "reponse": 67667,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Demander à entrer dans la forêt. » : dernière réplique de la première conversation du guide avec lui (voir-le-dark-vlad-et-mourir-ou-pas.md, « Demander à entrer dans la forêt », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2194
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "16301": "Obtenir auprès de Lanseuft le droit d'entrer dans la forêt Maléfique — texte libre : le serveur ne voit pas l'action",
+    "16302": "Découvrir la carte : Clairière du Dark Vlad — carte nommée en texte seulement",
+    "16303": "Essayer d'avoir une conversation avec le Dark Vlad — texte libre : le serveur ne voit pas l'action",
+    "16304": "Affronter les monstres maléfiques — texte libre : le serveur ne voit pas l'action",
+    "16305": "Parler à nouveau au Dark Vlad — texte libre : le serveur ne voit pas l'action",
+    "16307": "Tenter une dernière fois de discuter avec le Dark Vlad — texte libre : le serveur ne voit pas l'action",
+    "16308": "Retourner à Madrestam pour parler au sage lenald — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2201": {
+   "nom": "Deux souffles, une inspiration",
+   "donneurs": [
+    {
+     "pnj": 5796,
+     "nom": "Le Grandapan",
+     "carte": 211294208,
+     "phrase": 43916,
+     "reponse": 57368,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Remarquer le prêtre qui vous fait signe. » : le guide ne cite pas ses répliques, mot « pret »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2200
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "17021": "Se rendre à la bibliothèque pour parler à Chochi — texte libre : le serveur ne voit pas l'action",
+    "17022": "Trouver le possesseur du dernier manuscrit de Myamowa Musashwan — texte libre : le serveur ne voit pas l'action",
+    "17025": "Explorer Terrdala à la recherche d'une œuvre de Tanukang Jei — texte libre : le serveur ne voit pas l'action",
+    "17026": "Éloigner les Tsukumogami du vase antique — texte libre : le serveur ne voit pas l'action",
+    "17027": "Examiner le vase antique — texte libre : le serveur ne voit pas l'action",
+    "17028": "Survivre à l'embuscade des shinobi — texte libre : le serveur ne voit pas l'action",
+    "17029": "Recopier le caractère tracé sur un vase antique — texte libre : le serveur ne voit pas l'action",
+    "17030": "Montrer les deux caractères à Shufamukin — texte libre : le serveur ne voit pas l'action",
+    "17032": "Découvrir l'un des temples du Wukin et du Wukang sur l'île de Pandala — texte libre : le serveur ne voit pas l'action",
+    "17033": "Parler à Daoh et quitter l'un des temples pour entrer dans les Royaumes célestes d'encre e — texte libre : le serveur ne voit pas l'action",
+    "17034": "Explorer la Mémoire d'Orukam — texte libre : le serveur ne voit pas l'action",
+    "17036": "Décrypter le sens des mots-esprits dans la dernière salle de la Mémoire d'Orukam — texte libre : le serveur ne voit pas l'action",
+    "17037": "Trouver le Yokianzhi du Wukin dans le Royaume d'encre — texte libre : le serveur ne voit pas l'action",
+    "17038": "Survivre à l'attaque de la Paume du chtigre pour obtenir la silhouette du Wukin — texte libre : le serveur ne voit pas l'action",
+    "17039": "Parler au dragon Orukam dans sa caverne — texte libre : le serveur ne voit pas l'action",
+    "17042": "Explorer le Souvenir d'Imagiro — texte libre : le serveur ne voit pas l'action",
+    "17044": "Décrypter le sens des mots-esprits dans la dernière salle du Souvenir d'Imagiro — texte libre : le serveur ne voit pas l'action",
+    "17045": "Trouver le Yokianzhi du Wukang dans le royaume de papier — texte libre : le serveur ne voit pas l'action",
+    "17046": "Parler au dragon Imagiro dans sa caverne — texte libre : le serveur ne voit pas l'action",
+    "17047": "Se rendre au pied du Mont Noir et Blanc — texte libre : le serveur ne voit pas l'action",
+    "17048": "Vaincre les chtigres de papier — texte libre : le serveur ne voit pas l'action",
+    "17049": "Faire des offrandes aux éléments sur le Mont Noir et Blanc — texte libre : le serveur ne voit pas l'action",
+    "17050": "Calmer les esprits — texte libre : le serveur ne voit pas l'action",
+    "17051": "Parler aux trois Kozaru — texte libre : le serveur ne voit pas l'action",
+    "17052": "Explorer le rêve du taciturne — texte libre : le serveur ne voit pas l'action",
+    "17053": "Rompre le silence pour obtenir l'héritage de Kian Zhi — texte libre : le serveur ne voit pas l'action",
+    "17054": "Parler au maître des rêves — texte libre : le serveur ne voit pas l'action",
+    "17055": "Montrer à Shufamukin : 1 Cordelettes nouées — objet de quête 24067 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "17056": "Se rendre au Palais de bambou pour s'entretenir avec la Daimya — texte libre : le serveur ne voit pas l'action",
+    "17057": "Vaincre l'exécuteur de la Paume avec l'aide de Wulan — texte libre : le serveur ne voit pas l'action",
+    "17059": "Retourner voir le Grandapan dans le temple de la Taverne interdite — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2408": {
+   "nom": "Par ce serment s'écrit le monde",
+   "donneurs": [
+    {
+     "pnj": 5949,
+     "nom": "Shodowa",
+     "carte": 211293186,
+     "phrase": 46134,
+     "reponse": 61165,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Dire que vous êtes tout disposé à l'aider, mais que vous ignorez comment dénicher le Tanuki. » : le guide ne cite pas ses répliques, mot « aider »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2406
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18046": "Lire le document sur l'invention de l'écriture pandalienne — texte libre : le serveur ne voit pas l'action",
+    "18048": "Se rendre dans les Royaumes célestes d'encre et de papier — texte libre : le serveur ne voit pas l'action",
+    "18049": "Parler à l'un des trois Kozaru de la sagesse — texte libre : le serveur ne voit pas l'action",
+    "18050": "Rencontrer Tanukang Jei parmi les étoiles — texte libre : le serveur ne voit pas l'action",
+    "18051": "Montrer au créateur des pandagrammes que vous avez du caractère — texte libre : le serveur ne voit pas l'action",
+    "18052": "Accorder votre corps et votre esprit avec un pinceau de calligraphie — texte libre : le serveur ne voit pas l'action",
+    "18053": "Découvrir la carte : Serment du Bois — carte nommée en texte seulement",
+    "18058": "Trouver l'inspiration pour dessiner le pandagramme — texte libre : le serveur ne voit pas l'action",
+    "18059": "Parler à Wapishikami, l'esprit du Bois — texte libre : le serveur ne voit pas l'action",
+    "18060": "Mettre fin à la corruption du mildiou — texte libre : le serveur ne voit pas l'action",
+    "18062": "Tracer le pandagramme du papier — texte libre : le serveur ne voit pas l'action",
+    "18063": "Découvrir la carte : Serment du Roc — carte nommée en texte seulement",
+    "18064": "Se laisser guider par l'inspiration pour dessiner le pandagramme — texte libre : le serveur ne voit pas l'action",
+    "18065": "Parler à Tanu, l'esprit du Roc — texte libre : le serveur ne voit pas l'action",
+    "18066": "Tracer le pandagramme de la pierre polie — texte libre : le serveur ne voit pas l'action",
+    "18067": "Découvrir la carte : Serment de l'Eau — carte nommée en texte seulement",
+    "18069": "Parler à Akwanokima, l'esprit de l'Eau — texte libre : le serveur ne voit pas l'action",
+    "18070": "Tracer le pandagramme de la source — texte libre : le serveur ne voit pas l'action",
+    "18071": "Découvrir la carte : Serment du Feu — carte nommée en texte seulement",
+    "18072": "Nourrir l'inspiration pour dessiner le pandagramme — texte libre : le serveur ne voit pas l'action",
+    "18073": "Parler à Akaitei, l'esprit du Feu — texte libre : le serveur ne voit pas l'action",
+    "18074": "Tracer le pandagramme du bâton d'encre — texte libre : le serveur ne voit pas l'action",
+    "18075": "Découvrir la carte : Serment du Vent — carte nommée en texte seulement",
+    "18076": "Suivre l'inspiration pour dessiner le pandagramme — texte libre : le serveur ne voit pas l'action",
+    "18077": "Parler à Tensojobo, l'esprit du Vent — texte libre : le serveur ne voit pas l'action",
+    "18078": "Tracer le pandagramme du sigil — texte libre : le serveur ne voit pas l'action",
+    "18079": "Utiliser la Main de Pandawa et parler à Imagirorukam — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2409": {
+   "nom": "Au détour d'un rêve perdu",
+   "donneurs": [
+    {
+     "pnj": 6167,
+     "nom": "Draconiros",
+     "carte": 207623176,
+     "phrase": 46101,
+     "reponse": 61110,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Dire que vous n'attendez que cela. » : dernière réplique de la première conversation du guide avec lui (au-detour-d-un-reve-perdu.md, « Répondre que vous n’attendez que cela », ressemblance 0.91)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2406
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [
+    1705
+   ],
+   "a_passer": {
+    "18081": "Rencontrer le personnage qui a guidé votre destinée — texte libre : le serveur ne voit pas l'action",
+    "18082": "Tenter d'ouvrir le coffret mystérieux — texte libre : le serveur ne voit pas l'action",
+    "18083": "Explorer les ruines des songes perdus — texte libre : le serveur ne voit pas l'action",
+    "18085": "Affronter la douleur avec l'aide des Onigori — texte libre : le serveur ne voit pas l'action",
+    "18086": "Aller voir Onigori diabolique — PNJ absent du monde et carte inconnue",
+    "18087": "Discuter avec Draconiros dans la caverne du réceptacle — texte libre : le serveur ne voit pas l'action",
+    "18088": "Tenter de découvrir les origines de la douleur au temple de Sacrieur — texte libre : le serveur ne voit pas l'action",
+    "18090": "Faire face au Dark Vlad — texte libre : le serveur ne voit pas l'action",
+    "18091": "S'exposer au courroux de Médoroziam — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2414": {
+   "nom": "SOS d'un Douzien en détresse",
+   "donneurs": [
+    {
+     "pnj": 6236,
+     "nom": "Douzien en détresse",
+     "carte": 214959104,
+     "phrase": 46007,
+     "reponse": 61013,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Le saluer et dire qu'il n'a rien à craindre de vous. » : dernière réplique de la première conversation du guide avec lui (sos-d-un-douzien-en-detresse.md, « Le saluer et dire qu’il n’a rien à craindre de vous », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {}
+  },
+  "2418": {
+   "nom": "La loi du plus faible",
+   "donneurs": [
+    {
+     "pnj": 6219,
+     "nom": "Gob'Li'Terr le Ravagé",
+     "carte": 215089665,
+     "phrase": 46674,
+     "reponse": 62031,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Dire que vous allez avoir du mal à convaincre Kabahal de vous aider. » : le guide ne cite pas ses répliques, mot « aider »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2411
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18245": "Droguer Baa'r'Bar à la taverne — texte libre : le serveur ne voit pas l'action",
+    "18246": "Éloigner Sang'Tin'Hell de l'arène — texte libre : le serveur ne voit pas l'action",
+    "18247": "Retrouver Gob'Li'Terr dans l'arène des Possédés — texte libre : le serveur ne voit pas l'action",
+    "18250": "Forcer le Bwariok à laisser sa place de chef de guerre — texte libre : le serveur ne voit pas l'action",
+    "18251": "Vaincre Gruu'z le Trancheur et ses sbires — texte libre : le serveur ne voit pas l'action",
+    "18252": "Clamer la supériorité de Gob'Li'Terr en tant que chef de guerre — texte libre : le serveur ne voit pas l'action",
+    "18253": "Trouver un moyen de vous enfuir — texte libre : le serveur ne voit pas l'action",
+    "18254": "Retrouver le traître Gobelin — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2421": {
+   "nom": "La danse de la dissonance",
+   "donneurs": [
+    {
+     "pnj": 6167,
+     "nom": "Draconiros",
+     "carte": 207623176,
+     "phrase": 49149,
+     "reponse": 65663,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « S'apprêter à partir. » : le guide ne cite pas ses répliques, mot « pret »"
+    },
+    {
+     "pnj": 6167,
+     "nom": "Draconiros",
+     "carte": 207621128,
+     "phrase": 49149,
+     "reponse": 65663,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « S'apprêter à partir. » : le guide ne cite pas ses répliques, mot « pret »"
+    },
+    {
+     "pnj": 6167,
+     "nom": "Draconiros",
+     "carte": 207619080,
+     "phrase": 49149,
+     "reponse": 65663,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « S'apprêter à partir. » : le guide ne cite pas ses répliques, mot « pret »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2413
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18256": "Découvrir la carte : Rituel de la Dissonance — carte nommée en texte seulement",
+    "18257": "Entrer dans le cauchemar — texte libre : le serveur ne voit pas l'action",
+    "18258": "Parler aux Huppermages envoyés par Rimanda — texte libre : le serveur ne voit pas l'action",
+    "18259": "Réveiller des Douziens pris dans le conflit entre les deux cités — texte libre : le serveur ne voit pas l'action",
+    "18260": "Combattre les Ravageurs qui hantent les lieux — texte libre : le serveur ne voit pas l'action",
+    "18261": "Se confronter à des esprits cauchemardesques — texte libre : le serveur ne voit pas l'action",
+    "18314": "Examiner le tracé incomplet de la rune — texte libre : le serveur ne voit pas l'action",
+    "18264": "Survivre à l'Éternel Conflit — texte libre : le serveur ne voit pas l'action",
+    "18266": "Trouver l'accès menant à la source de pouvoir du cauchemar — texte libre : le serveur ne voit pas l'action",
+    "18267": "Voler des offrandes aux démons nourriciers — texte libre : le serveur ne voit pas l'action",
+    "18268": "Nourrir le cauchemar — texte libre : le serveur ne voit pas l'action",
+    "18269": "Tenter de contrôler la source de pouvoir — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2445": {
+   "nom": "Rester planté là",
+   "donneurs": [
+    {
+     "pnj": 2854,
+     "nom": "Silvosse",
+     "carte": 147850754,
+     "phrase": 50672,
+     "reponse": 24611,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Promettre que vous retiendrez vos coups, puis partir pour la Clairière du Chêne Mou. » : le guide ne cite pas ses répliques, mot « partir »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2444
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18487": "Trouver un endroit propice à la méditation dans la forêt de Plantala — texte libre : le serveur ne voit pas l'action",
+    "18489": "Parler à l'esprit serein — texte libre : le serveur ne voit pas l'action",
+    "18490": "Suivre la lumière dorée — texte libre : le serveur ne voit pas l'action",
+    "18491": "Entrer dans la Bambusaie pour retrouver la lumière — texte libre : le serveur ne voit pas l'action",
+    "18493": "Plonger dans la lumière — texte libre : le serveur ne voit pas l'action",
+    "18494": "Localiser la tombe du bûcheron pandawa — texte libre : le serveur ne voit pas l'action",
+    "18495": "Empêcher les Troolls de profaner la sépulture — texte libre : le serveur ne voit pas l'action",
+    "18496": "Parler au fantôme déraciné — texte libre : le serveur ne voit pas l'action",
+    "18497": "Ramasser la pousse de bambou et la planter près de la source spirituelle — texte libre : le serveur ne voit pas l'action",
+    "18498": "Dire au revoir à l'âme renaissante — texte libre : le serveur ne voit pas l'action",
+    "18499": "Purifier l'ambre spirituel grâce au pouvoir de l'anneau ocre — texte libre : le serveur ne voit pas l'action",
+    "18500": "Parler à l'esprit serein avant de quitter Plantala — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2452": {
+   "nom": "Le mal qui fait bien",
+   "donneurs": [
+    {
+     "pnj": 6736,
+     "nom": "Malzerbego",
+     "carte": 221512706,
+     "phrase": 50823,
+     "reponse": 68130,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Faire confiance au Malter et accepter d'entrer dans la forêt. » : dernière réplique de la première conversation du guide avec lui (le-mal-qui-fait-bien.md, « Faire confiance au malter et accepter d'entrer dans la forêt », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2450
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18582": "Chercher un Douzien égaré dans la Forêt Maléfique — texte libre : le serveur ne voit pas l'action",
+    "18584": "Localiser l'endroit évoqué par Edgar Hé — texte libre : le serveur ne voit pas l'action",
+    "18586": "Se débarrasser des Malzerbs qui barrent la route d'Edgar Hé — texte libre : le serveur ne voit pas l'action",
+    "18587": "Se débarrasser des Matrios qui barrent la route d'Edgar Hé — texte libre : le serveur ne voit pas l'action",
+    "18588": "Se débarrasser des Malépiks qui barrent la route d'Edgar Hé — texte libre : le serveur ne voit pas l'action",
+    "18589": "Se débarrasser des Malalfas qui barrent la route d'Edgar Hé — texte libre : le serveur ne voit pas l'action",
+    "18592": "S'assurer qu'Edgar Hé est arrivé à bon port sans encombre — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2473": {
+   "nom": "Chercher un Marteau-Aigri dans une galerie d'Ereboria",
+   "donneurs": [
+    {
+     "pnj": 6847,
+     "nom": "Barbéryl Clochecuivre",
+     "carte": 225185794,
+     "phrase": 51568,
+     "reponse": 69186,
+     "pourquoi": "pas de donneur au catalogue ; Barbéryl Clochecuivre dit la phrase 51566 du premier objectif et la quête d'avant (2472) finit chez lui, carte 225185794 ; phrase de la première étape ; réponse « Prendre congé et partir à la recherche de Vitkour Pied-Vif. » : dernière réplique de la première conversation du guide avec lui (chercher-un-marteau-aigri-dans-une-galerie-d-ereboria.md, « Prendre congé et partir à la recherche de Vitkour Pied-Vif », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2472
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18724": "Trouver les appartements de Vitkour Pied-Vif — texte libre : le serveur ne voit pas l'action",
+    "18725": "Distraire les soldats Marteaux-Aigris — texte libre : le serveur ne voit pas l'action",
+    "18727": "Aller à la Taverne Aigrisante accompagné de Malva Bonnepanse — texte libre : le serveur ne voit pas l'action",
+    "18730": "Semer le désordre dans la taverne pour inciter Kirke Pintenlèr à parler — texte libre : le serveur ne voit pas l'action",
+    "18732": "Partir pour la Champignonnière avec Malva Bonnepanse — texte libre : le serveur ne voit pas l'action",
+    "18735": "Se débarrasser des champignons de Girol — texte libre : le serveur ne voit pas l'action",
+    "18737": "Partir pour la cascade avec Malva Bonnepanse — texte libre : le serveur ne voit pas l'action",
+    "18754": "Chercher des traces du passage de Vitkour Pied-Vif — texte libre : le serveur ne voit pas l'action",
+    "18738": "Suivre la piste en tentant de passer derrière la cascade — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2479": {
+   "nom": "Par l'héritage qui vous lie",
+   "donneurs": [
+    {
+     "pnj": 6843,
+     "nom": "Nascherite",
+     "carte": 226494979,
+     "phrase": 52063,
+     "reponse": 69140,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Accepter la mission. » : le guide ne cite pas ses répliques, mot « accepter »"
+    },
+    {
+     "pnj": 6922,
+     "nom": "Nascherite",
+     "carte": 226494979,
+     "phrase": 52063,
+     "reponse": 70036,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Dire que vous êtes prêt à ramener les deux dernières Forgelances du Serment. » : le guide ne cite pas ses répliques, mot « pret »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2478
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18878": "Suivre Ofsi — texte libre : le serveur ne voit pas l'action",
+    "18880": "Vaincre les envoyés de Corruption — texte libre : le serveur ne voit pas l'action",
+    "18881": "Faire le point avec Gidrud et Thorbjarn — texte libre : le serveur ne voit pas l'action",
+    "18882": "Assister au débat dans la hutte du Ginth — texte libre : le serveur ne voit pas l'action",
+    "18885": "Interroger les Chevaliers d'Astrub — texte libre : le serveur ne voit pas l'action",
+    "18886": "Lire la note froissée — texte libre : le serveur ne voit pas l'action",
+    "18887": "Se rendre sur le lieu de rendez-vous — texte libre : le serveur ne voit pas l'action",
+    "18889": "Rencontrer Godefon de Bouilloire dans le fortin abandonné — texte libre : le serveur ne voit pas l'action",
+    "18890": "Trouver les documents cachés dans la salle de l'ordre — texte libre : le serveur ne voit pas l'action",
+    "18891": "Prévenir Fallanster de votre découverte — texte libre : le serveur ne voit pas l'action",
+    "18892": "Libérer le Chevalier du Soleil — texte libre : le serveur ne voit pas l'action",
+    "18893": "Vaincre x1 Godefon de Bouilloire en un seul combat — monstre absent du monde",
+    "18894": "Discuter avec le Forgelance vaincu — texte libre : le serveur ne voit pas l'action",
+    "18896": "Réquisitionner un navire dans le port de Bonta — texte libre : le serveur ne voit pas l'action",
+    "18897": "Retrouver Edgard Cœur de Dragon — texte libre : le serveur ne voit pas l'action",
+    "18899": "Vaincre x1 Sentinelle noire affaiblie en un seul combat — monstre absent du monde",
+    "18900": "Aller voir Edgard Cœur de Dragon — PNJ absent du monde et carte inconnue",
+    "18901": "Retrouver l'apothicaire albueran à Bonta — texte libre : le serveur ne voit pas l'action",
+    "18902": "Ramener à Rapaselce : x1 Belladone enchantée — objet de quête 27793 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18903": "Ramener à Rapaselce : x1 Mandragore enchantée — objet de quête 27794 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18904": "Ramener à Rapaselce : x1 Eau pure d'Ereboria — objet de quête 27795 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18907": "Mettre Amayiro au courant des événements — texte libre : le serveur ne voit pas l'action",
+    "18908": "Ramener à Edgard Cœur de Dragon : x1 Fortifiant Valonien — objet de quête 27796 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18909": "Retourner faire le point avec Nascherite — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2486": {
+   "nom": "Les derniers d'entre nous",
+   "donneurs": [
+    {
+     "pnj": 2853,
+     "nom": "Kroa",
+     "carte": 147850754,
+     "phrase": 53914,
+     "reponse": 72284,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Décider de suivre le corbac. » : dernière réplique de la première conversation du guide avec lui (les-derniers-d-entre-nous.md, « Décider de suivre le corbac », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    1621
+   ],
+   "quetes_d_avant_gardees": [
+    2445
+   ],
+   "succes_leves": [],
+   "a_passer": {
+    "18914": "Trouver Cornelia Granpa — texte libre : le serveur ne voit pas l'action",
+    "18915": "Libérer Cornelia — texte libre : le serveur ne voit pas l'action",
+    "18986": "Traverser la mer Kantil jusqu'aux quais du Port de givre — texte libre : le serveur ne voit pas l'action",
+    "18917": "Pister le mystérieux inconnu avec l'aide de Cornelia et de Kroa — texte libre : le serveur ne voit pas l'action",
+    "18918": "Débusquer les animaux enragés et les combattre — texte libre : le serveur ne voit pas l'action",
+    "18919": "Continuer la traque — texte libre : le serveur ne voit pas l'action",
+    "18921": "Explorer la Forêt Pétrifiée — texte libre : le serveur ne voit pas l'action",
+    "18922": "Assister à la cérémonie sans se faire repérer — texte libre : le serveur ne voit pas l'action",
+    "18924": "Poursuivre la disciple — texte libre : le serveur ne voit pas l'action",
+    "18925": "Affronter le Korriandre et les Sylvesprits pour se frayer un chemin dans l'antre — texte libre : le serveur ne voit pas l'action",
+    "18926": "Neutraliser la disciple — texte libre : le serveur ne voit pas l'action",
+    "18927": "Purifier le temple mystifié — texte libre : le serveur ne voit pas l'action",
+    "18928": "S'entretenir avec les dieux de la forêt — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2487": {
+   "nom": "Cultures et turpitudes",
+   "donneurs": [
+    {
+     "pnj": 2014,
+     "nom": "Emmie Nansgriz",
+     "carte": 95684097,
+     "phrase": 54018,
+     "reponse": 72418,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Proposer vos services tout en évoquant les missions accomplies pour les Forestiers. » : dernière réplique de la première conversation du guide avec lui (cultures-et-turpitudes.md, « Proposer vos services tout en évoquant les missions accomplies pour les Forestiers », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [],
+   "quetes_d_avant_gardees": [
+    2408,
+    2486
+   ],
+   "succes_leves": [],
+   "a_passer": {
+    "18931": "Rejoindre Simple dans les champs des Ingalsse — texte libre : le serveur ne voit pas l'action",
+    "18933": "Escorter Simple jusqu'au champ d'orge — texte libre : le serveur ne voit pas l'action",
+    "18935": "Accompagner Simple jusqu'au potager — texte libre : le serveur ne voit pas l'action",
+    "18936": "Laisser Simple bénir le potager — texte libre : le serveur ne voit pas l'action",
+    "18937": "Trouver la propriétaire du potager — texte libre : le serveur ne voit pas l'action",
+    "18938": "Se rendre sur Grobe pour rencontrer le jardinier — texte libre : le serveur ne voit pas l'action",
+    "18987": "Fouiller la cabane de jardinage — texte libre : le serveur ne voit pas l'action",
+    "18939": "Ramener à Grobelin Jardinier : x20 Humus plantalien — objet de quête 28437 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18940": "Ramener à Grobelin Jardinier : x20 Pierre fertile — objet de quête 28438 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18941": "Ramener à Grobelin Jardinier : x20 Limon des cascades — objet de quête 28439 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18942": "Ramener à Grobelin Jardinier : x20 Cendres fécondes — objet de quête 28440 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18943": "Ramener à Grobelin Jardinier : x20 Akènes à tout vent — objet de quête 28441 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18944": "Ramener à Grobelin Jardinier : x20 Pandouille fantôme — objet de quête 28442 non échangeable : seule une action que le serveur ne voit pas le donne",
+    "18945": "Récupérer du terreau grobelin — texte libre : le serveur ne voit pas l'action",
+    "18946": "Répandre le terreau dans le premier champ avec l'aide de Simple — texte libre : le serveur ne voit pas l'action",
+    "18947": "Rendre visible la créature qui hante le champ de citwouilles — texte libre : le serveur ne voit pas l'action",
+    "18948": "Parlementer avec le gnome des jardins — texte libre : le serveur ne voit pas l'action",
+    "18949": "Vaincre le gnome des jardins — texte libre : le serveur ne voit pas l'action",
+    "18951": "Subir le jugement de Silvosse — texte libre : le serveur ne voit pas l'action",
+    "18952": "Prévenir Epuop Tik — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2489": {
+   "nom": "Flovoraison",
+   "donneurs": [
+    {
+     "pnj": 46,
+     "nom": "Elya Wood",
+     "carte": 183763968,
+     "phrase": 54708,
+     "reponse": 36147,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Répondre que vous êtes prêt à affronter les soldats de la Fratrie. » : le guide ne cite pas ses répliques, mot « pret »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2488
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "18978": "Converser avec les dieux — texte libre : le serveur ne voit pas l'action",
+    "18979": "Retrouver quatre graines dispersées du grand arbre d'Albuera — texte libre : le serveur ne voit pas l'action",
+    "18981": "Dompter les esprits sauvages de la forêt de ronces — texte libre : le serveur ne voit pas l'action",
+    "18982": "Préparer le calice pour le rituel de régénération du Dofus — texte libre : le serveur ne voit pas l'action",
+    "18983": "Régénérer le Dom de Pin — texte libre : le serveur ne voit pas l'action",
+    "18984": "Utiliser le Dofus à bon escient — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2523": {
+   "nom": "Dérive insectaire",
+   "donneurs": [
+    {
+     "pnj": 7698,
+     "nom": "Krosmoglob du Caporal Gobastol",
+     "carte": 235799552,
+     "phrase": 58307,
+     "reponse": 81365,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Dire que vous voulez bien aider, mais que vous ne savez pas quoi faire exactement. » : le guide ne cite pas ses répliques, mot « aider »"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2516
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "19314": "Passer inaperçu pour surprendre le propriétaire de la machine — texte libre : le serveur ne voit pas l'action",
+    "19315": "Interroger la technomage — texte libre : le serveur ne voit pas l'action",
+    "19316": "Vaincre x1 Technomage sous pression en un seul combat — monstre absent du monde",
+    "19317": "Montrer le symbole religieux à la prêtresse d'Osamodas — texte libre : le serveur ne voit pas l'action",
+    "19320": "Observer ce qui se passe dans la toorbz de la Réserve Touffue — texte libre : le serveur ne voit pas l'action",
+    "19321": "Suivre les Kabombz influencés par la machine — texte libre : le serveur ne voit pas l'action",
+    "19323": "Plonger dans le lac pour découvrir ce que cache la secte — texte libre : le serveur ne voit pas l'action",
+    "19324": "Détruire l'idole technomagique de la secte — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2529": {
+   "nom": "Une petite démangeaison",
+   "donneurs": [
+    {
+     "pnj": 7640,
+     "nom": "Capitaine Blair",
+     "carte": 234751491,
+     "phrase": 57870,
+     "reponse": 80534,
+     "pourquoi": "donneur du catalogue ; phrase d’ouverture du modèle ; réponse « Proposer votre aide pour améliorer la situation. » : celle que le guide cite pour lancer la quête (une-petite-demangeaison.md) ; avant (D1b-43) « Annoncer que la créature est rassasiée… », réplique de la fin de quête (corrigé D1b-77)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2515
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {
+    "19420": "Inspecter la queue de Gargandyas — texte libre : le serveur ne voit pas l'action",
+    "19422": "Refermer la faille menant à Ecaflipus — texte libre : le serveur ne voit pas l'action",
+    "19423": "Faire votre rapport au Capitaine Blair — texte libre : le serveur ne voit pas l'action",
+    "19424": "Éradiquer les trois groupes de pupuces restantes dans la brousse-poil de l'Osavane — texte libre : le serveur ne voit pas l'action",
+    "19425": "Récupérer de la nourriture auprès de Marlyze — texte libre : le serveur ne voit pas l'action",
+    "19426": "Suivre les instructions du redimensionneur à croquette — texte libre : le serveur ne voit pas l'action"
+   }
+  },
+  "2534": {
+   "nom": "Quarante rugissants",
+   "donneurs": [
+    {
+     "pnj": 7640,
+     "nom": "Capitaine Blair",
+     "carte": 234751491,
+     "phrase": 58978,
+     "reponse": 80724,
+     "pourquoi": "donneur du catalogue ; phrase de la première étape ; réponse « Répondre que vous avez hâte d'en découdre. » : dernière réplique de la première conversation du guide avec lui (quarante-rugissants.md, « Répondre que vous avez hâte d’en découdre », ressemblance 1.00)"
+    }
+   ],
+   "quetes_d_avant_levees": [
+    2515
+   ],
+   "quetes_d_avant_gardees": [],
+   "succes_leves": [],
+   "a_passer": {}
+  }
+ }
+}

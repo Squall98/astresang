@@ -1,0 +1,15 @@
+{
+  "_note": "Phrases des poubelles publiques (Astresang, étape D1b-129). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "pleine": "Cette poubelle est pleine.",
+    "deja_pris": "Quelqu'un a déjà pris cet objet."
+  },
+  "es": {
+    "pleine": "Esta papelera está llena.",
+    "deja_pris": "Alguien ya se ha llevado este objeto."
+  },
+  "en": {
+    "pleine": "This bin is full.",
+    "deja_pris": "Someone already took this item."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "_note": "Phrases du monocompte (Astresang, étape DL-13) : refus d'un deuxième compte en jeu (même PC, même connexion), refus d'un VPN au ticket de jeu, alertes du staff, déclaration d'un foyer. {0}, {1}… : les valeurs (code d'appareil, comptes). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code. Le launcher met sa propre phrase sur les motifs « monocompte-pc », « monocompte-ip » et « vpn ».",
+  "fr": {
+    "joueur.pc": "Un autre compte est déjà en jeu sur ce PC : un seul compte en jeu par PC. Pour jouer à plusieurs à la maison, il faut un PC chacun et déclarer votre foyer au staff avec vos codes d'appareil. Le code de ce PC : {0} (launcher, Options, « Copier mon code d'appareil »).",
+    "joueur.pc_sans_code": "Un autre compte est déjà en jeu sur ce PC : un seul compte en jeu par PC.",
+    "joueur.ip": "Un autre compte joue déjà depuis cette connexion internet : un seul compte en jeu par connexion. Vous êtes plusieurs à la maison, chacun sur son PC ? Déclarez votre foyer : donnez au staff le code d'appareil de chaque PC. Le code de ce PC : {0} (launcher, Options, « Copier mon code d'appareil »).",
+    "joueur.ip_sans_code": "Un autre compte joue déjà depuis cette connexion internet : un seul compte en jeu par connexion. Plusieurs à la maison ? Déclarez votre foyer au staff (launcher, Options, « Copier mon code d'appareil »).",
+    "joueur.vpn": "Les VPN et les hébergeurs ne sont pas acceptés en jeu : coupez-le et réessayez. Le staff peut faire une exception sur demande.",
+    "alerte.pc": "Deuxième compte refusé sur le même PC : compte {0} (déjà en jeu : compte {1}), code d'appareil {2}.",
+    "alerte.ip": "Deuxième compte refusé sur la même IP : compte {0} (déjà en jeu : compte {1}), code d'appareil {2}.",
+    "alerte.vpn": "Ticket de jeu refusé depuis un VPN ou un hébergeur : compte {0} ({1}).",
+    "foyer.codes": "Il faut au moins deux codes d'appareil différents : un par PC du foyer.",
+    "foyer.inconnu": "Code d'appareil inconnu : {0} (le joueur doit s'être connecté au moins une fois depuis ce PC).",
+    "foyer.note": "Foyer n° {0} déclaré par {1} avec les codes d'appareil {2}."
+  },
+  "es": {
+    "joueur.pc": "Ya hay otra cuenta en el juego en este PC: una sola cuenta en juego por PC. Para jugar varios en casa, cada uno necesita su PC y declarar el hogar al staff con sus códigos de dispositivo. El código de este PC: {0} (launcher, Opciones, «Copiar mi código de dispositivo»).",
+    "joueur.ip": "Ya hay otra cuenta jugando desde esta conexión: una sola cuenta en juego por conexión. ¿Sois varios en casa, cada uno con su PC? Declarad el hogar: dad al staff el código de dispositivo de cada PC. El código de este PC: {0}.",
+    "joueur.vpn": "No se aceptan VPN ni alojamientos en el juego: desactívalo y vuelve a intentarlo."
+  },
+  "en": {
+    "joueur.pc": "Another account is already in game on this PC: one account in game per PC. To play together at home, each player needs their own PC and must declare the household to the staff with their device codes. This PC's code: {0} (launcher, Options, \"Copy my device code\").",
+    "joueur.ip": "Another account is already playing from this internet connection: one account in game per connection. Several of you at home, each on your own PC? Declare your household: give the staff the device code of each PC. This PC's code: {0}.",
+    "joueur.vpn": "VPNs and hosting providers are not accepted in game: turn it off and try again."
+  }
+}

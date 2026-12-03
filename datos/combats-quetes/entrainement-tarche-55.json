@@ -1,0 +1,16 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": { "id": 55 },
+  "monstres": [{ "id": 286, "role": "monstre" }],
+  "combats": [{
+    "id": "Tarche",
+    "etape": 679,
+    "objectifs": [1480],
+    "lancement": { "type": "pnj", "pnj": 184, "reponse": 667, "carte": 217319426 },
+    "rejoindre": "quete",
+    "source": "D1b-180, client 3.6.10.11 : NpcData 184, réponse 667 « Défier Tarche », QuestObjectiveData 1480.",
+    "vagues": { "nombre": 1, "liste": [{
+      "numero": 1, "tour": 1, "composition": [{ "monstre": 286, "nombre": 1 }]
+    }] }
+  }]
+}

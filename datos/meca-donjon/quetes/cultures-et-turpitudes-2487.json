@@ -1,0 +1,525 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2487,
+    "nom": "Cultures et turpitudes",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Cultures et turpitudes (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/cultures-et-turpitudes.md",
+      "url": "https://www.dofuspourlesnoobs.com/cultures-et-turpitudes.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 7392,
+      "nom": "Simple",
+      "role": "allie",
+      "pv": [
+        8200,
+        8200,
+        8200,
+        8200,
+        8200
+      ],
+      "sorts": [
+        28472,
+        28473,
+        28474
+      ]
+    },
+    {
+      "id": 7391,
+      "nom": "Citwouille déchaînée",
+      "role": "monstre",
+      "pv": [
+        6600,
+        6600,
+        6600,
+        6600,
+        6600
+      ],
+      "sorts": [
+        28396,
+        28397
+      ]
+    },
+    {
+      "id": 7393,
+      "nom": "Épouvantail déchaîné",
+      "role": "monstre",
+      "pv": [
+        7400,
+        7400,
+        7400,
+        7400,
+        7400
+      ],
+      "sorts": [
+        28414,
+        28415
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "CUL-C1",
+      "nom": "Champ de citwouilles",
+      "etape": 3144,
+      "objectifs": [
+        18932
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 37
+          }
+        ],
+        "pnj": 7159,
+        "reponse": 72469,
+        "position": "[7,5]",
+        "carte": 88083730
+      },
+      "groupe": "seul_compagnon",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          7,
+          14
+        ],
+        "taille": "3, puis 3, puis 4, puis 4 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              7391
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 43
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7391,
+                "nom": "Citwouille déchaînée",
+                "nombre": 3
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              7391
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 44
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7391,
+                "nom": "Citwouille déchaînée",
+                "nombre": 3
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2
+          },
+          {
+            "numero": 3,
+            "pool": [
+              7391
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 45
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7391,
+                "nom": "Citwouille déchaînée",
+                "nombre": 4
+              }
+            ],
+            "tour": 7,
+            "dans_tours": 4
+          },
+          {
+            "numero": 4,
+            "pool": [
+              7391
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7391,
+                "nom": "Citwouille déchaînée",
+                "nombre": 4
+              }
+            ],
+            "tour": 14,
+            "dans_tours": 7
+          }
+        ],
+        "regles": [
+          {
+            "id": "CUL-C1-V1",
+            "porteur": null,
+            "nom": "Calendrier relatif",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Délais lus par rapport à la vague précédente.",
+            "parametres": {
+              "nombre_vagues": 4,
+              "tours": [
+                1,
+                3,
+                7,
+                14
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 43
+              },
+              {
+                "source": "G1",
+                "ligne": 44
+              },
+              {
+                "source": "G1",
+                "ligne": 45
+              },
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ]
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [
+        {
+          "id": "CUL-C1-M1",
+          "porteur": 7392,
+          "nom": "Mort de Simple",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "Si Simple meurt, le combat est perdu.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 41
+            }
+          ]
+        },
+        {
+          "id": "CUL-C1-M2",
+          "porteur": 7392,
+          "nom": "Purge au tour 12",
+          "declencheur": {
+            "type": "tour_global",
+            "tours": [
+              12
+            ]
+          },
+          "effet": "Si le joueur survit jusque-là, Simple élimine tous les monstres au tour 12.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 51
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 28475,
+              "nom": "Ritual Tranquilizador (es)",
+              "certitude": "probable"
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 39
+        }
+      ],
+      "allies": [
+        {
+          "monstre": 7392,
+          "nom": "Simple",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 39
+            }
+          ]
+        }
+      ],
+      "issue": "Défaite si Simple meurt ; rituel terminé après le combat.",
+      "objectif_texte": "Aider Simple à se défendre contre les esprits du champ de citwouilles"
+    },
+    {
+      "id": "CUL-C2",
+      "nom": "Champ d’orge",
+      "etape": 3144,
+      "objectifs": [
+        18934
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 55
+          }
+        ],
+        "pnj": 7159,
+        "position": "[11,6]",
+        "carte": 88085777
+      },
+      "groupe": "seul_compagnon",
+      "vagues": {
+        "tours": [
+          1,
+          3
+        ],
+        "taille": "4, puis 4 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              7393
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 61
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7393,
+                "nom": "Épouvantail déchaîné",
+                "nombre": 4
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              7393
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 62
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7393,
+                "nom": "Épouvantail déchaîné",
+                "nombre": 4
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2
+          }
+        ],
+        "regles": [
+          {
+            "id": "CUL-C2-V1",
+            "porteur": null,
+            "nom": "Calendrier relatif",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Délais lus par rapport à la vague précédente.",
+            "parametres": {
+              "nombre_vagues": 2,
+              "tours": [
+                1,
+                3
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 61
+              },
+              {
+                "source": "G1",
+                "ligne": 62
+              }
+            ]
+          }
+        ],
+        "nombre": 2
+      },
+      "mecaniques": [
+        {
+          "id": "CUL-C2-M1",
+          "porteur": 7392,
+          "nom": "Mort de Simple",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "Si Simple meurt, le combat est perdu.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 59
+            }
+          ]
+        },
+        {
+          "id": "CUL-C2-M2",
+          "porteur": 7392,
+          "nom": "Purge au tour 12",
+          "declencheur": {
+            "type": "tour_global",
+            "tours": [
+              12
+            ]
+          },
+          "effet": "Si le joueur survit jusque-là, Simple élimine tous les monstres au tour 12.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 66
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 28475,
+              "nom": "Ritual Tranquilizador (es)",
+              "certitude": "probable"
+            }
+          ]
+        },
+        {
+          "id": "CUL-C2-M3",
+          "porteur": 7393,
+          "nom": "Riposte à distance",
+          "declencheur": {
+            "type": "subit_degats"
+          },
+          "effet": "Épouvhantise : Effet qui fait que lorsque vous frappez un épouvantail à distance, il s'attire de 2 cases vers vous, vous retire 2PO et vous frappe du 150 dans l'élément neutre.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 68
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 28413,
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "CUL-C2-M4",
+          "porteur": 7393,
+          "nom": "Riposte en mêlée",
+          "declencheur": {
+            "type": "subit_degats"
+          },
+          "effet": "Fauche-corbac : Effet qui fait que lorsque vous frappez un épouvantail en mêlée, il vous repousse de 1 case, vous met 13% Érosion pour 1 tour et vous frappe du 150 dans l'élément neutre.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 69
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 28412,
+              "certitude": "sûr"
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 57
+        }
+      ],
+      "allies": [
+        {
+          "monstre": 7392,
+          "nom": "Simple",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 57
+            }
+          ]
+        }
+      ],
+      "issue": "Défaite si Simple meurt ; rituel terminé après le combat.",
+      "objectif_texte": "Protéger Simple le temps qu'il bénisse le champ"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier des citwouilles et purge",
+      "guide": "dans 2, 4 et 7 tours ; purge au tour 12",
+      "fiche": "Lecture relative imposée : 1,3,7,14. La vague 4 arrive après la purge au tour 12 : contradiction non arbitrée.",
+      "accord": false
+    },
+    {
+      "quoi": "Calendrier des épouvantails",
+      "guide": "Vague 2 dans 2 tours",
+      "fiche": "Tours 1 et 3, délai relatif à la vague 1",
+      "accord": true
+    },
+    {
+      "quoi": "Variante de Simple",
+      "donnees": "7392 : Ritual Tranquilizador 28475, délai TB 11 cohérent avec le tour 12 ; 7396 : autre passif Ayuda Sencilla 28594. 7392 retenu pour les deux rites, à confirmer.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Contrôle de Simple non précisé pour ces deux combats ; le guide ne le dit contrôlable que dans le troisième combat, hors lot."
+    },
+    {
+      "quoi": "Avance si vague vidée et placements non donnés."
+    },
+    {
+      "quoi": "Réponse exacte du second lancement non citée ; 72460 chez 7159 correspond au combat contre les épouvantails mais non retenue sans citation."
+    }
+  ]
+}

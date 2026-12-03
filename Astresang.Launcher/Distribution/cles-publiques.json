@@ -1,0 +1,8 @@
+{
+  // Les clés de confiance du launcher [S8.3] : la principale et celle de secours, parties publiques seulement.
+  // VIDE tant que le responsable du projet n'a pas fait les vraies clés (étape DL-06) : rien ne s'installe alors,
+  // sauf avec un cles-publiques.json posé à côté de l'exe (essais, clés jetables). Une fois les vraies clés ici,
+  // le fichier d'à côté ne compte plus.
+  "format": 1,
+  "cles": []
+}

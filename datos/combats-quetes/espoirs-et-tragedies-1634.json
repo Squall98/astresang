@@ -1,0 +1,47 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1634,
+    "nom": "Espoirs et tragédies"
+  },
+  "monstres": [
+    {
+      "id": 4114,
+      "role": "monstre"
+    }
+  ],
+  "combats": [
+    {
+      "id": "FEU",
+      "etape": 2254,
+      "objectifs": [
+        9776
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 2904,
+        "reponse": 25146,
+        "carte": 153879809,
+        "dans_l_arbre": true
+      },
+      "rejoindre": "quete",
+      "source": "Étape D1b-127. Guide de la quête (base de référence 3.7) : Oskar Khas parle, le Feu Maléfique apparaît et « le combat se lance » ; « lorsque vous avez vaincu la bête et parlé ».",
+      "vagues": {
+        "nombre": 1,
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "avec_boss": false,
+            "composition": [
+              {
+                "monstre": 4114,
+                "nombre": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

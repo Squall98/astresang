@@ -1,0 +1,19 @@
+{
+  "_note": "Phrases des actualités et notes de mise à jour (Astresang, étape DP-18) : résumé posté sur Discord, annonce à tous recopiée sur Discord, refus du panel. {0}, {1}, {2} : les valeurs (titre, résumé, version, adresse, longueur). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "discord.actualite": "📰 **{0}**\n{1}",
+    "discord.notes": "🛠️ **Notes de mise à jour {2}** · {0}\n{1}",
+    "discord.lien": "\nÀ lire en entier sur le site : <{0}>",
+    "discord.annonce": "📢 **Annonce** · {0}",
+    "erreur.titre_vide": "Donnez un titre.",
+    "erreur.titre_long": "Le titre dépasse {0} caractères.",
+    "erreur.resume_long": "Le résumé dépasse {0} caractères.",
+    "erreur.corps_vide": "Le texte est vide.",
+    "erreur.corps_long": "Le texte dépasse {0} caractères.",
+    "erreur.version_longue": "La version dépasse {0} caractères.",
+    "erreur.absente": "Cette actualité n'existe pas.",
+    "erreur.ferme": "Les actualités ne sont pas ouvertes sur ce serveur.",
+    "erreur.route_absente": "Cette route n'existe pas.",
+    "resume.suite": "…"
+  }
+}

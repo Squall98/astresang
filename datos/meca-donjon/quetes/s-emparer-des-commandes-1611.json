@@ -1,0 +1,248 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1611,
+    "nom": "S'emparer des commandes",
+    "niveau": 100
+  },
+  "sources": {
+    "G1": {
+      "titre": "S'emparer des commandes (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/semparer-des-commandes.md",
+      "url": "https://www.dofuspourlesnoobs.com/semparer-des-commandes.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 3968,
+      "nom": "Milirat Rikiki",
+      "role": "monstre",
+      "pv": [
+        1600,
+        2300,
+        3100,
+        4000,
+        4900
+      ],
+      "sorts": [
+        4918,
+        4919,
+        5373
+      ]
+    },
+    {
+      "id": 3969,
+      "nom": "Milirat Rokoko",
+      "role": "monstre",
+      "pv": [
+        1600,
+        2300,
+        3100,
+        4000,
+        4900
+      ],
+      "sorts": [
+        5374,
+        5375
+      ]
+    },
+    {
+      "id": 3967,
+      "nom": "Svivomito",
+      "role": "monstre",
+      "pv": [
+        2100,
+        3100,
+        4100,
+        5300,
+        6600
+      ],
+      "sorts": [
+        5364,
+        5365,
+        5366
+      ]
+    },
+    {
+      "id": 3966,
+      "nom": "Morora",
+      "role": "allie",
+      "pv": [
+        2100,
+        3100,
+        4100,
+        5300,
+        6600
+      ],
+      "sorts": [
+        5356,
+        5357,
+        5360
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "CMD-C1",
+      "nom": "Milirats et Svivomito",
+      "etape": 2231,
+      "objectifs": [
+        9462
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 109
+          }
+        ],
+        "pnj": 2816,
+        "carte": 138150403
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [],
+        "taille": "2, puis 1, puis 2 ennemis",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              3968,
+              3969
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 113
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 3968,
+                "nom": "Milirat Rikiki",
+                "nombre": 1
+              },
+              {
+                "monstre": 3969,
+                "nom": "Milirat Rokoko",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [
+              3967
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 114
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 3967,
+                "nom": "Svivomito",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [
+              3968,
+              3969
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 115
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 3968,
+                "nom": "Milirat Rikiki",
+                "nombre": 1
+              },
+              {
+                "monstre": 3969,
+                "nom": "Milirat Rokoko",
+                "nombre": 1
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "CMD-C1-V1",
+            "porteur": null,
+            "nom": "Trois vagues en solo",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Combat seul avec Morora, trois vagues.",
+            "parametres": {
+              "nombre_vagues": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 111
+              }
+            ]
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 111
+        }
+      ],
+      "allies": [
+        {
+          "monstre": 3966,
+          "nom": "Morora",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 111
+            },
+            {
+              "source": "G1",
+              "ligne": 130
+            }
+          ]
+        }
+      ],
+      "objectif_texte": "Vaincre les Milirats et fouiller leurs cadavres"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Nom de la vague 2",
+      "guide": "Svivimito (ligne 114), Svivomito (109 et 135)",
+      "donnees": "3967 Svivomito",
+      "accord": false
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Calendrier des vagues et avance si vague vidée non donnés."
+    },
+    {
+      "quoi": "Le guide écrit Svivimito pour la vague 2, Svivomito ailleurs : même adversaire retenu ; contrôle de Claude requis."
+    },
+    {
+      "quoi": "Contrôle de Morora non précisé. Réponse de dialogue de lancement non précisée."
+    },
+    {
+      "quoi": "Attribution des blocs de sorts ennemis aux monstres absente du texte (en-têtes en image)."
+    }
+  ]
+}

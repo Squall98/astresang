@@ -1,0 +1,4 @@
+{
+  "_lisez_moi": "Étape D1b-160 : quêtes que le repli « toute réponse sur la phrase d'une quête la donne » (réglage quetes.toute_reponse_donne) ne donne jamais. 494 : la phrase 7597 du PNJ 1230 porte l'offre 2484 et donnait aussi 494 (la mauvaise quête).",
+  "quetes": [494]
+}

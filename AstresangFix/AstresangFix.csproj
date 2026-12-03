@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- Astresang (étape D1a-21) : le mod s'appelle Astresang.dll (plus « Astresang »). Le dossier du
+         projet garde son nom pour que la mise à jour depuis le dépôt d'origine reste simple. -->
+    <AssemblyName>Astresang</AssemblyName>
+    <RootNamespace>AstresangFix</RootNamespace>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- Donde esta el cliente de Dofus. Antes iba la ruta absoluta de una maquina concreta,
+         asi que aqui se busca sola y se puede mandar desde fuera:
+
+           dotnet build AstresangFix -p:DofusClientDir="D:\loquesea\Dofus"
+
+         o con la variable de entorno DOFUS_CLIENT_DIR. Si no se dice nada se prueban los nombres
+         conocidos al lado del repositorio; el primero es el de este proyecto. -->
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And '$(DOFUS_CLIENT_DIR)' != ''">$(DOFUS_CLIENT_DIR)</DofusClientDir>
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\Jouer\Cliente 3.6.10.11')">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\Jouer\Cliente 3.6.10.11'))</DofusClientDir>
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\Cliente 3.6.10.11')">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\Cliente 3.6.10.11'))</DofusClientDir>
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\Cliente 3.6.10.10')">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\Cliente 3.6.10.10'))</DofusClientDir>
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\DofusClient-3.6.10.10')">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\DofusClient-3.6.10.10'))</DofusClientDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference all assemblies in MelonLoader net6 folder for 3.6.10.10 -->
+    <Reference Include="$(DofusClientDir)\MelonLoader\net6\*.dll">
+      <Private>false</Private>
+    </Reference>
+    <!-- Reference all compiled Il2Cpp assemblies for 3.6.10.10 -->
+    <Reference Include="$(DofusClientDir)\MelonLoader\Il2CppAssemblies\*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Astresang (étape DL-04) : le nettoyage du journal du client (le même fichier que le mod AstresangJournal),
+       pour que « Signaler un bug » nettoie encore les lignes avant de les envoyer. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Astresang\conseils-hameconnage.json" LogicalName="conseils-hameconnage.json" />
+    <Compile Include="..\Astresang.Core\Securite\MasquageJournal.cs" Link="Securite\MasquageJournal.cs" />
+    <Compile Include="..\AstresangJournal\Noyau\Nettoyage.cs" Link="Astresang\Commun\Nettoyage.cs" />
+    <!-- DL-21 : ce que le serveur sert au mod (sujet « client »), compilé aussi dans les tests. -->
+    <Compile Include="..\AstresangJournal\Noyau\ReglagesClient.cs" Link="Astresang\Commun\ReglagesClient.cs" />
+    <!-- D1b-201 : le lien du jeu avec le launcher (redémarrage du serveur), compilé aussi dans les tests. -->
+    <Compile Include="..\AstresangJournal\Noyau\LienDuLanceur.cs" Link="Astresang\Commun\LienDuLanceur.cs" />
+  </ItemGroup>
+
+  <!-- El mod no sirve de nada en bin/: MelonLoader lo carga de la carpeta Mods del cliente. Se
+       copia solo al compilar, igual que el .exe del servidor va solo a la raiz. Se salta con
+       -p:SkipModDeploy=true, y si no hay cliente delante tampoco pasa nada. -->
+  <Target Name="DesplegarMod" AfterTargets="Build"
+          Condition="'$(SkipModDeploy)' != 'true' And Exists('$(DofusClientDir)\Mods')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DofusClientDir)\Mods"
+          OverwriteReadOnlyFiles="true" />
+    <Message Text="[Deploy] $(TargetFileName) en $(DofusClientDir)\Mods." Importance="high" />
+    <!-- Astresang (étape D1a-21) : l'ancien AstresangFix.dll se chargerait en plus du nouveau (deux fois
+         chaque patch). Il est rangé dans Mods-anciens\ (rien n'est supprimé), hors de portée de MelonLoader. -->
+    <Move Condition="Exists('$(DofusClientDir)\Mods\AstresangFix.dll')"
+          SourceFiles="$(DofusClientDir)\Mods\AstresangFix.dll"
+          DestinationFolder="$(DofusClientDir)\Mods-anciens" OverwriteReadOnlyFiles="true" />
+  </Target>
+</Project>

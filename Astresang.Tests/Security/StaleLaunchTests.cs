@@ -1,0 +1,150 @@
+using System;
+using Astresang.Server.Network;
+using Xunit;
+
+namespace Astresang.Tests.Security
+{
+    /// <summary>
+    /// Freeing an account whose client is gone, without freeing one whose client is not.
+    /// </summary>
+    /// <remarks>
+    /// A launch that had finished the Thrift handshake was immortal. The sweep skipped anything
+    /// with an entry in the game-session table, that entry is written at handshake time, and
+    /// nothing ever removed it — so a client that died AFTER the handshake, with its launcher
+    /// closed too, left the account marked busy until the server was restarted, and every later
+    /// attempt was refused with "cuenta-ya-abierta".
+    ///
+    /// The tempting fix is to free the launch when the game socket closes, and it opens two holes
+    /// instead of closing one. Going back to character selection closes that socket — it is the
+    /// back arrow, not quitting — so the account is freed while the client is still running: launch
+    /// it again, and again, for as many simultaneous clients of one account as you like. And since
+    /// the per-IP count is taken over the same table, it never climbs past one and the eight-client
+    /// cap stops existing. Neither shows up in the admin panel, which reads that table too.
+    ///
+    /// So the rule here is: a launch is released only when it has been quiet for the timeout AND
+    /// there is no connected socket for that account. Both, not either.
+    ///
+    /// Esta clase y <c>GoingBackTokenTests</c> comparten colección, y hace falta: las dos vacían y
+    /// rellenan el MISMO registro estático de lanzamientos —que es estático porque tiene que
+    /// serlo— y xUnit corre las clases en paralelo. Aquí se cruzaban sin romperse por suerte de
+    /// tiempos; en la integración continua no. Verde en d703636 y rojo en el commit siguiente,
+    /// que es justo el que añadió la segunda clase.
+    /// </remarks>
+    // Dans « Secrets », avec les tests du launcher : cette classe vide ClientLaunchRegistry, un registre du
+    // processus. Dans une collection à part, elle effaçait leurs tickets en plein test (D1b-130).
+    [Collection("Secrets")]
+    public class StaleLaunchTests : IDisposable
+    {
+        private const long Account = 90_001;
+
+        public StaleLaunchTests() => ClientLaunchRegistry.ForgetEverything();
+        public void Dispose() => ClientLaunchRegistry.ForgetEverything();
+
+        private static ClientLaunchRegistry.Launch Launch(string hash)
+            => ClientLaunchRegistry.Register(Account, "", hash, "es");
+
+        [Fact]
+        public void A_launch_that_just_started_is_left_alone()
+        {
+            Launch(Guid.NewGuid().ToString("N"));
+
+            Assert.Equal(0, ClientLaunchRegistry.SoltarLosCaducados(TimeSpan.FromMinutes(5)));
+        }
+
+        [Fact]
+        public void One_that_has_gone_quiet_is_released()
+        {
+            // A zero timeout is "everything is stale", which is the state a dead client reaches
+            // after five minutes. With no connected socket for the account, it goes.
+            Launch(Guid.NewGuid().ToString("N"));
+
+            Assert.Equal(1, ClientLaunchRegistry.SoltarLosCaducados(TimeSpan.Zero));
+        }
+
+        [Fact]
+        public void Even_after_the_handshake_it_can_still_be_released()
+        {
+            // The bug itself. Before, reaching the handshake made the launch immortal: the sweep
+            // skipped anything present in the game-session table and nothing ever took it out.
+            string hash = Guid.NewGuid().ToString("N");
+            var launch = Launch(hash);
+
+            Assert.True(ClientLaunchRegistry.TryConnect(launch.InstanceId, hash, out string session));
+            Assert.NotEqual("", session);
+
+            Assert.Equal(1, ClientLaunchRegistry.SoltarLosCaducados(TimeSpan.Zero));
+        }
+
+        [Fact]
+        public void Resolving_its_session_counts_as_a_sign_of_life()
+        {
+            // What a living client does over and over. After it, the launch is fresh again and a
+            // sweep with a real timeout must not touch it.
+            string hash = Guid.NewGuid().ToString("N");
+            var launch = Launch(hash);
+            ClientLaunchRegistry.TryConnect(launch.InstanceId, hash, out string session);
+
+            Assert.True(ClientLaunchRegistry.TryGetByGameSession(session, out var found));
+            Assert.Equal(Account, found!.AccountId);
+
+            Assert.Equal(0, ClientLaunchRegistry.SoltarLosCaducados(TimeSpan.FromMinutes(5)));
+        }
+
+        [Fact]
+        public void And_the_account_is_free_again_afterwards()
+        {
+            // The point of the whole thing: once released, the player can get back in. Before this
+            // that took a server restart.
+            string hash = Guid.NewGuid().ToString("N");
+            Launch(hash);
+            ClientLaunchRegistry.SoltarLosCaducados(TimeSpan.Zero);
+
+            var second = ClientLaunchRegistry.Register(Account, "", Guid.NewGuid().ToString("N"), "es");
+            Assert.NotNull(second);
+            Assert.Equal(Account, second.AccountId);
+        }
+
+        [Fact]
+        public void Un_jeu_qui_tient_sa_connexion_zaap_n_est_pas_oublie()
+        {
+            // D1b-41 : 6 min sur l'écran de choix du serveur, puis le chat demande son jeton.
+            // Le jeu tient sa connexion Zaap ouverte : le balayage ne le lâche pas.
+            string hash = Guid.NewGuid().ToString("N");
+            var launch = Launch(hash);
+            var handler = new ZaapHandler();
+            string session = handler.connect("dofus", "dofus3", launch.InstanceId, hash).Result;
+
+            Assert.Equal(1, launch.ConnexionsZaap);
+            Assert.Equal(0, ClientLaunchRegistry.SoltarLosCaducados(TimeSpan.Zero));
+            Assert.True(ClientLaunchRegistry.TryGetByGameSession(session, out _));
+
+            // Le jeu se ferme : la connexion tombe, le balayage reprend la main.
+            handler.Liberer();
+            Assert.Equal(0, launch.ConnexionsZaap);
+            Assert.Equal(1, ClientLaunchRegistry.SoltarLosCaducados(TimeSpan.Zero));
+        }
+
+        [Fact]
+        public void Liberer_deux_fois_ne_descend_pas_sous_zero()
+        {
+            string hash = Guid.NewGuid().ToString("N");
+            var launch = Launch(hash);
+            var handler = new ZaapHandler();
+            handler.connect("dofus", "dofus3", launch.InstanceId, hash).Wait();
+            handler.Liberer();
+            handler.Liberer();
+            Assert.Equal(0, launch.ConnexionsZaap);
+        }
+
+        [Fact]
+        public void A_second_launch_of_a_live_account_is_still_refused()
+        {
+            // The guard that must survive all of this. Without releasing anything, the same
+            // account cannot be launched twice.
+            Launch(Guid.NewGuid().ToString("N"));
+
+            Assert.Throws<InvalidOperationException>(
+                () => ClientLaunchRegistry.Register(Account, "", Guid.NewGuid().ToString("N"), "es"));
+        }
+    }
+}

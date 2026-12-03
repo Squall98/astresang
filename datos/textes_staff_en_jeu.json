@@ -1,0 +1,22 @@
+{
+  "_note": "Phrases du staff en jeu (Astresang, étapes DP-20 et DP-41) : commandes .invisible et .bloquermp, rappel à l'arrivée, message privé refusé, motifs de refus d'un nom de personnage (journal et panel ; le jeu dit seulement « nom déjà pris »). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code. Staff au tutoiement, joueur au vouvoiement.",
+  "fr": {
+    "staff.rappel_les_deux": "Staff : tu es invisible et tes messages privés sont bloqués (.invisible, .bloquermp pour changer).",
+    "staff.rappel_invisible": "Staff : tu es invisible (.invisible non pour te montrer).",
+    "staff.rappel_mp": "Staff : tes messages privés sont bloqués (.bloquermp non pour les ouvrir).",
+    "staff.syntaxe_invisible": "Syntaxe : .invisible [oui | non]",
+    "staff.syntaxe_bloquermp": "Syntaxe : .bloquermp [oui | non]",
+    "staff.devenu_invisible": "Tu es invisible : les joueurs ne te voient plus, ni sur la carte, ni dans leurs amis, leur guilde ou l'annuaire des artisans (le staff si). Ta marque reste quand tu parles.",
+    "staff.devenu_visible": "Tu es de nouveau visible.",
+    "staff.mp_fermes": "Tes messages privés sont bloqués (sauf de qui tu viens d'écrire, pendant 30 min).",
+    "staff.mp_ouverts": "Tes messages privés sont ouverts.",
+    "joueur.mp_refuse": "Ce membre du staff ne reçoit pas de messages privés pour l'instant.",
+    "nom.vide": "Ce nom est vide.",
+    "nom.interdit": "Ce nom est interdit : il fait passer pour le staff ou pour l'équipe du jeu.",
+    "nom.ressemble": "Ce nom ressemble trop à celui d'un membre du staff.",
+    "nom.insulte": "Ce nom contient un mot interdit.",
+    "nom.forme": "Ce nom n'a pas la forme d'un nom du jeu (une majuscule, des lettres, deux tirets au plus).",
+    "nom.accepte": "Ce nom serait accepté (s'il n'est pas déjà pris ni réservé).",
+    "nom.quel": "Quel nom ?"
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2489,
+    "nom": "Flovoraison",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Flovoraison (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/flovoraison.md",
+      "url": "https://www.dofuspourlesnoobs.com/flovoraison.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 7697,
+      "nom": "Gangredogue embusqué",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        15406,
+        15407,
+        15408
+      ]
+    },
+    {
+      "id": 7695,
+      "nom": "Dolid embusqué",
+      "role": "monstre",
+      "pv": [
+        5800,
+        5800,
+        5800,
+        5800,
+        5800
+      ],
+      "sorts": [
+        15393,
+        15394
+      ]
+    },
+    {
+      "id": 7696,
+      "nom": "Pistilangue embusqué",
+      "role": "monstre",
+      "pv": [
+        7100,
+        7100,
+        7100,
+        7100,
+        7100
+      ],
+      "sorts": [
+        15400,
+        15401,
+        15402
+      ]
+    },
+    {
+      "id": 7698,
+      "nom": "Huskri",
+      "role": "allie",
+      "pv": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "sorts": [
+        28361,
+        28362,
+        28363
+      ]
+    },
+    {
+      "id": 7699,
+      "nom": "Russule de Girol",
+      "role": "allie",
+      "pv": [
+        8200,
+        8200,
+        8200,
+        8200,
+        8200
+      ],
+      "sorts": [
+        28358,
+        28359,
+        28360
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "FLO-C1",
+      "nom": "Purifier le pacte des champignons",
+      "etape": 3146,
+      "objectifs": [
+        18980
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 7194,
+        "carte": 223217173, "carte_pourquoi": "D1b-235 lot 15 : carte de la position du guide (seule carte du serveur à ces coordonnées) ; le PNJ y est posé pour qui a l'étape (Quests.WaveNpcsFor). Supposé. [31,-62] Galeries d'Ereboria.",
+        "reponse": 73296,
+        "reponse_texte": "Sentir la présence de créatures corrompues et se préparer au combat imminent.",
+        "position": "[31,-62]",
+        "detail": "Équiper le Dofus Ocre et l'approcher du livre de Huskri après avoir parlé à Girol.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 68
+          },
+          {
+            "source": "G1",
+            "ligne": 74
+          },
+          {
+            "source": "G1",
+            "ligne": 78
+          }
+        ]
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          6
+        ],
+        "taille": "4 ennemis par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              7697,
+              7695
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 82
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7697,
+                "nom": "Gangredogue embusqué",
+                "nombre": 3
+              },
+              {
+                "monstre": 7695,
+                "nom": "Dolid embusqué",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              7697,
+              7695
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 83
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7697,
+                "nom": "Gangredogue embusqué",
+                "nombre": 2
+              },
+              {
+                "monstre": 7695,
+                "nom": "Dolid embusqué",
+                "nombre": 2
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2
+          },
+          {
+            "numero": 3,
+            "pool": [
+              7697,
+              7695,
+              7696
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 84
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7697,
+                "nom": "Gangredogue embusqué",
+                "nombre": 2
+              },
+              {
+                "monstre": 7695,
+                "nom": "Dolid embusqué",
+                "nombre": 1
+              },
+              {
+                "monstre": 7696,
+                "nom": "Pistilangue embusqué",
+                "nombre": 1
+              }
+            ],
+            "tour": 6,
+            "dans_tours": 3
+          }
+        ],
+        "regles": [
+          {
+            "id": "FLO-V1",
+            "porteur": null,
+            "nom": "Trois vagues de créatures embusquées",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Trois vagues de quatre ennemis ; deux puis trois tours.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 82
+              },
+              {
+                "source": "G1",
+                "ligne": 83
+              },
+              {
+                "source": "G1",
+                "ligne": 84
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": 4,
+              "tours": [
+                1,
+                3,
+                6
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 80
+        }
+      ],
+      "allies": [
+        {
+          "monstre": 7698,
+          "nom": "Huskri",
+          "controlable": true,
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 80
+            }
+          ]
+        },
+        {
+          "monstre": 7699,
+          "nom": "Russule de Girol",
+          "controlable": true,
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 80
+            }
+          ]
+        },
+        {
+          "monstre": 7699,
+          "nom": "Russule de Girol",
+          "controlable": true,
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 80
+            }
+          ]
+        }
+      ],
+      "objectif_texte": "Renouer le lien sacré avec les champignons de Valonia"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "dans 2 tours puis dans 3 tours",
+      "fiche": "Lecture relative : tours 1, 3, 6 ; à confirmer.",
+      "accord": true
+    },
+    {
+      "quoi": "Nom du Gangredogue",
+      "guide": "Gandredogue embusqué",
+      "world_db": "7697, nom Gangredogue embusqué",
+      "accord": false,
+      "note": "Différence d'orthographe ; identité rapprochée avec le nom embusqué, pas de nouvel identifiant inventé."
+    },
+    {
+      "quoi": "Nom des alliés Russules",
+      "guide": "2 x Russul de Girol",
+      "world_db": "7699, nom Russule de Girol",
+      "accord": false,
+      "note": "Deux entrées d'allié pour conserver l'effectif exact."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Carte de lancement",
+      "detail": "Objectif 18980 sans carte ; [31,-62] seulement, identifiant non déduit."
+    },
+    {
+      "quoi": "Avance et arrivée des alliés",
+      "detail": "Avance des vagues et numéro exact de leur arrivée non précisés."
+    },
+    {
+      "quoi": "Validation de l'objectif",
+      "detail": "Le guide demande de reparler à Huskri après la victoire pour purifier le pacte ; la victoire ne suffit peut-être pas à fermer 18980."
+    },
+    {
+      "quoi": "Sorts",
+      "detail": "Le guide renvoie à l'Arbre de mort, non repris."
+    }
+  ]
+}

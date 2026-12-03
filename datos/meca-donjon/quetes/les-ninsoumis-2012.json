@@ -1,0 +1,253 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2012,
+    "nom": "Les Ninsoumis",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Les Ninsoumis (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/les-ninsoumis.md",
+      "url": "https://www.dofuspourlesnoobs.com/les-ninsoumis.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 5353,
+      "nom": "Ninsoumis au discours percutant",
+      "role": "monstre",
+      "pv": [
+        3300,
+        3400,
+        3500,
+        3500,
+        3600
+      ],
+      "sorts": [
+        10341,
+        10342
+      ]
+    },
+    {
+      "id": 5354,
+      "nom": "Ninsoumis au discours tranchant",
+      "role": "monstre",
+      "pv": [
+        3300,
+        3400,
+        3500,
+        3500,
+        3600
+      ],
+      "sorts": [
+        10343,
+        10344,
+        10345
+      ]
+    },
+    {
+      "id": 5355,
+      "nom": "Junlak Mechanlon",
+      "role": "monstre",
+      "pv": [
+        7100,
+        7100,
+        7100,
+        7100,
+        7100
+      ],
+      "sorts": [
+        10339,
+        10340
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "NIN-C1",
+      "nom": "Réunion en parole boxée",
+      "etape": 2662,
+      "objectifs": [
+        14312
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 4526,
+        "carte": 194778112,
+        "position": "[-63,-70]",
+        "detail": "Reparler à Junlak Mechanlon pour organiser une réunion en parole boxée.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 58
+          },
+          {
+            "source": "G1",
+            "ligne": 62
+          }
+        ]
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "taille": "1, 1, 2 puis 1 monstre",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              5353
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 66
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5353,
+                "nom": "Ninsoumis au discours percutant",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              5354
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 67
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5354,
+                "nom": "Ninsoumis au discours tranchant",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          },
+          {
+            "numero": 3,
+            "pool": [
+              5353,
+              5354
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 68
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5353,
+                "nom": "Ninsoumis au discours percutant",
+                "nombre": 1
+              },
+              {
+                "monstre": 5354,
+                "nom": "Ninsoumis au discours tranchant",
+                "nombre": 1
+              }
+            ],
+            "tour": 7,
+            "dans_tours": 3
+          },
+          {
+            "numero": 4,
+            "pool": [
+              5355
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5355,
+                "nom": "Junlak Mechanlon",
+                "nombre": 1
+              }
+            ],
+            "tour": 10,
+            "dans_tours": 3
+          }
+        ],
+        "regles": [
+          {
+            "id": "NIN-V1",
+            "porteur": null,
+            "nom": "Quatre vagues espacées de trois tours",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Quatre vagues ; chaque vague vient au bout de trois tours.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 64
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 4,
+              "intervalle_tours": 3,
+              "tours": [
+                1,
+                4,
+                7,
+                10
+              ]
+            }
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 64
+        }
+      ],
+      "objectif_texte": "Obtenir la libération du général grâce à la parole boxée"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "Chaque vague vient au bout de 3 tours.",
+      "fiche": "Lecture : vague initiale tour 1, puis intervalle relatif de 3 tours ; tours 1, 4, 7, 10, à confirmer en jeu.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Le guide ne dit pas si tuer une vague avance la suivante."
+    },
+    {
+      "quoi": "Réponse de lancement",
+      "detail": "Le guide ne cite pas le libellé du choix ; pas d'identifiant de réponse attribué."
+    },
+    {
+      "quoi": "Attribution des sorts",
+      "detail": "Les porteurs des sorts décrits lignes 73–81 sont en images non exportées ; pas de rattachement d'après leur ordre."
+    }
+  ]
+}

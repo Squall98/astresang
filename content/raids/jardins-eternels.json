@@ -1,0 +1,30 @@
+{
+  "_commentaire": [
+    "Raid de guilde « Sanctuaire des Jardins éternels » (étape D1b-307). Se lance par « .raid lancer 2 » (GuildRaidManager) ; ce fichier dit qui attend où, ce que chaque victoire rapporte et quand le raid finit.",
+    "Mesuré (client 3.6.10.11, world.db) : les 5 sous-zones 1126-1130 et leurs 51 cartes ; l'entrée 238296325 (« Eternal Gardens Sanctuary - Entrance ») et ses 4 portails vers les zones (InteractiveTeleports) ; le cachot du château 238295316 et le haut de la tour 238297364 ; les 10 cartes « Castle Corridor » ; les monstres : gardiens 8316-8319 (niveau 200), Reine Écarlate 8278 et Princesse Maudite 8279 ; succès 9044 (Ef 8278 et 8279) et 9045 (Ef 8316-8319).",
+    "SUPPOSÉ (web) : quel gardien garde quelle zone (d'après leur nom), le barème (gardien 5 000, couloir 2 000, chaque boss 10 000 ; énigmes 4 × 2 000 non codées), les 20 PV partagés (un combat perdu en coûte un par personnage engagé ; à 0 le score retombe à 0 et le raid finit), la fin quand les deux boss sont battus, l'ordre (gardiens, puis couloir, puis boss).",
+    "SUPPOSÉ (aucune donnée) : la carte de chaque gardien (la carte nommée de sa zone, celle où mène le portail de l'entrée), le grade 0, le nombre de victoires qui vident le couloir (29 = les groupes posés sur ses 10 cartes dans MapMobs), le délai de retour d'un groupe battu.",
+    "Se règle à la main ; un redémarrage le relit."
+  ],
+  "actif": true,
+  "grade": 0,
+  "retour_s": 60,
+  "pv": 20,
+  "ordre_impose": true,
+  "fin_quand_boss_vaincus": true,
+  "gardiens": [
+    { "cle": "ouvrage", "nom": "Veilleur de l'Ouvrage (Ouvrage monochrome)", "monstre": 8318, "sous_zone": 1126, "carte": 238294274, "points": 5000 },
+    { "cle": "clos", "nom": "Gardien du Clos (Clos des protecteurs)", "monstre": 8317, "sous_zone": 1127, "carte": 238297345, "points": 5000 },
+    { "cle": "reserve", "nom": "Défenseur de la Réserve (Réserve de Belladone)", "monstre": 8319, "sous_zone": 1128, "carte": 238299905, "points": 5000 },
+    { "cle": "cour", "nom": "Sentinelle de la Cour (Cour d'Éphèdre)", "monstre": 8316, "sous_zone": 1129, "carte": 238302465, "points": 5000 }
+  ],
+  "couloir": {
+    "cartes": [238295816, 238295817, 238295818, 238296327, 238296328, 238296331, 238296842, 238296846, 238297355, 238297357],
+    "victoires": 29,
+    "points": 2000
+  },
+  "boss": [
+    { "cle": "reine", "nom": "Reine Écarlate (cachots du château)", "monstre": 8278, "sous_zone": 1130, "carte": 238295316, "points": 10000 },
+    { "cle": "princesse", "nom": "Princesse Maudite (haut de la tour)", "monstre": 8279, "sous_zone": 1130, "carte": 238297364, "points": 10000 }
+  ]
+}

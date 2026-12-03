@@ -1,0 +1,51 @@
+{
+  // Rapports du launcher (étape DL-15) : fiche « Plantage », bouton « Signaler » du launcher, alerte du retour arrière.
+  // Un fichier du même nom à côté de l'exe remplace ces valeurs clé par clé ; une clé absente garde la valeur d'ici,
+  // puis celle du code.
+  "routes": {
+    // Routes du serveur sous /api/lanceur/ (docs\api-launcher.md § 9 et § 8).
+    "plantage": "v1/rapports/plantage",
+    "retour_arriere": "v1/rapports/retour-arriere",
+    "brouillon": "v1/bugs/brouillon"
+  },
+  "journal": {
+    // Le journal du client (mod AstresangJournal, D1a-37), à partir du dossier du jeu.
+    "dossier": "UserData\\Journal",
+    // Lignes du journal de session envoyées avec un plantage (le serveur en garde au plus rapports.lignes_journal).
+    "lignes": 250,
+    // Lignes de la fin du journal Unity de la copie (unity-….log) ajoutées dessous.
+    "lignes_unity": 60,
+    // Au-delà, seule la fin d'un fichier est lue.
+    "octets_max": 4194304,
+    // Lignes de pile gardées pour la fiche (le panel regroupe sur les 3 premières).
+    "fonctions": 12,
+    // Une exception n'est la cause d'une fin anormale que si elle tombe dans les dernières secondes du journal
+    // (sinon, celle du chat qui arrive à chaque session prendrait tous les plantages pour elle).
+    "fenetre_exception_secondes": 15
+  },
+  "lancement": {
+    // Un lancement est raté si le jeu finit mal avant cette étape du journal (« lancement » du résumé).
+    "jalon_reussite": "ecran_selection",
+    // Sans journal du tout (le mod n'a pas démarré) : raté si le jeu s'est fermé avant ce délai.
+    "secondes_sans_journal": 120,
+    // Une session du journal compte pour ce lancement si elle a commencé au plus tant de secondes avant lui.
+    "marge_debut_secondes": 10,
+    // Le journal peut finir d'être écrit juste après la fermeture : on le relit ce nombre de fois, à cet intervalle.
+    "relectures": 3,
+    "relecture_ms": 400
+  },
+  "envoi": {
+    // Accord explicite pour les plantages, alertes de retour arrière et reprises de la file d'attente.
+    "automatique": false,
+    "delai_secondes": 20,
+    // Un rapport qui n'a pas pu partir (serveur éteint) attend ici et repart au lancement suivant.
+    "dossier_attente": "%LOCALAPPDATA%\\Astresang\\rapports\\attente",
+    "attente_max": 20
+  },
+  "launcher": {
+    // Le petit journal du launcher (joint au bouton « Signaler »).
+    "journal": "%LOCALAPPDATA%\\Astresang\\rapports\\launcher.log",
+    "lignes_gardees": 400,
+    "lignes_envoyees": 150
+  }
+}

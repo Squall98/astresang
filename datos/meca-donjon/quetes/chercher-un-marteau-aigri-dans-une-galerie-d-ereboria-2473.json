@@ -1,0 +1,388 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2473,
+    "nom": "Chercher un Marteau-Aigri dans une galerie d'Ereboria",
+    "niveau": 190
+  },
+  "sources": {
+    "G1": {
+      "titre": "Chercher un Marteau-Aigri dans une galerie d'Ereboria (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/donjons/chercher-un-marteau-aigri-dans-une-galerie-d-ereboria.md",
+      "url": "https://www.dofuspourlesnoobs.com/chercher-un-marteau-aigri-dans-une-galerie-d-ereboria.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 7239,
+      "nom": "Soldat Blindur",
+      "role": "monstre",
+      "pv": [
+        7600,
+        7600,
+        7600,
+        7600,
+        7600
+      ],
+      "sorts": [
+        24042,
+        24043,
+        24044,
+        24045
+      ]
+    },
+    {
+      "id": 7238,
+      "nom": "Soldat Boufronde",
+      "role": "monstre",
+      "pv": [
+        6100,
+        6100,
+        6100,
+        6100,
+        6100
+      ],
+      "sorts": [
+        24064,
+        24065,
+        24066,
+        24068
+      ]
+    },
+    {
+      "id": 7241,
+      "nom": "Soldat Sanglirok",
+      "role": "monstre",
+      "pv": [
+        7600,
+        7600,
+        7600,
+        7600,
+        7600
+      ],
+      "sorts": [
+        24070,
+        24071,
+        24072
+      ],
+      "sorts_references_absents": [
+        24069
+      ]
+    },
+    {
+      "id": 7240,
+      "nom": "Soldat Serpyn",
+      "role": "monstre",
+      "pv": [
+        5600,
+        5600,
+        5600,
+        5600,
+        5600
+      ],
+      "sorts": [
+        24060,
+        24061,
+        24062,
+        24063
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "MAR-C1",
+      "nom": "Embuscade des soldats de Malva",
+      "etape": 3129,
+      "objectifs": [
+        18831
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 121
+          },
+          {
+            "source": "G1",
+            "ligne": 123
+          },
+          {
+            "source": "G1",
+            "ligne": 125
+          }
+        ],
+        "pnj": 6850,
+        "carte": 227279874
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          4,
+          7,
+          10
+        ],
+        "taille": "4 soldats par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              7239,
+              7238,
+              7241,
+              7240
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 131
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7239,
+                "nom": "Soldat Blindur",
+                "nombre": 1
+              },
+              {
+                "monstre": 7238,
+                "nom": "Soldat Boufronde",
+                "nombre": 1
+              },
+              {
+                "monstre": 7241,
+                "nom": "Soldat Sanglirok",
+                "nombre": 1
+              },
+              {
+                "monstre": 7240,
+                "nom": "Soldat Serpyn",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              7239,
+              7238,
+              7241,
+              7240
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 132
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7239,
+                "nom": "Soldat Blindur",
+                "nombre": 1
+              },
+              {
+                "monstre": 7238,
+                "nom": "Soldat Boufronde",
+                "nombre": 1
+              },
+              {
+                "monstre": 7241,
+                "nom": "Soldat Sanglirok",
+                "nombre": 1
+              },
+              {
+                "monstre": 7240,
+                "nom": "Soldat Serpyn",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          },
+          {
+            "numero": 3,
+            "pool": [
+              7239,
+              7238,
+              7241,
+              7240
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 133
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7239,
+                "nom": "Soldat Blindur",
+                "nombre": 1
+              },
+              {
+                "monstre": 7238,
+                "nom": "Soldat Boufronde",
+                "nombre": 1
+              },
+              {
+                "monstre": 7241,
+                "nom": "Soldat Sanglirok",
+                "nombre": 1
+              },
+              {
+                "monstre": 7240,
+                "nom": "Soldat Serpyn",
+                "nombre": 1
+              }
+            ],
+            "tour": 7,
+            "dans_tours": 3
+          },
+          {
+            "numero": 4,
+            "pool": [
+              7239,
+              7238,
+              7241,
+              7240
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 134
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 7239,
+                "nom": "Soldat Blindur",
+                "nombre": 1
+              },
+              {
+                "monstre": 7238,
+                "nom": "Soldat Boufronde",
+                "nombre": 1
+              },
+              {
+                "monstre": 7241,
+                "nom": "Soldat Sanglirok",
+                "nombre": 1
+              },
+              {
+                "monstre": 7240,
+                "nom": "Soldat Serpyn",
+                "nombre": 1
+              }
+            ],
+            "tour": 10,
+            "dans_tours": 3
+          }
+        ],
+        "regles": [
+          {
+            "id": "MAR-C1-V1",
+            "porteur": null,
+            "nom": "Quatre vagues identiques",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Quatre vagues de quatre soldats, intervalle de trois tours.",
+            "parametres": {
+              "nombre_vagues": 4,
+              "intervalle_tours": 3,
+              "monstres_par_vague": 4,
+              "tours": [
+                1,
+                4,
+                7,
+                10
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 131
+              },
+              {
+                "source": "G1",
+                "ligne": 132
+              },
+              {
+                "source": "G1",
+                "ligne": 133
+              },
+              {
+                "source": "G1",
+                "ligne": 134
+              }
+            ]
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [
+        {
+          "id": "MAR-C1-M1",
+          "porteur": null,
+          "nom": "Accès restreint aux renforts",
+          "declencheur": {
+            "type": "debut_combat"
+          },
+          "effet": "Peuvent rejoindre seulement les personnages ayant la quête à cette étape ou déjà terminée.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 127
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 129
+        },
+        {
+          "source": "G1",
+          "ligne": 138
+        }
+      ],
+      "issue": "Après le combat, les personnages se retrouvent emprisonnés avec Vitkour Pied-Vif.",
+      "objectif_texte": "Essayer de rattraper Malva avant qu'elle ne s'enfuie"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "dans 3 tours pour chaque renfort",
+      "fiche": "1, 4, 7, 10 ; délai relatif à la vague précédente",
+      "accord": true
+    },
+    {
+      "quoi": "Objectif choisi",
+      "donnees": "18831 Essayer de rattraper Malva avant qu’elle ne s’enfuie retenu après 18739 Aller voir Malva ; association à confirmer par Claude",
+      "accord": true
+    },
+    {
+      "quoi": "Sort 24069 référencé sans données de niveau",
+      "guide": "Le guide renvoie les sorts au donjon sans les détailler.",
+      "world_db": "MonsterTemplates référence 24069 mais aucun SpellLevels pour ce sort. Conservé dans references_sorts_sans_niveau, exclu des sorts exploitables.",
+      "accord": false
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Réponse exacte de lancement non citée ; plusieurs réponses de Malva existent pour se jeter sur elle, non arbitrées ici."
+    },
+    {
+      "quoi": "Avance si vague vidée et placements non donnés. Sorts renvoyés au guide du donjon."
+    },
+    {
+      "quoi": "Effets du sort 24069 indisponibles dans SpellLevels ; référence du template conservée pour examen par Claude, aucune absence attribuée arbitrairement à la version 3.7."
+    }
+  ]
+}

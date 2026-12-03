@@ -1,0 +1,1753 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 82,
+  "id_world_db": 82,
+  "nom": "Cave du Toxoliath",
+  "nom_world_db": "Cueva de Toxoliat (es)",
+  "niveau": 180,
+  "boss": [
+   3752
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 136840192
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Cave du Toxoliath (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\cave-du-toxoliath.md",
+   "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+  }
+ },
+ "monstres": [
+  {
+   "id": 3752,
+   "nom": "Toxoliath",
+   "nom_world_db": "Toxoliat (es)",
+   "role": "boss",
+   "pv": [
+    9700,
+    11000,
+    12000,
+    13000,
+    14000
+   ],
+   "sorts": [
+    4794,
+    4798,
+    4800,
+    4801
+   ],
+   "passifs": [
+    {
+     "sort": 4796,
+     "grade": 1,
+     "nom": "Toxmosis (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3735,
+   "nom": "Scoliopode",
+   "nom_world_db": "Escoliopendra (es)",
+   "role": "monstre",
+   "pv": [
+    4300,
+    4400,
+    4500,
+    4500,
+    4600
+   ],
+   "sorts": [
+    4737,
+    4738,
+    4739
+   ]
+  },
+  {
+   "id": 3736,
+   "nom": "Puceronde",
+   "nom_world_db": "Pulgondo (es)",
+   "role": "monstre",
+   "pv": [
+    4300,
+    4400,
+    4500,
+    4500,
+    4600
+   ],
+   "sorts": [
+    4741,
+    4742,
+    4743
+   ]
+  },
+  {
+   "id": 3737,
+   "nom": "Lucrane",
+   "nom_world_db": "Lucráneus (es)",
+   "role": "monstre",
+   "pv": [
+    4300,
+    4400,
+    4500,
+    4500,
+    4600
+   ],
+   "sorts": [
+    4747,
+    4748
+   ],
+   "passifs": [
+    {
+     "sort": 4746,
+     "grade": 1,
+     "nom": "Caparazón Conservado (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 3738,
+   "nom": "Éperfide",
+   "nom_world_db": "Perfácnida (es)",
+   "role": "monstre",
+   "pv": [
+    4300,
+    4400,
+    4500,
+    4500,
+    4600
+   ],
+   "sorts": [
+    4751,
+    4752,
+    4753
+   ]
+  },
+  {
+   "id": 3739,
+   "nom": "Morfrelon",
+   "nom_world_db": "Maldabejorro (es)",
+   "role": "monstre",
+   "pv": [
+    4300,
+    4400,
+    4500,
+    4500,
+    4600
+   ],
+   "sorts": [
+    4754,
+    4755,
+    4757
+   ],
+   "ia": {
+    "type": "craintive",
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 139
+     }
+    ]
+   }
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "TOX-1",
+   "porteur": 3738,
+   "nom": "Brûlurgence",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Brûlurgence : Inflige 250 de dégâts feu dans une zone cercle de taille 2 et retire 5PA esquivables pour 1 tour dans cette même zone. Se lance de 4 à 10PO sans ligne de vue (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 69
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4752,
+     "nom": "Brûlurgence",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-2",
+   "porteur": 3738,
+   "nom": "Drain",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Drain : Inflige 400 de dégâts air en vol de vie. Se lance de 2 à 5PO sans ligne de vue (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 70
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4753,
+     "nom": "Drain",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-3",
+   "porteur": 3738,
+   "nom": "Étoile d’Arakne",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Étoile d’Arakne : Inflige 250 de dégâts terre à la cible et pose un glyphe étoile de taille 2 pendant 2 tours. Les ennemis présents dans le glyphe entrent dans l’état Pesanteur et perdent 4PM esquivables. De plus, à chaque fois qu’un personnage présent dans le glyphe subit des dommages, il subit 100 de dégâts terre supplémentaires en vol de vie. Se lance uniquement en ligne de 3 à 7PO et sans ligne de vue (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 71
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4751,
+     "nom": "Etoile d'arakne",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-4",
+   "porteur": 3737,
+   "nom": "Carapace Gardée",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Carapace Gardée : Quand elle subit des dommages, elle renvoie 50% de ce qu’elle subit et applique un poison neutre qui inflige 120 de dégâts neutre au début du prochain tour du personnage pour chaque ligne de dégâts qu’elle subit. Cet effet peut être retiré pour 1 tour en infligeant des dégâts de poussée à la Lucrane mais la Lucrane gagne l’état « Indéplaçable » pendant la durée de l’effet.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4746,
+     "nom": "Caparazón Conservado (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4745,
+     "nom": "Caparazón Conservado (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4744,
+     "nom": "Caparazón Conservado (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-5",
+   "porteur": 3737,
+   "nom": "Offensivière",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Offensivière : La Lucrane rush jusqu’à sa cible et lui inflige 250 de dégâts air. Se lance uniquement en ligne de 2 à 6PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 74
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4747,
+     "nom": "Offensivière",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-6",
+   "porteur": 3737,
+   "nom": "Pinsecte",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pinsecte : Retire 50% des PV actuels de la cible pour 1 tour. Se lance uniquement en ligne jusqu’à 2PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 75
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4748,
+     "nom": "Pinsecte",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-7",
+   "porteur": 3739,
+   "nom": "Dardagnan",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Dardagnan : Applique un poison de début de tour à la cible qui inflige 350 de dégâts eau pendant 3 tours. Se lance uniquement en mêlée (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 77
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4754,
+     "nom": "Dardagnan",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-8",
+   "porteur": 3739,
+   "nom": "Plongeon Quille",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Plongeon Quille : Inflige 350 de dégâts neutre et vole 3PO à la cible pour 2 tours. Se lance de 3 à 7PO sans ligne de vue (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 78
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4755,
+     "nom": "Plongeon quille",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-9",
+   "porteur": 3739,
+   "nom": "Puissance Cible",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Puissance Cible : Pendant 2 tours, lorsque le Morfrelon subi des dommages, il gagne 100 de puissance pour chaque ligne de dégâts. (Relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 79
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4757,
+     "nom": "Puissance cible",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4756,
+     "nom": "Poder Objetivo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-10",
+   "porteur": 3736,
+   "nom": "Brazéro",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Brazéro : Inflige des dégâts feu à la cible équivalent à 30% (36 en critique) des PV manquants de la Puceronde. Se lance uniquement en mêlée (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 81
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4742,
+     "nom": "Brazéro",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-11",
+   "porteur": 3736,
+   "nom": "Langagement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Langagement : La Puceronde se téléporte sur la case ciblée, attire tous les personnages en zone cercle de taille 3 de 2 cases et leur applique l’état Pesanteur pour 1 tour. Applique également l’état « Langagement » au lanceur qui à chaque fois qu’il est poussé, ce dernier applique un poison air qui inflige 50 de dégâts pour chaque PA utilisé. Se lance uniquement en ligne de 2 à 7PO et sans ligne de vue (lançable à partir du tour 3, relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 82
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4741,
+     "nom": "Langagement",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4740,
+     "nom": "Lengüetazo (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 7,
+     "nom": "Pesanteur"
+    }
+   ]
+  },
+  {
+   "id": "TOX-12",
+   "porteur": 3736,
+   "nom": "Largage Personnel",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Largage Personnel : Inflige 250 de dégâts terre et 50% des PV érodés de la cible sous forme de dégâts terre dans une zone cercle de taille 2 autour de lui. (Lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 83
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4743,
+     "nom": "Largage personnel",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-13",
+   "porteur": 3735,
+   "nom": "Coup Percutant",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Coup Percutant : Inflige 400 de dégâts eau à la cible et lui applique un poison pour 1 tour lui infligeant 75 de dégâts terre pour chaque PM utilisé. Ce sort tue automatiquement les invocations. Se lance uniquement en mêlée (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 85
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4738,
+     "nom": "Coup percutant",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-14",
+   "porteur": 3735,
+   "nom": "Poison Incurable",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Poison Incurable : Pendant 2 tours, pour chaque ligne de dégâts qu’il subit, le Scoliopode applique l’état Insoignable à la cible et lui vole 2PM esquivables pendant 1 tour. (Relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 86
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4737,
+     "nom": "Poison incurable",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4736,
+     "nom": "Veneno Incurable (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 76,
+     "nom": "Insoignable"
+    }
+   ]
+  },
+  {
+   "id": "TOX-15",
+   "porteur": 3735,
+   "nom": "Salivraison",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Salivraison : Inflige 300 de dégâts neutre, attire la cible d’une case et applique 15% d’érosion pour 2 tours à la cible. Se lance uniquement en ligne jusqu’à 3PO et sans ligne de vue (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 87
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4739,
+     "nom": "Salivraison",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-16",
+   "porteur": 3752,
+   "nom": "Toxmose",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Toxmose : Applique un effet au Toxoliath au début du combat et pour toute la durée du combat. Pour chaque ligne de dégâts direct subit par le Toxoliath, applique à la cible un poison eau qui inflige 700 de dégâts pour chaque PM utilisé pendant 2 tours (poison non cumulable).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 92
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4796,
+     "nom": "Toxmosis (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4795,
+     "nom": "Toxmosis (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 3481,
+     "nom": "Toxmose"
+    }
+   ]
+  },
+  {
+   "id": "TOX-17",
+   "porteur": 3752,
+   "nom": "Flacune",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Flacune : Inflige 550 de dégâts neutre, applique 20% d’érosion pour 1 tour et applique un poison à la cible qui lui inflige 70 de dégâts neutre pour chaque PA utilisé. Se lance jusqu’à 2PO (lançable 3 fois par tour, cumulable 2 fois).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 93
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4801,
+     "nom": "Flacune",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-18",
+   "porteur": 3752,
+   "nom": "Poison Volatile",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Poison Volatile : Pendant 2 tours, tous les personnages gagnent 2PM, perdent 2PA, subissent un poison feu de début de tour qui inflige 350 de dégâts et pose une glyphe de cercle inversé de taille 8 qui augmente les dégâts subis de 50% pendant 2 tours. (Se lance uniquement à partir du tour 6, relance de 4 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 95
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4798,
+     "nom": "Poison volatile",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4799,
+     "nom": "Veneno Volátil (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-19",
+   "porteur": 3752,
+   "nom": "Venin Salvateur",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Venin Salvateur : La cible entre dans l’état « Venin Salvateur » et devient de couleur violette pour 1 tour. Elle subit 50% de dommages en plus, perd 1 tour d'envoûtement à chaque fois qu’elle subit des dégâts et soigne les ennemis qui l’attaquent de 150% des dégâts subis. Elle rentre également dans l’état « Jouvence », l’empêchant de subir à nouveau ce sort pendant 2 tours. Se lance à une PO infinie (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4794,
+     "nom": "Venin Salvateur",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 4793,
+     "nom": "Veneno Salvador (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 203,
+     "nom": "Jouvence"
+    }
+   ]
+  },
+  {
+   "id": "TOX-20",
+   "porteur": 3752,
+   "nom": "Vile Ruse",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Vile Ruse : Inflige 400 de dégâts air et applique un poison de fin de tour à la cible infligeant 350 de dégâts air pendant 5 tours. Se lance uniquement en ligne jusqu’à 7PO (lançable 3 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 97
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4800,
+     "nom": "Vile ruse",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-21",
+   "porteur": 3752,
+   "nom": "Absence d’invulnérabilité",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Le Toxoliath ne possède pas d’État Invulnérable.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 102
+    }
+   ]
+  },
+  {
+   "id": "TOX-22",
+   "porteur": 3752,
+   "nom": "Toxmose : calcul et disparition",
+   "declencheur": {
+    "type": "fin_tour_cible"
+   },
+   "effet": "Poison de fin de tour ; compte également les PM utilisés avant la frappe ; disparaît à la mort du Toxoliath. Débuffable mais retirer un tour laisse le poison du tour courant.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 106
+    },
+    {
+     "source": "G1",
+     "ligne": 150
+    },
+    {
+     "source": "G1",
+     "ligne": 156
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4795,
+     "nom": "Toxmosis (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "TOX-23",
+   "porteur": null,
+   "nom": "Modificateurs de Srambad",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "10 modificateurs ; changement à la fin du donjon niveau 200 (Reine des Voleurs).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 56
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Circulez !",
+   "condition": "(Ne pas tenter de retirer de PM aux adversaires pendant toute la durée du combat).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 174
+    }
+   ]
+  },
+  {
+   "nom": "Misanthrope",
+   "condition": "(Les combattants alliés ne doivent jamais finir leur tour sur une cellule adjacente à celle d'un autre combattant allié).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 182
+    }
+   ]
+  },
+  {
+   "nom": "Relation toxique (spécial)",
+   "condition": "(Éliminer Toxoliath en dernier).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 187
+    }
+   ]
+  },
+  {
+   "nom": "Duo",
+   "condition": "(Vaincre tous les monstres avec 2 personnages maximum et en moins de 40 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 238
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Pool observé en salle normale",
+   "guide": "En-têtes/tableaux non exportés ; Éperfides décrites notamment ligne 143.",
+   "donnees": [
+    3735,
+    3736,
+    3737,
+    3739
+   ],
+   "accord": false,
+   "detail": "Éperfide 3738 absente des groupes observés de la carte normale, présente en variante 196 ; ne pas ajouter au pool normal sans validation."
+  },
+  {
+   "quoi": "PV",
+   "guide": "Pas de PV de base dans le texte ; 25 % de moins dès vague 2 uniquement explicité en Audace ligne 250.",
+   "donnees": {
+    "3752": [
+     9700,
+     11000,
+     12000,
+     13000,
+     14000
+    ],
+    "3735": [
+     4300,
+     4400,
+     4500,
+     4500,
+     4600
+    ],
+    "3736": [
+     4300,
+     4400,
+     4500,
+     4500,
+     4600
+    ],
+    "3737": [
+     4300,
+     4400,
+     4500,
+     4500,
+     4600
+    ],
+    "3738": [
+     4300,
+     4400,
+     4500,
+     4500,
+     4600
+    ],
+    "3739": [
+     4300,
+     4400,
+     4500,
+     4500,
+     4600
+    ]
+   },
+   "accord": null
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte par vague",
+   "consequence": "Pool tiré de world.db, le tableau du guide est une image ; pool observé incomplet possible (Éperfide absente en 82). Aucun tirage ni multiplicité imposé."
+  },
+  {
+   "quoi": "PV de base du boss et monstres dans le guide",
+   "consequence": "PV par grade issus uniquement de world.db."
+  },
+  {
+   "quoi": "Réduction de PV en version normale",
+   "consequence": "25 % explicités seulement en Expédition Audace ; pas de pv_pourcent arbitraire dans la liste normale."
+  },
+  {
+   "quoi": "Cases de réapparition et ordre de timeline ; liste des modificateurs",
+   "consequence": "Non précisés par le texte exporté, ne pas importer ceux du modèle."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [
+   1,
+   6,
+   11,
+   16,
+   21
+  ],
+  "taille": "Vague 1 : boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; autant de monstres que de combattants aux vagues suivantes.",
+  "liste": [
+   {
+    "numero": 1,
+    "tour": 1,
+    "avec_boss": true,
+    "pool": [
+     3735,
+     3736,
+     3737,
+     3739
+    ]
+   },
+   {
+    "numero": 2,
+    "tour": 6,
+    "avec_boss": false,
+    "pool": [
+     3735,
+     3736,
+     3737,
+     3739
+    ]
+   },
+   {
+    "numero": 3,
+    "tour": 11,
+    "avec_boss": false,
+    "pool": [
+     3735,
+     3736,
+     3737,
+     3739
+    ]
+   },
+   {
+    "numero": 4,
+    "tour": 16,
+    "avec_boss": false,
+    "pool": [
+     3735,
+     3736,
+     3737,
+     3739
+    ]
+   },
+   {
+    "numero": 5,
+    "tour": 21,
+    "avec_boss": false,
+    "pool": [
+     3735,
+     3736,
+     3737,
+     3739
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "TOX-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "tous_les": 5,
+     "a_partir_du_tour": 1
+    },
+    "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "intervalle_tours": 5
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 100
+     }
+    ]
+   },
+   {
+    "id": "TOX-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "TOX-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     },
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "TOX-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Une vague arrivante est invulnérable pendant un tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   }
+  ]
+ },
+ "variantes": [
+  {
+   "format": "meca-donjon/0.1",
+   "donjon": {
+    "id_donjon": 176,
+    "id_world_db": 176,
+    "nom": "Expédition de l’Audace",
+    "nom_world_db": "Expedición de Audacia - Cueva de Toxoliat (es)",
+    "niveau": 180,
+    "boss": [
+     3752
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+     {
+      "position": 0,
+      "map": 239603735
+     }
+    ]
+   },
+   "sources": {
+    "G1": {
+     "titre": "Expédition de l’Audace (DofusPourLesNoobs)",
+     "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\cave-du-toxoliath.md",
+     "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+    }
+   },
+   "monstres": [
+    {
+     "id": 3752,
+     "nom": "Toxoliath",
+     "nom_world_db": "Toxoliat (es)",
+     "role": "boss",
+     "pv": [
+      9700,
+      11000,
+      12000,
+      13000,
+      14000
+     ],
+     "sorts": [
+      4794,
+      4798,
+      4800,
+      4801
+     ],
+     "passifs": [
+      {
+       "sort": 4796,
+       "grade": 1,
+       "nom": "Toxmosis (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3735,
+     "nom": "Scoliopode",
+     "nom_world_db": "Escoliopendra (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4737,
+      4738,
+      4739
+     ]
+    },
+    {
+     "id": 3736,
+     "nom": "Puceronde",
+     "nom_world_db": "Pulgondo (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4741,
+      4742,
+      4743
+     ]
+    },
+    {
+     "id": 3737,
+     "nom": "Lucrane",
+     "nom_world_db": "Lucráneus (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4747,
+      4748
+     ],
+     "passifs": [
+      {
+       "sort": 4746,
+       "grade": 1,
+       "nom": "Caparazón Conservado (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3739,
+     "nom": "Morfrelon",
+     "nom_world_db": "Maldabejorro (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4754,
+      4755,
+      4757
+     ]
+    }
+   ],
+   "mecaniques": [
+    {
+     "id": "TOX-176A",
+     "porteur": null,
+     "nom": "Toxmose sur les monstres",
+     "declencheur": {
+      "type": "subit_degats"
+     },
+     "effet": "Attention à Toxmose également quand les monstres sont frappés ; poison débuffable 2 tours, 700 PV par PM utilisé ; disparaît à la mort de la cible.",
+     "preuves": [
+      {
+       "source": "G1",
+       "ligne": 250
+      }
+     ],
+     "world_db": [
+      {
+       "sort": 4796,
+       "nom": "Toxmosis (es)",
+       "certitude": "probable",
+       "role": "Support du Toxmose normal vérifié ; extension expédition non démontrée par le passif de ces monstres."
+      },
+      {
+       "sort": 4795,
+       "nom": "Toxmosis (es)",
+       "certitude": "probable",
+       "role": "Support du Toxmose normal vérifié ; extension expédition non démontrée par le passif de ces monstres."
+      }
+     ]
+    }
+   ],
+   "succes": [],
+   "controles": [],
+   "non_dit": [
+    {
+     "quoi": "Pool par vague",
+     "consequence": "Pool tiré de world.db via DungeonRooms/MapMobs ; ni ordre ni multiplicité prouvés. Le calendrier est hérité du combat classique, non répété dans la section expédition."
+    },
+    {
+     "quoi": "Règles de base conservées pour l’expédition",
+     "consequence": "Les règles communes proviennent du combat classique du même guide ; la section expédition ne les redécrit pas toutes. Distinguer cette base conservée d’une preuve spécifique de variante."
+    }
+   ],
+   "vagues": {
+    "nombre": 5,
+    "tours": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "taille": "Vague 1 : boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; autant de monstres que de combattants aux vagues suivantes.",
+    "liste": [
+     {
+      "numero": 1,
+      "tour": 1,
+      "avec_boss": true,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3739
+      ],
+      "pv_pourcent": 100
+     },
+     {
+      "numero": 2,
+      "tour": 6,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3739
+      ],
+      "pv_pourcent": 75
+     },
+     {
+      "numero": 3,
+      "tour": 11,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3739
+      ],
+      "pv_pourcent": 75
+     },
+     {
+      "numero": 4,
+      "tour": 16,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3739
+      ],
+      "pv_pourcent": 75
+     },
+     {
+      "numero": 5,
+      "tour": 21,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3739
+      ],
+      "pv_pourcent": 75
+     }
+    ],
+    "regles": [
+     {
+      "id": "TOX-176V1",
+      "porteur": null,
+      "nom": "Calendrier des vagues",
+      "declencheur": {
+       "type": "tour_global",
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "tous_les": 5,
+       "a_partir_du_tour": 1
+      },
+      "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+      "parametres": {
+       "nombre_vagues": 5,
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "intervalle_tours": 5
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 100
+       }
+      ]
+     },
+     {
+      "id": "TOX-176V2",
+      "porteur": null,
+      "nom": "Vague suivante en avance",
+      "declencheur": {
+       "type": "vague_videe"
+      },
+      "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+      "parametres": {
+       "avance_si_vague_videe": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "TOX-176V3",
+      "porteur": null,
+      "nom": "Taille des vagues et place du boss",
+      "declencheur": {
+       "type": "debut_combat"
+      },
+      "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+      "parametres": {
+       "monstres_par_vague": "nombre de combattants",
+       "boss_vague": 1
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       },
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "TOX-176V4",
+      "porteur": null,
+      "nom": "Invulnérabilité à l’arrivée",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Arrivée d’une vague."
+      },
+      "effet": "Une vague arrivante est invulnérable pendant un tour.",
+      "parametres": {
+       "invulnerable_a_l_arrivee": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "TOX-176V5",
+      "porteur": null,
+      "nom": "PV réduits dès la vague 2",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Expédition de l’Audace, vagues 2 à 5."
+      },
+      "effet": "En expédition de l’Audace, les monstres ont 25 % de PV en moins dès la deuxième vague.",
+      "parametres": {
+       "pv_pourcent_des_vague": {
+        "a_partir_de": 2,
+        "pv_pourcent": 75
+       }
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 250
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "format": "meca-donjon/0.1",
+   "donjon": {
+    "id_donjon": 196,
+    "id_world_db": 196,
+    "nom": "Expédition de la Bravoure",
+    "nom_world_db": "Expedición de Bravura - Cueva de Toxoliat (es)",
+    "niveau": 180,
+    "boss": [
+     3752
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+     {
+      "position": 0,
+      "map": 239614487
+     }
+    ]
+   },
+   "sources": {
+    "G1": {
+     "titre": "Expédition de la Bravoure (DofusPourLesNoobs)",
+     "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\cave-du-toxoliath.md",
+     "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+    }
+   },
+   "monstres": [
+    {
+     "id": 3752,
+     "nom": "Toxoliath",
+     "nom_world_db": "Toxoliat (es)",
+     "role": "boss",
+     "pv": [
+      9700,
+      11000,
+      12000,
+      13000,
+      14000
+     ],
+     "sorts": [
+      4794,
+      4798,
+      4800,
+      4801
+     ],
+     "passifs": [
+      {
+       "sort": 4796,
+       "grade": 1,
+       "nom": "Toxmosis (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3735,
+     "nom": "Scoliopode",
+     "nom_world_db": "Escoliopendra (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4737,
+      4738,
+      4739
+     ]
+    },
+    {
+     "id": 3736,
+     "nom": "Puceronde",
+     "nom_world_db": "Pulgondo (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4741,
+      4742,
+      4743
+     ]
+    },
+    {
+     "id": 3737,
+     "nom": "Lucrane",
+     "nom_world_db": "Lucráneus (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4747,
+      4748
+     ],
+     "passifs": [
+      {
+       "sort": 4746,
+       "grade": 1,
+       "nom": "Caparazón Conservado (es)",
+       "source": "grades[].startingSpellId"
+      }
+     ]
+    },
+    {
+     "id": 3738,
+     "nom": "Éperfide",
+     "nom_world_db": "Perfácnida (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4751,
+      4752,
+      4753
+     ]
+    },
+    {
+     "id": 3739,
+     "nom": "Morfrelon",
+     "nom_world_db": "Maldabejorro (es)",
+     "role": "monstre",
+     "pv": [
+      4300,
+      4400,
+      4500,
+      4500,
+      4600
+     ],
+     "sorts": [
+      4754,
+      4755,
+      4757
+     ]
+    }
+   ],
+   "mecaniques": [
+    {
+     "id": "TOX-196A",
+     "porteur": null,
+     "nom": "Glyphes persistants et mortels",
+     "declencheur": {
+      "type": "debut_tour_cible"
+     },
+     "effet": "Chaque personnage pose un glyphe de 5 cases au début de son tour, persistant jusqu’à la fin du combat. Débuter ou finir dans un glyphe tue ; se séparer des alliés et sortir sans PM si Toxmose.",
+     "preuves": [
+      {
+       "source": "G1",
+       "ligne": 254
+      }
+     ]
+    }
+   ],
+   "succes": [],
+   "controles": [],
+   "non_dit": [
+    {
+     "quoi": "Sort serveur des glyphes de Bravoure",
+     "consequence": "Non identifié dans les passifs normaux ; pas de lien inventé."
+    },
+    {
+     "quoi": "Pool par vague",
+     "consequence": "Pool tiré de world.db via DungeonRooms/MapMobs ; ni ordre ni multiplicité prouvés. Le calendrier est hérité du combat classique, non répété dans la section expédition."
+    },
+    {
+     "quoi": "Réduction des PV non prouvée dans cette variante",
+     "consequence": "La section de cette expédition ne dit pas si les vagues ont des PV réduits ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction ajoutée."
+    },
+    {
+     "quoi": "Règles de base conservées pour l’expédition",
+     "consequence": "Les règles communes proviennent du combat classique du même guide ; la section expédition ne les redécrit pas toutes. Distinguer cette base conservée d’une preuve spécifique de variante."
+    }
+   ],
+   "vagues": {
+    "nombre": 5,
+    "tours": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "taille": "Vague 1 : boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; autant de monstres que de combattants aux vagues suivantes.",
+    "liste": [
+     {
+      "numero": 1,
+      "tour": 1,
+      "avec_boss": true,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3738,
+       3739
+      ]
+     },
+     {
+      "numero": 2,
+      "tour": 6,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3738,
+       3739
+      ]
+     },
+     {
+      "numero": 3,
+      "tour": 11,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3738,
+       3739
+      ]
+     },
+     {
+      "numero": 4,
+      "tour": 16,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3738,
+       3739
+      ]
+     },
+     {
+      "numero": 5,
+      "tour": 21,
+      "avec_boss": false,
+      "pool": [
+       3735,
+       3736,
+       3737,
+       3738,
+       3739
+      ]
+     }
+    ],
+    "regles": [
+     {
+      "id": "TOX-196V1",
+      "porteur": null,
+      "nom": "Calendrier des vagues",
+      "declencheur": {
+       "type": "tour_global",
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "tous_les": 5,
+       "a_partir_du_tour": 1
+      },
+      "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+      "parametres": {
+       "nombre_vagues": 5,
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "intervalle_tours": 5
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 100
+       }
+      ]
+     },
+     {
+      "id": "TOX-196V2",
+      "porteur": null,
+      "nom": "Vague suivante en avance",
+      "declencheur": {
+       "type": "vague_videe"
+      },
+      "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+      "parametres": {
+       "avance_si_vague_videe": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "TOX-196V3",
+      "porteur": null,
+      "nom": "Taille des vagues et place du boss",
+      "declencheur": {
+       "type": "debut_combat"
+      },
+      "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+      "parametres": {
+       "monstres_par_vague": "nombre de combattants",
+       "boss_vague": 1
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       },
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "TOX-196V4",
+      "porteur": null,
+      "nom": "Invulnérabilité à l’arrivée",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Arrivée d’une vague."
+      },
+      "effet": "Une vague arrivante est invulnérable pendant un tour.",
+      "parametres": {
+       "invulnerable_a_l_arrivee": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

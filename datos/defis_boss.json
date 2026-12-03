@@ -1,0 +1,2696 @@
+{
+ "_comentario": [
+  "Défis à script de boss (critère Ma= de la table du client) que le serveur sait surveiller (étape D1a-63).",
+  "Chaque règle porte ses réglages et la liste des défis qui la suivent ; un défi peut suivre plusieurs règles.",
+  "Fabriqué par developpement/D1a-63-.../essais/outils/classer.py depuis retos_3.6.10.10.json ; lu par",
+  "ChallengeWatcher (partie Jefes). Retirer un défi d'ici = il n'est plus surveillé, donc plus imposé.",
+  "Conditions : linea_/diagonal_ + contrario|companero (même ligne / même diagonale), contrario_entre:a:b et",
+  "companero_entre:a:b (un adversaire / un autre allié à une distance de a à b cases), ve_contrario (un adversaire",
+  "le voit), adyacente_alguien, adyacente_monstruo (à côté d'un des « monstruos »), casilla_inicial,",
+  "linea_victima, linea_o_diagonal_victima. Éléments : 1 terre, 2 feu, 3 eau, 4 air.",
+  "D1b-53, défis qui attendaient un signal du moteur (bus FightEvents.SaltaPor / Resucita / LlegaOleada / RetiraPuntos) :",
+  "tipos = empuje (poussée ou attirance), teletransporte, intercambio ; bando = aliados (les personnages) | enemigos",
+  "(sans invocations) | todos ; autor = aliados (camp du joueur, invocations comprises) | enemigos | vide (n'importe qui) ;",
+  "estados = ids d'états (74 Zombi, 218 Pacifiste, 534 Goule, 2069 Senbonzakura) ; caracteristicas : 1 PA, 23 PM, 19 PO.",
+  "D1b-59, défis propres à un boss (ChallengeWatcher.Propios) : hechizos = ids de sorts ; otros = d'autres monstres",
+  "(qui achève, à qui c'est le tour, qui invoque) ; excepto = monstres hors règle ; mientras = la règle ne vaut que si l'un",
+  "d'eux est en vie ; si_estados = la règle ne vaut que pour qui a l'un de ces états ; al_menos = doit arriver une fois ;",
+  "tipo = prohibido | obligatorio (défaut) | visto | tras_visto | mismo_autor | inicio | fin | todos selon la règle.",
+  "États : 1860 souffle du Wukin, 1861 du Wukang, 1869 Rinku, 1870 invisible (Kurookin), 1959 Armure de vent, 1965/375 Air",
+  "contraire, 2024/2025 pupilles du Majaro, 2084 Demi-lune réfléchissante, 4256 Enfoncement (Shin Larva), 76 Insoignable,",
+  "17 Séparé, 29/30 glyphes impair/pair, 74 Zombi, 1587-1614 maladies (Corruption).",
+  "D1b-124 (lot J06), scripts officiels : le client porte pour chaque défi Ma= des sorts qui le valident (effet 2876) ou",
+  "l'invalident (2877). « fuente » dit le sort et le rang lus ; aucune règle neuve sans « fuente » (test DefisScriptsTests).",
+  "Conditions de plus : en_estado (un des « estados »), en_glifo (un glyphe d'un des « hechizos »), en_estado_o_glifo.",
+  "zonas = cases de départ (inicio) et cases où finir (fin). desde_turno : un 2877 du script avant cette ronde est oublié.",
+  "ignora_2877 : le défi est jugé par sa seule règle, le 2877 du script est oublié (source dans fuente).",
+  "Non branché : 2086 (l'état 6311 n'a pas de lanceur dans les données du client). 763 (SC=hc0,e,t) suit l'Élémentaire 20 par sa description identique depuis D1b-233n (ChallengeWatcher.MismaDescripcion)."
+ ],
+ "reglas": [
+  {
+   "debe": [
+    "contrario_entre:3:7"
+   ],
+   "desde_turno": 2,
+   "monstruos": [
+    2593,
+    6323
+   ],
+   "regla": "inicio_turno_enemigo",
+   "retos": [
+    481
+   ]
+  },
+  {
+   "elementos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "fuente": "Client 3.6.10.11, description du défi (les ennemis achevés) ; le Bourgeon (6328) se tue lui-même (Germe 16951) et son script 17071 → 17077 rang 1 donne 2877 sans faute du joueur : le 2877 est ignoré, cette règle juge sans les invocations (D1b-124, QUESTIONS 3).",
+   "ignora_2877": true,
+   "regla": "elementos_antes_de_caer",
+   "retos": [
+    484
+   ]
+  },
+  {
+   "regla": "dano_prohibido",
+   "tipo": "distancia",
+   "retos": [
+    485,
+    1050,
+    1066,
+    1404
+   ]
+  },
+  {
+   "desde_turno": 2,
+   "fuente": "Client 3.6.10.11, script 17347 rang 1 → 17348 (déclencheur TB, délai 1) : le contrôle commence à la ronde 2 (D1b-124, QUESTIONS 4).",
+   "monstruos": [
+    2477,
+    6392
+   ],
+   "prohibido": [
+    "ve_contrario"
+   ],
+   "regla": "inicio_turno_enemigo",
+   "retos": [
+    504
+   ]
+  },
+  {
+   "desde_turno": 2,
+   "monstruos": [
+    2469,
+    6384
+   ],
+   "prohibido": [
+    "contrario_entre:0:6"
+   ],
+   "regla": "inicio_turno_enemigo",
+   "retos": [
+    512
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "regla": "nadie_cae_antes_del_turno",
+   "turno": 6,
+   "retos": [
+    525
+   ]
+  },
+  {
+   "regla": "ganar_antes_del_turno",
+   "turno": 6,
+   "retos": [
+    526,
+    527
+   ]
+  },
+  {
+   "bando": "todos",
+   "regla": "nadie_cae_antes_del_turno",
+   "turno": 6,
+   "retos": [
+    528
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "regla": "sin_curas",
+   "retos": [
+    980
+   ]
+  },
+  {
+   "regla": "invocaciones_enemigas_intactas",
+   "retos": [
+    982,
+    993,
+    994,
+    995,
+    996,
+    998,
+    999,
+    1000,
+    1001,
+    1103
+   ]
+  },
+  {
+   "monstruos": [
+    3238
+   ],
+   "regla": "sin_ilusiones_al_empezar",
+   "retos": [
+    983
+   ]
+  },
+  {
+   "atacante_debe": [
+    "linea_victima"
+   ],
+   "regla": "al_danar",
+   "retos": [
+    984
+   ]
+  },
+  {
+   "prohibido": [
+    "linea_contrario",
+    "linea_companero"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    985
+   ]
+  },
+  {
+   "debe": [
+    "adyacente_alguien"
+   ],
+   "desde_turno": 2,
+   "regla": "inicio_turno_enemigo",
+   "retos": [
+    986
+   ]
+  },
+  {
+   "monstruos": [
+    252
+   ],
+   "porcentaje": 50,
+   "regla": "matar_con_jefe_bajo",
+   "retos": [
+    988
+   ]
+  },
+  {
+   "monstruos": [
+    252
+   ],
+   "regla": "monstruo_el_ultimo",
+   "retos": [
+    988
+   ]
+  },
+  {
+   "debe": [
+    "adyacente_monstruo"
+   ],
+   "desde_turno": 2,
+   "monstruos": [
+    1027
+   ],
+   "regla": "inicio_turno_aliado",
+   "retos": [
+    989
+   ]
+  },
+  {
+   "monstruos": [
+    1027
+   ],
+   "regla": "monstruo_el_ultimo",
+   "retos": [
+    989
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "regla": "sin_dano_de_empuje",
+   "retos": [
+    990
+   ]
+  },
+  {
+   "regla": "al_danar",
+   "victima_debe": [
+    "adyacente_alguien"
+   ],
+   "retos": [
+    997
+   ]
+  },
+  {
+   "regla": "sin_danar_con_invocaciones",
+   "retos": [
+    1003
+   ]
+  },
+  {
+   "atacante_prohibido": [
+    "companero_entre:1:3"
+   ],
+   "regla": "al_danar",
+   "retos": [
+    1005
+   ]
+  },
+  {
+   "monstruos": [
+    4621
+   ],
+   "regla": "dano_prohibido",
+   "tipo": "distancia",
+   "retos": [
+    1007
+   ]
+  },
+  {
+   "bando": "aliados",
+   "regla": "sin_dano_de_empuje",
+   "retos": [
+    1008,
+    1013,
+    1071
+   ]
+  },
+  {
+   "atacante_prohibido": [
+    "contrario_entre:1:3"
+   ],
+   "regla": "al_danar",
+   "retos": [
+    1010
+   ]
+  },
+  {
+   "max": 3,
+   "regla": "ataques_por_turno",
+   "retos": [
+    1015
+   ]
+  },
+  {
+   "debe": [
+    "ve_contrario"
+   ],
+   "desde_turno": 2,
+   "regla": "inicio_turno_enemigo",
+   "retos": [
+    1016
+   ]
+  },
+  {
+   "monstruos": [
+    3652
+   ],
+   "regla": "monstruo_el_ultimo",
+   "retos": [
+    1017
+   ]
+  },
+  {
+   "monstruos": [
+    3752
+   ],
+   "regla": "monstruo_el_ultimo",
+   "retos": [
+    1062
+   ]
+  },
+  {
+   "monstruos": [
+    8047
+   ],
+   "regla": "monstruo_el_ultimo",
+   "retos": [
+    2093
+   ]
+  },
+  {
+   "regla": "danado_entre_sus_turnos",
+   "retos": [
+    1021
+   ]
+  },
+  {
+   "monstruos": [
+    939
+   ],
+   "regla": "jefe_sin_dano_antes",
+   "retos": [
+    1022
+   ]
+  },
+  {
+   "debe": [
+    "contrario_entre:1:5"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1023
+   ]
+  },
+  {
+   "regla": "turno_sin_pm_antes_de_caer",
+   "retos": [
+    1026
+   ]
+  },
+  {
+   "regla": "enemigos_no_se_danan",
+   "retos": [
+    1029
+   ]
+  },
+  {
+   "debe": [
+    "casilla_inicial"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1033
+   ]
+  },
+  {
+   "debe": [
+    "linea_contrario"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1037
+   ]
+  },
+  {
+   "prohibido": [
+    "diagonal_contrario",
+    "diagonal_companero"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1045
+   ]
+  },
+  {
+   "max": 1,
+   "regla": "ataques_por_turno",
+   "retos": [
+    1051
+   ]
+  },
+  {
+   "prohibido": [
+    "companero_entre:1:4"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1053
+   ]
+  },
+  {
+   "prohibido": [
+    "linea_contrario"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1054
+   ]
+  },
+  {
+   "debe": [
+    "diagonal_contrario"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1056
+   ]
+  },
+  {
+   "prohibido": [
+    "linea_contrario",
+    "diagonal_contrario"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1059
+   ]
+  },
+  {
+   "prohibido": [
+    "linea_companero"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1060
+   ]
+  },
+  {
+   "prohibido": [
+    "companero_entre:1:3"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1061
+   ]
+  },
+  {
+   "bando": "aliados",
+   "regla": "sin_curas",
+   "retos": [
+    1063
+   ]
+  },
+  {
+   "regla": "invocaciones_aliadas_vivas",
+   "retos": [
+    1067
+   ]
+  },
+  {
+   "regla": "dano_prohibido",
+   "tipo": "cuerpo_a_cuerpo",
+   "retos": [
+    1073
+   ]
+  },
+  {
+   "debe": [
+    "linea_contrario"
+   ],
+   "o_al_empezar": true,
+   "regla": "fin_de_turno",
+   "retos": [
+    1074
+   ]
+  },
+  {
+   "atacante_debe": [
+    "linea_o_diagonal_victima"
+   ],
+   "regla": "al_danar",
+   "retos": [
+    1075
+   ]
+  },
+  {
+   "debe": [
+    "linea_companero"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    1080
+   ]
+  },
+  {
+   "regla": "invocaciones_enemigas_no_rematadas",
+   "retos": [
+    1100,
+    1101,
+    1102
+   ]
+  },
+  {
+   "max": 1,
+   "regla": "personajes_max",
+   "retos": [
+    1921,
+    1922,
+    1923,
+    1924,
+    1925,
+    1926,
+    1927,
+    1928,
+    1929,
+    1930,
+    1931,
+    1932,
+    1933,
+    1934,
+    1935,
+    1936,
+    1937,
+    1938,
+    1939,
+    1940,
+    1941,
+    1942,
+    1943,
+    1944,
+    1945,
+    1946,
+    1947,
+    1948,
+    1949,
+    1950,
+    1951,
+    1952,
+    1953,
+    1954,
+    1955,
+    1956,
+    1957,
+    1958,
+    1959,
+    1960,
+    1961,
+    1962,
+    1963,
+    1964,
+    1965,
+    1966,
+    1967,
+    1968,
+    1969,
+    1970,
+    1971,
+    1972,
+    1973,
+    1974,
+    1975,
+    1976,
+    1977,
+    1978,
+    1979,
+    1980,
+    1981,
+    1982,
+    1983,
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043
+   ]
+  },
+  {
+   "bando": "aliados",
+   "regla": "sin_desplazar",
+   "retos": [
+    486,
+    1267
+   ],
+   "tipos": [
+    "empuje",
+    "teletransporte",
+    "intercambio"
+   ]
+  },
+  {
+   "autor": "aliados",
+   "bando": "enemigos",
+   "regla": "sin_desplazar",
+   "retos": [
+    1039,
+    1058,
+    1064
+   ],
+   "tipos": [
+    "empuje",
+    "teletransporte",
+    "intercambio"
+   ]
+  },
+  {
+   "autor": "aliados",
+   "bando": "enemigos",
+   "regla": "sin_desplazar",
+   "retos": [
+    1049
+   ],
+   "tipos": [
+    "empuje"
+   ]
+  },
+  {
+   "autor": "aliados",
+   "bando": "enemigos",
+   "estados": [
+    74
+   ],
+   "regla": "sin_desplazar",
+   "retos": [
+    1065
+   ],
+   "tipos": [
+    "empuje",
+    "teletransporte",
+    "intercambio"
+   ]
+  },
+  {
+   "caracteristicas": [
+    23
+   ],
+   "regla": "sin_retirar_puntos",
+   "retos": [
+    1039
+   ]
+  },
+  {
+   "caracteristicas": [
+    1,
+    23,
+    19
+   ],
+   "regla": "sin_retirar_puntos",
+   "retos": [
+    1058,
+    1064
+   ]
+  },
+  {
+   "desde_turno": 2,
+   "monstruos": [
+    928
+   ],
+   "regla": "desplazado_cada_ronda",
+   "retos": [
+    979
+   ]
+  },
+  {
+   "monstruos": [
+    230
+   ],
+   "regla": "matar_tras_intercambio",
+   "retos": [
+    1009
+   ],
+   "turno": 2
+  },
+  {
+   "regla": "desplazar_al_que_desplaza",
+   "retos": [
+    1011
+   ],
+   "tipos": [
+    "empuje",
+    "teletransporte",
+    "intercambio"
+   ]
+  },
+  {
+   "regla": "sin_dano_tras_desplazar",
+   "retos": [
+    1032
+   ]
+  },
+  {
+   "regla": "desplazado_antes_de_dano",
+   "retos": [
+    1035
+   ]
+  },
+  {
+   "max": 1,
+   "regla": "desplazado_max_entre_turnos",
+   "retos": [
+    1038
+   ],
+   "tipos": [
+    "empuje",
+    "teletransporte",
+    "intercambio"
+   ]
+  },
+  {
+   "monstruos": [
+    4453
+   ],
+   "regla": "intercambio_entre_sus_turnos",
+   "retos": [
+    1081
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "estados": [
+    2069
+   ],
+   "monstruos": [
+    6385
+   ],
+   "regla": "estado_prohibido",
+   "retos": [
+    513
+   ]
+  },
+  {
+   "bando": "aliados",
+   "estados": [
+    218
+   ],
+   "regla": "estado_prohibido",
+   "retos": [
+    1070,
+    1072
+   ]
+  },
+  {
+   "estados": [
+    534
+   ],
+   "regla": "estado_obligatorio",
+   "retos": [
+    1084
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "max": 2,
+   "regla": "resurrecciones_max",
+   "retos": [
+    1083
+   ]
+  },
+  {
+   "regla": "oleada_limpia",
+   "retos": [
+    1055
+   ]
+  },
+  {
+   "monstruos": [
+    4967
+   ],
+   "oleada": 3,
+   "regla": "monstruo_antes_de_oleada",
+   "retos": [
+    1085
+   ]
+  },
+  {
+   "monstruos": [
+    2510,
+    2590,
+    2591,
+    2592,
+    6203,
+    6229,
+    6230,
+    6231,
+    6247,
+    6275,
+    6276,
+    6277,
+    6278,
+    6279,
+    6280,
+    6370,
+    6371,
+    6372,
+    6505,
+    6506,
+    6507,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "otros": [
+    6233,
+    6234
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    451
+   ]
+  },
+  {
+   "al_menos": true,
+   "monstruos": [
+    2510,
+    2590,
+    2591,
+    2592,
+    6203,
+    6229,
+    6230,
+    6231,
+    6247,
+    6275,
+    6276,
+    6277,
+    6278,
+    6279,
+    6280,
+    6370,
+    6371,
+    6372,
+    6505,
+    6506,
+    6507,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "otros": [
+    2510,
+    2590,
+    2591,
+    2592,
+    6203,
+    6229,
+    6230,
+    6231,
+    6247,
+    6275,
+    6276,
+    6277,
+    6278,
+    6279,
+    6280,
+    6370,
+    6371,
+    6372,
+    6505,
+    6506,
+    6507,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    452
+   ]
+  },
+  {
+   "autor": "aliados",
+   "monstruos": [
+    6233,
+    6234
+   ],
+   "regla": "no_rematar",
+   "retos": [
+    453
+   ]
+  },
+  {
+   "monstruos": [
+    2510,
+    2591,
+    2592,
+    6229,
+    6230,
+    6231,
+    6247,
+    6275,
+    6276,
+    6277,
+    6278,
+    6279,
+    6280,
+    6370,
+    6371,
+    6505,
+    6506,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "otros": [
+    6203,
+    6372,
+    6507,
+    2590
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    457
+   ]
+  },
+  {
+   "monstruos": [
+    2510,
+    2590,
+    2591,
+    6203,
+    6230,
+    6231,
+    6247,
+    6276,
+    6277,
+    6278,
+    6279,
+    6280,
+    6370,
+    6372,
+    6505,
+    6506,
+    6507,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "otros": [
+    6229,
+    6275,
+    6371,
+    2592
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    458
+   ]
+  },
+  {
+   "monstruos": [
+    2510,
+    2590,
+    2592,
+    6203,
+    6229,
+    6231,
+    6247,
+    6275,
+    6276,
+    6278,
+    6279,
+    6280,
+    6371,
+    6372,
+    6505,
+    6507,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "otros": [
+    6230,
+    6277,
+    6370,
+    6506,
+    2591
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    459
+   ]
+  },
+  {
+   "monstruos": [
+    2590,
+    2591,
+    2592,
+    6203,
+    6229,
+    6230,
+    6247,
+    6275,
+    6277,
+    6278,
+    6279,
+    6280,
+    6370,
+    6371,
+    6372,
+    6506,
+    6507,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "otros": [
+    6231,
+    6276,
+    6505,
+    2510
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    460
+   ]
+  },
+  {
+   "min": 2,
+   "monstruos": [
+    2510,
+    2590,
+    2591,
+    2592,
+    6203,
+    6229,
+    6230,
+    6231,
+    6247,
+    6275,
+    6276,
+    6277,
+    6278,
+    6279,
+    6280,
+    6370,
+    6371,
+    6372,
+    6505,
+    6506,
+    6507,
+    6662,
+    6663,
+    6664,
+    6665
+   ],
+   "otros": [
+    6233,
+    6234
+   ],
+   "regla": "matar_varios",
+   "retos": [
+    461
+   ],
+   "tipo": "mismo_autor"
+  },
+  {
+   "monstruos": [
+    6233,
+    6234
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    1036
+   ]
+  },
+  {
+   "estados": [
+    1860
+   ],
+   "regla": "monstruos_primero",
+   "retos": [
+    467
+   ]
+  },
+  {
+   "estados": [
+    1861
+   ],
+   "regla": "monstruos_primero",
+   "retos": [
+    468
+   ]
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    1870
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 17028 (masques F2398,F6215,F6419,F6638).",
+   "monstruos": [
+    2398,
+    6215,
+    6419,
+    6638
+   ],
+   "regla": "matar_en_estado",
+   "retos": [
+    469
+   ]
+  },
+  {
+   "hechizos": [
+    16649
+   ],
+   "regla": "trampa_prohibida",
+   "retos": [
+    470
+   ]
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    1959
+   ],
+   "regla": "dano_en_estado",
+   "retos": [
+    471
+   ],
+   "tipo": "prohibido"
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    1869
+   ],
+   "regla": "matar_en_estado",
+   "retos": [
+    472
+   ],
+   "si_estados": [
+    1861
+   ]
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    1965,
+    375
+   ],
+   "regla": "matar_en_estado",
+   "retos": [
+    478
+   ],
+   "si_estados": [
+    1860
+   ]
+  },
+  {
+   "estados": [
+    1860
+   ],
+   "regla": "dano_prohibido",
+   "retos": [
+    1041
+   ],
+   "tipo": "distancia"
+  },
+  {
+   "estados": [
+    1861
+   ],
+   "regla": "dano_prohibido",
+   "retos": [
+    1041
+   ],
+   "tipo": "cuerpo_a_cuerpo"
+  },
+  {
+   "min": 2,
+   "monstruos": [
+    2414,
+    2434,
+    2527,
+    2598,
+    6219,
+    6220,
+    6221,
+    6222,
+    6223
+   ],
+   "regla": "matar_varios",
+   "retos": [
+    480
+   ]
+  },
+  {
+   "regla": "memoria_elemental",
+   "retos": [
+    483
+   ]
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    2025
+   ],
+   "monstruos": [
+    6389,
+    2564
+   ],
+   "regla": "dano_en_estado",
+   "retos": [
+    497
+   ],
+   "tipo": "prohibido"
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    2024,
+    2025
+   ],
+   "monstruos": [
+    6389,
+    2564
+   ],
+   "regla": "matar_en_estado",
+   "retos": [
+    498
+   ],
+   "tipo": "prohibido"
+  },
+  {
+   "hechizos": [
+    17295
+   ],
+   "monstruos": [
+    6396
+   ],
+   "otros": [
+    6395
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    499
+   ]
+  },
+  {
+   "min": 8,
+   "monstruos": [
+    6396
+   ],
+   "otros": [
+    6390,
+    2483
+   ],
+   "regla": "invocaciones_min",
+   "retos": [
+    500
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, description du défi et script 17463 rang 1 (début de tour → 17459 rang 6 = 2877, masque « g,P » : l'invocation du lanceur). Le moteur lit « P » comme une condition sur les seules invocations et casse le défi à chaque tour : le 2877 est ignoré, cette règle juge la même chose.",
+   "ignora_2877": true,
+   "monstruos": [
+    6401
+   ],
+   "regla": "invocacion_antes_del_invocador",
+   "retos": [
+    502
+   ]
+  },
+  {
+   "hechizos": [
+    17295
+   ],
+   "regla": "hechizo_prohibido",
+   "retos": [
+    506,
+    1057
+   ]
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    2084
+   ],
+   "monstruos": [
+    6383,
+    6459,
+    6460,
+    2370
+   ],
+   "regla": "matar_en_estado",
+   "retos": [
+    511
+   ]
+  },
+  {
+   "desde_turno": 2,
+   "monstruos": [
+    6386,
+    6458,
+    2374
+   ],
+   "regla": "atacado_a_distancia_entre_sus_turnos",
+   "retos": [
+    514
+   ]
+  },
+  {
+   "hechizos": [
+    17437
+   ],
+   "monstruos": [
+    6387,
+    6463
+   ],
+   "regla": "lanza_cada_turno",
+   "retos": [
+    515
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "excepto": [
+    6388
+   ],
+   "hechizos": [
+    17295
+   ],
+   "regla": "sin_efecto_de_hechizo",
+   "retos": [
+    1052
+   ]
+  },
+  {
+   "monstruos": [
+    6655,
+    6689
+   ],
+   "regla": "sin_invocar",
+   "retos": [
+    534
+   ]
+  },
+  {
+   "monstruos": [
+    4051
+   ],
+   "prohibido": [
+    "adyacente_alguien"
+   ],
+   "regla": "fin_turno_enemigo",
+   "retos": [
+    977
+   ]
+  },
+  {
+   "monstruos": [
+    4052
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    977
+   ]
+  },
+  {
+   "bando": "todos",
+   "monstruos": [
+    4052
+   ],
+   "regla": "sin_desplazar",
+   "retos": [
+    977
+   ],
+   "tipos": [
+    "empuje"
+   ]
+  },
+  {
+   "max": 1,
+   "monstruos": [
+    78,
+    79,
+    4820,
+    4821
+   ],
+   "regla": "invocacion_max_turnos",
+   "retos": [
+    978
+   ]
+  },
+  {
+   "monstruos": [
+    2976
+   ],
+   "regla": "no_rematar",
+   "retos": [
+    981
+   ]
+  },
+  {
+   "estados": [
+    76
+   ],
+   "regla": "rematador_en_estado",
+   "retos": [
+    987
+   ]
+  },
+  {
+   "estados": [
+    4256
+   ],
+   "monstruos": [
+    457
+   ],
+   "regla": "dano_atacante_en_estado",
+   "retos": [
+    991
+   ]
+  },
+  {
+   "autor": "aliados",
+   "excepto": [
+    180
+   ],
+   "mientras": [
+    3458
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    1002
+   ]
+  },
+  {
+   "monstruos": [
+    3997
+   ],
+   "regla": "invocacion_antes_del_invocador",
+   "retos": [
+    1012
+   ]
+  },
+  {
+   "bando": "aliados",
+   "hechizos": [
+    607
+   ],
+   "regla": "sin_efecto_de_hechizo",
+   "retos": [
+    1014
+   ]
+  },
+  {
+   "monstruos": [
+    2815,
+    2816,
+    2817,
+    2818
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    1018
+   ]
+  },
+  {
+   "monstruos": [
+    3477,
+    3478,
+    3479,
+    3480,
+    3481
+   ],
+   "regla": "orden_de_invocacion",
+   "retos": [
+    1019
+   ]
+  },
+  {
+   "max": 2,
+   "monstruos": [
+    1084
+   ],
+   "otros": [
+    1071
+   ],
+   "regla": "max_vivos",
+   "retos": [
+    1020
+   ],
+   "tipo": "inicio"
+  },
+  {
+   "bando": "aliados",
+   "max": 1,
+   "otros": [
+    6328
+   ],
+   "regla": "dano_de_monstruo",
+   "retos": [
+    1024
+   ]
+  },
+  {
+   "mientras": [
+    120
+   ],
+   "monstruos": [
+    121
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    1028
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26020 rang 1 (F5815..F5818). Invocations de 854 : sort 14082 rang 1.",
+   "max": 2,
+   "monstruos": [
+    5815,
+    5816,
+    5817,
+    5818
+   ],
+   "regla": "invocacion_max_turnos",
+   "retos": [
+    1031
+   ]
+  },
+  {
+   "bando": "aliados",
+   "fuente": "Client 3.6.10.11, script du défi : 26021 rangs 1 et 2 (dommages reçus, auteur F5815..F5818).",
+   "max": 0,
+   "otros": [
+    5815,
+    5816,
+    5817,
+    5818
+   ],
+   "regla": "dano_de_monstruo",
+   "retos": [
+    1031
+   ]
+  },
+  {
+   "bando": "aliados",
+   "hechizos": [
+    1019
+   ],
+   "regla": "sin_efecto_de_hechizo",
+   "retos": [
+    1043
+   ]
+  },
+  {
+   "bando": "aliados",
+   "max": 0,
+   "otros": [
+    2955
+   ],
+   "regla": "dano_de_monstruo",
+   "retos": [
+    1044
+   ]
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    29,
+    30
+   ],
+   "regla": "dano_en_estado",
+   "retos": [
+    1047
+   ]
+  },
+  {
+   "bando": "aliados",
+   "hechizos": [
+    812
+   ],
+   "regla": "sin_efecto_de_hechizo",
+   "retos": [
+    1048
+   ]
+  },
+  {
+   "estados": [
+    74
+   ],
+   "max": 5,
+   "regla": "matar_lejos_en_estado",
+   "retos": [
+    1069
+   ]
+  },
+  {
+   "max": 0,
+   "monstruos": [
+    3822
+   ],
+   "regla": "invocacion_max_turnos",
+   "retos": [
+    1077
+   ],
+   "tipo": "todos"
+  },
+  {
+   "regla": "todos_misma_ronda",
+   "retos": [
+    1078
+   ]
+  },
+  {
+   "estados": [
+    1587,
+    1588,
+    1589,
+    1590,
+    1591,
+    1592,
+    1594,
+    1595,
+    1596,
+    1597,
+    1598,
+    1599,
+    1600,
+    1601,
+    1602,
+    1603,
+    1604,
+    1605,
+    1606,
+    1607,
+    1608,
+    1609,
+    1610,
+    1611,
+    1612,
+    1613,
+    1614,
+    1615,
+    1616,
+    1617,
+    1618,
+    1619,
+    1620,
+    1621
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26047 rang 2 (attaquant E1615..E1621). Maladies nommées : états 1587-1592 et 1594-1614 ; 1593 n'en est pas une (Invocation Osamodas).",
+   "regla": "dano_atacante_en_estado",
+   "retos": [
+    1090
+   ],
+   "tipo": "prohibido"
+  },
+  {
+   "autor": "aliados",
+   "monstruos": [
+    5979,
+    6007
+   ],
+   "regla": "no_rematar",
+   "retos": [
+    1091
+   ]
+  },
+  {
+   "monstruos": [
+    5990
+   ],
+   "regla": "monstruos_primero",
+   "retos": [
+    1092
+   ]
+  },
+  {
+   "autor": "aliados",
+   "monstruos": [
+    6793,
+    6794
+   ],
+   "regla": "no_rematar",
+   "retos": [
+    1097
+   ]
+  },
+  {
+   "max": 1,
+   "monstruos": [
+    849
+   ],
+   "otros": [
+    1179
+   ],
+   "regla": "max_vivos",
+   "retos": [
+    1278
+   ],
+   "tipo": "fin"
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    17
+   ],
+   "monstruos": [
+    872
+   ],
+   "regla": "dano_en_estado",
+   "retos": [
+    1279
+   ],
+   "tipo": "tras_visto"
+  },
+  {
+   "estados": [
+    17
+   ],
+   "monstruos": [
+    872
+   ],
+   "regla": "matar_en_estado",
+   "retos": [
+    1279
+   ],
+   "tipo": "visto"
+  },
+  {
+   "monstruos": [
+    1189,
+    1190,
+    1191,
+    1192,
+    1193
+   ],
+   "otros": [
+    1194
+   ],
+   "regla": "uno_antes_de",
+   "retos": [
+    1280
+   ]
+  },
+  {
+   "autor": "aliados",
+   "monstruos": [
+    5667
+   ],
+   "regla": "sin_vivos_al_matar",
+   "retos": [
+    1406
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 25976 rangs 1 à 3 (F4279,F4280,F4281, DM, état 4263 retiré à leur fin de tour → 2877). Invocations de 4278 : sort 6278 rang 1 ; la mutation part sur DM (6281 rang 1).",
+   "max": 1,
+   "monstruos": [
+    4279,
+    4280,
+    4281
+   ],
+   "regla": "golpes_cerca_max",
+   "retos": [
+    1025
+   ]
+  },
+  {
+   "estados": [
+    1559
+   ],
+   "desde_turno": 2,
+   "fuente": "Client 3.6.10.11, script du défi : 26056 rangs 1 et 2 (F5990, fin de tour avec un délai de 1, donc dès la ronde 2, sans 1559 « Collecte » → 2877).",
+   "monstruos": [
+    5990
+   ],
+   "regla": "fin_turno_monstruo_en_estado",
+   "retos": [
+    1092
+   ]
+  },
+  {
+   "bando": "aliados",
+   "estados": [
+    4271
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 25986 rangs 1 et 2 (EON4271 → 2877) ; 4271 posé par Kawabunga 1019.",
+   "regla": "estado_prohibido",
+   "retos": [
+    1043
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "estados": [
+    2020
+   ],
+   "excepto": [
+    6388
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26083 rang 1 (EON2020, f6388 → 2877) ; 2020 posé par 17292 rang 1, lancé par la Lanterne 17295.",
+   "regla": "estado_prohibido",
+   "retos": [
+    1052
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, défis 225, 296, 395 : critère Tc=0,0 et description « que des dégâts et soins de sorts durant leurs tours ».",
+   "regla": "solo_hechizos",
+   "retos": [
+    225,
+    296,
+    395
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, défi 355 : critère CK#4264,1|CK#4265,1 et description « achevé en premier ».",
+   "monstruos": [
+    4264,
+    4265
+   ],
+   "regla": "uno_cae_primero",
+   "retos": [
+    355
+   ]
+  },
+  {
+   "debe": [
+    "contrario_entre:2:5"
+   ],
+   "fuente": "Client 3.6.10.11, défi 488 : critère TD>1,e0,e1&TD<6,e0,e1 ; invalidé aussi par le sort 17128 rang 4.",
+   "prohibido": [
+    "contrario_entre:1:1"
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    488
+   ]
+  },
+  {
+   "autor": "aliados",
+   "excepto": [
+    1188
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26075 rangs 1 à 3 (f1188 touché → 2877, mort de F1188 → 2876) ; critère CK#1188,1&Ma=1.",
+   "mientras": [
+    1188
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    1030
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 16707 rang 1 pose les glyphes de début de tour 17032 ; 17032 rang 9 → 2877. Masque « m » : le glyphe d'un autre.",
+   "hechizos": [
+    17032
+   ],
+   "monstruos": [
+    2414,
+    2434,
+    2527,
+    2598,
+    6218,
+    6219,
+    6220,
+    6221,
+    6222,
+    6223
+   ],
+   "regla": "glifo_prohibido_al_empezar",
+   "retos": [
+    473
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 16705 (Jarre 6225) → 17036 rangs 1 à 4 (dix morts → 2876) ; description : achevées par les alliés.",
+   "min": 10,
+   "monstruos": [
+    6225
+   ],
+   "regla": "victimas_min",
+   "retos": [
+    474
+   ]
+  },
+  {
+   "debe": [
+    "en_estado",
+    "adyacente_monstruo"
+   ],
+   "estados": [
+    3458
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 16700 rang 1 (état 3458, fin de tour) → rang 3 (F6222,F2527 à côté) → rang 4 = 2876.",
+   "monstruos": [
+    2527,
+    6222
+   ],
+   "regla": "fin_de_turno_una_vez",
+   "retos": [
+    475
+   ]
+  },
+  {
+   "debe": [
+    "en_glifo"
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 16694 rang 2 pose le glyphe de début de tour 17054 au centre ; 17054 rang 3 = 2876.",
+   "hechizos": [
+    17054
+   ],
+   "regla": "inicio_turno_una_vez",
+   "retos": [
+    476
+   ]
+  },
+  {
+   "debe": [
+    "en_estado"
+   ],
+   "desde_turno": 2,
+   "estados": [
+    1976
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17031 → 17037 rangs 1 à 3 (début de tour sans 1976 → 2877) ; 1976 posé par Percusseins 16698.",
+   "monstruos": [
+    2414,
+    6221
+   ],
+   "regla": "inicio_turno_aliado",
+   "retos": [
+    477
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17031 → 17048 rangs 2 et 3 ; Henshinobi 16690 pose 1977 et les images.",
+   "hechizos": [
+    16690
+   ],
+   "monstruos": [
+    6219,
+    6361
+   ],
+   "regla": "dano_tras_hechizo",
+   "retos": [
+    479
+   ]
+  },
+  {
+   "estados": [
+    1988
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17071 → 17074 (mort sans 1988 → 2877) ; Bulbronce 16927 pose 1988 le temps du renvoi.",
+   "hechizos": [
+    16927
+   ],
+   "monstruos": [
+    2415,
+    6321
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    482
+   ]
+  },
+  {
+   "debe": [
+    "en_estado_o_glifo"
+   ],
+   "desde_turno": 2,
+   "estados": [
+    1896
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17127 → 17130 (fin de tour sans 1896 → 17128 rang 3 = 2877) ; 1896 posé par 16632, 16640, 16655, 16666, 16672.",
+   "hechizos": [
+    16632,
+    16640,
+    16655,
+    16666,
+    16672
+   ],
+   "regla": "fin_de_turno",
+   "retos": [
+    487
+   ]
+  },
+  {
+   "estados": [
+    2067
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17338 pose 2067 sur qui porte 2031, 21708 le relit vivant → 17459 rang 5 = 2876.",
+   "regla": "sobrevivir_al_estado",
+   "retos": [
+    501
+   ]
+  },
+  {
+   "estados": [
+    2042
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17464 (mort sans 2042 « +10 ») → 17459 rang 7 = 2877.",
+   "monstruos": [
+    2477,
+    6392
+   ],
+   "regla": "matar_en_estado",
+   "retos": [
+    503
+   ]
+  },
+  {
+   "desde_turno": 2,
+   "estados": [
+    2020
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17368 : EON2020 → 17370 (2071) ; début de tour sans 2071 → 17459 rang 9 = 2877. 17465 n'a pas de délai et 2071 n'est posé qu'à la fin de son tour : le 2877 casse dès le premier début de tour, il est ignoré, cette règle juge la même chose dès la ronde 2.",
+   "ignora_2877": true,
+   "monstruos": [
+    6393
+   ],
+   "regla": "estado_entre_sus_turnos",
+   "retos": [
+    505
+   ]
+  },
+  {
+   "debe": [
+    "en_estado"
+   ],
+   "estados": [
+    2020
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 17467 rang 2 (fin de tour sans 2020 → 17459 rang 11 = 2877) ; 2020 posé par la Lanterne (17292).",
+   "regla": "fin_de_turno",
+   "retos": [
+    507
+   ]
+  },
+  {
+   "estados": [
+    2114
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 18455 → 18864 rang 2 (début de tour du Lotus, un E2202 sans 2114) → 18863 rang 1 = 2877.",
+   "monstruos": [
+    6473,
+    6474,
+    6475,
+    6476,
+    6477,
+    6478
+   ],
+   "regla": "todos_en_estado_antes_de_su_turno",
+   "retos": [
+    522
+   ],
+   "si_estados": [
+    2202
+   ]
+  },
+  {
+   "estados": [
+    2114
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 18419 → 18864 rang 4 (début de tour du Lotus, un E2201 sans 2114) → 18863 rang 8 = 2877.",
+   "monstruos": [
+    6467,
+    6468,
+    6469,
+    6470,
+    6471,
+    6472
+   ],
+   "regla": "todos_en_estado_antes_de_su_turno",
+   "retos": [
+    529
+   ],
+   "si_estados": [
+    2201
+   ]
+  },
+  {
+   "estados": [
+    2114
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 18865 (mort → 18863 rang 2 = 2877), retiré à la fin du Lotus 2114 si la vie est à 100 % (18419 rang 3).",
+   "monstruos": [
+    6467,
+    6468,
+    6469,
+    6470,
+    6471,
+    6473,
+    6474,
+    6475,
+    6476,
+    6477
+   ],
+   "regla": "regenerado_antes_de_caer",
+   "retos": [
+    523
+   ]
+  },
+  {
+   "estados": [
+    56
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 18519 et 18510 rang 5 : le Lotus d'un souverain finit avec son invulnérabilité 56 (406 de son sort).",
+   "monstruos": [
+    6472,
+    6478
+   ],
+   "regla": "regenerado_antes_de_caer",
+   "retos": [
+    523
+   ]
+  },
+  {
+   "estados": [
+    2114
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 18419 rang 3 → 18866 → 18863 rang 3 = 2877 : tout Lotus 2114 qui finit porteur vivant.",
+   "regla": "estado_perdido",
+   "retos": [
+    524
+   ]
+  },
+  {
+   "estados": [
+    2373,
+    2374
+   ],
+   "fuente": "Client 3.6.10.11, script lancé par le monstre : 19794 et 19806 (2027, puis 20000 rang 2 = 2876) ; contrôle = états 2374 et 2373.",
+   "monstruos": [
+    6655,
+    6689
+   ],
+   "regla": "estado_una_vez",
+   "retos": [
+    537
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26044 rangs 1 à 9 : une faiblesse par auteur (7195 neutre, 7194 terre, 7196 feu, 7192 eau, 7193 air ; 7197 les cinq), trois → 2877.",
+   "max": 2,
+   "monstruos": [
+    7195,
+    7194,
+    7196,
+    7192,
+    7193
+   ],
+   "otros": [
+    7197
+   ],
+   "regla": "marcas_por_autor",
+   "retos": [
+    992
+   ]
+  },
+  {
+   "estados": [
+    4308
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26037 rangs 1 et 2 (mort sans 4308 → 2877) ; 4308 posé par Rhum Fourbe 938 du Tonneau 1080.",
+   "regla": "matar_en_estado",
+   "retos": [
+    1004
+   ],
+   "tipo": "visto"
+  },
+  {
+   "autor": "aliados",
+   "estados": [
+    1362
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26024 rangs 1 à 5 (EON1362 marque tout le camp, mort non marquée → 2877) ; 1362 posé par 14240.",
+   "regla": "matar_tras_estado_de_alguno",
+   "retos": [
+    1006
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26032 rangs 3 à 7 : une des cinq poupées tirée à poids égal, la suivante tirée à sa mort.",
+   "monstruos": [
+    673,
+    675,
+    676,
+    677,
+    681
+   ],
+   "regla": "orden_senalado",
+   "retos": [
+    1027
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26032 rangs 1 et 2 (F780 touché tant que les poupées sont là → 2877).",
+   "mientras": [
+    673,
+    675,
+    676,
+    677,
+    681
+   ],
+   "monstruos": [
+    780
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    1027
+   ]
+  },
+  {
+   "bando": "aliados",
+   "fuente": "Client 3.6.10.11, script du défi : 26033 rang 2, lancé par 7203 (sous-sort de Guerillero 7199) quand il touche un voisin.",
+   "hechizos": [
+    7203
+   ],
+   "regla": "sin_efecto_de_hechizo",
+   "retos": [
+    1034
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 25982 (soin sans 4270 → 2877) et 25983 (un allié tiré à chaque début de tour de F2848, sa mort → 2876).",
+   "monstruos": [
+    2848
+   ],
+   "regla": "curas_al_senalado",
+   "retos": [
+    1040
+   ]
+  },
+  {
+   "estados": [
+    1882
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 25984 rangs 1 et 2 (EOFF1882 → 2877) ; 1882 « Feu de bengale éteint » posé par 16865.",
+   "regla": "estado_perdido",
+   "retos": [
+    1042
+   ]
+  },
+  {
+   "elementos": [
+    2,
+    3,
+    4,
+    1
+   ],
+   "estados": [
+    2726,
+    2727,
+    2728,
+    2729
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 25988 et 26305 : 2726 feu, 2727 eau, 2728 air, 2729 terre ; fin de tour sans ce coup → 2877 ; perte de 56 → 2876.",
+   "monstruos": [
+    107
+   ],
+   "regla": "elemento_impuesto",
+   "retos": [
+    1046
+   ],
+   "si_estados": [
+    56
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "estados": [
+    3541
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26001 rangs 1 et 2 (EON3541 → 2877) ; 3541 « Nimpatience V » posé par 24049.",
+   "regla": "estado_prohibido",
+   "retos": [
+    1068
+   ]
+  },
+  {
+   "estados": [
+    198
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26005 rangs 1 à 3 (F3725 soigne en état 198 « Désamorcée » → 2877) ; 198 posé par 4689.",
+   "monstruos": [
+    3725
+   ],
+   "regla": "cura_de_monstruo_en_estado",
+   "retos": [
+    1076
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26085 rangs 2 à 5 (cases de départ II, IV, V : 4352, 4353, 4354) et 26086 (fin sur 368, 370, 371) ; cases du sort 6459 rang 1.",
+   "regla": "misma_zona_que_al_empezar",
+   "retos": [
+    1079
+   ],
+   "zonas": [
+    {
+     "inicio": [
+      354,
+      381,
+      383,
+      410
+     ],
+     "fin": [
+      206,
+      214,
+      219,
+      229,
+      233,
+      235,
+      241,
+      243,
+      246,
+      248,
+      256,
+      258,
+      260,
+      262,
+      270,
+      272,
+      275,
+      285,
+      289,
+      299,
+      330,
+      341,
+      345,
+      354,
+      357,
+      359,
+      368,
+      370,
+      372,
+      374,
+      381,
+      383,
+      386,
+      388,
+      395,
+      397,
+      401,
+      408,
+      410,
+      415,
+      424,
+      437
+     ]
+    },
+    {
+     "inicio": [
+      326,
+      355,
+      382,
+      384,
+      409
+     ],
+     "fin": [
+      161,
+      189,
+      217,
+      220,
+      228,
+      234,
+      242,
+      245,
+      247,
+      257,
+      261,
+      271,
+      274,
+      286,
+      303,
+      304,
+      305,
+      306,
+      323,
+      324,
+      325,
+      326,
+      344,
+      355,
+      358,
+      369,
+      373,
+      382,
+      384,
+      387,
+      396,
+      402,
+      409,
+      412,
+      423,
+      440,
+      468
+     ]
+    },
+    {
+     "inicio": [
+      353,
+      380,
+      411,
+      438
+     ],
+     "fin": [
+      301,
+      315,
+      328,
+      337,
+      338,
+      339,
+      340,
+      351,
+      352,
+      353,
+      366,
+      367,
+      380,
+      398,
+      411,
+      425,
+      426,
+      438,
+      439,
+      453,
+      454,
+      467,
+      482
+     ]
+    }
+   ]
+  },
+  {
+   "estados": [
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26008 rangs 1 à 3 (l'auteur n'a pas l'état 390 à 397 de la victime → 2877) ; 4447 invoqué par 6755 et 6756.",
+   "monstruos": [
+    4447
+   ],
+   "regla": "dano_solo_del_vinculado",
+   "retos": [
+    1082
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "estados": [
+    571
+   ],
+   "excepto": [
+    5110
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26011 rangs 1 à 4 (f5110, EON571 → 2877 tant que F5110 vit encore).",
+   "mientras": [
+    5110
+   ],
+   "regla": "estado_prohibido",
+   "retos": [
+    1086
+   ]
+  },
+  {
+   "bando": "enemigos",
+   "estados": [
+    571
+   ],
+   "excepto": [
+    5100
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26012 rangs 1 à 4 (f5100, EON571 → 2877 tant que F5100 n'est pas mort).",
+   "mientras": [
+    5100
+   ],
+   "regla": "estado_prohibido",
+   "retos": [
+    1087
+   ]
+  },
+  {
+   "estados": [
+    695
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26067 rangs 1 et 2 (mort sans 695 « Nimbos 3 » → 2877) ; 695 posé par 10332.",
+   "regla": "matar_en_estado",
+   "retos": [
+    1088
+   ]
+  },
+  {
+   "estados": [
+    1199,
+    1203
+   ],
+   "excepto": [
+    5812
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26013 rang 3 (f5812, mort sans 1199 Nouvelle lune ni 1203 Pleine lune → 2877).",
+   "regla": "matar_en_estado",
+   "retos": [
+    1089
+   ]
+  },
+  {
+   "autor": "aliados",
+   "fuente": "Client 3.6.10.11, script du défi : 26013 rang 2 (F5812 frappé par un adversaire, DBE → 2877).",
+   "monstruos": [
+    5812
+   ],
+   "regla": "sin_dano_a",
+   "retos": [
+    1089
+   ]
+  },
+  {
+   "autor": "aliados",
+   "fuente": "Client 3.6.10.11, script du défi : 26014 rangs 1 à 3 (X, auteur adverse → 2877).",
+   "monstruos": [
+    6010,
+    6011,
+    6012,
+    6013
+   ],
+   "regla": "no_rematar",
+   "retos": [
+    1093
+   ]
+  },
+  {
+   "autor": "aliados",
+   "bando": "todos",
+   "fuente": "Client 3.6.10.11, script du défi : 26014 rangs 1 à 3 (M, TP, auteur adverse → 2877).",
+   "monstruos": [
+    6010,
+    6011,
+    6012,
+    6013
+   ],
+   "regla": "sin_desplazar",
+   "retos": [
+    1093
+   ]
+  },
+  {
+   "autor": "aliados",
+   "bando": "todos",
+   "estados": [
+    8
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 26014 rangs 1 à 3 (EON8 « porté », auteur adverse → 2877).",
+   "monstruos": [
+    6010,
+    6011,
+    6012,
+    6013
+   ],
+   "regla": "estado_prohibido",
+   "retos": [
+    1093
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26048 rangs 1 à 3 (F6496, mort, auteur adverse → 2877) ; la fin du Lotus la tue (18881 rang 5).",
+   "monstruos": [
+    6496
+   ],
+   "regla": "invocacion_rematada_por_aliado",
+   "retos": [
+    1094
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26049 rangs 1 à 3 (F6490, mort, auteur adverse → 2877) ; la fin du Lotus le tue (18881 rang 1).",
+   "monstruos": [
+    6490
+   ],
+   "regla": "invocacion_rematada_por_aliado",
+   "retos": [
+    1095
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26050 rangs 1 à 3 (l'auteur n'est ni f6689 ni f6655 → 2877).",
+   "otros": [
+    6655,
+    6689
+   ],
+   "regla": "rematado_por",
+   "retos": [
+    1096
+   ]
+  },
+  {
+   "fuente": "Client 3.6.10.11, script du défi : 26035 et 28020 (F7210 : fin de tour un allié tiré, début du suivant ligne de vue, sa mort → 2877).",
+   "monstruos": [
+    7210
+   ],
+   "regla": "senalado_a_la_vista",
+   "retos": [
+    1098
+   ]
+  },
+  {
+   "estados": [
+    952
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 29357 (EON952 pour chaque allié → 2876) ; 952 posé par le glyphe 11945.",
+   "regla": "estado_obligatorio",
+   "retos": [
+    1405
+   ]
+  },
+  {
+   "estados": [
+    56
+   ],
+   "fuente": "Client 3.6.10.11, script du défi : 31379 rangs 1 à 4 (F8052 : 56 présent → 2877, absent → 2876), jugé à la vague 2 de la description.",
+   "monstruos": [
+    8052
+   ],
+   "oleada": 2,
+   "regla": "estado_al_llegar_oleada",
+   "retos": [
+    2090
+   ]
+  }
+ ]
+}

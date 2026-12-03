@@ -1,0 +1,16 @@
+{
+  "_comment": [
+    "Les éléments cliquables qui donnent le parchemin d'un sort commun (étape D1b-244, comme l'officiel).",
+    "carte, element, case, gfx : ceux du client (datos/interactive_elements.json) ; parchemin : l'objet donné (effet 604) ;",
+    "sort : la base de la paire, qui doit être dans sorts_communs_a_gagner.json. Un clic ne donne rien à qui a déjà le sort",
+    "ou son parchemin. Sources : guide « Sorts communs » (DofusPourLesNoobs, base de référence) et Perplexity (28/11/2026)."
+  ],
+  "elements": [
+    { "carte": 174331392, "element": 528874, "case": 146, "gfx": 54655, "parchemin": 27415, "sort": 24011,
+      "nom": "Mantiscroc : crâne de Fennex, sortie du Cimetière des Mastodontes" },
+    { "carte": 157553664, "element": 528873, "case": 191, "gfx": 34898, "parchemin": 27416, "sort": 24015,
+      "nom": "Kannibulle : urne à gauche du trône, sortie du Village Kanniboul" },
+    { "carte": 221777410, "element": 528872, "case": 317, "gfx": 70900, "parchemin": 720, "sort": 369,
+      "nom": "Foudroiement de Grunob : table du laboratoire secret (armoire de la salle 1), Akadémie des Gobs" }
+  ]
+}

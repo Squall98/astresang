@@ -1,0 +1,103 @@
+{
+  // Réglages des mises à jour signées (étape DL-08). Un fichier du même nom à côté de l'exe remplace ces valeurs
+  // clé par clé ; une clé absente garde la valeur d'ici, puis celle du code.
+  "depot": {
+    // Adresses du dépôt pour la toute première lecture (principale puis secours) [S8.4]. Vide tant que l'hébergeur
+    // n'est pas choisi (mise en ligne) : sans adresse, le launcher ne cherche aucune mise à jour. Ensuite, ce sont
+    // les adresses écrites dans la liste signée qui comptent.
+    "adresses": [],
+    // Jamais contactées, même si une liste les donnait (rien ne contacte Ankama, S8.1).
+    "adresses_interdites": [ "ankama", "cytrus" ]
+  },
+  "telechargement": {
+    "paralleles": 4,
+    "tentatives": 4,
+    "attente_entre_essais_secondes": 2,
+    "delai_liste_secondes": 30,
+    // Un téléchargement qui ne reçoit plus rien pendant ce temps est coupé puis repris là où il en était.
+    "delai_silence_secondes": 60,
+    // L'attente entre deux essais d'un même fichier double à chaque fois (2, 4, 8 s…) sans dépasser ceci (DL-08b).
+    "attente_max_secondes": 30,
+    // Les fichiers ratés après tous leurs essais sont repris ensemble à la fin, ce nombre de fois, après cette attente
+    // (DL-08b : une panne d'une minute du dépôt faisait perdre une série de fichiers au premier téléchargement).
+    "reprises": 2,
+    "attente_reprise_secondes": 15,
+    // Après ce nombre de fichiers ratés d'affilée, le dépôt est jugé en panne : le reste attend la reprise (0 : jamais).
+    "arret_apres_echecs_d_affilee": 12,
+    "agent": "Astresang-Launcher"
+  },
+  "place": {
+    // Gardé libre en plus de ce qui se télécharge (cahier 11.5).
+    "marge_mo": 256
+  },
+  "listes": {
+    "tolerance_futur_minutes": 10,
+    // Une liste lue pendant une publication peut avoir l'ancienne signature : on la relit une fois (bilan DL-03).
+    "essais_signature": 2
+  },
+  "paquets": {
+    "base": [ "chargeur", "client", "mod" ],
+    "launcher": "launcher",
+    "hd": "hd",
+    "4k": "4k"
+  },
+  "etat": {
+    // Barres obliques doublées (JSON) : sans elles, tout ce fichier embarqué était illisible et le code prenait ses replis (DL-18).
+    "dossier": "%LOCALAPPDATA%\\Astresang\\mises-a-jour"
+  },
+  "jeu": {
+    "exe": "Dofus.exe",
+    // DL-18 (défaut n° 10 de la recette DL-17) : les versions des paquets posés (« mod=1.5.0;client=… »), données au jeu
+    // par cette variable d'environnement ; le mod dit ainsi la version du paquet publié, pas un numéro écrit dans son code.
+    "variable_versions": "ASTRESANG_VERSIONS_PAQUETS"
+  },
+  // DL-18 (défaut n° 3) : la progression du téléchargement dans la barre du bas, redite au plus toutes les N millisecondes.
+  "progression": {
+    "intervalle_ms": 250
+  },
+  "auto_maj": {
+    "argument": "--apres-mise-a-jour",
+    "suffixe_precedent": ".precedent",
+    "suffixe_annule": ".annule",
+    "dossier_preparation": "mise-a-jour",
+    // Recette DL-17 : combien de temps la nouvelle version attend la fin de l'ancienne au démarrage.
+    "attente_ancien_secondes": 30
+  },
+  // Lot L01 : le launcher cassé revient en arrière. Une copie de l'ancien launcher (le gardien) démarre le nouveau,
+  // attend qu'il confirme (fenêtre restée ouverte « confirmer_apres_secondes ») et, après « essais » démarrages ratés,
+  // remet l'ancien et refuse la version cassée sur ce PC.
+  "bascule": {
+    "dossier": ".bascule",
+    "argument_gardien": "--garder-mise-a-jour",
+    "argument_sous_gardien": "--sous-gardien",
+    "essais": 2,
+    "essais_retour": 20,
+    "confirmer_apres_secondes": 8,
+    "attente_confirmation_secondes": 90,
+    "sonde_ms": 250
+  },
+  // Lot L01 (INV-153) : au démarrage d'un launcher installé, l'adresse et les empreintes du serveur viennent de la
+  // liste signée ; dépôt muet après ce délai : celles de la dernière liste acceptée.
+  "relais": {
+    "delai_secondes": 3
+  },
+  // Étape D1b-207 : « --jouer <compte> » (raccourcis du bureau) entre avec un compte gardé sur ce PC (sa clé « rester
+  // connecté », jamais un mot de passe) puis lance le jeu. Launcher déjà ouvert : la demande lui passe par ce canal
+  // local (réservé à la session Windows), qu'il attend au plus « delai_relais_ms ».
+  "raccourcis": {
+    "argument_jouer": "--jouer",
+    "canal": "AstresangLauncherJouer",
+    "delai_relais_ms": 2000,
+    "longueur_max_compte": 64
+  },
+  // Retour arrière (S8.17, étape DL-15) : la version précédente de ces paquets est gardée (dans etat.dossier, sous
+  // « dossier ») avant chaque mise à jour ; après « lancements_rates » lancements ratés de suite, le launcher y revient,
+  // refuse la version cassée sur ce PC et prévient l'équipe (fiche « Mise à jour en panne » du panel).
+  "retour_arriere": {
+    "actif": true,
+    "paquets_gardes": [ "mod" ],
+    "lancements_rates": 2,
+    "lancements_gardes": 20,
+    "dossier": "precedent"
+  }
+}

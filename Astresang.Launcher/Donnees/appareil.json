@@ -1,0 +1,42 @@
+{
+  // L'empreinte du PC et le code d'appareil (étape DL-09). Embarqué dans l'exe ; un fichier du même nom à côté
+  // de l'exe remplace une clé à la fois. Le serveur garde son propre seuil (réglage « appareils.seuil_elements »
+  // du panel) : celui-ci ne sert qu'à garder le même code d'appareil quand une pièce change.
+  "version": "m1",
+  // Éléments identiques sur 4 (carte mère, processeur, disque, installation du système) pour garder le même code.
+  "seuilLocal": 3,
+  // Lettres du code (sans tiret), par groupes de 4 : « K7Q2-9XMB-3HTD ».
+  "longueurCode": 12,
+  // Valeurs d'usine qui ne disent rien d'un PC : traitées comme absentes (sans casse, espaces ignorés au bord).
+  "valeursIgnorees": [
+    "", "0", "00000000", "0000000000000000", "none", "n/a", "na", "null", "default string", "default", "not specified",
+    "not applicable", "not available", "to be filled by o.e.m.", "to be filled by oem", "system serial number",
+    "system product name", "system manufacturer", "base board serial number", "chassis serial number", "serial",
+    "123456789", "1234567890", "o.e.m.", "oem", "invalid",
+    "03000200-0400-0500-0006-000700080009", "00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff"
+  ],
+  // Machine virtuelle : une règle est vraie quand TOUTES ses conditions le sont (champ : texte contenu, sans casse).
+  // Jamais « hyperviseur présent » : Windows 11 le dit aussi d'un vrai PC dès que Hyper-V ou la sécurité par
+  // virtualisation (VBS) est allumée, ce qui prendrait un vrai PC pour une machine virtuelle.
+  // Jamais « Msft Virtual Disk » : un disque virtuel monté (VHD, lecteur de développement) existe sur un vrai PC.
+  // Champs : systemeFabricant, systemeModele, biosFabricant, biosVersion, carteMereFabricant, carteMereModele, disqueModele.
+  "reglesVm": [
+    { "nom": "vmware", "si": { "systemeFabricant": "vmware" } },
+    { "nom": "vmware", "si": { "systemeModele": "vmware" } },
+    { "nom": "vmware", "si": { "disqueModele": "vmware virtual" } },
+    { "nom": "virtualbox", "si": { "systemeModele": "virtualbox" } },
+    { "nom": "virtualbox", "si": { "systemeFabricant": "innotek" } },
+    { "nom": "virtualbox", "si": { "biosVersion": "virtualbox" } },
+    { "nom": "virtualbox", "si": { "disqueModele": "vbox harddisk" } },
+    { "nom": "hyper-v", "si": { "systemeFabricant": "microsoft corporation", "systemeModele": "virtual machine" } },
+    { "nom": "qemu", "si": { "systemeFabricant": "qemu" } },
+    { "nom": "qemu", "si": { "disqueModele": "qemu harddisk" } },
+    { "nom": "kvm", "si": { "systemeModele": "kvm" } },
+    { "nom": "xen", "si": { "systemeFabricant": "xen" } },
+    { "nom": "xen", "si": { "biosVersion": "xen" } },
+    { "nom": "parallels", "si": { "systemeFabricant": "parallels" } },
+    { "nom": "bochs", "si": { "biosFabricant": "bochs" } },
+    { "nom": "nuage-amazon", "si": { "systemeFabricant": "amazon ec2" } },
+    { "nom": "nuage-google", "si": { "systemeFabricant": "google", "systemeModele": "google compute engine" } }
+  ]
+}

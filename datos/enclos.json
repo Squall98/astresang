@@ -1,0 +1,904 @@
+{
+ "source": "client 3.6.10.11 : PaddocksDataRoot, PaddockGaugesDataRoot, compétences 423-428 (métier 79), objets type 326 (effets 3810-3820) — fabriqué par developpement/D1b-293-montures-enclos-et-jauges/essais/faire_enclos.py",
+ "jaugeMax": 100000,
+ "enclos": [
+  {
+   "id": 1,
+   "nom": 1176452,
+   "competence": 423,
+   "metier": 79,
+   "niveauMetier": 1
+  },
+  {
+   "id": 2,
+   "nom": 1176451,
+   "competence": 424,
+   "metier": 79,
+   "niveauMetier": 40
+  },
+  {
+   "id": 3,
+   "nom": 1176450,
+   "competence": 425,
+   "metier": 79,
+   "niveauMetier": 80
+  },
+  {
+   "id": 4,
+   "nom": 1176454,
+   "competence": 426,
+   "metier": 79,
+   "niveauMetier": 120
+  },
+  {
+   "id": 5,
+   "nom": 1176449,
+   "competence": 427,
+   "metier": 79,
+   "niveauMetier": 160
+  },
+  {
+   "id": 6,
+   "nom": 1176453,
+   "competence": 428,
+   "metier": 79,
+   "niveauMetier": 200
+  }
+ ],
+ "jauges": [
+  {
+   "id": 1,
+   "code": "SLAPPER",
+   "paliers": [
+    {
+     "jusqua": 40000,
+     "parTick": 10
+    },
+    {
+     "jusqua": 70000,
+     "parTick": 20
+    },
+    {
+     "jusqua": 90000,
+     "parTick": 30
+    },
+    {
+     "jusqua": 100000,
+     "parTick": 40
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "code": "PATTER",
+   "paliers": [
+    {
+     "jusqua": 40000,
+     "parTick": 10
+    },
+    {
+     "jusqua": 70000,
+     "parTick": 20
+    },
+    {
+     "jusqua": 90000,
+     "parTick": 30
+    },
+    {
+     "jusqua": 100000,
+     "parTick": 40
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "code": "BLASTER",
+   "paliers": [
+    {
+     "jusqua": 40000,
+     "parTick": 10
+    },
+    {
+     "jusqua": 70000,
+     "parTick": 20
+    },
+    {
+     "jusqua": 90000,
+     "parTick": 30
+    },
+    {
+     "jusqua": 100000,
+     "parTick": 40
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "code": "DRINKING_TROUGH",
+   "paliers": [
+    {
+     "jusqua": 40000,
+     "parTick": 10
+    },
+    {
+     "jusqua": 70000,
+     "parTick": 20
+    },
+    {
+     "jusqua": 90000,
+     "parTick": 30
+    },
+    {
+     "jusqua": 100000,
+     "parTick": 40
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "code": "DRAGO_BUTT",
+   "paliers": [
+    {
+     "jusqua": 40000,
+     "parTick": 10
+    },
+    {
+     "jusqua": 70000,
+     "parTick": 20
+    },
+    {
+     "jusqua": 90000,
+     "parTick": 30
+    },
+    {
+     "jusqua": 100000,
+     "parTick": 40
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "code": "FEEDER",
+   "paliers": [
+    {
+     "jusqua": 40000,
+     "parTick": 10
+    },
+    {
+     "jusqua": 70000,
+     "parTick": 20
+    },
+    {
+     "jusqua": 90000,
+     "parTick": 30
+    },
+    {
+     "jusqua": 100000,
+     "parTick": 40
+    }
+   ]
+  }
+ ],
+ "extraits": {
+  "33309": {
+   "jauge": 1,
+   "points": 1000,
+   "plafond": 40000,
+   "niveau": 5
+  },
+  "33310": {
+   "jauge": 2,
+   "points": 1000,
+   "plafond": 40000,
+   "niveau": 5
+  },
+  "33311": {
+   "jauge": 5,
+   "points": 1000,
+   "plafond": 40000,
+   "niveau": 5
+  },
+  "33312": {
+   "jauge": 3,
+   "points": 1000,
+   "plafond": 40000,
+   "niveau": 5
+  },
+  "33313": {
+   "jauge": 4,
+   "points": 1000,
+   "plafond": 40000,
+   "niveau": 5
+  },
+  "33314": {
+   "jauge": 6,
+   "points": 1000,
+   "plafond": 40000,
+   "niveau": 5
+  },
+  "33315": {
+   "jauge": 1,
+   "points": 2000,
+   "plafond": 40000,
+   "niveau": 15
+  },
+  "33316": {
+   "jauge": 2,
+   "points": 2000,
+   "plafond": 40000,
+   "niveau": 15
+  },
+  "33317": {
+   "jauge": 5,
+   "points": 2000,
+   "plafond": 40000,
+   "niveau": 15
+  },
+  "33318": {
+   "jauge": 3,
+   "points": 2000,
+   "plafond": 40000,
+   "niveau": 15
+  },
+  "33319": {
+   "jauge": 4,
+   "points": 2000,
+   "plafond": 40000,
+   "niveau": 15
+  },
+  "33320": {
+   "jauge": 6,
+   "points": 2000,
+   "plafond": 40000,
+   "niveau": 15
+  },
+  "33326": {
+   "jauge": 1,
+   "points": 3000,
+   "plafond": 40000,
+   "niveau": 25
+  },
+  "33327": {
+   "jauge": 2,
+   "points": 3000,
+   "plafond": 40000,
+   "niveau": 25
+  },
+  "33328": {
+   "jauge": 5,
+   "points": 3000,
+   "plafond": 40000,
+   "niveau": 25
+  },
+  "33329": {
+   "jauge": 3,
+   "points": 3000,
+   "plafond": 40000,
+   "niveau": 25
+  },
+  "33330": {
+   "jauge": 4,
+   "points": 3000,
+   "plafond": 40000,
+   "niveau": 25
+  },
+  "33331": {
+   "jauge": 6,
+   "points": 3000,
+   "plafond": 40000,
+   "niveau": 25
+  },
+  "33336": {
+   "jauge": 1,
+   "points": 4000,
+   "plafond": 40000,
+   "niveau": 35
+  },
+  "33337": {
+   "jauge": 2,
+   "points": 4000,
+   "plafond": 40000,
+   "niveau": 35
+  },
+  "33338": {
+   "jauge": 5,
+   "points": 4000,
+   "plafond": 40000,
+   "niveau": 35
+  },
+  "33339": {
+   "jauge": 3,
+   "points": 4000,
+   "plafond": 40000,
+   "niveau": 35
+  },
+  "33340": {
+   "jauge": 4,
+   "points": 4000,
+   "plafond": 40000,
+   "niveau": 35
+  },
+  "33341": {
+   "jauge": 6,
+   "points": 4000,
+   "plafond": 40000,
+   "niveau": 35
+  },
+  "33347": {
+   "jauge": 1,
+   "points": 5000,
+   "plafond": 40000,
+   "niveau": 45
+  },
+  "33348": {
+   "jauge": 2,
+   "points": 5000,
+   "plafond": 40000,
+   "niveau": 45
+  },
+  "33349": {
+   "jauge": 5,
+   "points": 5000,
+   "plafond": 40000,
+   "niveau": 45
+  },
+  "33350": {
+   "jauge": 3,
+   "points": 5000,
+   "plafond": 40000,
+   "niveau": 45
+  },
+  "33351": {
+   "jauge": 4,
+   "points": 5000,
+   "plafond": 40000,
+   "niveau": 45
+  },
+  "33352": {
+   "jauge": 6,
+   "points": 5000,
+   "plafond": 40000,
+   "niveau": 45
+  },
+  "33357": {
+   "jauge": 1,
+   "points": 1000,
+   "plafond": 70000,
+   "niveau": 55
+  },
+  "33358": {
+   "jauge": 2,
+   "points": 1000,
+   "plafond": 70000,
+   "niveau": 55
+  },
+  "33359": {
+   "jauge": 5,
+   "points": 1000,
+   "plafond": 70000,
+   "niveau": 55
+  },
+  "33360": {
+   "jauge": 3,
+   "points": 1000,
+   "plafond": 70000,
+   "niveau": 55
+  },
+  "33361": {
+   "jauge": 4,
+   "points": 1000,
+   "plafond": 70000,
+   "niveau": 55
+  },
+  "33362": {
+   "jauge": 6,
+   "points": 1000,
+   "plafond": 70000,
+   "niveau": 55
+  },
+  "33368": {
+   "jauge": 1,
+   "points": 2000,
+   "plafond": 70000,
+   "niveau": 65
+  },
+  "33369": {
+   "jauge": 2,
+   "points": 2000,
+   "plafond": 70000,
+   "niveau": 65
+  },
+  "33370": {
+   "jauge": 5,
+   "points": 2000,
+   "plafond": 70000,
+   "niveau": 65
+  },
+  "33371": {
+   "jauge": 3,
+   "points": 2000,
+   "plafond": 70000,
+   "niveau": 65
+  },
+  "33372": {
+   "jauge": 4,
+   "points": 2000,
+   "plafond": 70000,
+   "niveau": 65
+  },
+  "33373": {
+   "jauge": 6,
+   "points": 2000,
+   "plafond": 70000,
+   "niveau": 65
+  },
+  "33378": {
+   "jauge": 1,
+   "points": 3000,
+   "plafond": 70000,
+   "niveau": 75
+  },
+  "33379": {
+   "jauge": 2,
+   "points": 3000,
+   "plafond": 70000,
+   "niveau": 75
+  },
+  "33380": {
+   "jauge": 5,
+   "points": 3000,
+   "plafond": 70000,
+   "niveau": 75
+  },
+  "33381": {
+   "jauge": 3,
+   "points": 3000,
+   "plafond": 70000,
+   "niveau": 75
+  },
+  "33382": {
+   "jauge": 4,
+   "points": 3000,
+   "plafond": 70000,
+   "niveau": 75
+  },
+  "33383": {
+   "jauge": 6,
+   "points": 3000,
+   "plafond": 70000,
+   "niveau": 75
+  },
+  "33389": {
+   "jauge": 1,
+   "points": 4000,
+   "plafond": 70000,
+   "niveau": 85
+  },
+  "33390": {
+   "jauge": 2,
+   "points": 4000,
+   "plafond": 70000,
+   "niveau": 85
+  },
+  "33391": {
+   "jauge": 5,
+   "points": 4000,
+   "plafond": 70000,
+   "niveau": 85
+  },
+  "33392": {
+   "jauge": 3,
+   "points": 4000,
+   "plafond": 70000,
+   "niveau": 85
+  },
+  "33393": {
+   "jauge": 4,
+   "points": 4000,
+   "plafond": 70000,
+   "niveau": 85
+  },
+  "33394": {
+   "jauge": 6,
+   "points": 4000,
+   "plafond": 70000,
+   "niveau": 85
+  },
+  "33399": {
+   "jauge": 1,
+   "points": 5000,
+   "plafond": 70000,
+   "niveau": 95
+  },
+  "33400": {
+   "jauge": 2,
+   "points": 5000,
+   "plafond": 70000,
+   "niveau": 95
+  },
+  "33401": {
+   "jauge": 5,
+   "points": 5000,
+   "plafond": 70000,
+   "niveau": 95
+  },
+  "33402": {
+   "jauge": 3,
+   "points": 5000,
+   "plafond": 70000,
+   "niveau": 95
+  },
+  "33403": {
+   "jauge": 4,
+   "points": 5000,
+   "plafond": 70000,
+   "niveau": 95
+  },
+  "33404": {
+   "jauge": 6,
+   "points": 5000,
+   "plafond": 70000,
+   "niveau": 95
+  },
+  "33410": {
+   "jauge": 1,
+   "points": 1000,
+   "plafond": 90000,
+   "niveau": 105
+  },
+  "33411": {
+   "jauge": 2,
+   "points": 1000,
+   "plafond": 90000,
+   "niveau": 105
+  },
+  "33412": {
+   "jauge": 5,
+   "points": 1000,
+   "plafond": 90000,
+   "niveau": 105
+  },
+  "33413": {
+   "jauge": 3,
+   "points": 1000,
+   "plafond": 90000,
+   "niveau": 105
+  },
+  "33414": {
+   "jauge": 4,
+   "points": 1000,
+   "plafond": 90000,
+   "niveau": 105
+  },
+  "33415": {
+   "jauge": 6,
+   "points": 1000,
+   "plafond": 90000,
+   "niveau": 105
+  },
+  "33420": {
+   "jauge": 1,
+   "points": 2000,
+   "plafond": 90000,
+   "niveau": 115
+  },
+  "33421": {
+   "jauge": 2,
+   "points": 2000,
+   "plafond": 90000,
+   "niveau": 115
+  },
+  "33422": {
+   "jauge": 5,
+   "points": 2000,
+   "plafond": 90000,
+   "niveau": 115
+  },
+  "33423": {
+   "jauge": 3,
+   "points": 2000,
+   "plafond": 90000,
+   "niveau": 115
+  },
+  "33424": {
+   "jauge": 4,
+   "points": 2000,
+   "plafond": 90000,
+   "niveau": 115
+  },
+  "33425": {
+   "jauge": 6,
+   "points": 2000,
+   "plafond": 90000,
+   "niveau": 115
+  },
+  "33431": {
+   "jauge": 1,
+   "points": 3000,
+   "plafond": 90000,
+   "niveau": 125
+  },
+  "33432": {
+   "jauge": 2,
+   "points": 3000,
+   "plafond": 90000,
+   "niveau": 125
+  },
+  "33433": {
+   "jauge": 5,
+   "points": 3000,
+   "plafond": 90000,
+   "niveau": 125
+  },
+  "33434": {
+   "jauge": 3,
+   "points": 3000,
+   "plafond": 90000,
+   "niveau": 125
+  },
+  "33435": {
+   "jauge": 4,
+   "points": 3000,
+   "plafond": 90000,
+   "niveau": 125
+  },
+  "33436": {
+   "jauge": 6,
+   "points": 3000,
+   "plafond": 90000,
+   "niveau": 125
+  },
+  "33441": {
+   "jauge": 1,
+   "points": 4000,
+   "plafond": 90000,
+   "niveau": 135
+  },
+  "33442": {
+   "jauge": 2,
+   "points": 4000,
+   "plafond": 90000,
+   "niveau": 135
+  },
+  "33443": {
+   "jauge": 5,
+   "points": 4000,
+   "plafond": 90000,
+   "niveau": 135
+  },
+  "33444": {
+   "jauge": 3,
+   "points": 4000,
+   "plafond": 90000,
+   "niveau": 135
+  },
+  "33445": {
+   "jauge": 4,
+   "points": 4000,
+   "plafond": 90000,
+   "niveau": 135
+  },
+  "33446": {
+   "jauge": 6,
+   "points": 4000,
+   "plafond": 90000,
+   "niveau": 135
+  },
+  "33452": {
+   "jauge": 1,
+   "points": 5000,
+   "plafond": 90000,
+   "niveau": 145
+  },
+  "33453": {
+   "jauge": 2,
+   "points": 5000,
+   "plafond": 90000,
+   "niveau": 145
+  },
+  "33454": {
+   "jauge": 5,
+   "points": 5000,
+   "plafond": 90000,
+   "niveau": 145
+  },
+  "33455": {
+   "jauge": 3,
+   "points": 5000,
+   "plafond": 90000,
+   "niveau": 145
+  },
+  "33456": {
+   "jauge": 4,
+   "points": 5000,
+   "plafond": 90000,
+   "niveau": 145
+  },
+  "33457": {
+   "jauge": 6,
+   "points": 5000,
+   "plafond": 90000,
+   "niveau": 145
+  },
+  "33462": {
+   "jauge": 1,
+   "points": 1000,
+   "plafond": 100000,
+   "niveau": 155
+  },
+  "33463": {
+   "jauge": 2,
+   "points": 1000,
+   "plafond": 100000,
+   "niveau": 155
+  },
+  "33464": {
+   "jauge": 5,
+   "points": 1000,
+   "plafond": 100000,
+   "niveau": 155
+  },
+  "33465": {
+   "jauge": 3,
+   "points": 1000,
+   "plafond": 100000,
+   "niveau": 155
+  },
+  "33466": {
+   "jauge": 4,
+   "points": 1000,
+   "plafond": 100000,
+   "niveau": 155
+  },
+  "33467": {
+   "jauge": 6,
+   "points": 1000,
+   "plafond": 100000,
+   "niveau": 155
+  },
+  "33471": {
+   "jauge": 1,
+   "points": 2000,
+   "plafond": 100000,
+   "niveau": 165
+  },
+  "33472": {
+   "jauge": 2,
+   "points": 2000,
+   "plafond": 100000,
+   "niveau": 165
+  },
+  "33473": {
+   "jauge": 5,
+   "points": 2000,
+   "plafond": 100000,
+   "niveau": 165
+  },
+  "33474": {
+   "jauge": 3,
+   "points": 2000,
+   "plafond": 100000,
+   "niveau": 165
+  },
+  "33475": {
+   "jauge": 4,
+   "points": 2000,
+   "plafond": 100000,
+   "niveau": 165
+  },
+  "33476": {
+   "jauge": 6,
+   "points": 2000,
+   "plafond": 100000,
+   "niveau": 165
+  },
+  "33480": {
+   "jauge": 1,
+   "points": 3000,
+   "plafond": 100000,
+   "niveau": 175
+  },
+  "33481": {
+   "jauge": 2,
+   "points": 3000,
+   "plafond": 100000,
+   "niveau": 175
+  },
+  "33482": {
+   "jauge": 5,
+   "points": 3000,
+   "plafond": 100000,
+   "niveau": 175
+  },
+  "33483": {
+   "jauge": 3,
+   "points": 3000,
+   "plafond": 100000,
+   "niveau": 175
+  },
+  "33484": {
+   "jauge": 4,
+   "points": 3000,
+   "plafond": 100000,
+   "niveau": 175
+  },
+  "33485": {
+   "jauge": 6,
+   "points": 3000,
+   "plafond": 100000,
+   "niveau": 175
+  },
+  "33489": {
+   "jauge": 1,
+   "points": 4000,
+   "plafond": 100000,
+   "niveau": 185
+  },
+  "33490": {
+   "jauge": 2,
+   "points": 4000,
+   "plafond": 100000,
+   "niveau": 185
+  },
+  "33491": {
+   "jauge": 5,
+   "points": 4000,
+   "plafond": 100000,
+   "niveau": 185
+  },
+  "33492": {
+   "jauge": 3,
+   "points": 4000,
+   "plafond": 100000,
+   "niveau": 185
+  },
+  "33493": {
+   "jauge": 4,
+   "points": 4000,
+   "plafond": 100000,
+   "niveau": 185
+  },
+  "33494": {
+   "jauge": 6,
+   "points": 4000,
+   "plafond": 100000,
+   "niveau": 185
+  },
+  "33498": {
+   "jauge": 1,
+   "points": 5000,
+   "plafond": 100000,
+   "niveau": 195
+  },
+  "33499": {
+   "jauge": 2,
+   "points": 5000,
+   "plafond": 100000,
+   "niveau": 195
+  },
+  "33500": {
+   "jauge": 5,
+   "points": 5000,
+   "plafond": 100000,
+   "niveau": 195
+  },
+  "33501": {
+   "jauge": 3,
+   "points": 5000,
+   "plafond": 100000,
+   "niveau": 195
+  },
+  "33502": {
+   "jauge": 4,
+   "points": 5000,
+   "plafond": 100000,
+   "niveau": 195
+  },
+  "33503": {
+   "jauge": 6,
+   "points": 5000,
+   "plafond": 100000,
+   "niveau": 195
+  }
+ }
+}

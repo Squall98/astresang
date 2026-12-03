@@ -1,0 +1,48 @@
+{
+  "_note": "Rapports automatiques du launcher (Astresang, étape DL-15, Network/LauncherApi/Rapports.cs) : fiche « Plantage » et retour arrière relayés au panel. carte_client : la carte du client qui nomme les fonctions des piles (le réglage rapports.carte_client du panel passe devant ; fichier absent = fonctions laissées telles quelles). {0} : le nombre de rapports par heure. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code. Le motif (code) de chaque réponse reste stable.",
+  "carte_client": "E:\\missions\\carte-du-client\\carte\\carte.db",
+  "textes": {
+    "fr": {
+      "rapports.route": "Cette route n'existe pas.",
+      "rapports.methode": "Cette route se demande en POST.",
+      "rapports.json": "Rapport illisible.",
+      "rapports.coupe": "Les rapports automatiques sont coupés pour le moment.",
+      "rapports.session": "Reconnectez-vous dans le launcher.",
+      "rapports.type": "Le type du plantage manque.",
+      "rapports.version": "La version de départ manque.",
+      "rapports.limite": "Déjà {0} rapports cette heure-ci : les suivants attendront.",
+      "rapports.panel_absent": "Le suivi des bugs ne répond pas : le launcher réessaiera.",
+      "rapports.panel_refus": "Le suivi des bugs a refusé le rapport.",
+      "rapports.plantage_recu": "L'équipe a reçu le rapport du plantage.",
+      "rapports.retour_recu": "L'équipe est prévenue."
+    },
+    "es": {
+      "rapports.route": "Esta ruta no existe.",
+      "rapports.methode": "Esta ruta se pide por POST.",
+      "rapports.json": "Informe ilegible.",
+      "rapports.coupe": "Los informes automáticos están desactivados por ahora.",
+      "rapports.session": "Vuelve a conectarte en el launcher.",
+      "rapports.type": "Falta el tipo del fallo.",
+      "rapports.version": "Falta la versión de partida.",
+      "rapports.limite": "Ya hay {0} informes en esta hora: los siguientes esperarán.",
+      "rapports.panel_absent": "El seguimiento de errores no responde: el launcher lo reintentará.",
+      "rapports.panel_refus": "El seguimiento de errores ha rechazado el informe.",
+      "rapports.plantage_recu": "El equipo ha recibido el informe del fallo.",
+      "rapports.retour_recu": "El equipo está avisado."
+    },
+    "en": {
+      "rapports.route": "This route does not exist.",
+      "rapports.methode": "This route only accepts POST.",
+      "rapports.json": "Unreadable report.",
+      "rapports.coupe": "Automatic reports are switched off for now.",
+      "rapports.session": "Please sign in again in the launcher.",
+      "rapports.type": "The crash type is missing.",
+      "rapports.version": "The starting version is missing.",
+      "rapports.limite": "Already {0} reports this hour: the next ones will wait.",
+      "rapports.panel_absent": "Bug tracking is not responding: the launcher will try again.",
+      "rapports.panel_refus": "Bug tracking refused the report.",
+      "rapports.plantage_recu": "The team has received the crash report.",
+      "rapports.retour_recu": "The team has been notified."
+    }
+  }
+}

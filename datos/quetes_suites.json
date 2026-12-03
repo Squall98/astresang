@@ -1,0 +1,92 @@
+{
+ "_lisez_moi": "D1b-235 : une quête qui commence seule à la fin d'une autre (le guide dit « vous débloquez la suivante », la condition demande la quête d'avant). Lu par Quests (fin de quête).",
+ "suites": [
+  {
+   "apres": 2490,
+   "quete": 2491,
+   "why": "guide bienvenue-en-osatopia.md : « la quête se termine mais en continuant votre discussion, vous débloquez la prochaine quête Astrub sous toutes ses couleurs » ; condition Qf=2490. Quête du serveur temporaire Osatopia (condition SC=5) : ne s'ouvre que si le serveur remplit SC=5."
+  },
+  {
+   "apres": 2491,
+   "quete": 2492,
+   "why": "guide astrub-sous-toutes-ses-couleurs.md : « en continuant votre discussion, vous débloquez la prochaine quête Au royaume des manigances » ; condition Qf=2491. (Fallanster, qui la donne selon son guide, est posé sur 192414726.) Quête du serveur temporaire Osatopia (condition SC=5) : ne s'ouvre que si le serveur remplit SC=5."
+  },
+  {
+   "apres": 224,
+   "quete": 225,
+   "why": "guide un-mawiage-pwincier.md : « La quête se termine et si vous continuez à lui parler [...] vous obtiendrez une nouvelle quête : Qui veut la peau du Wabbit » ; condition Qf=224. Le Prince d'Wa (904) n'est posé qu'en [-23,-1], pas au château [4,-6] du guide, d'où « suite » plutôt qu'offre."
+  },
+  {
+   "apres": 862,
+   "quete": 863,
+   "why": "guide lempire-de-la-jeteacutee.md : « La quête se lance automatiquement lorsque vous finissez la quête Tous les chemins mènent au rhum » ; condition Qf=862."
+  },
+  {
+   "apres": 1878,
+   "quete": 1879,
+   "why": "guide division-par-deux.md : « La quête se termine et vous débloquez la prochaine quête : Cours Forestière » (auprès de MC Dimote, posé nulle part) ; conditions : 1878 se fait à l'objectif 12631 de 1877, 1879 à l'objectif suivant 12632."
+  },
+  {
+   "apres": 2492,
+   "quete": 2496,
+   "why": "guide au-royaume-des-manigances.md : « en continuant votre discussion, vous débloquez la prochaine quête Le paradis des bestiologues » ; condition Qf=2492. Quête du serveur temporaire Osatopia (condition SC=5) : ne s'ouvre que si le serveur remplit SC=5."
+  },
+  {
+   "apres": 2496,
+   "quete": 2497,
+   "why": "guide le-paradis-des-bestiologues.md : « en continuant votre discussion, vous débloquez la prochaine quête Au nom du progrès » ; condition Qf=2496. Quête du serveur temporaire Osatopia (condition SC=5) : ne s'ouvre que si le serveur remplit SC=5."
+  },
+  {
+   "apres": 2497,
+   "quete": 2495,
+   "why": "guide au-nom-du-progres.md : « en continuant votre discussion, vous débloquez la prochaine quête L'enfer des Altérés » ; condition Qf=2497. Quête du serveur temporaire Osatopia (condition SC=5) : ne s'ouvre que si le serveur remplit SC=5."
+  },
+  {
+   "apres": 310,
+   "quete": 311,
+   "why": "guide les-ordres-sont-ils-les-ordres.md : se lance à la suite de Les documents avant tout (310) en [-27,-31] si l'on rejoint l'Espion blessé à temps ; condition Ps=2&Pa=65 identique. Le choix selon le temps (311 ou 312) n'est pas représentable : on garde la branche « à temps »."
+  },
+  {
+   "apres": 1883,
+   "quete": 1884,
+   "why": "guide le-double-effet-gisgoul.md : « à la fin de la conversation avec Edgar Lupin, vous obtenez la prochaine quête : Rituel oblige » (au-pied-du-mur.md : débloquée à la fin) ; Edgar Lupin (4003) posé nulle part ; condition Qf=1883."
+  },
+  {
+   "apres": 2495,
+   "quete": 2493,
+   "why": "guide l-enfer-des-alteres.md : « en continuant votre discussion, vous débloquez la prochaine quête Rien n'est tout noir, ni tout blanc » ; condition Qf=2495. Quête du serveur temporaire Osatopia (condition SC=5) : ne s'ouvre que si le serveur remplit SC=5."
+  },
+  {
+   "apres": 2471,
+   "quete": 2472,
+   "why": "guide un-evenement-inattendu.md : « La quête se termine mais en acceptant de vous rendre sur Ereboria vous débloquez la prochaine quête L'île maudite » (auprès de Selma Reen, posée nulle part) ; condition Qf=2471."
+  },
+  {
+   "apres": 2472,
+   "quete": 2473,
+   "why": "guide l-ile-maudite.md : « La quête se termine mais en acceptant de retrouver Vitkour, vous débloquez la prochaine quête Chercher un Marteau-Aigri » (dialogue final avec Barbéryl) ; condition Qf=2472."
+  },
+  {
+   "apres": 2180,
+   "quete": 2200,
+   "why": "guide requiem-pour-un-yokai.md : « La quête se termine et vous débloquez la prochaine quête Main dans la main » ; condition Qf=2180 (et les deux Dofus PO=23237, PO=23408) ; Imagiro, qui la donne dans l'Éther selon son guide, n'y est pas posé."
+  },
+  {
+   "apres": 2493,
+   "quete": 2494,
+   "why": "guide rien-n-est-tout-noir-ni-tout-blanc.md : « en continuant votre discussion, vous débloquez la prochaine quête En ligue et contre tous » ; condition Qf=2493. Quête du serveur temporaire Osatopia (condition SC=5) : ne s'ouvre que si le serveur remplit SC=5."
+  },
+  {
+   "apres": 841,
+   "quete": 842,
+   "why": "guide voyage-au-centre-du-wabbit.md : position de lancement « aucune », on clique le lien à la fin du livre obtenu dans la quête précédente (Expédition culinaire, 841, dernier objectif « Lire le Carnet de voyage déchiré ») ; condition Qf=841. Approximation : sur l'officiel c'est le lien du livre qui la donne, pas la fin de 841 elle-même. (D1b-235 lot T)",
+   "source": "guide voyage-au-centre-du-wabbit.md"
+  },
+  {
+   "apres": 842,
+   "quete": 843,
+   "why": "guide des-pwinces-pas-tregraves-charmants.md : position de lancement « aucune », il suffit de franchir la porte après avoir ouvert la grille dans la quête précédente ; guide de 842 : « la prochaine quête continue en franchissant la porte » ; condition Qf=842. Approximation : sur l'officiel c'est le passage de la porte (carte 106695186) qui la donne. (D1b-235 lot T)",
+   "source": "guide des-pwinces-pas-tregraves-charmants.md"
+  }
+ ]
+}

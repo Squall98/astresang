@@ -1,0 +1,42 @@
+{
+  "_comment": "Étape D1b-217 : les phrases du tutoriel au choix (Astresang/Tutoriel). D1b-261a (DV.199) : le kit de départ est le trousseau et la Panoplie de l'intrépide (depart.kit, kit d'Altérya ; trousseau seul en D1b-237b) ; si depart.kit change, ces phrases suivent à la main. « dialogue » : la question de Ganymède, avec les numéros du client (phrase 57134, réponses 77747 « partant » et 77752 « sortie du temple »), et la salle où elle s'ouvre seule.",
+  "dialogue": {
+    "phrase": 57134,
+    "reponse_faire": 77747,
+    "reponse_passer": 77752,
+    "salle_question": 241438721
+  },
+  "fr": {
+    "bienvenue": "Bienvenue sur Astresang ! Tu commences dans le tutoriel. Ganymède, dans la salle suivante, te demandera si tu veux le suivre ou aller directement à Incarnam. Tu peux aussi le quitter à tout moment : .tutoriel passer (tu reçois alors le trousseau de clefs et la Panoplie de l'intrépide).",
+    "rappel": "Tu es dans le tutoriel. Pour le quitter et aller directement à Incarnam : .tutoriel passer.",
+    "reste": "Bonne leçon ! Tu peux quitter le tutoriel à tout moment avec .tutoriel passer.",
+    "quitte": "Te voici à Incarnam. Le trousseau de clefs et la Panoplie de l'intrépide sont dans ton sac.",
+    "fini": "Tutoriel terminé, bravo ! Te voici à Incarnam. Le trousseau de clefs et la Panoplie de l'intrépide sont dans ton sac.",
+    "vers_le_temple": "Maître Darm t'envoie au Temple Céleste : Ganymède t'y attend pour conclure ton apprentissage.",
+    "pas_dans_le_tutoriel": "Tu n'es pas dans le tutoriel.",
+    "en_combat": "Impossible de quitter le tutoriel en combat.",
+    "echec": "Le départ vers Incarnam a échoué : réessaie dans un instant."
+  },
+  "es": {
+    "bienvenue": "¡Bienvenido a Astresang! Empiezas en el tutorial. Ganímedes, en la sala siguiente, te preguntará si quieres seguirlo o ir directamente a Incarnam. También puedes dejarlo cuando quieras: .tutoriel passer (recibes el manojo de llaves).",
+    "rappel": "Estás en el tutorial. Para dejarlo e ir directamente a Incarnam: .tutoriel passer.",
+    "reste": "¡Buena lección! Puedes dejar el tutorial cuando quieras con .tutoriel passer.",
+    "quitte": "Ya estás en Incarnam. El manojo de llaves está en tu bolsa.",
+    "fini": "¡Tutorial terminado, bravo! Ya estás en Incarnam. El manojo de llaves está en tu bolsa.",
+    "vers_le_temple": "El Maestro Darmas te envía al Templo Celestial: Ganímedes te espera allí para concluir tu aprendizaje.",
+    "pas_dans_le_tutoriel": "No estás en el tutorial.",
+    "en_combat": "No puedes dejar el tutorial en combate.",
+    "echec": "La salida hacia Incarnam ha fallado: vuelve a intentarlo en un momento."
+  },
+  "en": {
+    "bienvenue": "Welcome to Astresang! You start in the tutorial. Ganymede, in the next room, will ask whether you want to follow it or go straight to Incarnam. You can also leave it at any time: .tutoriel passer (you then get the keyring).",
+    "rappel": "You are in the tutorial. To leave it and go straight to Incarnam: .tutoriel passer.",
+    "reste": "Enjoy the lesson! You can leave the tutorial at any time with .tutoriel passer.",
+    "quitte": "Here you are in Incarnam. The keyring is in your bag.",
+    "fini": "Tutorial complete, well done! Here you are in Incarnam. The keyring is in your bag.",
+    "vers_le_temple": "Master Darm sends you to the Celestial Temple: Ganymede awaits you there to conclude your training.",
+    "pas_dans_le_tutoriel": "You are not in the tutorial.",
+    "en_combat": "You cannot leave the tutorial during a fight.",
+    "echec": "Leaving for Incarnam failed: try again in a moment."
+  }
+}

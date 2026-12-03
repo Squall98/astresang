@@ -1,0 +1,524 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2158,
+    "nom": "L'épopée du moine pèlerin"
+  },
+  "sources": {
+    "G1": {
+      "titre": "L'épopée du moine pèlerin (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/l-epopee-du-moine-pelerin.md",
+      "url": "https://www.dofuspourlesnoobs.com/l-epopee-du-moine-pelerin.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6307,
+      "nom": "Shun Gokong",
+      "role": "allie",
+      "pv": [
+        6600,
+        6600,
+        6600,
+        6600,
+        6600
+      ],
+      "sorts": [
+        18876,
+        18875,
+        18874
+      ]
+    },
+    {
+      "id": 6308,
+      "nom": "Zangzang",
+      "role": "allie",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        18873
+      ]
+    },
+    {
+      "id": 6497,
+      "nom": "Zhuba Jin",
+      "role": "allie",
+      "pv": [
+        6600,
+        6600,
+        6600,
+        6600,
+        6600
+      ],
+      "sorts": [
+        18879,
+        18880,
+        18882
+      ]
+    },
+    {
+      "id": 6498,
+      "nom": "Wujinsha",
+      "role": "allie",
+      "pv": [
+        7100,
+        7100,
+        7100,
+        7100,
+        7100
+      ],
+      "sorts": [
+        18883,
+        18884,
+        18885
+      ]
+    },
+    {
+      "id": 6499,
+      "nom": "Imorok défenseur",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        18411,
+        18412,
+        18413
+      ]
+    },
+    {
+      "id": 6500,
+      "nom": "Imetsu agressif",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        18405,
+        18407,
+        18409
+      ]
+    },
+    {
+      "id": 6501,
+      "nom": "Imushin brutal",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        18390,
+        18391,
+        18392
+      ]
+    },
+    {
+      "id": 6502,
+      "nom": "Tsunam bagarreur",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        18443,
+        18444,
+        18445
+      ]
+    },
+    {
+      "id": 6503,
+      "nom": "Shinlam belliqueux",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        18416,
+        18417,
+        18421
+      ]
+    },
+    {
+      "id": 6504,
+      "nom": "Mabram gardien",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        18433,
+        18435,
+        18437
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "EMP-C1",
+      "nom": "Protéger le moine pendant le sutra",
+      "etape": 2814,
+      "objectifs": [
+        16969
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6064,
+        "carte": 210765573,
+        "position": "[2,-1]",
+        "detail": "Parler au Mabram gardien qui tente de refermer la faille.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 144
+          },
+          {
+            "source": "G1",
+            "ligne": 146
+          }
+        ]
+      },
+      "groupe": "seul",
+      "allies": [
+        {
+          "monstre": 6498,
+          "nom": "Wujinsha",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 148
+            }
+          ]
+        },
+        {
+          "monstre": 6497,
+          "nom": "Zhuba Jin",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 148
+            }
+          ]
+        },
+        {
+          "monstre": 6308,
+          "nom": "Zangzang",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 148
+            }
+          ]
+        },
+        {
+          "monstre": 6307,
+          "nom": "Shun Gokong",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 148
+            }
+          ]
+        }
+      ],
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          4,
+          8
+        ],
+        "taille": "5, 5, 6 d'après la liste ; résumé du guide : 5 par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              6504,
+              6503,
+              6502
+            ],
+            "composition": [
+              {
+                "monstre": 6504,
+                "nom": "Mabram gardien",
+                "nombre": 1
+              },
+              {
+                "monstre": 6503,
+                "nom": "Shinlam belliqueux",
+                "nombre": 2
+              },
+              {
+                "monstre": 6502,
+                "nom": "Tsunam bagarreur",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 150
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 4,
+            "dans_tours": 3,
+            "pool": [
+              6499,
+              6501,
+              6500
+            ],
+            "composition": [
+              {
+                "monstre": 6499,
+                "nom": "Imorok défenseur",
+                "nombre": 2
+              },
+              {
+                "monstre": 6501,
+                "nom": "Imushin brutal",
+                "nombre": 1
+              },
+              {
+                "monstre": 6500,
+                "nom": "Imetsu agressif",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 151
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 8,
+            "dans_tours": 4,
+            "pool": [
+              6504,
+              6503,
+              6502,
+              6499,
+              6501,
+              6500
+            ],
+            "composition": [
+              {
+                "monstre": 6504,
+                "nom": "Mabram gardien",
+                "nombre": 1
+              },
+              {
+                "monstre": 6503,
+                "nom": "Shinlam belliqueux",
+                "nombre": 1
+              },
+              {
+                "monstre": 6502,
+                "nom": "Tsunam bagarreur",
+                "nombre": 1
+              },
+              {
+                "monstre": 6499,
+                "nom": "Imorok défenseur",
+                "nombre": 1
+              },
+              {
+                "monstre": 6501,
+                "nom": "Imushin brutal",
+                "nombre": 1
+              },
+              {
+                "monstre": 6500,
+                "nom": "Imetsu agressif",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 152
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "EMP-V1",
+            "porteur": null,
+            "nom": "Trois vagues",
+            "declencheur": {
+              "type": "tour_global",
+              "tours": [
+                1,
+                4,
+                8
+              ]
+            },
+            "effet": "Renforts trois tours puis quatre tours après la vague précédente.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                4,
+                8
+              ],
+              "monstres_par_vague": [
+                5,
+                5,
+                6
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 150
+              },
+              {
+                "source": "G1",
+                "ligne": 151
+              },
+              {
+                "source": "G1",
+                "ligne": 152
+              }
+            ]
+          }
+        ]
+      },
+      "mecaniques": [
+        {
+          "id": "EMP-M1",
+          "porteur": 6308,
+          "nom": "Survie de Zangzang",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "La mort de Zangzang provoque la défaite ; les autres compagnons peuvent mourir.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 157
+            },
+            {
+              "source": "G1",
+              "ligne": 159
+            }
+          ]
+        },
+        {
+          "id": "EMP-M2",
+          "porteur": 6308,
+          "nom": "Fin du sutra",
+          "declencheur": {
+            "type": "debut_tour_porteur",
+            "detail": "Tour 10 de Zangzang"
+          },
+          "effet": "Zangzang élimine tous les monstres restants et provoque la victoire.",
+          "world_db": [
+            {
+              "sort": 18871,
+              "nom": "Salmo Prohibido (es)",
+              "certitude": "probable",
+              "role": "Passif : compteur TB via 18870, déclenchement EON2212 et mort X ; tour exact et effets finaux à confirmer."
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 156
+            },
+            {
+              "source": "G1",
+              "ligne": 157
+            }
+          ]
+        }
+      ],
+      "issue": "Victoire au tour 10 de Zangzang s'il survit ; ouverture du passage.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 148
+        },
+        {
+          "source": "G1",
+          "ligne": 157
+        },
+        {
+          "source": "G1",
+          "ligne": 178
+        }
+      ],
+      "objectif_texte": "Protéger le moine pendant qu'il récite le sutra"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Taille de la troisième vague",
+      "guide": "Ligne 152 : six monstres nommés ; ligne 155 : trois vagues de cinq.",
+      "fiche": "Composition détaillée conservée, troisième vague de six.",
+      "accord": false
+    },
+    {
+      "quoi": "Calendrier",
+      "guide": "Dans 3 tours puis dans 4 tours.",
+      "fiche": "Lecture relative : tours 1, 4, 8.",
+      "accord": true
+    },
+    {
+      "quoi": "Fin du combat",
+      "guide": "10 tours complets et tour 10 de Zangzang.",
+      "world_db": "18871 → 18870 sur TB, compteur d'états 2203 à 2212 puis EON2212.",
+      "accord": false,
+      "note": "Les deux formulations du guide et le moment exact du compteur doivent être confirmés."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Contrôle des compagnons",
+      "detail": "Non indiqué ; ne pas les déclarer contrôlables."
+    },
+    {
+      "quoi": "Réponse de lancement",
+      "detail": "Le guide ne cite pas de réponse ; 57232 existe sur 6064 mais ne lui est pas attribuée sans citation."
+    },
+    {
+      "quoi": "Anticipation",
+      "detail": "Le guide ne dit pas si vider une vague fait avancer la suivante."
+    }
+  ]
+}

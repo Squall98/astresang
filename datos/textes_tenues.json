@@ -1,0 +1,15 @@
+{
+  "_note": "Phrases des refus de tenues (Astresang, étape D1b-105). {0} : le nombre maximum de tenues (réglage tenues.maximum). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "maximum_atteint": "Vous avez déjà {0} tenue(s) : le nombre maximum est atteint. Supprimez-en une pour en créer une autre.",
+    "source_inconnue": "Cette tenue n'existe pas (ou plus) : impossible de la dupliquer."
+  },
+  "es": {
+    "maximum_atteint": "Ya tienes {0} atuendo(s): se ha alcanzado el máximo. Elimina uno para crear otro.",
+    "source_inconnue": "Este atuendo no existe (o ya no existe): no se puede duplicar."
+  },
+  "en": {
+    "maximum_atteint": "You already have {0} outfit(s): the maximum is reached. Delete one to create another.",
+    "source_inconnue": "This outfit does not exist (any more): it cannot be duplicated."
+  }
+}

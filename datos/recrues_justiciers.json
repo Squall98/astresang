@@ -1,0 +1,5 @@
+{
+ "_comment": "Étape D1b-313 : succès 1030 « Bizutage » (Entraîner les recrues suivantes, 6 objectifs BI du client, « serveur seulement »). Client 3.6.10.11 : les 6 recrues sont les monstres 3593 à 3598 (Recrue explosive, brigandine, assoiffée, lugubre, emballée, princière ; ordre des objectifs 3123 à 3128), sans sous-zone : elles n'apparaissent que dans le combat d'entraînement des quêtes hebdomadaires « Formation des … année » (1446 à 1455, objectif « Former la recrue au combat contre les méchants »). Laquelle est formée n'est écrit nulle part : supposée, chaque formation finie entraîne la recrue suivante pas encore entraînée, dans l'ordre des objectifs.",
+ "quetes": [1446, 1447, 1448, 1449, 1450, 1451, 1452, 1453, 1454, 1455],
+ "recrues": [3593, 3594, 3595, 3596, 3597, 3598]
+}

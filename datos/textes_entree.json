@@ -1,0 +1,24 @@
+{
+  "_note": "Phrases de la file d'attente (Astresang, étapes DP-32 et DP-46) : ce que le launcher montre quand le serveur est complet. Le launcher met de préférence sa propre phrase sur le motif « file-attente » et les champs place, total, reessayerDans. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code. Joueur au vouvoiement.",
+  "fr": {
+    "file.attente": "Le serveur est complet ({0}). Vous êtes {1}/{2} dans la file d'attente. Réessayez dans un instant : votre place est gardée {3} min.",
+    "file.un_joueur": "{0} joueur",
+    "file.des_joueurs": "{0} joueurs",
+    "file.a_vous": "C'est votre tour : lancez le jeu, votre place est gardée {0} s.",
+    "file.quittee": "Vous avez quitté la file d'attente."
+  },
+  "es": {
+    "file.attente": "El servidor está lleno ({0}). Estás en el puesto {1}/{2} de la cola. Vuelve a intentarlo en un momento: tu puesto se guarda {3} min.",
+    "file.un_joueur": "{0} jugador",
+    "file.des_joueurs": "{0} jugadores",
+    "file.a_vous": "Es tu turno: abre el juego, tu puesto se guarda {0} s.",
+    "file.quittee": "Has salido de la cola."
+  },
+  "en": {
+    "file.attente": "The server is full ({0}). You are {1}/{2} in the queue. Try again in a moment: your place is kept for {3} min.",
+    "file.un_joueur": "{0} player",
+    "file.des_joueurs": "{0} players",
+    "file.a_vous": "It's your turn: launch the game, your place is kept for {0} s.",
+    "file.quittee": "You left the queue."
+  }
+}

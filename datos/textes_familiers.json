@@ -1,0 +1,51 @@
+{
+  "_note": "Phrases de l'XP des familiers (Astresang, étapes D1b-10 et D1b-63). {0}, {1}, {2} : les valeurs (XP, niveau, pourcentage). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "gain.niveau": "Votre familier gagne {0} XP et passe au niveau {1} !",
+    "gain": "Votre familier gagne {0} XP (niveau {1}).",
+    "coupe": "Le don d'XP aux familiers est coupé sur ce serveur.",
+    "aucun": "Vous ne portez pas de familier qui monte de niveau.",
+    "etat.max": "Votre familier est au niveau {0} (maximum).",
+    "etat.niveau": "Votre familier est au niveau {0} : {1} / {2} XP.",
+    "etat.part": "{0} Vous lui donnez {1} % de votre XP de combat (0 à {2} : .xpfamilier <pourcentage>).",
+    "en.jeu": "En jeu seulement.",
+    "nombre": "Donnez un nombre entre 0 et {0} : .xpfamilier 30",
+    "part.fixee": "Vous donnez maintenant {0} % de votre XP de combat à votre familier.",
+    "part.bornee": "Au plus {0} % : vous donnez maintenant {1} % de votre XP de combat à votre familier.",
+    "mj.syntaxe": ".familiermj <niveau> (0 à 100)",
+    "mj.echec": "Le familier n'a pas pu être réécrit.",
+    "mj.fait": "Familier mis au niveau {0}."
+  },
+  "es": {
+    "gain.niveau": "¡Tu mascota gana {0} PX y sube al nivel {1}!",
+    "gain": "Tu mascota gana {0} PX (nivel {1}).",
+    "coupe": "La experiencia para mascotas está desactivada en este servidor.",
+    "aucun": "No llevas ninguna mascota que suba de nivel.",
+    "etat.max": "Tu mascota está en el nivel {0} (máximo).",
+    "etat.niveau": "Tu mascota está en el nivel {0}: {1} / {2} PX.",
+    "etat.part": "{0} Le das el {1} % de tu experiencia de combate (0 a {2}: .xpfamilier <porcentaje>).",
+    "en.jeu": "Solo en el juego.",
+    "nombre": "Indica un número entre 0 y {0}: .xpfamilier 30",
+    "part.fixee": "Ahora das el {0} % de tu experiencia de combate a tu mascota.",
+    "part.bornee": "Como máximo {0} %: ahora das el {1} % de tu experiencia de combate a tu mascota.",
+    "mj.syntaxe": ".familiermj <nivel> (0 a 100)",
+    "mj.echec": "No se ha podido reescribir la mascota.",
+    "mj.fait": "Mascota puesta al nivel {0}."
+  },
+  "en": {
+    "gain.niveau": "Your pet gains {0} XP and reaches level {1}!",
+    "gain": "Your pet gains {0} XP (level {1}).",
+    "coupe": "Pet experience is turned off on this server.",
+    "aucun": "You are not wearing a pet that can level up.",
+    "etat.max": "Your pet is level {0} (maximum).",
+    "etat.niveau": "Your pet is level {0}: {1} / {2} XP.",
+    "etat.part": "{0} You give it {1}% of your combat XP (0 to {2}: .xpfamilier <percent>).",
+    "en.jeu": "In game only.",
+    "nombre": "Give a number between 0 and {0}: .xpfamilier 30",
+    "part.fixee": "You now give {0}% of your combat XP to your pet.",
+    "part.bornee": "At most {0}%: you now give {1}% of your combat XP to your pet.",
+    "mj.syntaxe": ".familiermj <level> (0 to 100)",
+    "mj.echec": "The pet could not be rewritten.",
+    "mj.fait": "Pet set to level {0}."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_note": "Refus des PNJ, des zaaps et des éléments interactifs (Astresang, étape D1b-208, suggestion n° 6 : un refus dit toujours pourquoi). {0} : le prix. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "pnj.achat.pas_assez_kamas": "Cet objet coûte {0} kamas et vous n'en avez pas assez.",
+    "pnj.achat.pas_assez_jetons": "Cet objet coûte {0} jeton(s) et vous n'en avez pas assez.",
+    "pnj.achat.non_vendu": "Ce marchand ne vend pas cet objet.",
+    "pnj.echange.remise_impossible": "L'objet n'a pas pu vous être remis (inventaire plein ?) : vos kamas vous sont rendus.",
+    "interactif.passage_ferme": "Ce passage est encore fermé.",
+    "zaap.non_decouvert": "Vous n'avez pas encore découvert ce zaap.",
+    "zaap.pas_assez_kamas": "Ce voyage coûte {0} kamas et vous n'en avez pas assez.",
+    "zaap.indisponible": "Cette destination n'est pas disponible."
+  },
+  "es": {
+    "pnj.achat.pas_assez_kamas": "Este objeto cuesta {0} kamas y no tienes bastantes.",
+    "pnj.achat.pas_assez_jetons": "Este objeto cuesta {0} ficha(s) y no tienes bastantes.",
+    "pnj.achat.non_vendu": "Este mercader no vende ese objeto.",
+    "pnj.echange.remise_impossible": "No se ha podido darte el objeto (¿inventario lleno?): se te devuelven los kamas.",
+    "interactif.passage_ferme": "Este paso sigue cerrado.",
+    "zaap.non_decouvert": "Todavía no has descubierto ese zaap.",
+    "zaap.pas_assez_kamas": "Este viaje cuesta {0} kamas y no tienes bastantes.",
+    "zaap.indisponible": "Ese destino no está disponible."
+  },
+  "en": {
+    "pnj.achat.pas_assez_kamas": "This item costs {0} kamas and you do not have enough.",
+    "pnj.achat.pas_assez_jetons": "This item costs {0} token(s) and you do not have enough.",
+    "pnj.achat.non_vendu": "This merchant does not sell that item.",
+    "pnj.echange.remise_impossible": "The item could not be given to you (full inventory?): your kamas are returned.",
+    "interactif.passage_ferme": "This passage is still closed.",
+    "zaap.non_decouvert": "You have not discovered this zaap yet.",
+    "zaap.pas_assez_kamas": "This trip costs {0} kamas and you do not have enough.",
+    "zaap.indisponible": "This destination is not available."
+  }
+}

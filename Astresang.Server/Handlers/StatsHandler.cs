@@ -1,0 +1,624 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Sockets;
+using System.Threading.Tasks;
+using Google.Protobuf;
+using Astresang.Server.Network;
+using Astresang.Protocol;
+
+namespace Astresang.Server.Handlers
+{
+    /// <summary>
+    /// Handles all character stat/characteristic logic:
+    /// - Stat upgrade requests (krc) from the client
+    /// - Building the updated stats packet (kri)
+    /// - Computing equipment and set bonuses
+    /// </summary>
+    public static class StatsHandler
+    {
+        // Capital cost per allocated point. Wisdom costs 3, every other primary costs 1.
+        private const int WisdomCost = 3;
+
+        // ─── Characteristic cost model ─────────────────────────────────────────────
+        //
+        // The cost is NOT flat: in Dofus it goes up in tiers. Verified against the client UI with
+        // a real level-50 character: Chance 120 costs 140 (the first 100 at 1 each and the next 20
+        // at 2 each), Wisdom 25 costs 75 (3 each) and everything else goes at 1.
+        // With the previous flat model the server computed 300 where the client computed 320, and
+        // since it also derived the capital from the stats instead of from the level, the panel
+        // ended up showing "-75 / 245" and the reset button could never add up.
+
+        /// <summary>Total point capital for a level: the one calculation, in CapitalCaracteristiques (D1b-208).</summary>
+        public static int TotalCapitalForLevel(int level) => Managers.CapitalCaracteristiques.DuNiveau(level);
+
+        /// <summary>Tier thresholds for the four elemental characteristics.</summary>
+        private static readonly (int Upto, int Cost)[] ElementalTiers =
+        {
+            (100, 1), (200, 2), (300, 3), (400, 4), (int.MaxValue, 5)
+        };
+
+        /// <summary>Accumulated cost of raising an elemental characteristic up to 'points'.</summary>
+        private static int ElementalCost(int points)
+        {
+            if (points <= 0) return 0;
+            int cost = 0, done = 0;
+            foreach (var (upto, unit) in ElementalTiers)
+            {
+                if (done >= points) break;
+                int inThisTier = Math.Min(points, upto) - done;
+                if (inThisTier <= 0) continue;
+                cost += inThisTier * unit;
+                done += inThisTier;
+            }
+            return cost;
+        }
+
+        /// <summary>Total cost of a complete distribution.</summary>
+        public static int ComputeDistributionCost(int strength, int intelligence, int chance,
+                                                  int agility, int vitality, int wisdom)
+        {
+            return ElementalCost(strength)
+                 + ElementalCost(intelligence)
+                 + ElementalCost(chance)
+                 + ElementalCost(agility)
+                 + Math.Max(0, vitality)               // vitality always at 1
+                 + Math.Max(0, wisdom) * WisdomCost;   // wisdom always at 3
+        }
+
+        public static async Task HandleStatsUpgradeRequest(NetworkStream stream, byte[] payload)
+        {
+            Console.WriteLine("[Nœud de jeu] Demande de hausse de caractéristiques reçue (krc)");
+            // D1a-51 : ExtractMessagePayload lit la racine f1, et le client écrit sur la racine f2 : il
+            // rendait toujours null, et la demande valait « tout à zéro » (journal : Vit:0, à chaque
+            // fois). Une trame illisible ne remet plus rien à zéro ; un corps vide, si : c'est le
+            // bouton de remise à zéro.
+            byte[]? inner = ConnectionProtocol.ReadPayload(payload, Op.Krc);
+            if (inner == null)
+            {
+                Console.WriteLine("[Stats] krc illisible : rien ne change.");
+                return;
+            }
+
+            // The client sends the FULL desired allocation, not a delta: each field is the
+            // absolute number of points the player wants placed in that characteristic
+            // (a field omitted from the message means 0 points). We therefore SET each stat
+            // to the requested value and recompute the capital from the total pool — this is
+            // self-correcting (re-sending the same distribution is a no-op) and lets the reset
+            // button work (all-zero request restores every point).
+            // The definitive empirical mapping (Dofus 3.6+):
+            //   1=Agility(14) 2=Strength(10) 3=Intelligence(15) 4=Vitality(11) 5=Wisdom(12) 6=Chance(13)
+            int wantAgility = 0, wantChance = 0, wantIntelligence = 0, wantStrength = 0, wantVitality = 0, wantWisdom = 0;
+
+            if (inner != null)
+            {
+                try
+                {
+                    var krcMsg = ProtoMessage.Parse(inner);
+                    Console.WriteLine($"[KRC-RAW] octets internes ({inner.Length}) : {BitConverter.ToString(inner)}");
+                    foreach (var field in krcMsg.Fields)
+                    {
+                        if (field.WireType != 0) continue;
+                        int val = (int)field.VarIntValue;
+                        switch (field.FieldNumber)
+                        {
+                            case 1: wantAgility      = val; break;
+                            case 2: wantStrength     = val; break;
+                            case 3: wantIntelligence = val; break;
+                            case 4: wantVitality     = val; break;
+                            case 5: wantWisdom       = val; break;
+                            case 6: wantChance       = val; break;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"[-] Erreur de lecture du krc : {ex.Message}");
+                }
+            }
+
+            // The total capital comes from the LEVEL, not from the current stats: that way an
+            // inconsistent earlier distribution cannot poison the maths (the source of "-75 / 245").
+            int capitalPool = TotalCapitalForLevel(GameState.CharacterLevel);
+
+            // Wisdom arrives from the client already multiplied by its cost; normalize it to points.
+            int wantWisdomPoints = wantWisdom / WisdomCost;
+
+            int requestedCost = ComputeDistributionCost(wantStrength, wantIntelligence, wantChance,
+                                                        wantAgility, wantVitality, wantWisdomPoints);
+
+            Console.WriteLine($"[Stats] Demandé — Fo:{wantStrength} Int:{wantIntelligence} Cha:{wantChance} " +
+                              $"Agi:{wantAgility} Vi:{wantVitality} Sa:{wantWisdomPoints} " +
+                              $"(coût {requestedCost} / capital {capitalPool} niveau {GameState.CharacterLevel})");
+
+            if (requestedCost < 0 || requestedCost > capitalPool)
+            {
+                // Not enough capital — reject the change and re-send the current authoritative state
+                // so the client reverts its optimistic UI to what the server actually holds.
+                Console.WriteLine($"[Stats] Refusé : le coût demandé {requestedCost} dépasse le capital {capitalPool}. Client resynchronisé.");
+                byte[]? syncKri = BuildUpdatedKriPacket();
+                if (syncKri != null)
+                    await Astresang.Protocol.NetworkMessage.WriteFrameAsync(stream, syncKri);
+                return;
+            }
+
+            GameState.StatStrength     = wantStrength;
+            GameState.StatIntelligence = wantIntelligence;
+            GameState.StatChance       = wantChance;
+            GameState.StatAgility      = wantAgility;
+            GameState.StatVitality     = wantVitality;
+            GameState.StatWisdom       = wantWisdomPoints;
+            GameState.CharacterRemainingPoints = capitalPool - requestedCost;
+
+            Console.WriteLine($"[Stats] Nouveau — Vi:{GameState.StatVitality} Sa:{GameState.StatWisdom} Fo:{GameState.StatStrength} Int:{GameState.StatIntelligence} Cha:{GameState.StatChance} Agi:{GameState.StatAgility}");
+            Console.WriteLine($"[Stats] Capital restant : {GameState.CharacterRemainingPoints}");
+
+            DatabaseManager.SaveCurrentCharacter();
+            Console.WriteLine("[Stats] Caractéristiques enregistrées dans la base.");
+
+            // 1. Send updated pods weight (isf) — max pods depend on strength
+            byte[] isfPacket = BuildIsfPacket();
+            await Astresang.Protocol.NetworkMessage.WriteFrameAsync(stream, isfPacket);
+            Console.WriteLine("[Stats] isf envoyé (poids en pods).");
+
+            // 2. Send the available-capital notification (krb). The official server sends this
+            // whenever the stats-points pool changes; the client's characteristics panel binds
+            // its "remaining points" counter to it and refreshes the open panel on receipt. Without
+            // it, the panel only updated when closed and reopened.
+            byte[] krbPacket = BuildKrbPacket(GameState.CharacterRemainingPoints);
+            await Astresang.Protocol.NetworkMessage.WriteFrameAsync(stream, krbPacket);
+            Console.WriteLine($"[Stats] krb envoyé (capital disponible = {GameState.CharacterRemainingPoints}).");
+
+            // 3. Send the StatsUpgradeResultMessage (krd) to confirm the operation and trigger UI refresh
+            byte[] krdPacket = NetworkEnvelope.BuildGameNodePacket("type.ankama.com/krd", Array.Empty<byte>());
+            await Astresang.Protocol.NetworkMessage.WriteFrameAsync(stream, krdPacket);
+            Console.WriteLine("[Stats] krd envoyé (StatsUpgradeResult).");
+
+            // 4. Send updated kri (CharacterStatsListMessage) to visually refresh the characteristics panel
+            byte[]? updatedKri = BuildUpdatedKriPacket();
+            if (updatedKri != null)
+            {
+                await Astresang.Protocol.NetworkMessage.WriteFrameAsync(stream, updatedKri);
+                Console.WriteLine("[Stats] kri envoyé (liste des caractéristiques du personnage).");
+            }
+        }
+
+        /// <summary>
+        /// Builds the krb (available stats-points / capital notification) packet.
+        /// Observed in the official login stream as { f1: capitalPoints }.
+        /// </summary>
+        public static byte[] BuildKrbPacket(int availableCapital)
+        {
+            using var ms = new MemoryStream();
+            var output = new CodedOutputStream(ms);
+            output.WriteTag((uint)((1 << 3) | 0));
+            output.WriteInt32(availableCapital);
+            output.Flush();
+            return NetworkEnvelope.BuildGameNodePacket("type.ankama.com/krb", ms.ToArray());
+        }
+
+        /// <summary>
+        /// Builds the isf (InventoryWeightMessage) packet from the database: current weight
+        /// is the sum of each item's realWeight (ItemTemplates) times its quantity, and max
+        /// pods follow the Dofus rule of 1000 base + 5 per strength point.
+        /// Also used by InventoryHandler after equipment changes.
+        /// </summary>
+        public static byte[] BuildIsfPacket()
+        {
+            int currentWeight = 0;
+            foreach (var item in GameState.GetInventoryCopy())
+                currentWeight += DatabaseManager.GetItemRealWeight(item.ItemId) * item.Quantity;
+
+            int maxWeight = (int)Math.Min(int.MaxValue, Astresang.Server.Managers.PodsPersonnage.Max());
+
+            using var ms = new MemoryStream();
+            var output = new CodedOutputStream(ms);
+
+            // Field 1: Current weight
+            output.WriteTag((uint)((1 << 3) | 0));
+            output.WriteInt32(currentWeight);
+
+            // Field 2: Max weight
+            output.WriteTag((uint)((2 << 3) | 0));
+            output.WriteInt32(maxWeight);
+
+            output.Flush();
+            return NetworkEnvelope.BuildGameNodePacket(Op.Uri(Op.Isf), ms.ToArray());
+        }
+
+        /// <summary>Stats whose values are computed from the database/GameState;
+        /// every other entry uses the official defaults below.</summary>
+        private static readonly HashSet<int> DynamicStatIds = new HashSet<int> { 10, 11, 12, 13, 14, 15, 17, 18, 44, 48 };
+
+        /// <summary>
+        /// Default stat entries reproduced verbatim from the official level-2 kri:
+        /// (statId, subField, innerField, value). subField 3 = base value, 4 = innate
+        /// value (AP/MP), 2 = limits/contextual. A value of 0 emits the empty sub-message,
+        /// exactly like the official server does.
+        /// </summary>
+        private static readonly (int StatId, int SubField, int InnerField, long Value)[] DefaultKriEntries = new (int, int, int, long)[]
+        {
+            (3, 3, 2, 5),
+            (5, 3, 2, 0), (16, 3, 2, 0), (17, 3, 2, 0), (19, 3, 2, 0), (20, 3, 2, 0),
+            (21, 3, 2, 0), (22, 3, 2, 0),
+            (24, 3, 2, 0), (26, 3, 2, 0), (27, 3, 2, 0), (28, 3, 2, 0),
+            (29, 2, 2, 0),
+            (30, 3, 2, 0), (31, 3, 2, 0), (32, 3, 2, 0), (33, 3, 2, 0), (34, 3, 2, 0),
+            (35, 3, 2, 0), (36, 3, 2, 0), (37, 3, 2, 0), (39, 3, 2, 0),
+            (40, 3, 2, 5),
+            (41, 3, 2, 0), (42, 3, 2, 0), (43, 3, 2, 0), (45, 3, 2, 0), (46, 3, 2, 0),
+            (47, 2, 2, 10000),
+            (49, 3, 2, 0), (50, 3, 2, 0), (51, 3, 2, 0), (52, 3, 2, 0), (53, 3, 2, 0),
+            (54, 3, 2, 0), (55, 3, 2, 0), (56, 3, 2, 0), (57, 3, 2, 0), (58, 3, 2, 0),
+            (69, 3, 2, 0), (70, 3, 2, 0), (71, 3, 2, 0), (72, 3, 2, 0), (74, 3, 2, 0),
+            (75, 3, 2, 10),
+            (76, 3, 2, 0), (77, 3, 2, 0), (78, 3, 2, 0), (79, 3, 2, 0), (80, 3, 2, 0),
+            (81, 3, 2, 0), (82, 3, 2, 0), (83, 3, 2, 0), (84, 3, 2, 0), (85, 3, 2, 0),
+            (86, 3, 2, 0), (87, 3, 2, 0), (88, 3, 2, 0), (89, 3, 2, 0), (90, 3, 2, 0),
+            (91, 3, 2, 0), (92, 3, 2, 0), (93, 3, 2, 0), (94, 3, 2, 0), (95, 3, 2, 0),
+            (96, 2, 2, 0),
+            (97, 3, 2, -60),
+            (98, 3, 2, 0), (99, 3, 2, 0), (100, 3, 2, 0), (101, 3, 2, 0), (102, 3, 2, 0),
+            (103, 3, 2, 0), (104, 3, 2, 0), (105, 3, 2, 0), (106, 3, 2, 0),
+            (107, 3, 2, 100),
+            (108, 3, 2, 0), (109, 3, 2, 0), (110, 3, 2, 0),
+            (120, 3, 2, 100), (121, 3, 2, 100), (122, 3, 2, 100), (123, 3, 2, 100),
+            (124, 3, 2, 100), (125, 3, 2, 100),
+            (126, 3, 2, 0), (127, 3, 2, 0), (128, 3, 2, 0), (129, 3, 2, 0), (130, 3, 2, 0),
+            (131, 3, 2, 0), (132, 3, 2, 0), (133, 3, 2, 0), (134, 3, 2, 0), (135, 3, 2, 0),
+            (136, 3, 2, 0), (137, 3, 2, 0), (138, 3, 2, 0), (139, 3, 2, 0), (140, 3, 2, 0),
+            (141, 3, 2, 100), (142, 3, 2, 100), (143, 3, 2, 100), (150, 3, 2, 100),
+            (158, 3, 2, 0), (200, 3, 2, 0),
+        };
+
+        // The experience thresholds come from the client's own table (character_xp.json).
+        // They used to be hardcoded to 110 and 650, which are the level-2 ones: the experience bar
+        // of a level-50 character showed a beginner's window.
+        private static long XpLevelFloor => ExperienceTable.LevelFloor(GameState.CharacterLevel);
+        private static long XpNextLevel  => ExperienceTable.NextLevelFloor(GameState.CharacterLevel);
+
+        /// <summary>
+        /// Builds the complete kri (CharacterStatsListMessage) frame from scratch:
+        /// primary stats and capital come from GameState (loaded from SQLite), equipment
+        /// bonuses from the equipped-items cache, and the remaining entries reproduce
+        /// the official defaults. No captured payload is reused.
+        /// Also used by InventoryHandler and GameNodeProxy after equipment changes/login.
+        /// </summary>
+        public static byte[]? BuildUpdatedKriPacket()
+        {
+            try
+            {
+                var larMsg = new ProtoMessage();
+
+                // Experience block (lar.f4): level and XP window of the current level.
+                var xpDetail = new ProtoMessage();
+                xpDetail.Fields.Add(new ProtoField { FieldNumber = 6, WireType = 0, VarIntValue = 500 });
+                var levelMsg = new ProtoMessage();
+                levelMsg.Fields.Add(new ProtoField { FieldNumber = 2, WireType = 0, VarIntValue = GameState.CharacterLevel });
+                levelMsg.Fields.Add(new ProtoField { FieldNumber = 4, WireType = 0, VarIntValue = GameState.CharacterLevel });
+                levelMsg.Fields.Add(new ProtoField { FieldNumber = 5, WireType = 2, BytesValue = xpDetail.ToByteArray() });
+                larMsg.Fields.Add(new ProtoField { FieldNumber = 4, WireType = 2, BytesValue = levelMsg.ToByteArray() });
+
+                larMsg.Fields.Add(new ProtoField { FieldNumber = 5, WireType = 0, VarIntValue = GameState.CharacterRemainingPoints });
+                larMsg.Fields.Add(new ProtoField { FieldNumber = 6, WireType = 0, VarIntValue = XpLevelFloor });  // XP at the start of the level
+                larMsg.Fields.Add(new ProtoField { FieldNumber = 7, WireType = 0, VarIntValue = GameState.CharacterRemainingPoints });
+                larMsg.Fields.Add(new ProtoField { FieldNumber = 8, WireType = 0, VarIntValue = XpNextLevel });   // XP needed for the next level
+                larMsg.Fields.Add(new ProtoField { FieldNumber = 11, WireType = 0, VarIntValue = GameState.Experience }); // Accumulated XP
+
+                foreach (var e in DefaultKriEntries)
+                {
+                    if (DynamicStatIds.Contains(e.StatId)) continue;
+                    long val = e.Value;
+                    if (e.StatId == 3 || e.StatId == 40)
+                    {
+                        val = GameState.CharacterRemainingPoints;
+                    }
+                    larMsg.Fields.Add(CreateRawStatEntry(e.StatId, e.SubField, e.InnerField, val));
+                }
+
+                // Dynamic stats from database-backed GameState + equipment bonuses
+                int baseHp = VieDeBase(GameState.CharacterLevel);
+                larMsg.Fields.Add(CreateStatField(0, baseHp,                      GetEquipBonus(0)));  // Base HP
+                larMsg.Fields.Add(CreateInnateStatField(1, PlayerInnateAp(),       GetEquipBonus(1)));  // AP
+                larMsg.Fields.Add(CreateInnateStatField(23, PlayerBaseMp,          GetEquipBonus(23))); // MP
+                larMsg.Fields.Add(CreateStatField(11, GameState.StatVitality,     GetEquipBonus(11), GameState.ScrolledVitality));     // Vitality
+                larMsg.Fields.Add(CreateStatField(12, GameState.StatWisdom,       GetEquipBonus(12), GameState.ScrolledWisdom));       // Wisdom
+                larMsg.Fields.Add(CreateStatField(10, GameState.StatStrength,     GetEquipBonus(10), GameState.ScrolledStrength));     // Strength
+                larMsg.Fields.Add(CreateStatField(15, GameState.StatIntelligence, GetEquipBonus(15), GameState.ScrolledIntelligence)); // Intelligence
+                larMsg.Fields.Add(CreateStatField(13, GameState.StatChance,       GetEquipBonus(13), GameState.ScrolledChance));       // Chance
+                larMsg.Fields.Add(CreateStatField(14, GameState.StatAgility,      GetEquipBonus(14), GameState.ScrolledAgility));      // Agility
+                larMsg.Fields.Add(CreateStatField(25, 0,                          GetEquipBonus(25))); // Power
+                larMsg.Fields.Add(CreateStatField(18, 0,                          GetEquipBonus(18))); // Critical
+
+                larMsg.Fields.Add(CreateStatField(44, IniciativaInvertida(), IniciativaDelEquipo())); // Initiative
+                larMsg.Fields.Add(CreateStatField(48, ProspectionDeBase(), GetEquipBonus(48))); // Prospecting
+
+                var kriMsg = new ProtoMessage();
+                kriMsg.Fields.Add(new ProtoField { FieldNumber = 1, WireType = 2, BytesValue = larMsg.ToByteArray() });
+
+                return NetworkEnvelope.BuildGameNodePacket(Op.Uri(Op.Kri), kriMsg.ToByteArray());
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[-] Erreur en construisant le kri à jour : {ex.Message}");
+                return null;
+            }
+        }
+
+        /// <summary>Serializes one default stat entry: { [f5: statId], subField: { [innerField: value] } }.</summary>
+        private static ProtoField CreateRawStatEntry(int statId, int subFieldNumber, int innerFieldNumber, long value)
+        {
+            var sub = new ProtoMessage();
+            if (value != 0)
+                sub.Fields.Add(new ProtoField { FieldNumber = innerFieldNumber, WireType = 0, VarIntValue = value });
+
+            var entry = new ProtoMessage();
+            if (statId != 0)
+                entry.Fields.Add(new ProtoField { FieldNumber = 5, WireType = 0, VarIntValue = statId });
+            entry.Fields.Add(new ProtoField { FieldNumber = subFieldNumber, WireType = 2, BytesValue = sub.ToByteArray() });
+
+            return new ProtoField { FieldNumber = 10, WireType = 2, BytesValue = entry.ToByteArray() };
+        }
+
+        // ─── Stat helpers ───────────────────────────────────────────────────────────
+
+        /// <summary>Serializes a single stat entry (las wrapper) as a ProtoField for the kri message.</summary>
+        public static ProtoField CreateStatField(int statId, int baseValue, int equipValue, int scrolledValue = 0)
+        {
+            var statMsg = new ProtoMessage();
+
+            // Field 5: Stat ID
+            statMsg.Fields.Add(new ProtoField { FieldNumber = 5, WireType = 0, VarIntValue = statId });
+
+            // Field 3: las sub-message (Field 2 = base value, Field 3 = scrolls, Field 7 = equip bonus)
+            var lasMsg = new ProtoMessage();
+            if (baseValue != 0)
+                lasMsg.Fields.Add(new ProtoField { FieldNumber = 2, WireType = 0, VarIntValue = baseValue });
+            if (scrolledValue != 0)
+                lasMsg.Fields.Add(new ProtoField { FieldNumber = 3, WireType = 0, VarIntValue = scrolledValue });
+            if (equipValue != 0)
+                lasMsg.Fields.Add(new ProtoField { FieldNumber = 7, WireType = 0, VarIntValue = equipValue });
+
+            statMsg.Fields.Add(new ProtoField { FieldNumber = 3, WireType = 2, BytesValue = lasMsg.ToByteArray() });
+
+            return new ProtoField { FieldNumber = 10, WireType = 2, BytesValue = statMsg.ToByteArray() };
+        }
+
+        public static ProtoField CreateInnateStatField(int statId, int innateValue, int equipValue)
+        {
+            var statMsg = new ProtoMessage();
+
+            statMsg.Fields.Add(new ProtoField { FieldNumber = 5, WireType = 0, VarIntValue = statId });
+
+            // AP/MP use sub-message 4 instead of 3. Innate value is field 4, equip bonus is field 7.
+            var innateMsg = new ProtoMessage();
+            if (innateValue != 0)
+                innateMsg.Fields.Add(new ProtoField { FieldNumber = 4, WireType = 0, VarIntValue = innateValue });
+            if (equipValue != 0)
+                innateMsg.Fields.Add(new ProtoField { FieldNumber = 7, WireType = 0, VarIntValue = equipValue });
+
+            statMsg.Fields.Add(new ProtoField { FieldNumber = 4, WireType = 2, BytesValue = innateMsg.ToByteArray() });
+
+            return new ProtoField { FieldNumber = 10, WireType = 2, BytesValue = statMsg.ToByteArray() };
+        }
+
+        private static readonly Dictionary<int, int> EffectActionIdByStatId = new Dictionary<int, int>
+        {
+            { 1, 111 },  // AP
+            { 23, 128 }, // MP
+            { 10, 118 }, // Strength
+            { 11, 125 }, // Vitality
+            { 12, 124 }, // Wisdom
+            { 13, 123 }, // Chance
+            { 14, 119 }, // Agility
+            { 15, 126 }, // Intelligence
+            { 16, 112 }, // Damage
+            { 18, 115 }, // Critical
+            // Power is characteristic 25, not 17. The client's own effect table says so: effect
+            // 138 ("power (general damage)") points at 25. With 17, the +80 from the Purple Dofus
+            // travelled in a characteristic the client does not draw, so the sheet showed Power 0.
+            { 25, 138 }, // Power
+            { 44, 174 }, // Initiative
+        };
+
+        /// <summary>
+        /// Lo que el equipo suma a una característica.
+        ///
+        /// Se cuenta POR CARACTERÍSTICA y CON SIGNO, no por un único efecto. Antes se traducía la
+        /// característica a un solo número de efecto —los PM al 128— y se sumaba ése y nada más,
+        /// así que se perdían dos cosas: los efectos que RESTAN, como el 169 del Collar de
+        /// Gargandias, que quita un PM, y cualquier otro efecto que toque la misma característica.
+        /// Con el 169 fuera de la cuenta salían 6 PM donde el cliente pinta 5.
+        ///
+        /// Quién toca qué y con qué signo lo dice el catálogo del cliente (tabla Effects,
+        /// Characteristic y BonusType), no una lista escrita aquí. El signo cero es importante: el
+        /// efecto 101 apunta a los PA pero es lo que cuesta el arma, y no se cuenta.
+        ///
+        /// Comprobado contra la ficha entera de un personaje: fuerza 468, inteligencia 170, suerte
+        /// 150, agilidad 70, sabiduría 425, prospección 150, vida 4803, 10 PA y 5 PM.
+        /// </summary>
+        public static int GetEquipBonus(int statId)
+        {
+            int bonus = 0;
+            // El efecto con el que se traducía antes, que se sigue admitiendo para las
+            // características que el catálogo no sepa colocar.
+            int legacyEffect = EffectActionIdByStatId.TryGetValue(statId, out int mapped) ? mapped : statId;
+
+            foreach (var equipped in GameState.GetEquippedItemsCopy().Values)
+            {
+                foreach (var (effectId, value) in equipped.Stats)
+                {
+                    var (characteristic, sign) = DatabaseManager.EffectMeta(effectId);
+                    if (characteristic == statId && sign != 0) bonus += value * sign;
+                    else if (characteristic == 0 && effectId == legacyEffect) bonus += value;
+                }
+            }
+            bonus += GetSetBonus(statId);
+            if (statId is 1 or 23 or 19) bonus = Plafonne(statId, bonus);
+            return bonus + BonusAlterations(statId);
+        }
+
+        /// <summary>
+        /// Étape D1b-287 : ce que les altérations du personnage (bonbons, perlequins…) ajoutent à sa fiche, après le
+        /// plafond de l'équipement (ce n'est pas un objet). Le combattant, fabriqué depuis la fiche, les a donc aussi ;
+        /// contre des joueurs, le module des altérations les lui reprend au début du combat.
+        /// </summary>
+        public static int BonusAlterations(int statId)
+            => Ajouts.Alterations.EffetsAlterations.PourLaFiche(GameState.CharacterId, statId);
+
+        /// <summary>
+        /// Astresang (D1b-25, cahier 6.6) : PA, PM et PO de l'équipement. Une seule exo de chaque type
+        /// compte (une exo = la caractéristique sur un objet dont le modèle ne la donne pas), et la
+        /// fiche s'arrête à 12 PA, 6 PM et 6 PO (réglage forge.plafonds_equipement).
+        /// </summary>
+        private static int Plafonne(int statId, int bonus)
+        {
+            int effet = statId switch { 1 => 111, 23 => 128, _ => 117 };
+            var portes = new List<(int, IReadOnlyList<Managers.Equipment.ItemEffect>)>();
+            foreach (var (uid, equipped) in GameState.GetEquippedItemsCopy())
+            {
+                if (!equipped.Stats.TryGetValue(effet, out int valeur) || valeur <= 0) continue;
+                int gid = Managers.Equipment.ByUid(uid)?.Template ?? GameState.GetInventoryItem(uid)?.ItemId ?? 0;
+                if (gid != 0) portes.Add((gid, new[] { new Managers.Equipment.ItemEffect(effet, valeur, 0, 0) }));
+            }
+            return Ajouts.Forge.PlafondsServeur.Bonus(statId, bonus, portes);
+        }
+
+        /// <summary>
+        /// Single authoritative source of truth for player's Max HP,
+        /// including base level HP, allocated Vitality, and equipment/set bonuses.
+        /// </summary>
+        public static int GetPlayerMaxHp()
+        {
+            int baseHp = VieDeBase(GameState.CharacterLevel) + GameState.TotalVitality;
+            int equipHp = GetEquipBonus(11) + GetEquipBonus(0);
+            return baseHp + equipHp;
+        }
+
+        /// <summary>La vie de base d'un niveau, avant la vitalité : 50 + 5 par niveau (55 au niveau 1).</summary>
+        public const int VieDeDepart = 50;
+        public const int VieParNiveau = 5;
+
+        /// <summary>
+        /// La vie que donne le niveau seul : la même pour la fiche (kub, kri) et pour le combat
+        /// (étape D1b-114 ; avant, trois copies de la formule). Un niveau 0 compte comme le 1.
+        /// Étape D1b-216 : les niveaux Oméga (au-delà du 200) ne donnent pas de vie, comme sur l'officiel.
+        /// </summary>
+        public static int VieDeBase(int level)
+            => VieDeDepart + VieParNiveau * Managers.NiveauxOmega.NiveauDeJeu(level);
+
+        /// <summary>Los puntos de acción y de movimiento con los que nace todo el mundo.</summary>
+        public const int PlayerBaseAp = 6;
+        public const int PlayerBaseMp = 3;
+
+        /// <summary>La prospection de départ, avant la chance et l'équipement.</summary>
+        public const int BaseProspecting = 100;
+
+        /// <summary>Ce que la fiche montre comme base : 100, plus 1 par tranche de 10 de chance, celle de l'équipement comprise.</summary>
+        public static int ProspectionDeBase()
+            => BaseProspecting + Math.Max(0, GameState.TotalChance + GetEquipBonus(13)) / 10;
+
+        /// <summary>
+        /// La prospection du joueur, la seule : celle de la fiche, celle du groupe et celle du butin sortent d'ici
+        /// (étape D1a-24). Jamais sous 0 : un équipement peut en retirer.
+        /// </summary>
+        public static int GetPlayerProspecting() => Math.Max(0, ProspectionDeBase() + GetEquipBonus(48));
+
+        /// <summary>A-t-il une arme de chasse en main : l'effet 795, que le client appelle « arme de chasse ».</summary>
+        public static bool HasHuntingWeapon()
+        {
+            foreach (var equipped in GameState.GetEquippedItemsCopy().Values)
+            {
+                if (equipped.Stats.ContainsKey(795)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>El nivel al que se gana el séptimo punto de acción.</summary>
+        public const int LevelForSeventhAp = 100;
+
+        /// <summary>
+        /// Los puntos de acción de nacimiento, que son seis hasta el nivel 100 y siete a partir de
+        /// ahí.
+        ///
+        /// No es un número escogido a ojo: es el único que cuadra. Del equipo de este personaje
+        /// salen +3 de PA —el Collar de Gargandias da 2 y el Dofus Ocre 1, y eso está comprobado
+        /// contra los efectos canónicos del cliente, resolviendo las referencias de
+        /// ItemTemplates.possibleEffects contra la tabla ItemEffects— y su ficha pinta 10. Con base
+        /// seis saldrían nueve.
+        /// </summary>
+        public static int PlayerInnateAp()
+            => PlayerBaseAp + (GameState.CharacterLevel >= LevelForSeventhAp ? 1 : 0);
+
+        /// <summary>
+        /// Los puntos de acción del personaje, base más equipo (característica 1).
+        ///
+        /// Existe por lo mismo que GetPlayerMaxHp: la ficha que ve el jugador y la que usa el
+        /// combate tienen que salir del MISMO sitio. El combate se los ponía a 6 y a 3 a pelo,
+        /// así que un personaje con +4 PA y +2 PM de equipo veía 10 y 5 en pantalla y peleaba con
+        /// 6 y 3.
+        /// </summary>
+        public static int GetPlayerMaxAp() => PlayerInnateAp() + GetEquipBonus(1);
+
+        /// <summary>Los puntos de movimiento del personaje, base más equipo (característica 23).</summary>
+        public static int GetPlayerMaxMp() => PlayerBaseMp + GetEquipBonus(23);
+
+        /// <summary>Las cuatro elementales del personaje, puntos y pergaminos, que es lo que cuenta la iniciativa.</summary>
+        public static int IniciativaInvertida()
+            => GameState.TotalStrength + GameState.TotalIntelligence
+             + GameState.TotalChance + GameState.TotalAgility;
+
+        /// <summary>
+        /// Lo que el equipo le suma a la iniciativa: las CUATRO elementales de los objetos y además
+        /// la característica 44, la iniciativa propiamente dicha.
+        ///
+        /// Las elementales del equipo faltaban, y son casi todo: en el personaje de pruebas el
+        /// equipo pone +730 de fuerza y +760 de agilidad. Sin ellas, un nivel 200 sacaba menos
+        /// iniciativa que un pío de nivel 14 —el monstruo sí suma las cinco características que
+        /// trae de la base— y el bicho jugaba primero.
+        /// </summary>
+        public static int IniciativaDelEquipo()
+            => GetEquipBonus(10) + GetEquipBonus(15) + GetEquipBonus(13)
+             + GetEquipBonus(14) + GetEquipBonus(44);
+
+        /// <summary>
+        /// La iniciativa del personaje, que es la que decide quién empieza el combate. Ni la
+        /// vitalidad ni la sabiduría cuentan.
+        ///
+        /// Existe por lo mismo que <see cref="GetPlayerMaxHp"/>: la ficha que ve el jugador y el
+        /// reparto de turnos tienen que salir del MISMO sitio.
+        /// </summary>
+        public static int GetPlayerInitiative() => IniciativaInvertida() + IniciativaDelEquipo();
+
+        /// <summary>
+        /// Returns the set bonus for a given stat ID based on how many Intrepid set pieces are equipped.
+        /// Set GIDs: 10801, 10800, 10798, 10797, 10784, 10785, 10799, 10794
+        /// Bonuses:
+        ///   Vitality (11): +1 per piece equipped (starting from 2 pieces)
+        ///   Initiative (44): +2 with full set (8 pieces)
+        /// </summary>
+        private static int GetSetBonus(int statId)
+        {
+            var equippedItems  = GameState.GetEquippedItemsCopy();
+            var intrepidGids  = new HashSet<int> { 10801, 10800, 10798, 10797, 10784, 10785, 10799, 10794 };
+            int count = 0;
+
+            foreach (var uid in equippedItems.Keys)
+            {
+                var item = GameState.GetInventoryItem(uid);
+                if (item != null && intrepidGids.Contains(item.ItemId))
+                    count++;
+            }
+
+            if (count >= 2)
+            {
+                if (statId == 11) return count;           // +1 Vitality per equipped piece
+                if (statId == 44) return count == 8 ? 2 : 0; // +2 Initiative only with the full set
+            }
+            return 0;
+        }
+
+        private static void LogDebug(string msg) => Program.LogDebug(msg);
+    }
+}

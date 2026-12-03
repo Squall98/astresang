@@ -1,0 +1,4170 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 133,
+  "id_world_db": 133,
+  "nom": "Mémoire d'Orukam",
+  "nom_world_db": "Memoria de Orukam (es)",
+  "niveau": 200,
+  "boss": [
+   6472
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 211550208
+   },
+   {
+    "position": 1,
+    "map": 211551232
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Mémoire d'Orukam (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\memoire-d-orukam.md",
+   "remarque": "Export Markdown local du guide 3.7 ; images non exportées. Serveur 3.6.10.11."
+  }
+ },
+ "monstres": [
+  {
+   "id": 6467,
+   "nom": "Imushin",
+   "role": "monstre",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "sorts": [
+    18390,
+    18391,
+    18392
+   ],
+   "passifs": [
+    {
+     "sort": 18420,
+     "nom": "Loto de Wukang (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18420:1"
+    }
+   ]
+  },
+  {
+   "id": 6468,
+   "nom": "Imorok",
+   "role": "monstre",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "sorts": [
+    18411,
+    18412,
+    18413
+   ],
+   "passifs": [
+    {
+     "sort": 18420,
+     "nom": "Loto de Wukang (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18420:1"
+    }
+   ]
+  },
+  {
+   "id": 6469,
+   "nom": "Imiyama",
+   "role": "monstre",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "sorts": [
+    18402,
+    18403,
+    18404
+   ],
+   "passifs": [
+    {
+     "sort": 18420,
+     "nom": "Loto de Wukang (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18420:1"
+    }
+   ]
+  },
+  {
+   "id": 6470,
+   "nom": "Imetsu",
+   "role": "monstre",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "sorts": [
+    18405,
+    18407,
+    18409
+   ],
+   "passifs": [
+    {
+     "sort": 18420,
+     "nom": "Loto de Wukang (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18420:1"
+    }
+   ]
+  },
+  {
+   "id": 6471,
+   "nom": "Imafugo",
+   "role": "monstre",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "sorts": [
+    18396,
+    18397,
+    18398
+   ],
+   "passifs": [
+    {
+     "sort": 18420,
+     "nom": "Loto de Wukang (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18420:1"
+    }
+   ]
+  },
+  {
+   "id": 6472,
+   "nom": "Roi Imagami",
+   "role": "boss",
+   "pv": [
+    27000,
+    29000,
+    33000,
+    36000,
+    38000
+   ],
+   "sorts": [
+    18504,
+    18516,
+    18512,
+    18513
+   ],
+   "passifs": [
+    {
+     "sort": 18420,
+     "nom": "Loto de Wukang (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18420:1"
+    }
+   ]
+  },
+  {
+   "id": 6479,
+   "nom": "Imikaminokin",
+   "role": "invocation",
+   "pv": [
+    1100,
+    1100,
+    1100,
+    1100,
+    1100
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 18943,
+     "nom": "Llamada del Ciervo (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18943:1"
+    }
+   ]
+  },
+  {
+   "id": 6491,
+   "nom": "Shinlam",
+   "role": "invocation",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "sorts": [
+    18416,
+    18417,
+    18421
+   ],
+   "passifs": [
+    {
+     "sort": 18415,
+     "nom": "Kabuki (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18415:2"
+    }
+   ]
+  },
+  {
+   "id": 6492,
+   "nom": "Tsunam",
+   "role": "invocation",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "sorts": [
+    18443,
+    18444,
+    18445
+   ],
+   "passifs": [
+    {
+     "sort": 18441,
+     "nom": "Sarugaku (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18441:2"
+    }
+   ]
+  },
+  {
+   "id": 6493,
+   "nom": "Fugokam",
+   "role": "invocation",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "sorts": [
+    18449,
+    18452,
+    18453
+   ],
+   "passifs": [
+    {
+     "sort": 18448,
+     "nom": "Kyōgen (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18448:2"
+    }
+   ]
+  },
+  {
+   "id": 6494,
+   "nom": "Mabram",
+   "role": "invocation",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "sorts": [
+    18433,
+    18435,
+    18437
+   ],
+   "passifs": [
+    {
+     "sort": 18432,
+     "nom": "Selva Negra (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18432:2"
+    }
+   ]
+  },
+  {
+   "id": 6495,
+   "nom": "Rokoram",
+   "role": "invocation",
+   "pv": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "sorts": [
+    18427,
+    18428,
+    18430
+   ],
+   "passifs": [
+    {
+     "sort": 18424,
+     "nom": "Secante (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18424:2"
+    }
+   ]
+  },
+  {
+   "id": 6496,
+   "nom": "Reine Amirukam",
+   "role": "allie",
+   "pv": [
+    3100,
+    3800,
+    4600,
+    5400,
+    6100
+   ],
+   "sorts": [
+    18877,
+    18955,
+    18958,
+    29313
+   ],
+   "passifs": [
+    {
+     "sort": 18585,
+     "nom": "Respiración del Wukin (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "18585:1"
+    }
+   ]
+  }
+ ],
+ "vagues": {
+  "nombre": 3,
+  "tours": [
+   1,
+   5,
+   10
+  ],
+  "taille": "Autant de monstres que de combattants ; boss compris dans la première vague. Compositions ci-dessous pour 4 joueurs uniquement.",
+  "liste": [
+   {
+    "numero": 1,
+    "tour": 1,
+    "avec_boss": true,
+    "pool": [
+     6468,
+     6471,
+     6470
+    ],
+    "composition_butin_4": [
+     6472,
+     6468,
+     6471,
+     6470
+    ],
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 175
+     }
+    ]
+   },
+   {
+    "numero": 2,
+    "tour": 5,
+    "avec_boss": false,
+    "pool": [
+     6469,
+     6468,
+     6471
+    ],
+    "composition_butin_4": [
+     6469,
+     6469,
+     6468,
+     6471
+    ],
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 176
+     },
+     {
+      "source": "G1",
+      "ligne": 236
+     }
+    ]
+   },
+   {
+    "numero": 3,
+    "tour": 10,
+    "avec_boss": false,
+    "pool": [
+     6469,
+     6470,
+     6467
+    ],
+    "composition_butin_4": [
+     6469,
+     6470,
+     6467,
+     6467
+    ],
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 177
+     },
+     {
+      "source": "G1",
+      "ligne": 236
+     }
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "ORU-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      5,
+      10
+     ],
+     "tous_les": 4,
+     "detail": "Intervalle annoncé contredit par les tours 5 et 10 ; aucune indication arbitrée."
+    },
+    "effet": "Le guide annonce trois vagues espacées de quatre tours, mais nomme aussi les tours 5 et 10. Ces indications restent contradictoires.",
+    "parametres": {
+     "nombre_vagues": 3,
+     "tours": [
+      1,
+      5,
+      10
+     ],
+     "intervalle_tours": 4
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 139
+     },
+     {
+      "source": "G1",
+      "ligne": 236
+     }
+    ]
+   },
+   {
+    "id": "ORU-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 55
+     }
+    ]
+   },
+   {
+    "id": "ORU-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 55
+     },
+     {
+      "source": "G1",
+      "ligne": 55
+     }
+    ]
+   },
+   {
+    "id": "ORU-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Une vague arrivante est invulnérable pendant un tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 55
+     }
+    ]
+   },
+   {
+    "id": "ORU-V5",
+    "porteur": null,
+    "nom": "Bonus de PV des monstres",
+    "declencheur": {
+     "type": "permanent",
+     "detail": "Monstres des vagues, hors invocations après un seuil Lotus."
+    },
+    "effet": "Les monstres reçoivent 13 500 PV supplémentaires ; les homologues invoqués après un seuil ne reçoivent pas ce bonus.",
+    "parametres": {
+     "bonus_pv": 13500
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 139
+     }
+    ]
+   }
+  ]
+ },
+ "mecaniques": [
+  {
+   "id": "ORU-1",
+   "porteur": 6471,
+   "nom": "Go-o Hanmā",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Go-o Hanmā : Inflige 550 de dégâts feu dans une zone carré de taille 1 l’imafugo et les alliés dans la zone gagne 50 esquive PM pour 1 tour. Se lance uniquement en ligne jusqu’à 3PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 102
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18397,
+     "nom": "Go-o Hanmā",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-2",
+   "porteur": 6471,
+   "nom": "Inspiration Créatrice",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Inspiration Créatrice : Inflige 450 de dégâts feu, retire 2PA esquivable (1 tour) et attire la cible de 4 cases. Les alliés à 2PO ou moins de l’Imafugo gagnent 2PA. Se lance uniquement en ligne jusqu’à 5PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 103
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18396,
+     "nom": "Inspiration Créatrice",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-3",
+   "porteur": 6471,
+   "nom": "Resshō No Kiba",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Resshō No Kiba : Inflige 400 de dégâts feu en vol de vie et ses alliés au càc de la cible et gagne 20% de dommages mêlée pour 1 tour. Se lance uniquement au càc (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 104
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18398,
+     "nom": "Resshō No Kiba",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-4",
+   "porteur": 6470,
+   "nom": "Piège de Miura",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Piège de Miura : Invoque un piège de taille 1 qui inflige 250 de dégâts eau et applique l’état pesanteur à la cible pour 1 tour. Se lance jusqu’à 8PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18409,
+     "nom": "Piège de Miura",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-5",
+   "porteur": 6470,
+   "nom": "Shidekami",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Shidekami : Inflige 500 de dégâts eau attire de 2 cases et retire 2PA esquivable pour un tour. Se lance uniquement en ligne jusqu’à 8PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 108
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18405,
+     "nom": "Shidekami",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-6",
+   "porteur": 6470,
+   "nom": "Sonobe",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Sonobe : Inflige 400 de dégâts eau et le lanceur se téléporte symétriquement par rapport à sa cible. Se lance uniquement en ligne jusqu’à 2PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 109
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18407,
+     "nom": "Sonobe",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-7",
+   "porteur": 6469,
+   "nom": "Kusudama",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Kusudama : Soigne du 300 la cible et lui rend également 300PV environ à chaque tour pendant 2 tours. Se lance jusqu’à 9PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 112
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18403,
+     "nom": "Kusudama",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-8",
+   "porteur": 6469,
+   "nom": "Légende des mille cygrues",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Légende des mille cygrues : Frappe du 100 dans tous les éléments sauf neutre dans une zone cône de taille 3, les alliés dans la zone sont soignés de 300 et gagnent 40 de fuite pour 1 tour. Se lance uniquement en ligne jusqu’à 5PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 113
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18404,
+     "nom": "Légende des Mille Cygrues",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-9",
+   "porteur": 6469,
+   "nom": "Ronces de papier",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Ronces de papier : Inflige 100 de dégâts dans tous les éléments sauf neutre à la cible. Si la cible est soignée, le lanceur du soin perd 3PM esquivables pour 1 tour. Se lance jusqu’à 11PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 114
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18402,
+     "nom": "Ronces de Papier",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-10",
+   "porteur": 6468,
+   "nom": "Chute de papier",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Chute de papier : Inflige 350 de dégâts terre et retire 200 puissance pour 1 tour. Se lance jusqu’à 5PO sans ligne de vue (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 117
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18412,
+     "nom": "Chute de Papier",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-11",
+   "porteur": 6468,
+   "nom": "Pli de la vallée",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pli de la vallée : L’Imorok bondit sur la case ciblée et inflige 300 de dégâts terre dans une zone carrée de taille 3 et attire les cibles dans la zone vers le lanceur. Se lance jusqu’à 3PO (relance de 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 118
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18413,
+     "nom": "Pli de la Vallée",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-12",
+   "porteur": 6468,
+   "nom": "Tessellation",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tessellation : Sacrifie tous ses alliés dans une zone cercle de taille 3. Se lance jusqu’à 1PO (4 tours de relance).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 119
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18411,
+     "nom": "Tessellation",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-13",
+   "porteur": 6467,
+   "nom": "Aérogami",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Aérogami : Inflige 400 de dégâts air et rush jusqu’au càc de la cible. Se lance uniquement en ligne de 3 à 7PO.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 122
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18392,
+     "nom": "Aérogami",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-14",
+   "porteur": 6467,
+   "nom": "Oriken",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Oriken : Inflige 500 de dégâts air et réduit les soins reçus de 50% en zone anneau de taille 2. Se lance jusqu’à 3PO.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 123
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18391,
+     "nom": "Oriken",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-15",
+   "porteur": 6467,
+   "nom": "Shikigami No Mai",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Shikigami No Mai : Inflige 500 de dégâts air au càc.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 124
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18390,
+     "nom": "Shikigami No Mai",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-16",
+   "porteur": 6472,
+   "nom": "Kami no Jishin",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Kami no Jishin : Inflige 450 de dégâts terre, retire 3PM esquivable pour 1 tour, repousse d’une case les cibles aux extrémité de la zone et attire les cibles au milieu de la zone d’une case dans une zone cercle de taille 3. Se lance jusqu’à 5PO sans ligne de vue (relance de 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 131
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18513,
+     "nom": "Kami no Jishin",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-17",
+   "porteur": 6472,
+   "nom": "Papetuerie",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Papetuerie : À partir du tour 2 et tous les 3 tours, invoque des glyphes blancs en zone croix de taille 1 sur toutes les entités de la map. Au tour suivant le Roi Imagami inflige 700 de dégâts neutre à tous les personnages sur le terrain (les dégâts de ce sort sont évitables en restant sur la case centrale du glyphe blanc). Le roi gagne 440 de bouclier pour 2 tours et ses alliés gagnent 880 de bouclier pour 2 tours quand ils commencent dans un glyphe.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 133
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18516,
+     "nom": "Papetuerie",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-18",
+   "porteur": 6472,
+   "nom": "Parchemin de Traverse",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Parchemin de Traverse : Inflige 600 de dégâts neutre. Téléporte également le monstre de papier le plus proche de la cible au contact de la cible selon la priorité horaire. Un même monstre ne peut pas être téléporté 2 fois dans le même tour. Se lance uniquement au càc (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 134
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18504,
+     "nom": "Parchemin de Traverse",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-19",
+   "porteur": 6472,
+   "nom": "Roque Papier Ciseaux",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Roque Papier Ciseaux : Le roi bondit sur la case ciblée, inflige 750 de dégâts neutre et applique aléatoirement un malus aux ennemis adjacents à sa case d’arrivée. Le malus retire 100 de fuite (1 tour), réduit les envoûtements de 2 tours ou applique 40% d’érosion (1 tour). Se lance jusqu’à 2PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 135
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18512,
+     "nom": "Roque Papier Ciseaux",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "ORU-20",
+   "porteur": 6471,
+   "nom": "Hadaka Matsuri",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Hadaka Matsuri : Donne des dommages (1 tour) à tous ses alliés dans le combat en fonction de son pourcentage de PV. Moins l’Imafugo a de PV, moins il donne de dommages à ses alliés. Si l’Imafugo a entre 80% et 100% de ses PV, il donne 100 de dommages, si moins de 80%, il donne 80 dommages, si moins de 60% il donne 60 dommages, si moins de 40% il donne 40 dommage, si moins de 20% il donne 20 dommages.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 101
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18393,
+     "nom": "Hadaka Matsuri (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort du passif 18420 grade 6, arbre vérifié ; valeurs et timing détaillés à recouper."
+    }
+   ]
+  },
+  {
+   "id": "ORU-21",
+   "porteur": 6470,
+   "nom": "Dengaku",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Dengaku : Gagne 8PO au tour 1 pour 1 tour, 6PO au tour 2, 4PO au tour 3, 2PO au tour 4 et 1PO au tour 5 (infini).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 106
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18406,
+     "nom": "Dengaku (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort du passif 18420 grade 6, arbre vérifié ; valeurs et timing détaillés à recouper."
+    }
+   ]
+  },
+  {
+   "id": "ORU-22",
+   "porteur": 6469,
+   "nom": "Bois Blancs",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Bois Blancs : Invoque un Imikaminokin (invocation statique) qui a 1100 PV au càc de l’allié le plus proche. L’Imiyama gagne également au début de son tour un bonus aux soins reçus qui dépend de son pourcentage de PV (100% si il a plus de 80%PV, 70% si plus de 60% PV, 40% si plus de 40% PV, 20% si plus de 20% PV et 10% si moins de 20% PV).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 111
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18400,
+     "nom": "Bosques Blancos (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort du passif 18420 grade 6, arbre vérifié ; valeurs et timing détaillés à recouper."
+    }
+   ]
+  },
+  {
+   "id": "ORU-23",
+   "porteur": 6468,
+   "nom": "Terre pure",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Terre pure : L’imorok gagne 50% de sa vitalité en bouclier pour un tour au tour 1, 40% au tour 2, 30% au tour 3, 20% au tour 4 et 10% au tour 5. À partir du tour 5 l’Imorok gagnera 10% de sa vitalité en bouclier à chaque tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 116
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18410,
+     "nom": "Tierra Pura (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort du passif 18420 grade 6, arbre vérifié ; valeurs et timing détaillés à recouper."
+    }
+   ]
+  },
+  {
+   "id": "ORU-24",
+   "porteur": 6467,
+   "nom": "Bunraku",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Bunraku : Gagne 60% de dommage au tour 1 (pour 1 tour), 40% au tour 2, 20% au tour 3, 10% au tour 4, 5% au tour 5 (infini).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 121
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18389,
+     "nom": "Bunraku (es)",
+     "certitude": "sûr",
+     "role": "Sous-sort du passif 18420 grade 6, arbre vérifié ; valeurs et timing détaillés à recouper."
+    }
+   ]
+  },
+  {
+   "id": "ORU-25",
+   "porteur": null,
+   "nom": "Seuil des monstres à 10% hors bonus donjon",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "En effet, tous les monstres de la zone ont un seuil de PV équivalent à 10% de leur PV (ne prend pas en compte le bonus de vitalité du donjon).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 65
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18414,
+     "nom": "Loto de Wukin y Wukang (es)",
+     "certitude": "sûr",
+     "role": "Effet 2872 seuil 10, permanent."
+    }
+   ]
+  },
+  {
+   "id": "ORU-26",
+   "porteur": null,
+   "nom": "Lotus des monstres pendant quatre tours",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "Quand ils arrivent à ce seuil, ils passent en forme « Lotus » gagnent les états « Invulnérable » et « Enraciné », ils passent leur tour pendant 4 tours, se soignant de 25% puis 50% de leur PV maximum au tour 2 et 3 de leur invulnérabilité.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 67
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18419,
+     "nom": "Loto de Wukang (es)",
+     "certitude": "sûr",
+     "role": "TR18414 : états 56 et 6 durée 4 ; soins 25 puis 50 dans grade 2 sur TB."
+    }
+   ]
+  },
+  {
+   "id": "ORU-27",
+   "porteur": null,
+   "nom": "Lotus peut être porté",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "NOTE : En forme Lotus, le Roi Imagami et les monstres du donjon peuvent être portés par un Pandawa.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 69
+    }
+   ]
+  },
+  {
+   "id": "ORU-28",
+   "porteur": null,
+   "nom": "Invocation de l’homologue",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "**Ils vont également invoquer leur homologue de la zone opposée qu’il faudra tuer pour définitivement se défaire du monstre. Ainsi voici quel monstre de la zone opposée chacun des monstre invoque sous sa forme de « Lotus » :**",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 71
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18418,
+     "nom": "Loto de Wukang (es)",
+     "certitude": "sûr",
+     "role": "Invocations 6491/6495/6494/6492/6493 conditionnées par espèce et grade."
+    }
+   ]
+  },
+  {
+   "id": "ORU-29",
+   "porteur": null,
+   "nom": "Délai pour tuer l’homologue",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Le monstre invoqué devra être éliminé avant le quatrième tour d’invulnérabilité de son invocateur afin de le tuer définitivement.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 72
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18418,
+     "nom": "Loto de Wukang (es)",
+     "certitude": "sûr",
+     "role": "Grade 6 installe 18426 sur X."
+    }
+   ]
+  },
+  {
+   "id": "ORU-30",
+   "porteur": null,
+   "nom": "Pas d’invulnérabilité de l’homologue depuis 3.6",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Depuis la mise à jour 3.6, ils ne possèdent plus d'état invulnérable mais ne subissent pas les effets qui peuvent les spawnkill comme un piège du Sram ou un mur de bombes Roublard.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18418,
+     "nom": "Loto de Wukang (es)",
+     "certitude": "sûr",
+     "role": "Retire 56 sur g,P,U dès invocation ; protection spawnkill à tester dans moteur."
+    }
+   ]
+  },
+  {
+   "id": "ORU-31",
+   "porteur": null,
+   "nom": "PV réduits de l’homologue",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "Le monstre invoqué a un malus de 25% de PV. Par exemple si le monstre que vous passez en Lotus a 6000PV, son homologue en aura 4500.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 74
+    }
+   ]
+  },
+  {
+   "id": "ORU-32",
+   "porteur": null,
+   "nom": "Échec du délai Lotus",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Si vous ne tuez pas l’invocation avant le quatrième tour du monstre en question, le monstre tuera lui-même son invocation, sortira de la forme « Lotus » et il faudra de nouveau le baisser à 10% PV pour qu’il invoque de nouveau son homologue.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 75
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18419,
+     "nom": "Loto de Wukang (es)",
+     "certitude": "sûr",
+     "role": "Grade 3 tue les homologues et retire les effets ; lancé sur TB."
+    }
+   ]
+  },
+  {
+   "id": "ORU-33",
+   "porteur": null,
+   "nom": "Déroulé Lotus et priorité horaire",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "Vous êtes en train de focus un Imiyama, lorsqu’il arrive à 10% PV, il passe en forme « Lotus » et invoque à côté de lui son homologue Mabram. L’Imiyama joue son premier tour en tant qu’invulnérable et il ne regagne pas de PV. Le tour suivant, l’Imiyama récupère 25% de ses PV maximum. Au tour d’après il regagnera 50% de ses PV maximum et il faudra absolument tuer le Mabram avant le début du prochain tour de l’Imiyama car au tour suivant il va tuer l’Imiyama lui-même et sortira de sa forme « Lotus ». L’homologue est toujours invoqué sur la case au-dessus de son invocateur puis suit la règle habituelle de la priorité horaire (si aucune case n’est disponible il sera invoqué sur la case la plus proche).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 79
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18418,
+     "nom": "Loto de Wukang (es)",
+     "certitude": "probable",
+     "role": "Invocation de l’homologue établie ; cellule et priorité relèvent du moteur."
+    }
+   ]
+  },
+  {
+   "id": "ORU-34",
+   "porteur": null,
+   "nom": "Passifs en début de tour",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "**Les monstres de la zone ont des buffs passifs qui apparaissent au début d’un tour de jeu :**",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 90
+    }
+   ]
+  },
+  {
+   "id": "ORU-35",
+   "porteur": null,
+   "nom": "Évolution selon famille encre/papier",
+   "declencheur": {
+    "type": "tour_global"
+   },
+   "effet": "Ces buffs évoluent de manière croissante sur les Yokianzhi d’encre, et de manière décroissante sur les Yokianzhi de papier.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 91
+    }
+   ]
+  },
+  {
+   "id": "ORU-36",
+   "porteur": null,
+   "nom": "Bonus selon PV pour Imiyama et Imafugo",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "Cependant pour l’Imiyama et pour l’Imafugo, ces buffs dépendent de leur pourcentage de PV, plus il est élevé, plus les buffs sont importants.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 92
+    }
+   ]
+  },
+  {
+   "id": "ORU-37",
+   "porteur": 6472,
+   "nom": "Bonus 13 500 PV et seuils du Roi",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "**Ce donjon est un donjon à vagues, il y a 3 vagues qui arrivent tous les 4 tours. Tous les monstres ont un bonus de 13 500 PV, les invocations une fois passé le seuil de PV d’un monstre (voir partie III- Effet spécial aux monstres, le « Lotus »)  n’ont pas ce bonus. Le Roi Imagami possède 3 seuil de PV :**",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 139
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18505,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Effet 2872 : seuil 75."
+    },
+    {
+     "sort": 18506,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Effet 2872 : seuil 50."
+    },
+    {
+     "sort": 18507,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Effet 2872 : seuil 25."
+    }
+   ]
+  },
+  {
+   "id": "ORU-38",
+   "porteur": 6472,
+   "nom": "Lotus du Roi cinq tours et Reine alliée",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "À chacun de ses seuils de PV, le Roi Imagami passera en forme « Lotus », deviendra enraciné et invulnérable pendant 5 tours. De plus, il invoquera la Reine Amirukam qui se battra à vos côtés durant les 5 tours. Si elle est tuée, le Roi Imagami reprendra son état normal.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 144
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18519,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Grade 4 : états 56 et 6 pendant 5 tours ; effet 2793 référence 18520."
+    },
+    {
+     "sort": 18520,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Invoque Reine 6496 ; grade 6 X -> grade 7 -> sortie du Roi 18519 grade 5."
+    }
+   ]
+  },
+  {
+   "id": "ORU-39",
+   "porteur": 6472,
+   "nom": "Glyphe d’élimination des homologues",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "Quand le Roi Imagami atteint un seuil de PV, il pose un glyphe blanc tout autour de lui. Ce glyphe éliminera tous les monstres d'encre qui sont présents dedans au moment où le Roi reprend sa forme normale. La taille de ce glyphe diminue à chaque seuil de PV;",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 148
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18881,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Grades 6-8 : tue 6491-6495 ; référence 18519 et états de seuil 2098-2100."
+    }
+   ]
+  },
+  {
+   "id": "ORU-40",
+   "porteur": 6472,
+   "nom": "Icône signalant le glyphe mortel",
+   "declencheur": {
+    "type": "etat"
+   },
+   "effet": "Les monstres de la zone d'encre présents dans le glyphe ont un icône de tête de mort au dessus d'eux pour indiquer qu'ils vont mourir si le Roi reprendre sa forme normale.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 154
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18881,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Grade 9 pose état 5342 aux homologues."
+    }
+   ]
+  },
+  {
+   "id": "ORU-41",
+   "porteur": 6472,
+   "nom": "Roi hors glyphe : pas d’élimination",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "NOTE IMPORTANTE : Si le Roi Imagami n'est plus dans son glyphe (car il a été déplacé par un Pandawa) au moment où il reprend sa forme normale, les monstres de la zone d'encre dans le glyphe ne seront pas OS.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 156
+    }
+   ]
+  },
+  {
+   "id": "ORU-42",
+   "porteur": 6472,
+   "nom": "Soins du Roi et seuil suivant",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Durant ses 5 tours, le Roi se soignera de la totalité de ses PV et il faudra le passer au prochain seuil en prenant en compte le fait qu’il soit à 100% de ses HP quand il redeviendra normal.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 158
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18519,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Grade 4 contient soins TB 10/20/30 conditionnés aux états 2098/2099/2100 ; texte du guide distinct."
+    }
+   ]
+  },
+  {
+   "id": "ORU-43",
+   "porteur": null,
+   "nom": "Reine contrôlée par son invocateur",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "La Reine Amirukam est invoquée sur la case supérieure d’un allié, elle possède 4 sorts et elle est contrôlée par l’allié qui l’invoque.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 160
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18520,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "sûr",
+     "role": "Invoque 6496 ; les cinq grades de sort correspondent aux grades de Reine."
+    }
+   ]
+  },
+  {
+   "id": "ORU-44",
+   "porteur": null,
+   "nom": "Contrôleur : personnage le plus proche",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "NOTE : La Reine Amirukam est invoquée par le personnage le plus proche du Roi quand il atteint son seuil de PV.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 162
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18520,
+     "nom": "Loto de Triple Capa (es)",
+     "certitude": "probable",
+     "role": "Invocation 6496 certaine ; sélection du personnage le plus proche à vérifier côté moteur."
+    }
+   ]
+  },
+  {
+   "id": "ORU-45",
+   "porteur": null,
+   "nom": "PV et dégâts de la Reine selon butin",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "La Reine a 9 300 PV en butin 4, elle gagne entre 2 000 et 2 500 PV et son sort de dégâts « Inspiration du Wukin » inflige environ 300 de dégâts de plus par personnage supplémentaire dans le combat.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 164
+    }
+   ]
+  },
+  {
+   "id": "ORU-46",
+   "porteur": null,
+   "nom": "PA/PM et alternance des boosts de la Reine",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "La Reine Amirukam possède 20PA et 6PM permettant d’utiliser le sort « Expiration du Wukin » 4 fois dans un tour et utiliser en plus un des deux autres sorts de boost en alterné car il est impossible d’utiliser les deux dans le même tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 166
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18877,
+     "nom": "Expiration du Wukin",
+     "certitude": "probable",
+     "role": "Expiration du Wukin actif de 6496."
+    },
+    {
+     "sort": 18955,
+     "nom": "Élan du Wukin",
+     "certitude": "probable",
+     "role": "Élan du Wukin actif de 6496."
+    },
+    {
+     "sort": 18958,
+     "nom": "Stabilité du Wukin",
+     "certitude": "probable",
+     "role": "Stabilité du Wukin actif de 6496."
+    }
+   ]
+  },
+  {
+   "id": "ORU-47",
+   "porteur": null,
+   "nom": "Nombre de frappes de Reine selon joueurs",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "NOTE : Si vous faites le donjon à plus de 4 personnages, vous pourrez utiliser le sort « Expiration du Wukin » une fois de plus our chaque personnage en plus. Si vous faites le donjon à 5 personnages, le sort pourra être utilisé 5 fois, etc...",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 168
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 18877,
+     "nom": "Expiration du Wukin",
+     "certitude": "probable",
+     "role": "Limite de lancers à vérifier dans SpellLevels selon grade."
+    }
+   ]
+  },
+  {
+   "id": "ORU-48",
+   "porteur": 6472,
+   "nom": "Après le troisième seuil : plus de Reine",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "Une fois son dernier seuil de PV atteint et les 5 tours passés, vous ne pourrez plus être aidé de la Reine Amirukam, il ne vous restera plus qu’à le tuer.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 172
+    }
+   ]
+  },
+  {
+   "id": "ORU-49",
+   "porteur": null,
+   "nom": "Restrictions de déplacement du Lotus",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Quand un ennemi passe dans sa forme Lotus, il entre dans l'état enraciné, il ne tacle pas, il ne peut être ni poussée ni attiré et il ne peut pas échanger de place mais il peut être porté par un Pandawa.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 218
+    }
+   ]
+  },
+  {
+   "id": "ORU-50",
+   "porteur": null,
+   "nom": "Extinction volontaire de la Reine",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "En effet, car vous pourrez alors l'OS avec son sort « Extinction du Wukin » et ainsi les autres personnages de votre équipe pourront taper le Roi avant qu'il ne rejoue.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 210
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29313,
+     "nom": "Extinction du Wukin",
+     "certitude": "probable",
+     "role": "Extinction du Wukin présent dans les sorts de 6496."
+    }
+   ]
+  },
+  {
+   "id": "ORU-51",
+   "porteur": null,
+   "nom": "Reine peut frapper à travers les portails",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "NOTE : La Reine Amirukam peut taper les ennemis à travers les portails. Un Eliotrope simplifiera donc encore plus ce donjon.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 225
+    }
+   ]
+  },
+  {
+   "id": "ORU-52",
+   "porteur": 6472,
+   "nom": "Paramètre du seuil : 75% de ses PV (20 250 PV en butin 4)",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "75% de ses PV (20 250 PV en butin 4)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 140
+    }
+   ]
+  },
+  {
+   "id": "ORU-53",
+   "porteur": 6472,
+   "nom": "Paramètre du seuil : 50% de ses PV (13 500 PV en butin 4)",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "50% de ses PV (13 500 PV en butin 4)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 141
+    }
+   ]
+  },
+  {
+   "id": "ORU-54",
+   "porteur": 6472,
+   "nom": "Paramètre du seuil : 25% de ses PV (6 750 PV en butin 4)",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "25% de ses PV (6 750 PV en butin 4)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 142
+    }
+   ]
+  },
+  {
+   "id": "ORU-55",
+   "porteur": 6472,
+   "nom": "Paramètre du seuil : Seuil 1 : Carré de taille 3.",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "Seuil 1 : Carré de taille 3.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 150
+    }
+   ]
+  },
+  {
+   "id": "ORU-56",
+   "porteur": 6472,
+   "nom": "Paramètre du seuil : Seuil 2 : Carré de taille 2.",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "Seuil 2 : Carré de taille 2.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 151
+    }
+   ]
+  },
+  {
+   "id": "ORU-57",
+   "porteur": 6472,
+   "nom": "Paramètre du seuil : Seuil 3 : Carré de taille 1.",
+   "declencheur": {
+    "type": "seuil_pv"
+   },
+   "effet": "Seuil 3 : Carré de taille 1.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 152
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Hardi",
+   "condition": "(Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d'un ennemi).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 266
+    },
+    {
+     "source": "G1",
+     "ligne": 268
+    }
+   ]
+  },
+  {
+   "nom": "Mains propres",
+   "condition": "(Les personnages alliés doivent achever les ennemis sans leur occasionner de dommages directs. Les pièges, les glyphes, les poisons, les dommages de poussée, les renvois de dommages ainsi que les dommages infligés par des invocations peuvent être utilisés).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 272
+    },
+    {
+     "source": "G1",
+     "ligne": 274
+    }
+   ]
+  },
+  {
+   "nom": "Régence d’encre",
+   "condition": "(L'invocation \"Reine Amirukam\" doit être achevée par un allié avant que le Roi Imagami ne sorte de sa phase Lotus).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 278
+    },
+    {
+     "source": "G1",
+     "ligne": 280
+    },
+    {
+     "source": "G1",
+     "ligne": 282
+    }
+   ]
+  },
+  {
+   "nom": "Trio",
+   "condition": "(Vaincre tous les monstres avec 3 personnages maximum et en moins de 80 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 286
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Pool de famille, pas composition par vague",
+   "donnees": [
+    {
+     "map": 211550208,
+     "groupes": [
+      [
+       {
+        "id": 6467,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 6472,
+        "grade": 0,
+        "level": 220
+       },
+       {
+        "id": 6467,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 6472,
+        "grade": 2,
+        "level": 220
+       },
+       {
+        "id": 6468,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 6467,
+        "grade": 0,
+        "level": 200
+       },
+       {
+        "id": 6467,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 6472,
+        "grade": 0,
+        "level": 220
+       }
+      ],
+      [
+       {
+        "id": 6468,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 6470,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 6468,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 6472,
+        "grade": 3,
+        "level": 220
+       },
+       {
+        "id": 6468,
+        "grade": 5,
+        "level": 212
+       },
+       {
+        "id": 6472,
+        "grade": 0,
+        "level": 220
+       },
+       {
+        "id": 6468,
+        "grade": 2,
+        "level": 206
+       }
+      ]
+     ]
+    },
+    {
+     "map": 211551232,
+     "groupes": [
+      [
+       {
+        "id": 6467,
+        "grade": 2,
+        "level": 206
+       },
+       {
+        "id": 6467,
+        "grade": 0,
+        "level": 200
+       },
+       {
+        "id": 6472,
+        "grade": 1,
+        "level": 220
+       }
+      ],
+      [
+       {
+        "id": 6472,
+        "grade": 1,
+        "level": 220
+       },
+       {
+        "id": 6467,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 6467,
+        "grade": 3,
+        "level": 209
+       },
+       {
+        "id": 6468,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 6471,
+        "grade": 4,
+        "level": 212
+       }
+      ]
+     ]
+    }
+   ],
+   "methode": "Union des identifiants placés dans MapMobs via DungeonRooms, boss exclu. Le tableau du guide est une image ; le même pool de candidats est fourni pour chaque vague, sans affirmer que chaque espèce apparaît à chaque vague."
+  },
+  {
+   "quoi": "PV de Imushin",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Imorok",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Imiyama",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Imetsu",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Imafugo",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Roi Imagami",
+   "donnees": [
+    27000,
+    29000,
+    33000,
+    36000,
+    38000
+   ],
+   "guide": "Voir contrôles dédiés aux seuils et PV invoqués ; PV par grade ci-dessus issus de world.db."
+  },
+  {
+   "quoi": "PV de Imikaminokin",
+   "donnees": [
+    1100,
+    1100,
+    1100,
+    1100,
+    1100
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Shinlam",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Tsunam",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Fugokam",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Mabram",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Rokoram",
+   "donnees": [
+    5500,
+    5600,
+    5800,
+    5900,
+    6000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Reine Amirukam",
+   "donnees": [
+    3100,
+    3800,
+    4600,
+    5400,
+    6100
+   ],
+   "guide": "Voir contrôles dédiés aux seuils et PV invoqués ; PV par grade ci-dessus issus de world.db."
+  },
+  {
+   "quoi": "Cadence des vagues",
+   "guide": "139 : tous les 4 tours ; 176-177 : dans 4 puis 5 tours ; 236 : tours 5 et 10",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 139
+    },
+    {
+     "source": "G1",
+     "ligne": 176
+    },
+    {
+     "source": "G1",
+     "ligne": 177
+    },
+    {
+     "source": "G1",
+     "ligne": 236
+    }
+   ]
+  },
+  {
+   "quoi": "Nombre de salles",
+   "guide": "Unique combat (49)",
+   "donnees": 2,
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 49
+    }
+   ]
+  },
+  {
+   "quoi": "PV de Reine alliée 6496",
+   "guide": "9300 PV à quatre, puis +2000 à 2500 par joueur",
+   "donnees": "PV de base par grade [3100,3800,4600,5400,6100] ; ne pas les remplacer par le total invoqué en combat. Bonus dynamiques non exécutés.",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 164
+    }
+   ]
+  },
+  {
+   "quoi": "Confusion de noms dans exemple Lotus",
+   "guide": "79 dit que l’Imiyama tue l’Imiyama lui-même ; 75 dit que le monstre tue son invocation.",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 79
+    }
+   ]
+  },
+  {
+   "quoi": "Seuils du boss au grade 1",
+   "guide": "75% = 20250 ; 50% = 13500 ; 25% = 6750",
+   "donnees": "PV world.db grade 1 = 27000 : 27000 × 0,75/0,50/0,25 donne exactement ces trois valeurs.",
+   "accord": true,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 140
+    },
+    {
+     "source": "G1",
+     "ligne": 141
+    },
+    {
+     "source": "G1",
+     "ligne": 142
+    }
+   ]
+  },
+  {
+   "quoi": "Application du bonus 13500 PV",
+   "guide": "Tous les monstres ont +13500 PV (139), mais les seuils du boss correspondent déjà à ses 27000 PV de base grade 1.",
+   "donnees": "Ne pas ajouter automatiquement 13500 au boss sans vérifier le moteur et les effets du combat. Les PV de homologues 6484-6488 ou 6491-6495 sont des valeurs de base, pas forcément leurs PV invoqués.",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 139
+    }
+   ]
+  },
+  {
+   "quoi": "Soins Lotus du boss",
+   "guide": "Retour à la totalité des PV pendant les cinq tours",
+   "donnees": "18519 (Orukam) / 18510 (Imagiro) grade 4 : effets 1109 de 10/20/30 sur TB selon seuil ; calendrier exact à exécuter avant de conclure.",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 158
+    }
+   ]
+  },
+  {
+   "quoi": "Contradiction du calendrier des vagues",
+   "guide": "Tous les 4 tours (ligne 139), mais tours 5 et 10 ; compositions : dans 4 puis 5 tours.",
+   "donnees": {
+    "tours_conserves": [
+     1,
+     5,
+     10
+    ],
+    "intervalle_annonce": 4
+   },
+   "accord": false,
+   "detail": "Aucune priorité choisie entre les deux indications du guide.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 139
+    },
+    {
+     "source": "G1",
+     "ligne": 236
+    }
+   ]
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Calendrier contradictoire : tours [1,5,10] suivent les tours explicitement nommés ligne 236 ; la ligne 139 annonce tous les 4 tours. Les deux indications sont conservées, sans arbitrage."
+  },
+  {
+   "quoi": "Composition des vagues pour 5-8 joueurs non décrite ; ne pas extrapoler les multiplicités butin 4."
+  },
+  {
+   "quoi": "Correspondance homologue vérifiée dans les masques du sort d’invocation",
+   "donnees": {
+    "6467": 6491,
+    "6468": 6495,
+    "6469": 6494,
+    "6470": 6492,
+    "6471": 6493
+   },
+   "consequence": "Mapping issu de 18418 (Orukam) / 18457 (Imagiro), pas du tableau-image absent du guide."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  }
+ ],
+ "variantes": [],
+ "arbre_sorts_world_db": {
+  "lecture": "Nœuds dédupliqués identifiés sort:grade ; extrait de outils/arbre_sorts.py, profondeur limitée à 6. Les liens et états prouvent les chaînes observées, pas l’exécution du moteur.",
+  "noeuds": {
+   "18420:1": {
+    "grade": 1,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 2088,
+      "nom": "Yokianzhi rang 1",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18420,
+    "sous_sorts": [
+     {
+      "sort": 18420,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18420:6": {
+    "grade": 6,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 2201,
+      "nom": "état n° 2201 (sans nom public)",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18420,
+    "sous_sorts": [
+     {
+      "sort": 18414,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,f6472"
+     },
+     {
+      "sort": 18419,
+      "grade": 1,
+      "declencheur": "TR18414",
+      "condition": "C,f6472"
+     },
+     {
+      "sort": 18389,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*F6467,*F6501,*F6594,*F6599"
+     },
+     {
+      "sort": 18410,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*F6468,*F6554,*F6573,*F6499"
+     },
+     {
+      "sort": 18400,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*F6469,*F6574,*F7329"
+     },
+     {
+      "sort": 18406,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*F6470,*F6572,*F6500"
+     },
+     {
+      "sort": 18393,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*F6471,*F7332"
+     },
+     {
+      "sort": 18518,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*F6472"
+     },
+     {
+      "sort": 18865,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18867,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18868,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18414:1": {
+    "grade": 1,
+    "nom": "Loto de Wukin y Wukang (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18414,
+    "sous_sorts": []
+   },
+   "18419:1": {
+    "grade": 1,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C,e2114"
+     },
+     {
+      "action": "pose",
+      "id": 2114,
+      "nom": "état n° 2114 (sans nom public)",
+      "condition": "C,e2114"
+     },
+     {
+      "action": "pose",
+      "id": 6,
+      "nom": "Enraciné",
+      "condition": "C,e2114"
+     }
+    ],
+    "invocations": [],
+    "sort": 18419,
+    "sous_sorts": [
+     {
+      "sort": 18419,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C,e2114"
+     },
+     {
+      "sort": 18864,
+      "grade": 3,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "18419:2": {
+    "grade": 2,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 2114,
+      "nom": "état n° 2114 (sans nom public)",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18419,
+    "sous_sorts": [
+     {
+      "sort": 18418,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*E2088"
+     },
+     {
+      "sort": 18418,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C,*E2089"
+     },
+     {
+      "sort": 18418,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C,*E2090"
+     },
+     {
+      "sort": 18418,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C,*E2091"
+     },
+     {
+      "sort": 18418,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C,*E2092"
+     },
+     {
+      "sort": 18414,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     },
+     {
+      "sort": 18419,
+      "grade": 3,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "18418:1": {
+    "grade": 1,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "g,P,U"
+     }
+    ],
+    "invocations": [
+     {
+      "id": 6491,
+      "nom": "Shinlam"
+     },
+     {
+      "id": 6495,
+      "nom": "Rokoram"
+     },
+     {
+      "id": 6494,
+      "nom": "Mabram"
+     },
+     {
+      "id": 6492,
+      "nom": "Tsunam"
+     },
+     {
+      "id": 6493,
+      "nom": "Fugokam"
+     }
+    ],
+    "sort": 18418,
+    "sous_sorts": [
+     {
+      "sort": 18418,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "g,P,U"
+     }
+    ]
+   },
+   "18418:6": {
+    "grade": 6,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18418,
+    "sous_sorts": [
+     {
+      "sort": 18426,
+      "grade": 1,
+      "declencheur": "X",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "18426:1": {
+    "grade": 1,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18426,
+    "sous_sorts": []
+   },
+   "18418:2": {
+    "grade": 2,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "g,P,U"
+     }
+    ],
+    "invocations": [
+     {
+      "id": 6491,
+      "nom": "Shinlam"
+     },
+     {
+      "id": 6495,
+      "nom": "Rokoram"
+     },
+     {
+      "id": 6494,
+      "nom": "Mabram"
+     },
+     {
+      "id": 6492,
+      "nom": "Tsunam"
+     },
+     {
+      "id": 6493,
+      "nom": "Fugokam"
+     }
+    ],
+    "sort": 18418,
+    "sous_sorts": [
+     {
+      "sort": 18418,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "g,P,U"
+     }
+    ]
+   },
+   "18418:3": {
+    "grade": 3,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "g,P,U"
+     }
+    ],
+    "invocations": [
+     {
+      "id": 6491,
+      "nom": "Shinlam"
+     },
+     {
+      "id": 6495,
+      "nom": "Rokoram"
+     },
+     {
+      "id": 6494,
+      "nom": "Mabram"
+     },
+     {
+      "id": 6492,
+      "nom": "Tsunam"
+     },
+     {
+      "id": 6493,
+      "nom": "Fugokam"
+     }
+    ],
+    "sort": 18418,
+    "sous_sorts": [
+     {
+      "sort": 18418,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "g,P,U"
+     }
+    ]
+   },
+   "18418:4": {
+    "grade": 4,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "g,P,U"
+     }
+    ],
+    "invocations": [
+     {
+      "id": 6491,
+      "nom": "Shinlam"
+     },
+     {
+      "id": 6495,
+      "nom": "Rokoram"
+     },
+     {
+      "id": 6494,
+      "nom": "Mabram"
+     },
+     {
+      "id": 6492,
+      "nom": "Tsunam"
+     },
+     {
+      "id": 6493,
+      "nom": "Fugokam"
+     }
+    ],
+    "sort": 18418,
+    "sous_sorts": [
+     {
+      "sort": 18418,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "g,P,U"
+     }
+    ]
+   },
+   "18418:5": {
+    "grade": 5,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "g,P,U"
+     }
+    ],
+    "invocations": [
+     {
+      "id": 6491,
+      "nom": "Shinlam"
+     },
+     {
+      "id": 6495,
+      "nom": "Rokoram"
+     },
+     {
+      "id": 6494,
+      "nom": "Mabram"
+     },
+     {
+      "id": 6492,
+      "nom": "Tsunam"
+     },
+     {
+      "id": 6493,
+      "nom": "Fugokam"
+     }
+    ],
+    "sort": 18418,
+    "sous_sorts": [
+     {
+      "sort": 18418,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "g,P,U"
+     }
+    ]
+   },
+   "18419:3": {
+    "grade": 3,
+    "nom": "Loto de Wukang (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18419,
+    "sous_sorts": [
+     {
+      "sort": 18866,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18866:1": {
+    "grade": 1,
+    "nom": "[!] Lotus et bouche cousue chall 524 (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18866,
+    "sous_sorts": [
+     {
+      "sort": 18863,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18863:3": {
+    "grade": 3,
+    "nom": "[!] Challenges (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18863,
+    "sous_sorts": []
+   },
+   "18864:3": {
+    "grade": 3,
+    "nom": "[!] Lotus pour un chall 522/529 (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18864,
+    "sous_sorts": [
+     {
+      "sort": 18864,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "g,E2201,e2114"
+     }
+    ]
+   },
+   "18864:4": {
+    "grade": 4,
+    "nom": "[!] Lotus pour un chall 522/529 (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18864,
+    "sous_sorts": [
+     {
+      "sort": 18863,
+      "grade": 8,
+      "declencheur": "I",
+      "condition": "a,A"
+     }
+    ]
+   },
+   "18863:8": {
+    "grade": 8,
+    "nom": "[!] Challenges (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18863,
+    "sous_sorts": []
+   },
+   "18389:1": {
+    "grade": 1,
+    "nom": "Bunraku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18389,
+    "sous_sorts": [
+     {
+      "sort": 18860,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18860,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18860,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18860,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18860,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18860:1": {
+    "grade": 1,
+    "nom": "Bunraku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18860,
+    "sous_sorts": []
+   },
+   "18860:2": {
+    "grade": 2,
+    "nom": "Bunraku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18860,
+    "sous_sorts": []
+   },
+   "18860:3": {
+    "grade": 3,
+    "nom": "Bunraku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18860,
+    "sous_sorts": []
+   },
+   "18860:4": {
+    "grade": 4,
+    "nom": "Bunraku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18860,
+    "sous_sorts": []
+   },
+   "18860:5": {
+    "grade": 5,
+    "nom": "Bunraku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18860,
+    "sous_sorts": []
+   },
+   "18410:1": {
+    "grade": 1,
+    "nom": "Tierra Pura (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18410,
+    "sous_sorts": [
+     {
+      "sort": 18862,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18862,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18862,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18862,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18862,
+      "grade": 5,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "18862:1": {
+    "grade": 1,
+    "nom": "Tierra Pura (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18862,
+    "sous_sorts": []
+   },
+   "18862:2": {
+    "grade": 2,
+    "nom": "Tierra Pura (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18862,
+    "sous_sorts": []
+   },
+   "18862:3": {
+    "grade": 3,
+    "nom": "Tierra Pura (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18862,
+    "sous_sorts": []
+   },
+   "18862:4": {
+    "grade": 4,
+    "nom": "Tierra Pura (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18862,
+    "sous_sorts": []
+   },
+   "18862:5": {
+    "grade": 5,
+    "nom": "Tierra Pura (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18862,
+    "sous_sorts": []
+   },
+   "18400:1": {
+    "grade": 1,
+    "nom": "Bosques Blancos (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18400,
+    "sous_sorts": [
+     {
+      "sort": 18954,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     },
+     {
+      "sort": 18400,
+      "grade": 3,
+      "declencheur": "TB",
+      "condition": "C,*e2114"
+     },
+     {
+      "sort": 18954,
+      "grade": 2,
+      "declencheur": "TE",
+      "condition": "C"
+     }
+    ]
+   },
+   "18954:1": {
+    "grade": 1,
+    "nom": "Bosques Blancos (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18954,
+    "sous_sorts": []
+   },
+   "18400:3": {
+    "grade": 3,
+    "nom": "Bosques Blancos (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18400,
+    "sous_sorts": [
+     {
+      "sort": 18400,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "g"
+     }
+    ]
+   },
+   "18400:4": {
+    "grade": 4,
+    "nom": "Bosques Blancos (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 6479,
+      "nom": "Imikaminokin"
+     }
+    ],
+    "sort": 18400,
+    "sous_sorts": []
+   },
+   "18954:2": {
+    "grade": 2,
+    "nom": "Bosques Blancos (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18954,
+    "sous_sorts": []
+   },
+   "18406:1": {
+    "grade": 1,
+    "nom": "Dengaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18406,
+    "sous_sorts": [
+     {
+      "sort": 18861,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18861,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18861,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18861,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18861,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18861:1": {
+    "grade": 1,
+    "nom": "Dengaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18861,
+    "sous_sorts": []
+   },
+   "18861:2": {
+    "grade": 2,
+    "nom": "Dengaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18861,
+    "sous_sorts": []
+   },
+   "18861:3": {
+    "grade": 3,
+    "nom": "Dengaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18861,
+    "sous_sorts": []
+   },
+   "18861:4": {
+    "grade": 4,
+    "nom": "Dengaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18861,
+    "sous_sorts": []
+   },
+   "18861:5": {
+    "grade": 5,
+    "nom": "Dengaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18861,
+    "sous_sorts": []
+   },
+   "18393:1": {
+    "grade": 1,
+    "nom": "Hadaka Matsuri (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18393,
+    "sous_sorts": [
+     {
+      "sort": 18393,
+      "grade": 3,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "18393:3": {
+    "grade": 3,
+    "nom": "Hadaka Matsuri (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18393,
+    "sous_sorts": []
+   },
+   "18518:1": {
+    "grade": 1,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18518,
+    "sous_sorts": [
+     {
+      "sort": 18518,
+      "grade": 2,
+      "declencheur": "TE",
+      "condition": "C"
+     },
+     {
+      "sort": 18845,
+      "grade": 1,
+      "declencheur": "D|DTE|DTB|PD",
+      "condition": "C"
+     },
+     {
+      "sort": 18505,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18506,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18507,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18960,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18518,
+      "grade": 3,
+      "declencheur": "X",
+      "condition": "C"
+     }
+    ]
+   },
+   "18518:2": {
+    "grade": 2,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 2116,
+      "nom": "état n° 2116 (sans nom public)",
+      "condition": "a,F6467,F6468,F6469,F6470,F6471"
+     },
+     {
+      "action": "retire",
+      "id": 2094,
+      "nom": "Parchemin de Traverse (allié déjà TP)",
+      "condition": "a"
+     }
+    ],
+    "invocations": [],
+    "sort": 18518,
+    "sous_sorts": []
+   },
+   "18845:1": {
+    "grade": 1,
+    "nom": "Loto de Wukin y Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 2200,
+      "nom": "état n° 2200 (sans nom public)",
+      "condition": "a,A"
+     },
+     {
+      "action": "pose",
+      "id": 2200,
+      "nom": "état n° 2200 (sans nom public)",
+      "condition": "a,A"
+     }
+    ],
+    "invocations": [],
+    "sort": 18845,
+    "sous_sorts": [
+     {
+      "sort": 18845,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "A,F3112,F3113,F3114,F5161"
+     }
+    ]
+   },
+   "18845:2": {
+    "grade": 2,
+    "nom": "Loto de Wukin y Wukang (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18845,
+    "sous_sorts": [
+     {
+      "sort": 18845,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "h,P"
+     }
+    ]
+   },
+   "18845:3": {
+    "grade": 3,
+    "nom": "Loto de Wukin y Wukang (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 2200,
+      "nom": "état n° 2200 (sans nom public)",
+      "condition": "a,A"
+     },
+     {
+      "action": "pose",
+      "id": 2200,
+      "nom": "état n° 2200 (sans nom public)",
+      "condition": "a,A"
+     }
+    ],
+    "invocations": [],
+    "sort": 18845,
+    "sous_sorts": []
+   },
+   "18505:1": {
+    "grade": 1,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18505,
+    "sous_sorts": []
+   },
+   "18506:1": {
+    "grade": 1,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18506,
+    "sous_sorts": []
+   },
+   "18507:1": {
+    "grade": 1,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18507,
+    "sous_sorts": []
+   },
+   "18960:6": {
+    "grade": 6,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18960,
+    "sous_sorts": [
+     {
+      "sort": 18519,
+      "grade": 1,
+      "declencheur": "TR18505",
+      "condition": "C"
+     }
+    ]
+   },
+   "18519:1": {
+    "grade": 1,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 2099,
+      "nom": "état n° 2099 (sans nom public)",
+      "condition": "C,e2222"
+     },
+     {
+      "action": "retire",
+      "id": 2100,
+      "nom": "état n° 2100 (sans nom public)",
+      "condition": "C,e2222"
+     },
+     {
+      "action": "pose",
+      "id": 2098,
+      "nom": "état n° 2098 (sans nom public)",
+      "condition": "C,e2222"
+     },
+     {
+      "action": "pose",
+      "id": 2222,
+      "nom": "état n° 2222 (sans nom public)",
+      "condition": "C,e2222"
+     }
+    ],
+    "invocations": [],
+    "sort": 18519,
+    "sous_sorts": [
+     {
+      "sort": 18519,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C,e2222"
+     },
+     {
+      "sort": 18960,
+      "grade": 7,
+      "declencheur": "I",
+      "condition": "C,e2222"
+     }
+    ]
+   },
+   "18519:4": {
+    "grade": 4,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 6,
+      "nom": "Enraciné",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18519,
+    "sous_sorts": [
+     {
+      "sort": 18519,
+      "grade": 5,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "18519:5": {
+    "grade": 5,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18519,
+    "sous_sorts": [
+     {
+      "sort": 18881,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18881:5": {
+    "grade": 5,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18881,
+    "sous_sorts": []
+   },
+   "18960:7": {
+    "grade": 7,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18960,
+    "sous_sorts": [
+     {
+      "sort": 18960,
+      "grade": 8,
+      "declencheur": "TR18506",
+      "condition": "C"
+     }
+    ]
+   },
+   "18960:8": {
+    "grade": 8,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18960,
+    "sous_sorts": [
+     {
+      "sort": 18519,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C,e2222"
+     }
+    ]
+   },
+   "18519:2": {
+    "grade": 2,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18519,
+    "sous_sorts": []
+   },
+   "18518:3": {
+    "grade": 3,
+    "nom": "Loto de Triple Capa (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18518,
+    "sous_sorts": []
+   },
+   "18865:1": {
+    "grade": 1,
+    "nom": "[!] Souffle du printemps chall 523 (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18865,
+    "sous_sorts": [
+     {
+      "sort": 18863,
+      "grade": 2,
+      "declencheur": "X",
+      "condition": "C"
+     }
+    ]
+   },
+   "18863:2": {
+    "grade": 2,
+    "nom": "[!] Challenges (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18863,
+    "sous_sorts": []
+   },
+   "18867:2": {
+    "grade": 2,
+    "nom": "Domakuroptimización reto 525 / Dorigamisericordia reto 528 (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18867,
+    "sous_sorts": [
+     {
+      "sort": 18863,
+      "grade": 7,
+      "declencheur": "X",
+      "condition": "C"
+     }
+    ]
+   },
+   "18863:7": {
+    "grade": 7,
+    "nom": "[!] Challenges (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18863,
+    "sous_sorts": []
+   },
+   "18868:2": {
+    "grade": 2,
+    "nom": "Domakurobsequio reto 526 / Dorigamiseria reto 527 (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18868,
+    "sous_sorts": [
+     {
+      "sort": 18863,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18863:6": {
+    "grade": 6,
+    "nom": "[!] Challenges (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18863,
+    "sous_sorts": []
+   },
+   "18943:1": {
+    "grade": 1,
+    "nom": "Llamada del Ciervo (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18943,
+    "sous_sorts": [
+     {
+      "sort": 18943,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C,F6479"
+     }
+    ]
+   },
+   "18943:2": {
+    "grade": 2,
+    "nom": "Llamada del Ciervo (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18943,
+    "sous_sorts": []
+   },
+   "18415:2": {
+    "grade": 2,
+    "nom": "Kabuki (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18415,
+    "sous_sorts": [
+     {
+      "sort": 18846,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18846,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18846,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18846,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18846,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18846:1": {
+    "grade": 1,
+    "nom": "Kabuki (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18846,
+    "sous_sorts": []
+   },
+   "18846:2": {
+    "grade": 2,
+    "nom": "Kabuki (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18846,
+    "sous_sorts": []
+   },
+   "18846:3": {
+    "grade": 3,
+    "nom": "Kabuki (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18846,
+    "sous_sorts": []
+   },
+   "18846:4": {
+    "grade": 4,
+    "nom": "Kabuki (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18846,
+    "sous_sorts": []
+   },
+   "18846:5": {
+    "grade": 5,
+    "nom": "Kabuki (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18846,
+    "sous_sorts": []
+   },
+   "18441:2": {
+    "grade": 2,
+    "nom": "Sarugaku (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18441,
+    "sous_sorts": [
+     {
+      "sort": 18442,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18442,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18442,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18442,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18442,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "C"
+     }
+    ]
+   },
+   "18442:1": {
+    "grade": 1,
+    "nom": "Sarugaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18442,
+    "sous_sorts": []
+   },
+   "18442:2": {
+    "grade": 2,
+    "nom": "Sarugaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18442,
+    "sous_sorts": []
+   },
+   "18442:3": {
+    "grade": 3,
+    "nom": "Sarugaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18442,
+    "sous_sorts": []
+   },
+   "18442:4": {
+    "grade": 4,
+    "nom": "Sarugaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18442,
+    "sous_sorts": []
+   },
+   "18442:5": {
+    "grade": 5,
+    "nom": "Sarugaku (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18442,
+    "sous_sorts": []
+   },
+   "18448:2": {
+    "grade": 2,
+    "nom": "Kyōgen (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18448,
+    "sous_sorts": [
+     {
+      "sort": 18448,
+      "grade": 3,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "18448:3": {
+    "grade": 3,
+    "nom": "Kyōgen (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18448,
+    "sous_sorts": []
+   },
+   "18432:2": {
+    "grade": 2,
+    "nom": "Selva Negra (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18432,
+    "sous_sorts": [
+     {
+      "sort": 18952,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     },
+     {
+      "sort": 18432,
+      "grade": 3,
+      "declencheur": "TE",
+      "condition": "C,*e2114"
+     },
+     {
+      "sort": 18952,
+      "grade": 2,
+      "declencheur": "TE",
+      "condition": "C"
+     }
+    ]
+   },
+   "18952:1": {
+    "grade": 1,
+    "nom": "Selva Negra (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18952,
+    "sous_sorts": []
+   },
+   "18432:3": {
+    "grade": 3,
+    "nom": "Selva Negra (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18432,
+    "sous_sorts": [
+     {
+      "sort": 18432,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "A"
+     }
+    ]
+   },
+   "18432:4": {
+    "grade": 4,
+    "nom": "Selva Negra (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [
+     {
+      "id": 6480,
+      "nom": "Kinkutsubram"
+     }
+    ],
+    "sort": 18432,
+    "sous_sorts": []
+   },
+   "18952:2": {
+    "grade": 2,
+    "nom": "Selva Negra (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18952,
+    "sous_sorts": []
+   },
+   "18424:2": {
+    "grade": 2,
+    "nom": "Secante (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 18424,
+    "sous_sorts": [
+     {
+      "sort": 18855,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18855,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18855,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18855,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 18855,
+      "grade": 5,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "18855:1": {
+    "grade": 1,
+    "nom": "Secante (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18855,
+    "sous_sorts": []
+   },
+   "18855:2": {
+    "grade": 2,
+    "nom": "Secante (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18855,
+    "sous_sorts": []
+   },
+   "18855:3": {
+    "grade": 3,
+    "nom": "Secante (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18855,
+    "sous_sorts": []
+   },
+   "18855:4": {
+    "grade": 4,
+    "nom": "Secante (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18855,
+    "sous_sorts": []
+   },
+   "18855:5": {
+    "grade": 5,
+    "nom": "Secante (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18855,
+    "sous_sorts": []
+   },
+   "18585:1": {
+    "grade": 1,
+    "nom": "Respiración del Wukin (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 96,
+      "nom": "Intaclable",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 2114,
+      "nom": "état n° 2114 (sans nom public)",
+      "condition": "a,A,F6472"
+     }
+    ],
+    "invocations": [],
+    "sort": 18585,
+    "sous_sorts": [
+     {
+      "sort": 18585,
+      "grade": 6,
+      "declencheur": "I",
+      "condition": "a,A,F6472"
+     },
+     {
+      "sort": 18585,
+      "grade": 2,
+      "declencheur": "TE",
+      "condition": "C"
+     },
+     {
+      "sort": 18585,
+      "grade": 7,
+      "declencheur": "I",
+      "condition": "h,P"
+     }
+    ]
+   },
+   "18585:6": {
+    "grade": 6,
+    "nom": "Respiración del Wukin (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 2098,
+      "nom": "état n° 2098 (sans nom public)",
+      "condition": "a,A,*E2098"
+     },
+     {
+      "action": "pose",
+      "id": 2099,
+      "nom": "état n° 2099 (sans nom public)",
+      "condition": "a,A,*E2099"
+     },
+     {
+      "action": "pose",
+      "id": 2100,
+      "nom": "état n° 2100 (sans nom public)",
+      "condition": "a,A,*E2100"
+     }
+    ],
+    "invocations": [],
+    "sort": 18585,
+    "sous_sorts": []
+   },
+   "18585:2": {
+    "grade": 2,
+    "nom": "Respiración del Wukin (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18585,
+    "sous_sorts": [
+     {
+      "sort": 18585,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "a,A,F6478,E2098"
+     },
+     {
+      "sort": 18585,
+      "grade": 4,
+      "declencheur": "I",
+      "condition": "a,A,F6478,E2099"
+     },
+     {
+      "sort": 18585,
+      "grade": 5,
+      "declencheur": "I",
+      "condition": "a,A,F6478,E2100"
+     }
+    ]
+   },
+   "18585:3": {
+    "grade": 3,
+    "nom": "Respiración del Wukin (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18585,
+    "sous_sorts": []
+   },
+   "18585:4": {
+    "grade": 4,
+    "nom": "Respiración del Wukin (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18585,
+    "sous_sorts": []
+   },
+   "18585:5": {
+    "grade": 5,
+    "nom": "Respiración del Wukin (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18585,
+    "sous_sorts": []
+   },
+   "18585:7": {
+    "grade": 7,
+    "nom": "Respiración del Wukin (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 18585,
+    "sous_sorts": []
+   }
+  }
+ }
+}

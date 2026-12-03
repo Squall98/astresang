@@ -1,0 +1,94 @@
+{
+  "_sources": [
+    "Client 3.6.10.11 : NpcData, NpcMessageData, QuestData, AlignmentSideData, AlignmentRankData et fr.bin.",
+    "Supposés : placement des deux modèles de Morrie Gane, tranche des tarifs par niveau d’alignement et seuils d’honneur."
+  ],
+  "Milices": [
+    {"Camp": 1, "Categorie": 9, "RangInitial": 1, "Pnj": 6309, "Carte": 217318404, "Objet": 44, "Quantite": 10, "Recrutement": 47063, "Donner": 62390, "Partir": 62392, "Recrute": 47062, "Continuer": 62414, "Attente": 47058, "Refus": 47057},
+    {"Camp": 2, "Categorie": 10, "RangInitial": 18, "Pnj": 6401, "Carte": 216530944, "Objet": 97, "Quantite": 10, "Recrutement": 48037, "Donner": 63949, "Partir": 63950, "Recrute": 48038, "Continuer": 63948, "Attente": 48046, "Refus": 48036}
+  ],
+  "Resiliation": {
+    "Pnj": 7658,
+    "Carte": 95685125,
+    "Entree": 57403,
+    "Demander": 78119,
+    "Partir": 78120,
+    "Delai": 57407,
+    "Confirmer": 78144,
+    "Confirmation": 57418,
+    "SansFonds": 57420,
+    "Tarifs": [
+      {"NiveauMinimum": 0, "Prix": 500, "Phrase": 57422, "Bonta": 78169, "Brakmar": 78171, "FinBonta": 57432, "FinBrakmar": 57433},
+      {"NiveauMinimum": 10, "Prix": 1000, "Phrase": 57423, "Bonta": 78173, "Brakmar": 78175, "FinBonta": 57434, "FinBrakmar": 57435},
+      {"NiveauMinimum": 20, "Prix": 2000, "Phrase": 57424, "Bonta": 78177, "Brakmar": 78179, "FinBonta": 57436, "FinBrakmar": 57437},
+      {"NiveauMinimum": 30, "Prix": 4000, "Phrase": 57425, "Bonta": 78181, "Brakmar": 78183, "FinBonta": 57438, "FinBrakmar": 57439},
+      {"NiveauMinimum": 40, "Prix": 8000, "Phrase": 57426, "Bonta": 78185, "Brakmar": 78187, "FinBonta": 57440, "FinBrakmar": 57441},
+      {"NiveauMinimum": 50, "Prix": 16000, "Phrase": 57427, "Bonta": 78189, "Brakmar": 78191, "FinBonta": 57442, "FinBrakmar": 57443},
+      {"NiveauMinimum": 60, "Prix": 32000, "Phrase": 57428, "Bonta": 78193, "Brakmar": 78195, "FinBonta": 57444, "FinBrakmar": 57445},
+      {"NiveauMinimum": 70, "Prix": 64000, "Phrase": 57429, "Bonta": 78197, "Brakmar": 78199, "FinBonta": 57446, "FinBrakmar": 57447},
+      {"NiveauMinimum": 80, "Prix": 128000, "Phrase": 57430, "Bonta": 78201, "Brakmar": 78203, "FinBonta": 57448, "FinBrakmar": 57449},
+      {"NiveauMinimum": 90, "Prix": 256000, "Phrase": 57431, "Bonta": 78205, "Brakmar": 78207, "FinBonta": 57450, "FinBrakmar": 57451}
+    ]
+  },
+  "Mutation": {
+    "Pnj": 1041,
+    "Carte": 95685127,
+    "Entree": 5516,
+    "Partir": 4639,
+    "Refus": 6179,
+    "Delai": 5522,
+    "Adhesions": [
+      {"Camp": 1, "Demander": 5388, "Phrase": 5523, "Confirmer": 4637, "Fin": 5525, "Partir": 4639},
+      {"Camp": 2, "Demander": 5376, "Phrase": 5524, "Confirmer": 4638, "Fin": 5526, "Partir": 4639}
+    ]
+  },
+  "Promotions": [
+    {"Quete": 433, "RangAvant": 1, "RangApres": 2, "NiveauMinimum": 20},
+    {"Quete": 109, "RangAvant": 2, "RangApres": 3, "NiveauMinimum": 40},
+    {"Quete": 120, "RangAvant": 3, "RangApres": 4, "NiveauMinimum": 60},
+    {"Quete": 421, "RangAvant": 4, "RangApres": 5, "NiveauMinimum": 80},
+    {"Quete": 1916, "RangAvant": 5, "RangApres": 6, "NiveauMinimum": 100},
+    {"Quete": 434, "RangAvant": 1, "RangApres": 7, "NiveauMinimum": 20},
+    {"Quete": 111, "RangAvant": 7, "RangApres": 8, "NiveauMinimum": 40},
+    {"Quete": 121, "RangAvant": 8, "RangApres": 9, "NiveauMinimum": 60},
+    {"Quete": 423, "RangAvant": 9, "RangApres": 10, "NiveauMinimum": 80},
+    {"Quete": 1917, "RangAvant": 10, "RangApres": 11, "NiveauMinimum": 100},
+    {"Quete": 435, "RangAvant": 1, "RangApres": 13, "NiveauMinimum": 20},
+    {"Quete": 110, "RangAvant": 13, "RangApres": 14, "NiveauMinimum": 40},
+    {"Quete": 122, "RangAvant": 14, "RangApres": 15, "NiveauMinimum": 60},
+    {"Quete": 425, "RangAvant": 15, "RangApres": 16, "NiveauMinimum": 80},
+    {"Quete": 1918, "RangAvant": 16, "RangApres": 17, "NiveauMinimum": 100},
+    {"Quete": 436, "RangAvant": 18, "RangApres": 19, "NiveauMinimum": 20},
+    {"Quete": 112, "RangAvant": 19, "RangApres": 20, "NiveauMinimum": 40},
+    {"Quete": 123, "RangAvant": 20, "RangApres": 21, "NiveauMinimum": 60},
+    {"Quete": 422, "RangAvant": 21, "RangApres": 22, "NiveauMinimum": 80},
+    {"Quete": 1919, "RangAvant": 22, "RangApres": 23, "NiveauMinimum": 100},
+    {"Quete": 437, "RangAvant": 18, "RangApres": 24, "NiveauMinimum": 20},
+    {"Quete": 114, "RangAvant": 24, "RangApres": 25, "NiveauMinimum": 40},
+    {"Quete": 124, "RangAvant": 25, "RangApres": 26, "NiveauMinimum": 60},
+    {"Quete": 424, "RangAvant": 26, "RangApres": 27, "NiveauMinimum": 80},
+    {"Quete": 1920, "RangAvant": 27, "RangApres": 28, "NiveauMinimum": 100},
+    {"Quete": 438, "RangAvant": 18, "RangApres": 29, "NiveauMinimum": 20},
+    {"Quete": 113, "RangAvant": 29, "RangApres": 30, "NiveauMinimum": 40},
+    {"Quete": 125, "RangAvant": 30, "RangApres": 31, "NiveauMinimum": 60},
+    {"Quete": 426, "RangAvant": 31, "RangApres": 32, "NiveauMinimum": 80},
+    {"Quete": 1921, "RangAvant": 32, "RangApres": 33, "NiveauMinimum": 100}
+  ],
+  "SeuilsHonneur": [
+    0,
+    500,
+    1500,
+    3000,
+    5000,
+    7500,
+    10000,
+    12500,
+    15000,
+    18000
+  ],
+  "HonneurMaximum": 20000,
+  "ReponsesQuetes": {
+    "55": 62412,
+    "375": 63951
+  }
+}

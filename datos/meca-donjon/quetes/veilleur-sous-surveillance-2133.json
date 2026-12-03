@@ -1,0 +1,262 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2133,
+    "nom": "Veilleur sous surveillance"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Veilleur sous surveillance (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/veilleur-sous-surveillance.md",
+      "url": "https://www.dofuspourlesnoobs.com/veilleur-sous-surveillance.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6092,
+      "nom": "Asservi intransigeant",
+      "role": "monstre",
+      "pv": [
+        1200,
+        1700,
+        2500,
+        3300,
+        4300,
+        5300,
+        6500,
+        7700
+      ],
+      "sorts": [
+        15135,
+        15138,
+        15140
+      ]
+    },
+    {
+      "id": 6091,
+      "nom": "Asservi tyrannique",
+      "role": "monstre",
+      "pv": [
+        1000,
+        1500,
+        2100,
+        2900,
+        3700,
+        4600,
+        5500,
+        6600
+      ],
+      "sorts": [
+        15151,
+        15152,
+        15156
+      ]
+    },
+    {
+      "id": 6093,
+      "nom": "Asservi galérien",
+      "role": "monstre",
+      "pv": [
+        850,
+        1200,
+        1800,
+        2400,
+        3100,
+        3800,
+        4600,
+        5500
+      ],
+      "sorts": [
+        15179,
+        15182,
+        15183
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "VSS-C1",
+      "nom": "Les laquais de Servitude",
+      "etape": 2788,
+      "objectifs": [
+        16079
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 5428,
+        "carte": 202244616,
+        "position": "[2,-1]",
+        "detail": "Parler à Joullier pour dissoudre les barreaux de sa cage ; agression des disciples.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 115
+          },
+          {
+            "source": "G1",
+            "ligne": 117
+          }
+        ]
+      },
+      "groupe": "seul",
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          4,
+          7
+        ],
+        "taille": "3 puis 1 puis 1 monstre",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              6092,
+              6091,
+              6093
+            ],
+            "composition": [
+              {
+                "monstre": 6092,
+                "nom": "Asservi intransigeant",
+                "nombre": 1
+              },
+              {
+                "monstre": 6091,
+                "nom": "Asservi tyrannique",
+                "nombre": 1
+              },
+              {
+                "monstre": 6093,
+                "nom": "Asservi galérien",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 119
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 4,
+            "dans_tours": 3,
+            "pool": [
+              6093
+            ],
+            "composition": [
+              {
+                "monstre": 6093,
+                "nom": "Asservi galérien",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 120
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 7,
+            "dans_tours": 3,
+            "pool": [
+              6093
+            ],
+            "composition": [
+              {
+                "monstre": 6093,
+                "nom": "Asservi galérien",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 121
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "VSS-V1",
+            "porteur": null,
+            "nom": "Trois vagues d'asservis",
+            "declencheur": {
+              "type": "tour_global",
+              "tous_les": 3,
+              "tours": [
+                4,
+                7
+              ]
+            },
+            "effet": "Trois asservis puis deux renforts isolés espacés de trois tours.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "intervalle_tours": 3,
+              "tours": [
+                1,
+                4,
+                7
+              ],
+              "monstres_par_vague": [
+                3,
+                1,
+                1
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 119
+              },
+              {
+                "source": "G1",
+                "ligne": 120
+              },
+              {
+                "source": "G1",
+                "ligne": 121
+              }
+            ]
+          }
+        ]
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 117
+        }
+      ],
+      "objectif_texte": "Vaincre les laquais de Servitude"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Lecture du calendrier",
+      "guide": "« dans 3 tours » pour les vagues 2 et 3.",
+      "fiche": "Trois tours après la précédente : tours 1, 4, 7.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Réponse de lancement",
+      "detail": "Aucune réponse exacte citée et recherche « dissoudre » pour Joullier 5428 sans résultat."
+    },
+    {
+      "quoi": "Anticipation des vagues",
+      "detail": "Non indiquée."
+    },
+    {
+      "quoi": "Porteurs des sorts",
+      "detail": "En-têtes en image : les sorts décrits ne sont pas arbitrairement attribués."
+    }
+  ]
+}

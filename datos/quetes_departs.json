@@ -1,0 +1,50 @@
+{
+ "_lisez_moi": "D1b-235 (lot T) : les quêtes qu'aucun PNJ ne donne et qui commencent seules. « a_l_arrivee » : en arrivant sur une des cartes (« cartes » vide : n'importe laquelle, donc dès l'entrée en jeu) ; « type_serveur » : seulement si le réglage succes.type_serveur vaut ce nombre (le moteur des quêtes ne juge pas SC). « au_debut_de » : quand une des quêtes de « quetes » commence. Dans tous les cas la quête démarre par le chemin habituel (Quests.StartAsync : condition, journal, marques), et pas si elle est déjà en cours. Lu par Managers/QuetesDeparts.cs. Les suites (à la fin d'une quête) sont dans quetes_suites.json.",
+ "a_l_arrivee": [
+  {
+   "quete": 2545,
+   "cartes": [241437185],
+   "why": "guide premiers-pas.md : première quête du tutoriel, lancée seule à la première incarnation devant la statue du dieu de la classe ; 241437185 = début du tutoriel guidé, la carte de la statue (Astresang/Tutoriel/Tutoriel.cs, CarteDebut). Le tutoriel la donnait déjà sur ses cartes (réglage tutoriel.quetes) : ceci la déclare en données. Non repris : la validation des anciens personnages au Dofusarium [1,1].",
+   "source": "guide premiers-pas.md"
+  },
+  {
+   "quete": 2502,
+   "cartes": [241437185],
+   "why": "guide bien-debuter.md : c'est le tutoriel, il se lance seul dès qu'on crée un personnage, en parallèle de Premiers pas ; même carte de départ que 2545 (241437185). Le tutoriel la donnait déjà sur ses cartes (réglage tutoriel.quetes).",
+   "source": "guide bien-debuter.md"
+  },
+  {
+   "quete": 2490,
+   "cartes": [],
+   "type_serveur": 5,
+   "why": "guide bienvenue-en-osatopia.md : la quête se lance à l'arrivée en jeu (Incarnam, Temple Céleste, auprès de l'Envoyée d'Osamodas, PNJ absent des données ; la carte de l'étape 153092354 est absente du monde) : donnée à l'entrée en jeu, sur n'importe quelle carte. Condition du client SC=5&ST=7 : serveur Temporis (type 5) seulement, d'où type_serveur 5 ; ST=7 n'est pas lu.",
+   "source": "guide bienvenue-en-osatopia.md"
+  },
+  {
+   "quete": 712,
+   "cartes": [67634176],
+   "why": "guide esprit-de-nowel.md : « La quête se lance automatiquement en franchissant la grille » des geôles de la réconciliation (île de Nowel, [-35,-84]) ; 67634176 est la salle des geôles (celle du cadeau givré, liaison de l'objectif 4590). Supposée : la grille et ses 40 dalles ne sont pas jouées. (D1b-235 lot 7)",
+   "source": "guide esprit-de-nowel.md"
+  },
+  {
+   "quete": 687,
+   "cartes": [56098816],
+   "why": "D1b-235 lot 16 (supposé) : guide porte-mansot-royal-treacutesor.md : Waldos (1300) invite à entrer dans la grotte derrière lui, on lui remet la clef et la quête demande d'atteindre la dernière salle. Aucun donneur dans le client et sa seule réponse « Descendre » (17336) est la porte du donjon : la quête démarre en arrivant dans la 1re salle de l'Excavation du Mansot Royal (donjon 55, 56098816) ; condition Qf=620&Sc=702 jugée comme d'habitude. Son arbre n'est pas touché (il donne aussi 620 et 1286).",
+   "source": "guide porte-mansot-royal-treacutesor.md"
+  }
+ ],
+ "au_debut_de": [
+  {
+   "quete": 1268,
+   "quetes": [530, 531, 532, 533, 534, 535],
+   "why": "guide le-calendrier-des-reacutecoltes.md : se lance seule quand on lance une des quêtes de récolte de la Bourgade (Michons fleuris 531, On se lève tous pour Annette 530, Heureusement il a faim, Duss 532, Mmmh, Shab Al 534, Mines anti-personnel 533, Chaudière au charbon 535). Les numéros : client, noms des quêtes, et les métiers de la condition de 1268 (PJ 28, 26, 36, 24, 41, 2) sont ceux des conditions de 530 à 535 dans cet ordre. Approximation : « la première fois de la journée » n'est pas tenu (le moteur ne compte pas les répétitions) ; une 1268 en cours n'est pas redonnée.",
+   "source": "guide le-calendrier-des-reacutecoltes.md"
+  },
+  {
+   "quete": 1269,
+   "quetes": [1270, 1271, 1272, 1273, 1274, 1275, 1276, 1277, 1278, 1279, 1280, 1281, 1282, 1283, 1284, 1285],
+   "why": "guide jaurais-voulu-ecirctre-un-artisan.md : se lance seule quand on lance une des 16 quêtes d'artisanat de la Bourgade (C'est bon pour le moral, Le jeu du Slibou, Gastronomie en culotte courte, Marche ou tombe, Dessine-moi un bouton, Une famille en or, Du plomb dans la cervelle, Caisse qui dit ?, Monsieur n'est pas une tapette, Scie sans soixante si, Aux armes, citoyens !, Couic ! Quand tu nous tiens, Tourner ma neige, Tir au but, Mener à la baguette, L'ultime rempart). Client : ce sont les quêtes 1270 à 1285, et les 16 métiers de la condition de 1269 sont ceux de leurs conditions dans cet ordre. Même approximation que 1268 pour « la première fois de la journée ».",
+   "source": "guide jaurais-voulu-ecirctre-un-artisan.md"
+  }
+ ]
+}

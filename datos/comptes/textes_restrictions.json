@@ -1,0 +1,33 @@
+{
+  "_note": "Phrases des restrictions de compte, vues par le joueur en jeu (étape DP-34). {0} : le temps qui reste ; {1} : le motif du staff. Une clé absente prend la phrase de repli du code.",
+  "fr": {
+    "restriction.generique": "Cette action n'est pas disponible pour le moment. Réessayez plus tard.",
+    "restriction.delai_sensible": "Par sécurité, ni échange ni HDV pendant encore {0} après le changement de votre email ou de votre mot de passe.",
+    "restriction.gel_risque": "Actions à risque bloquées pendant encore {0} après plusieurs codes faux. Vous pouvez continuer à jouer.",
+    "restriction.compte_gele": "Votre compte est gelé : ni parler, ni échanger, ni vendre. Motif : {1}",
+    "restriction.muet_public": "Vous ne pouvez pas parler dans les canaux publics pendant encore {0}. Messages privés, guilde et groupe restent ouverts.",
+    "restriction.muet": "Vous ne pouvez pas parler pendant encore {0}.",
+    "entree.motif": "Tapez .motif pour revoir ce qui bloque votre compte.",
+    "restriction.doublon_gele": "Ni vente ni échange pour le moment : un objet de votre compte existe en double et le staff vérifie. Motif : {1}"
+  },
+  "en": {
+    "restriction.generique": "This action is not available right now. Please try again later.",
+    "restriction.delai_sensible": "For your safety, no trades or marketplace for {0} after changing your email or password.",
+    "restriction.gel_risque": "Risky actions are locked for {0} after several wrong codes. You can keep playing.",
+    "restriction.compte_gele": "Your account is frozen: no chat, trades or sales. Reason: {1}",
+    "restriction.muet_public": "You cannot chat in public channels for {0}. Private messages, guild and group stay open.",
+    "restriction.muet": "You cannot chat for {0}.",
+    "entree.motif": "Type .motif to see again what is blocking your account.",
+    "restriction.doublon_gele": "No sales or trades for now: an item of your account exists twice and the staff is checking. Reason: {1}"
+  },
+  "es": {
+    "restriction.generique": "Esta acción no está disponible en este momento. Inténtalo más tarde.",
+    "restriction.delai_sensible": "Por seguridad, ni intercambios ni mercadillo durante {0} tras cambiar el correo o la contraseña.",
+    "restriction.gel_risque": "Acciones de riesgo bloqueadas durante {0} tras varios códigos erróneos. Puedes seguir jugando.",
+    "restriction.compte_gele": "Tu cuenta está congelada: ni hablar, ni intercambiar, ni vender. Motivo: {1}",
+    "restriction.muet_public": "No puedes hablar en los canales públicos durante {0}. Los mensajes privados, el gremio y el grupo siguen abiertos.",
+    "restriction.muet": "No puedes hablar durante {0}.",
+    "entree.motif": "Escribe .motif para volver a ver lo que bloquea tu cuenta.",
+    "restriction.doublon_gele": "Ni ventas ni intercambios por ahora: un objeto de tu cuenta existe por duplicado y el staff lo revisa. Motivo: {1}"
+  }
+}

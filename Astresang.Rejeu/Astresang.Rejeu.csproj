@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Le banc de rejeu des combats (étape D1a-16). net10.0-windows parce qu'il référence le
+       serveur, un exécutable WinForms ; ce programme n'ouvre aucune fenêtre. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Astresang Rejeu</AssemblyName>
+    <RootNamespace>Astresang.Rejeu</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Astresang.Server\Astresang.Server.csproj" />
+    <InternalsVisibleTo Include="Astresang.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+{
+  "_note": "Phrases du contrôle du jeu (Astresang, étape DP-30) : mods autorisés, fichiers interdits, signaux du launcher. {0}, {1}… : les valeurs (fichiers, compte). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code. Le launcher peut mettre sa propre phrase sur le motif ; celle de « joueur.mod_inconnu » est celle que le serveur propose.",
+  "fr": {
+    "joueur.mod_inconnu": "Le jeu ne peut pas se lancer : {0} n'est pas un mod autorisé sur ce serveur. Retirez-le du dossier Mods (ou Plugins) du jeu, puis relancez.",
+    "note.auteur": "Contrôle du jeu",
+    "note.mod_inconnu": "Lancement refusé par le contrôle du jeu : mod hors de la liste autorisée ({0}). Aucune sanction automatique.",
+    "note.outil_detecte": "Contrôle du jeu : programme greffé sur le jeu ({0}). Badge « suspect » posé, rien d'automatique.",
+    "note.fichier_interdit": "Contrôle du jeu : fichier interdit dans le dossier du jeu ({0}). Badge « suspect » posé, rien d'automatique.",
+    "note.fichier_modifie": "Contrôle du jeu : fichier du jeu modifié, réparé par le launcher ({0}). Badge « suspect » posé, rien d'automatique.",
+    "alerte": "Contrôle du jeu, compte {0} : {1} ({2}).",
+    "type.mod_inconnu": "Mod inconnu",
+    "type.outil_detecte": "Outil détecté",
+    "type.fichier_interdit": "Fichier interdit",
+    "type.fichier_modifie": "Fichier modifié"
+  },
+  "es": {
+    "joueur.mod_inconnu": "El juego no puede iniciarse: {0} no es un mod autorizado en este servidor. Quítalo de la carpeta Mods (o Plugins) del juego y vuelve a iniciarlo."
+  },
+  "en": {
+    "joueur.mod_inconnu": "The game cannot start: {0} is not an allowed mod on this server. Remove it from the game's Mods (or Plugins) folder, then launch again."
+  }
+}

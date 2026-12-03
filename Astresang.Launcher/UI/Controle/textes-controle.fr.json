@@ -1,0 +1,10 @@
+{
+  "_lisez_moi": "Phrases du contrôle des fichiers du jeu (DL-12). Embarqué dans l'exe ; un textes-controle.fr.json à côté de l'exe remplace phrase par phrase. Quand ça s'affiche : seulement quand un mod hors de la liste autorisée est dans un dossier de mods ; les fichiers interdits ou modifiés ne disent rien au joueur (B6).",
+  "refus": {
+    "unMod": "Le jeu ne se lance pas : « {0} » n'est pas un mod autorisé sur Astresang. Retire-le du dossier {1} du jeu, puis relance.",
+    "plusieursMods": "Le jeu ne se lance pas : ces mods ne sont pas autorisés sur Astresang : {0}. Retire-les du dossier {1} du jeu, puis relance.",
+    "nomDeMod": "« {0} »",
+    "separateur": ", ",
+    "ouDossiers": " ou "
+  }
+}

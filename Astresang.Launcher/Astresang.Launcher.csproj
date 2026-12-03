@@ -1,0 +1,100 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Ya no es net10.0-windows. El lanzador era Windows Forms y ahora es Avalonia, igual que
+         Studio, asi que no hay nada que lo ate al escritorio de Windows salvo la musica, que va
+         detras de una comprobacion de sistema operativo. Se sigue publicando para win-x64 porque
+         es donde estan los jugadores, no porque el codigo no sepa hacer otra cosa. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Astresang Launcher</AssemblyName>
+    <RootNamespace>Astresang.Launcher</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <ApplicationIcon>..\Astresang.Server\icon.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- ESTE es el que se reparte a los jugadores. Referencia el contrato y NADA MAS: ni base de
+         datos, ni mapas, ni manejadores de protocolo, ni catalogo de efectos. Un solo fichero,
+         igual que antes, para que quien se lo baje vea un .exe y no una carpeta de dll. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- Lot L01 (INV-236) : le paquet joueur. dotnet publish -p:PaquetJoueur=true -p:Version=<version> [-p:ClesJoueur=<cles-publiques.json>]
+       [-p:AdresseDepot=<adresse>] -p:DebugType=none -o <dossier> (le script fabriquer.ps1 de la publication le fait) : Astresang.exe,
+       .NET dedans, sans toucher à l'exe de développement de la racine. -->
+  <PropertyGroup Condition="'$(PaquetJoueur)' == 'true'">
+    <AssemblyName>Astresang</AssemblyName>
+    <AssemblyTitle>Astresang</AssemblyTitle>
+    <Product>Astresang</Product>
+    <Company>Astresang</Company>
+    <SelfContained>true</SelfContained>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <SkipRootDeploy>true</SkipRootDeploy>
+    <IntermediateOutputPath>obj\joueur\</IntermediateOutputPath>
+    <OutputPath>bin\joueur\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(PaquetJoueur)' == 'true'">
+    <AssemblyMetadata Include="PaquetJoueur" Value="true" />
+    <AssemblyMetadata Include="AdresseDepot" Value="$(AdresseDepot)" Condition="'$(AdresseDepot)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+    <!-- Avalonia.Desktop arrastra Tmds.DBus.Protocol 0.20.0 para su parte de Linux, y esa version
+         tiene un aviso de seguridad de gravedad alta (GHSA-xrw6-gwf8-vvr9). Se sube a mano, que es
+         lo mismo que ya hacia Studio por lo mismo. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+  </ItemGroup>
+
+  <!-- Le nouveau launcher (DL-02) : textes par clé, réglages et image de fond, embarqués dans l'exe (valeurs de
+       repli ; un fichier du même nom à côté de l'exe les remplace clé par clé). WithCulture=false : sinon
+       « textes.fr.json » serait pris pour une ressource de culture « fr » et partirait dans un satellite. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Donnees\*.json" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Donnees\*.webp" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+    <!-- DL-08 : réglages et clés des mises à jour signées, textes du panneau des mises à jour (même lecture en deux couches). -->
+    <EmbeddedResource Include="Distribution\*.json" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+    <!-- L01 : le trousseau public donné à la publication du paquet joueur remplace celui du dépôt. -->
+    <EmbeddedResource Remove="Distribution\cles-publiques.json" Condition="'$(PaquetJoueur)' == 'true' and '$(ClesJoueur)' != ''" />
+    <EmbeddedResource Include="$(ClesJoueur)" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.cles-publiques.json" Condition="'$(PaquetJoueur)' == 'true' and '$(ClesJoueur)' != ''" />
+    <EmbeddedResource Include="UI\Installation\*.json" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+    <!-- DL-12 : réglages et phrases du contrôle des fichiers du jeu (même lecture en deux couches). -->
+    <EmbeddedResource Include="Controle\*.json;UI\Controle\*.json" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+    <!-- DL-11 : réglages de la première installation, du chargeur de mods et du désinstalleur. -->
+    <EmbeddedResource Include="Installation\*.json" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+    <!-- DL-15 : réglages et textes des rapports (plantages, « Signaler » du launcher), même lecture en deux couches. -->
+    <EmbeddedResource Include="Rapports\*.json" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Astresang.Contract\Astresang.Contract.csproj" />
+    <!-- DL-08 : les listes signées (DL-03), lues par Distribution\. Sans dépendance. -->
+    <ProjectReference Include="..\Astresang.Manifeste\Astresang.Manifeste.csproj" />
+    <ProjectReference Include="..\Astresang.Sprites\Astresang.Sprites.csproj" />
+    <!-- The Cytrus manifest reader, for the optional HD/4K scenery packs. No dependencies. -->
+    <ProjectReference Include="..\Astresang.Cytrus\Astresang.Cytrus.csproj" />
+  </ItemGroup>
+
+  <!-- DL-16 : réglages du lancement rapide (préchauffage, fenêtre immédiate, sondes courtes, quitfix), même lecture en
+       deux couches. ItemGroup à part : DL-11, DL-12 et DL-15 ajoutent chacun une ligne au groupe du dessus. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Lancement\*.json" WithCulture="false" LogicalName="Astresang.Launcher.Donnees.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="DesplegarLauncher" AfterTargets="Publish" Condition="'$(SkipRootDeploy)' != 'true'">
+    <Copy SourceFiles="$(PublishDir)$(AssemblyName).exe" DestinationFiles="$(MSBuildProjectDirectory)\..\Astresang Launcher.exe" OverwriteReadOnlyFiles="true" SkipUnchangedFiles="true" />
+    <Message Text="[Deploy] Launcher en la raiz." Importance="high" />
+  </Target>
+
+</Project>

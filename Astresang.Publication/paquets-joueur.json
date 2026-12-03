@@ -1,0 +1,60 @@
+{
+  // Astresang (étape DL-11) : ce qui va dans chaque paquet joueur, pour « preparer ».
+  // Sources (en ligne de commande) : client = le client de référence (avec MelonLoader et dotnet\ déjà en place),
+  // mod = le dossier du mod compilé (Mods\), launcher = le launcher publié, licences = E:\Publication\licences.
+  // Motifs : chemins « / », ** = n'importe quels dossiers, * et ? dans un nom, sans casse.
+  // Un fichier ne va que dans un seul paquet (sinon refus) ; un fichier de la référence qui ne va dans aucun est signalé.
+  "exclure_de_partout": [
+    "**/*.pdb", "**/*.mdb", "**/*.log",
+    // Repère des packs, écrit chez le joueur par le launcher : publié, le contrôle y verrait un fichier modifié (L01).
+    "**/astresang-pack.json",
+    "UserData/**", "MelonLoader/Logs/**", "MelonLoader/Latest.log",
+    "MelonLoader/Dependencies/Il2CppAssemblyGenerator/Cpp2IL/cpp2il_out/**"
+  ],
+  // Laissés hors des paquets exprès : manifeste d'Ankama, rapporteurs de plantage coupés, anciens mods, dossiers vides du loader.
+  "hors_paquets": [ ".cytrus/**", "*.coupe", "Mods-anciens/**", "Mods/**", "Plugins/**", "UserLibs/**" ],
+  "paquets": {
+    "client": {
+      "source": "client",
+      "inclure": [ "**" ],
+      "exclure": [
+        "MelonLoader/**", "dotnet/**", "version.dll",
+        "Mods/**", "Mods-anciens/**", "Plugins/**", "UserLibs/**", ".cytrus/**", "*.coupe",
+        "Dofus_Data/StreamingAssets/Content/Map/Textures/2x/**", "Dofus_Data/StreamingAssets/Content/Map/Textures/4x/**"
+      ],
+      "exiger": [ "Dofus.exe", "GameAssembly.dll", "UnityPlayer.dll" ]
+    },
+    "hd": {
+      "source": "client",
+      "inclure": [ "Dofus_Data/StreamingAssets/Content/Map/Textures/2x/**" ]
+    },
+    "4k": {
+      "source": "client",
+      "inclure": [ "Dofus_Data/StreamingAssets/Content/Map/Textures/4x/**" ]
+    },
+    // Le chargeur de mods : MelonLoader 0.7.3 avec ses assemblages déjà générés (pas de téléchargement au premier
+    // lancement) et le .NET 6 portable (dotnet\, VD.5) ; UserData\Loader.cfg est écrit par le launcher (chemin absolu).
+    "chargeur": {
+      "source": "client",
+      "inclure": [ "version.dll", "MelonLoader/**", "dotnet/**" ],
+      "ajouter": [ { "source": "licences", "de": "chargeur", "vers": "licences" } ],
+      "exiger": [
+        "version.dll", "MelonLoader/net6/MelonLoader.dll", "dotnet/host/fxr/6.0.36/hostfxr.dll",
+        "MelonLoader/Documentation/LICENSE.md", "MelonLoader/Documentation/NOTICE.txt", "licences/LICENCES.txt"
+      ]
+    },
+    "mod": {
+      "source": "mod",
+      "inclure": [ "Astresang.dll", "AstresangJournal.dll" ],
+      "ajouter": [],
+      "exiger": [ "Mods/Astresang.dll" ],
+      "vers": "Mods"
+    },
+    "launcher": {
+      "source": "launcher",
+      "inclure": [ "Astresang.exe" ],
+      "ajouter": [ { "source": "licences", "de": "launcher", "vers": "licences" } ],
+      "exiger": [ "Astresang.exe", "licences/LICENCES.txt" ]
+    }
+  }
+}

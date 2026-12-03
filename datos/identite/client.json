@@ -1,0 +1,78 @@
+{
+  "_lisez_moi": "Ce que le mod du jeu montre et règle (étape DL-21), servi par le canal du mod (sujet « client », Astresang.Server/Identite/ClientServi.cs). Relu dès qu'il change ; le jeu le lit à son lancement. signaler : délai d'un envoi et durée de validité d'un clic « Signaler ». lien_lanceur : toutes les combien de secondes le mod regarde si le serveur a redémarré (le jeu perd alors son lien avec le launcher) et toutes les combien il redit de relancer (étape D1b-201). message : durée du bandeau montré au joueur. entree_directe : la variable donnée par le launcher (options.variable_entree_directe), attente avant de valider un écran, temps au-delà duquel on laisse le joueur choisir. icone_malus : l'altération du client empruntée pour l'icône du malus (94 : son nom et sa description sont remplacés ici par leurs clés 1147964 et 1147965 ; changer les deux ensemble). textes_du_jeu : les textes du client remplacés, par clé (numéro ou nom).",
+  "format": "astresang-client/1",
+  "signaler": { "secondes_envoi": 15, "minutes_clic": 15 },
+  "message": { "secondes": 8 },
+  "entree_directe": { "variable": "ASTRESANG_ENTREE_DIRECTE", "attente_ms": 800, "abandon_secondes": 120 },
+  "lien_lanceur": { "secondes": 10, "rappel_secondes": 30 },
+  "icone_malus": { "alteration": 94, "secondes": 5 },
+  "textes": {
+    "bug.envoi_impossible": {
+      "fr": "Votre signalement de bug n'est pas parti : le serveur ne répond pas. Réessayez dans un moment.",
+      "es": "Tu informe de error no se ha enviado: el servidor no responde. Inténtalo dentro de un rato.",
+      "en": "Your bug report was not sent: the server is not responding. Please try again shortly."
+    },
+    "bug.refus": {
+      "fr": "Votre signalement de bug a été refusé. Réessayez plus tard ou passez par le site.",
+      "es": "Tu informe de error ha sido rechazado. Inténtalo más tarde o usa la web.",
+      "en": "Your bug report was refused. Please try again later or use the website."
+    },
+    "bug.adresse": {
+      "fr": "Le formulaire du bug n'a pas pu s'ouvrir. Passez par le site.",
+      "es": "No se ha podido abrir el formulario del error. Usa la web.",
+      "en": "The bug form could not be opened. Please use the website."
+    },
+    "signaler.envoi_impossible": {
+      "fr": "Votre signalement n'est pas parti. Réessayez dans un moment, ou utilisez .signaler.",
+      "es": "Tu denuncia no se ha enviado. Inténtalo dentro de un rato o usa .signaler.",
+      "en": "Your report was not sent. Please try again shortly, or use .signaler."
+    },
+    "signaler.refus": {
+      "fr": "Votre signalement a été refusé.",
+      "es": "Tu denuncia ha sido rechazada.",
+      "en": "Your report was refused."
+    },
+    "signaler.coupe": {
+      "fr": "Les signalements depuis le jeu sont fermés pour le moment : utilisez .signaler ou le site.",
+      "es": "Las denuncias desde el juego están cerradas por ahora: usa .signaler o la web.",
+      "en": "In-game reports are closed for now: use .signaler or the website."
+    },
+    "signaler.consigne": {
+      "fr": "Décrivez précisément ce qu'il s'est passé.",
+      "es": "Describe con precisión lo que ha pasado.",
+      "en": "Describe precisely what happened."
+    },
+    "signaler.annonce": {
+      "fr": "Une annonce de groupe ne se signale pas ici : signalez le joueur avec .signaler.",
+      "es": "Un anuncio de grupo no se denuncia aquí: denuncia al jugador con .signaler.",
+      "en": "Group listings cannot be reported here: report the player with .signaler."
+    },
+    "lanceur.relancer": {
+      "fr": "Le serveur a redémarré : ce jeu a perdu son lien avec le launcher et ne peut plus se connecter. Fermez-le, puis cliquez sur JOUER dans le launcher.",
+      "es": "El servidor se ha reiniciado: este juego ha perdido su enlace con el launcher y ya no puede conectarse. Ciérralo y pulsa JUGAR en el launcher.",
+      "en": "The server has restarted: this game has lost its link with the launcher and can no longer connect. Close it, then click PLAY in the launcher."
+    }
+  },
+  "textes_du_jeu": {
+    "ui.charSel.secretQuestion": {
+      "fr": "Veuillez saisir votre code PIN pour effacer ce personnage.",
+      "es": "Introduce tu código PIN para borrar este personaje.",
+      "en": "Please enter your PIN to delete this character."
+    },
+    "ui.charSel.deletionErrorWrongAnswer": {
+      "fr": "L'effacement du personnage a échoué.\n\nVérifiez votre code PIN.",
+      "es": "No se ha podido borrar el personaje.\n\nComprueba tu código PIN.",
+      "en": "The character could not be deleted.\n\nPlease check your PIN."
+    },
+    "1147964": {
+      "fr": "Malus de gains",
+      "es": "Penalización de ganancias",
+      "en": "Earnings penalty"
+    },
+    "1147965": {
+      "fr": "Une sanction réduit vos gains. Le nombre restant est celui des combats à gagner contre des monstres pour qu'elle se termine. Le détail : .taux",
+      "es": "Una sanción reduce tus ganancias. El número restante son los combates que debes ganar contra monstruos para que termine. Detalles: .taux",
+      "en": "A sanction reduces your earnings. The remaining number is how many fights you must win against monsters for it to end. Details: .taux"
+    }
+  }
+}

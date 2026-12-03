@@ -1,0 +1,1132 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 94,
+  "id_world_db": 94,
+  "nom": "Plateau de Ush",
+  "nom_world_db": "Plataforma de Ush (es)",
+  "niveau": 160,
+  "boss": [
+   4264,
+   4265
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 162004992
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Plateau de Ush (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\plateau-de-ush.md",
+   "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+  }
+ },
+ "monstres": [
+  {
+   "id": 4264,
+   "nom": "Ush Galesh",
+   "nom_world_db": "Ush Galesh (es)",
+   "role": "boss",
+   "pv": [
+    4000,
+    4400,
+    4900,
+    5500,
+    5500
+   ],
+   "sorts": [
+    6238,
+    6461,
+    6462
+   ],
+   "passifs": [
+    {
+     "sort": 6264,
+     "grade": 1,
+     "nom": "Rojo y Negro (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 4265,
+   "nom": "Ush Galesh",
+   "nom_world_db": "Ush Galesh (es)",
+   "role": "boss",
+   "pv": [
+    4000,
+    4400,
+    4900,
+    5500,
+    5500
+   ],
+   "sorts": [
+    6462,
+    6463
+   ]
+  },
+  {
+   "id": 4296,
+   "nom": "Chasquatch",
+   "nom_world_db": "Miauidizo (es)",
+   "role": "monstre",
+   "pv": [
+    3500,
+    3600,
+    3700,
+    3700,
+    3800
+   ],
+   "sorts": [
+    6390,
+    6392,
+    6394
+   ],
+   "passifs": [
+    {
+     "sort": 10265,
+     "grade": 1,
+     "nom": "Michomorfosis (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 4297,
+   "nom": "Chacrebleu",
+   "nom_world_db": "Miauscuro (es)",
+   "role": "monstre",
+   "pv": [
+    3500,
+    3600,
+    3700,
+    3700,
+    3800
+   ],
+   "sorts": [
+    6395,
+    6397,
+    6400,
+    6513
+   ],
+   "passifs": [
+    {
+     "sort": 10265,
+     "grade": 1,
+     "nom": "Michomorfosis (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 4298,
+   "nom": "Chakichan",
+   "nom_world_db": "Michakichán (es)",
+   "role": "monstre",
+   "pv": [
+    3500,
+    3600,
+    3700,
+    3700,
+    3800
+   ],
+   "sorts": [
+    6401,
+    6402,
+    6403,
+    6517
+   ],
+   "passifs": [
+    {
+     "sort": 10265,
+     "grade": 1,
+     "nom": "Michomorfosis (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 4299,
+   "nom": "Chargus",
+   "nom_world_db": "Miaugusto (es)",
+   "role": "monstre",
+   "pv": [
+    3500,
+    3600,
+    3700,
+    3700,
+    3800
+   ],
+   "sorts": [
+    6452,
+    6453,
+    6454,
+    6512
+   ],
+   "passifs": [
+    {
+     "sort": 10265,
+     "grade": 1,
+     "nom": "Michomorfosis (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 4300,
+   "nom": "Chakaroze",
+   "nom_world_db": "Miauzúcar (es)",
+   "role": "monstre",
+   "pv": [
+    3500,
+    3600,
+    3700,
+    3700,
+    3800
+   ],
+   "sorts": [
+    6449,
+    6450,
+    6451,
+    6566
+   ],
+   "passifs": [
+    {
+     "sort": 10265,
+     "grade": 1,
+     "nom": "Michomorfosis (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 4314,
+   "nom": "Chargus",
+   "nom_world_db": "Miaugusto (es)",
+   "role": "invocation",
+   "pv": [
+    3500,
+    3600,
+    3700,
+    3700,
+    3800
+   ],
+   "sorts": [
+    6452,
+    6454,
+    6512
+   ]
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "USH-1",
+   "porteur": 4297,
+   "nom": "Fortifichation",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Fortifichation : Frappe du 230 dans l'élément feu au CàC de chaque cases adjacentes et se met un bouclier de 380PB pour 1 tour. En état Matoumorphose le monstre peut en plus vous voler 2PM pour 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 46
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6397,
+     "nom": "Fortifichation",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6513,
+     "nom": "Fortifichation",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6398,
+     "nom": "Michafuerza (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-2",
+   "porteur": 4297,
+   "nom": "Retour de Chachaton",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Retour de Chachaton : Frappe du 300 dans l'élément feu et fait entrer la cible dans l'état C'est toi le Chacha ! pour 1 tour qui a pour effet de renvoyer tous les dommages subis au CàC (case adjacente).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 47
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6400,
+     "nom": "Retour de Chachaton",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-3",
+   "porteur": 4297,
+   "nom": "Chamboulement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Chamboulement : Ce sort se lance en ligne à une distance maximale de 3PO et fait avancer Chacrebleu jusqu’à votre personnage pour ensuite le détour, tout en mettant un malus de 20 en fuite pour 1 tour et en frappant du 200 dans l'élément terre",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 48
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6395,
+     "nom": "Chamboulement",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6396,
+     "nom": "Conmoción (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-4",
+   "porteur": 4300,
+   "nom": "Griffure Ondulante",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Griffure Ondulante : Frappe du 350 dans l'élément terre en ligne à 6PO max.  et déclenche 1 à 5 dommages Terre (infini). L'effet infini déclenché peut être retiré en soignant le personnage en question.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 57
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6449,
+     "nom": "Griffure Ondulante",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-5",
+   "porteur": 4300,
+   "nom": "Chatomisation",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Chatomisation : Frappe du 200 dans l’élément terre en zone cercle de rayon 2PO à 2 PO de lui max. et met un malus de 40  tacle pour 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 58
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6451,
+     "nom": "Chatomisation",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-6",
+   "porteur": 4300,
+   "nom": "Miaoulement",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Miaoulement : Frappe du 260 dans l'élément chance en ligne à 8PO max. sans ligne de vue et met -1 à la durée des effets.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 59
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6450,
+     "nom": "Miaoulement",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6566,
+     "nom": "Miaoulement",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6567,
+     "nom": "Maullido (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-7",
+   "porteur": 4298,
+   "nom": "Chakcélération",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Chakcélération : Boost le monstre de 1PM par coup reçus (infini).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 68
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6401,
+     "nom": "Chakcélération",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-8",
+   "porteur": 4298,
+   "nom": "Mawatougeri",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Mawatougeri : Poison lancé à 7 PO maximum sans ligne de vue,1 PM utilisé font perdre 15 PV feu durant 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 69
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6403,
+     "nom": "Mawatougeri",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-9",
+   "porteur": 4298,
+   "nom": "Griffe à un Pouce",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Griffe à un Pouce : Frappe du 300 dans l'élément neutre et en fonction de sa vitalité restante au CàC. En état Matoumorphose, ce sort tue la cible au CàC seulement. Ce sort peut être lancé jusqu'à deux fois par tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 70
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6402,
+     "nom": "Griffe à un Pouce",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6517,
+     "nom": "Griffe à un Pouce",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-10",
+   "porteur": 4299,
+   "nom": "Duplichation",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Duplichation : Invoque un double à 2PO max. pouvant utiliser les mêmes sorts que Chargus. L'invocation meurt automatiquement au bout de 2 tours de jeu. Le temps de relance est de 4 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 79
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6453,
+     "nom": "Duplichation",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 10266,
+     "nom": "Doblemicho (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-11",
+   "porteur": 4299,
+   "nom": "Vieillissement Prématuré",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Vieillissement Prématuré : Frappe du 320 dans l'élément agilité uniquement en diagonale à 3PO maximum et vol 200 puissance pour 1 tour. En état Matoumorphose, le sort boost le monstre de 400 de puissance et met l'état pacifiste à la cible pour 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 80
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6452,
+     "nom": "Vieillissement Prématuré",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6512,
+     "nom": "Vieillissement Prématuré",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-12",
+   "porteur": 4299,
+   "nom": "Queue de Poing",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Queue de Poing : Frappe environ du 500 dans l'élément eau tout en poussant la cible de 3 cases.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 81
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6454,
+     "nom": "Queue de Poing",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-13",
+   "porteur": 4296,
+   "nom": "Ailurophilie",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Ailurophilie : Sort de boost infini qui soigne les personnages à une distance maximal de 5PO de Chasquatch lorsqu'il est frappé d'environ 400 (premier coup de chaque personnage seulement).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 90
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6390,
+     "nom": "Ailurophilie",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6391,
+     "nom": "Ailurofilia (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-14",
+   "porteur": 4296,
+   "nom": "Câlin Félin",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Câlin Félin : Frappe du 350 dans l'élément eau en zone croix de 2PO à une distance maximale de 10PO et minimale de 4PO et en ligne uniquement.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 91
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6394,
+     "nom": "Câlin Félin",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-15",
+   "porteur": 4296,
+   "nom": "Léchouille",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Léchouille : Frappe du 280 dans l'élément feu à une distance de 6PO maximum et vous permet de vous soigner de 400 PV lors de la prochaine première attaque contre le monstre.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 92
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6392,
+     "nom": "Léchouille",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 6393,
+     "nom": "Lametazo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-16",
+   "porteur": 4264,
+   "nom": "Rouge et Noir",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Rouge et Noir : Met l'état Intaclable (Infini), l'état Indéplaçable (Infini) l'état Rouge (Infini) et l'état Noir (Infini) à l'un des Ush.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6238,
+     "nom": "Négativisme",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-17",
+   "porteur": 4264,
+   "nom": "Négativisme",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Négativisme : Annule le sort Rouge et Noir qu'il possède pour pouvoir le donner à son coéquipier.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 108
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6238,
+     "nom": "Négativisme",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-18",
+   "porteur": 4264,
+   "nom": "Éclair Rouge",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Éclair Rouge : Frappe en ligne à 12 PO maximum du 300 dans l'élément feu et met -15% de résistance pour 1 tour. Sort de Ush Galesh rouge.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 109
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6461,
+     "nom": "Éclair Rouge",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-19",
+   "porteur": 4265,
+   "nom": "Frappe Noire",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Frappe Noire : Frappe du 250 dans l'élément terre au CàC et retire 3PM. Sort de Ush Galesh noir.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 110
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6463,
+     "nom": "Frappe Noire",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-20",
+   "porteur": 4264,
+   "nom": "Pulsation Malsaine",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pulsation Malsaine :  Ce sort est différent en fonction du Ush qui le lance. Pour Ush Galesh rouge, ce sort frappera du 300 dans l'élément feu  les personnages au CàC du monstre et les repoussera de 3 cases. Pour Ush Galesh noir, ce sort frappera du 300 dans l'élément neutre en attirant le personnage en zone croix à au moins 3 PO de lui.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 111
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6462,
+     "nom": "Pulsation Malsaine",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-21",
+   "porteur": null,
+   "nom": "Matoumorphose : propagation",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Chaque monstre lance Matoumorphose à chaque début de tour vers le monstre le plus proche ; seul, il la reçoit lui-même. à la mort du porteur, transfert au monstre le plus proche.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 39
+    },
+    {
+     "source": "G1",
+     "ligne": 40
+    },
+    {
+     "source": "G1",
+     "ligne": 44
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 10265,
+     "nom": "Michomorfosis (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 10267,
+     "nom": "Michomorfosis (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 10268,
+     "nom": "Michomorfosis (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 344,
+     "nom": "Matoumorphose (État serveur sans nom public)"
+    }
+   ]
+  },
+  {
+   "id": "USH-22",
+   "porteur": 4264,
+   "nom": "Deux Ush : partage",
+   "declencheur": {
+    "type": "subit_degats"
+   },
+   "effet": "Les deux Ush partagent les dommages : chaque frappe est divisée par deux et appliquée à chacun.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 105
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6239,
+     "nom": "Rojo y Negro (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "USH-23",
+   "porteur": 4264,
+   "nom": "Alternance contact / distance",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "DM|DR"
+   },
+   "effet": "Rouge : dégâts au contact ; Noir : dégâts à distance. Après un coup infligeant des dommages, change de couleur ; une seconde frappe de même catégorie ne cause rien.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 115
+    },
+    {
+     "source": "G1",
+     "ligne": 120
+    },
+    {
+     "source": "G1",
+     "ligne": 121
+    },
+    {
+     "source": "G1",
+     "ligne": 123
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6264,
+     "nom": "Rojo y Negro (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 324,
+     "nom": "Rouge"
+    },
+    {
+     "id": 325,
+     "nom": "Noir"
+    }
+   ]
+  },
+  {
+   "id": "USH-24",
+   "porteur": 4264,
+   "nom": "Mobilité alternée",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Les deux Ush alternent une protection contre le déplacement ; le guide la nomme Lourd dans son conseil.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    },
+    {
+     "source": "G1",
+     "ligne": 108
+    },
+    {
+     "source": "G1",
+     "ligne": 117
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6238,
+     "nom": "Négativisme",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 96,
+     "nom": "Intaclable"
+    },
+    {
+     "id": 97,
+     "nom": "Indéplaçable"
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Duel et pique (spécial)",
+   "condition": "(Les alliés ne doivent pas attaquer plusieurs fois dans le même tour un même ennemi).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 137
+    },
+    {
+     "source": "G1",
+     "ligne": 139
+    }
+   ],
+   "precision": "Ce succès n'est pas difficile mais il est très contraignant. Chaque ennemi ne peut subir qu'une seule ligne de dégâts durant un tour complet. Par exemple : Un Iop tape le Chakaroze au tour 1. Le Chakaroze ne pourra recevoir des dégâts de nouveau qu'à partir du tour 2 du Iop.L'idéal étant d'utiliser des sorts avec des forts dégâts de base pour éliminer rapidement en une ou deux attaques les ennemis.L'idéal étant d'avoir un Roublard et de préparer un mur de bombe. Quand ce mur de bombe est pleinement chargé, il suffit de mettre les ennemis dedans les uns après les autres afin de les éliminer en une seule ligne de dégâts."
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Boss de salle",
+   "guide": "Deux Ush (105).",
+   "donnees": {
+    "Dungeons.Bosses": [
+     4264
+    ],
+    "MapMobs": [
+     4265,
+     4299
+    ]
+   },
+   "accord": false,
+   "detail": "Le boss 4264 manque des groupes observés ; 4265 y figure. Les deux sont décrits et référencés par les sorts."
+  },
+  {
+   "quoi": "Pool hors boss",
+   "guide": "Guide présente cinq espèces via leurs sorts ; en-têtes images absents.",
+   "donnees": [
+    4299
+   ],
+   "accord": false,
+   "detail": "Seul Chargus 4299 présent dans MapMobs de la salle ; pool observé insuffisant pour affirmer la composition de toutes les vagues."
+  },
+  {
+   "quoi": "Protection de déplacement des Ush",
+   "guide": "Lourd (117), Indéplaçable/Intaclable (107).",
+   "donnees": "6238 pose puis Échange Indéplaçable 97 et Intaclable 96 au TB ; pas de Lourd 63 dans ce sort.",
+   "accord": false
+  },
+  {
+   "quoi": "Ailurophilie attribuée au Chasquatch",
+   "guide": "Chasquatch nommé ligne 90.",
+   "donnees": "Sort 6390 porté par 4296 ; Griffure Ondulante 6449 par Chakaroze 4300, en-tête absent.",
+   "accord": true
+  },
+  {
+   "quoi": "PV par grade",
+   "guide": "Pas de PV de base dans le texte exporté.",
+   "donnees": {
+    "4264": [
+     4000,
+     4400,
+     4900,
+     5500,
+     5500
+    ],
+    "4265": [
+     4000,
+     4400,
+     4900,
+     5500,
+     5500
+    ],
+    "4296": [
+     3500,
+     3600,
+     3700,
+     3700,
+     3800
+    ],
+    "4297": [
+     3500,
+     3600,
+     3700,
+     3700,
+     3800
+    ],
+    "4298": [
+     3500,
+     3600,
+     3700,
+     3700,
+     3800
+    ],
+    "4299": [
+     3500,
+     3600,
+     3700,
+     3700,
+     3800
+    ],
+    "4300": [
+     3500,
+     3600,
+     3700,
+     3700,
+     3800
+    ],
+    "4314": [
+     3500,
+     3600,
+     3700,
+     3700,
+     3800
+    ]
+   },
+   "accord": null
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Calendrier exact des cinq vagues",
+   "consequence": "Aucun intervalle chiffré dans le texte ; tours=[] et tour omis."
+  },
+  {
+   "quoi": "Pool exact, répartition des cinq espèces, multiplicité",
+   "consequence": "Pool tiré de world.db, tableau/en-têtes images non exportés ; pool réduit à Chargus observé, pas une composition complète prouvée."
+  },
+  {
+   "quoi": "Taille initiale avec deux boss",
+   "consequence": "Le rappel à un boss n’explique pas si le deuxième Ush compte parmi les trois autres ennemis."
+  },
+  {
+   "quoi": "Invulnérabilité d’arrivée, réduction PV, placement et timeline",
+   "consequence": "Non décrits dans le texte exporté ; ne pas recopier du modèle."
+  },
+  {
+   "quoi": "PV de base du guide et départage à égalité de distance pour Matoumorphose",
+   "consequence": "Non dits ; PV conservés uniquement depuis world.db."
+  },
+  {
+   "quoi": "Invulnérabilité des vagues à l’arrivée non indiquée",
+   "consequence": "Le guide ne dit pas si les nouvelles vagues sont invulnérables ; les autres dimensions décrivent un tour de protection. Aucune protection ajoutée sans preuve propre à ce guide."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  },
+  {
+   "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+   "consequence": "Les autres dimensions : souvent tous les 5 tours ; ce calendrier ne vaut pas preuve ici. Tours conservés : []."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [],
+  "taille": "Rappel générique : boss + 3 monstres à 4 joueurs, +1 par joueur supplémentaire ; autant de monstres que de combattants par vague. Application aux deux Ush non précisée.",
+  "liste": [
+   {
+    "numero": 1,
+    "avec_boss": true,
+    "pool": [
+     4299
+    ]
+   },
+   {
+    "numero": 2,
+    "avec_boss": false,
+    "pool": [
+     4299
+    ]
+   },
+   {
+    "numero": 3,
+    "avec_boss": false,
+    "pool": [
+     4299
+    ]
+   },
+   {
+    "numero": 4,
+    "avec_boss": false,
+    "pool": [
+     4299
+    ]
+   },
+   {
+    "numero": 5,
+    "avec_boss": false,
+    "pool": [
+     4299
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "USH-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [],
+     "detail": "Calendrier absent du texte ; image ou timeline."
+    },
+    "effet": "Le combat comporte cinq vagues ; leur calendrier n’est pas écrit dans le texte du guide.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": []
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 102
+     }
+    ]
+   },
+   {
+    "id": "USH-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 102
+     }
+    ]
+   },
+   {
+    "id": "USH-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "Le guide donne autant de monstres que de combattants. Deux Ush sont présents ; leur décompte dans la taille modulaire reste à préciser.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 102
+     },
+     {
+      "source": "G1",
+      "ligne": 102
+     },
+     {
+      "source": "G1",
+      "ligne": 105
+     }
+    ]
+   }
+  ]
+ }
+}

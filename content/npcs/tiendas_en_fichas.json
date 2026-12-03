@@ -1,0 +1,21 @@
+{
+  "_comment": [
+    "Boutiques payées en objet, écrites à la main (couche de contenu), lues par-dessus datos/tiendas_en_fichas.json",
+    "par TokenShops (même forme : « moneda » = l'objet qui sert de monnaie, « precios » par objet, « precio » pour le reste).",
+    "",
+    "D1b-284 : Gobribe (PNJ 8000), au Marché onirique (carte 238683394, à gauche du puits des Songes), vend en Bribes de",
+    "rêve (32080) les Reflets oniriques (32079) et les Fragments de prysmaradite (32078), comme le dit le devblog du",
+    "Puits des Songes infinis (partie 2). Prix SUPPOSÉS (le client ne les porte pas) : 1 bribe le reflet, 50 le fragment."
+  ],
+  "tiendas": {
+    "8000": {
+      "_quien": "Gobribe, Marché onirique (D1b-284, prix supposés)",
+      "moneda": 32080,
+      "precios": {
+        "32079": 1,
+        "32078": 50
+      },
+      "precio": 50
+    }
+  }
+}

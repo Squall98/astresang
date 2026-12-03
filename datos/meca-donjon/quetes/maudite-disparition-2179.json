@@ -1,0 +1,310 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2179,
+    "nom": "Maudite disparition",
+    "niveau": 160
+  },
+  "sources": {
+    "G1": {
+      "titre": "Maudite disparition (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/maudite-disparition.md",
+      "url": "https://www.dofuspourlesnoobs.com/maudite-disparition.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6407,
+      "nom": "Spectre Pandissidore",
+      "role": "monstre",
+      "pv": [
+        3800,
+        3800,
+        3800,
+        3800,
+        3800
+      ],
+      "sorts": [
+        17516,
+        17518,
+        17519
+      ]
+    },
+    {
+      "id": 6406,
+      "nom": "Spectre Pandissidit",
+      "role": "monstre",
+      "pv": [
+        3800,
+        3800,
+        3800,
+        3800,
+        3800
+      ],
+      "sorts": [
+        17523,
+        17522,
+        17521
+      ]
+    },
+    {
+      "id": 6405,
+      "nom": "Spectre Pandissidule",
+      "role": "monstre",
+      "pv": [
+        3800,
+        3800,
+        3800,
+        3800,
+        3800
+      ],
+      "sorts": [
+        17525,
+        17526,
+        17524
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "MDI-C1",
+      "nom": "Assaut des hordes de spectres Pandissidans",
+      "etape": 2835,
+      "objectifs": [
+        16822
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 5836,
+        "reponse": 55630,
+        "reponse_texte": "Ne pas reculer et se mettre en position de combat.",
+        "carte": 206833668,
+        "position": "[38,-41]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 101
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          6
+        ],
+        "taille": "7, 6 puis 6 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6407,
+              6406,
+              6405
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 105
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6407,
+                "nom": "Spectre Pandissidore",
+                "nombre": 1
+              },
+              {
+                "monstre": 6406,
+                "nom": "Spectre Pandissidit",
+                "nombre": 3
+              },
+              {
+                "monstre": 6405,
+                "nom": "Spectre Pandissidule",
+                "nombre": 3
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6406,
+              6405
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 106
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6406,
+                "nom": "Spectre Pandissidit",
+                "nombre": 3
+              },
+              {
+                "monstre": 6405,
+                "nom": "Spectre Pandissidule",
+                "nombre": 3
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6406,
+              6405
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 107
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6406,
+                "nom": "Spectre Pandissidit",
+                "nombre": 3
+              },
+              {
+                "monstre": 6405,
+                "nom": "Spectre Pandissidule",
+                "nombre": 3
+              }
+            ],
+            "tour": 6,
+            "dans_tours": 3
+          }
+        ],
+        "regles": [
+          {
+            "id": "MDI-V1",
+            "porteur": null,
+            "nom": "Trois vagues de spectres",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Trois vagues de 7, 6 et 6 spectres.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 105
+              },
+              {
+                "source": "G1",
+                "ligne": 106
+              },
+              {
+                "source": "G1",
+                "ligne": 107
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": [
+                7,
+                6,
+                6
+              ]
+            }
+          },
+          {
+            "id": "MDI-V2",
+            "porteur": null,
+            "nom": "Calendrier relatif",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Deux tours jusqu'à la vague 2, puis trois tours jusqu'à la troisième.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 106
+              },
+              {
+                "source": "G1",
+                "ligne": 107
+              }
+            ],
+            "parametres": {
+              "tours": [
+                1,
+                3,
+                6
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [
+        {
+          "id": "MDI-M1",
+          "porteur": 6407,
+          "nom": "Immunité brumeuse",
+          "declencheur": {
+            "type": "debut_combat"
+          },
+          "effet": "Invulnérable au début pendant 10 tours ; vulnérable à partir de son tour de jeu au tour 11.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 109
+            },
+            {
+              "source": "G1",
+              "ligne": 111
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 17517,
+              "nom": "Inmunidad Brumosa (es)",
+              "certitude": "sûr",
+              "role": "Passif de départ ; pose Invulnérable 56."
+            }
+          ],
+          "etats": [
+            {
+              "id": 56,
+              "nom": "Invulnérable"
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 103
+        }
+      ],
+      "objectif_texte": "Survivre à l'assaut des hordes de spectres Pandissidans"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "dans 2 tours puis dans 3 tours",
+      "fiche": "Lecture relative : 1, 3, 6 ; à confirmer en jeu.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Non précisée."
+    },
+    {
+      "quoi": "Autres sorts",
+      "detail": "Les en-têtes des porteurs des lignes 112–121 sont des images absentes."
+    }
+  ]
+}

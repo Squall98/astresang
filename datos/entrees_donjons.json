@@ -1,0 +1,1172 @@
+{
+ "_comment": [
+  "Corrections du lot D1b-121, de la carte d’entrée et du gardien à l’ordre des combats.",
+  "Les cases du premier lot portent leur source. Les cases supposées sont marquées case_supposee.",
+  "La pose est à trois pas si possible du repère marchable, hors transitions, interactifs, PNJ et groupes, avec deux voisines libres.",
+  "Le repère est une MapReference de la carte ou un accès du graphe client. À défaut, il est le centre de la carte.",
+  "gardien : PNJ posé sur la carte d’entrée. repliques : identifiants à utiliser si la reconnaissance par libellé ne suffit pas.",
+  "case_arrivee : arrivée dans la première salle. case_devant : arrivée devant le gardien.",
+  "combats : cartes de combat dans l’ordre. boss : identifiants si aucun boss n’est déclaré dans DungeonData.",
+  "si_parcours_absent : repli quand le parcours à mécanique ne fournit aucune salle.",
+  "sortie : destination après la dernière victoire. gardien_de_sortie : PNJ et réponse pour sortir de cette carte.",
+  "repliques_des_expeditions : plage ignorée pour la porte du donjon de base."
+ ],
+ "repliques_des_expeditions": {
+  "debut": 74000,
+  "fin": 75000
+ },
+ "donjons": {
+  "86": {
+   "nom": "Horologium de XLII",
+   "gardien": {
+    "pnj": 2660,
+    "case": 304,
+    "orientation": 3,
+    "source_pnj": "NpcData du client : repliques « Reprendre ... » et « Donner la clef et entrer » de ce donjon",
+    "source_carte": "DungeonData 86 et HintData 3313 : 144707846",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/dj40-1_orig.jpg, calee sur la carte dessinee depuis le client ; case bloquee de la carte, 4 voisines marchables, case devant 318 = 304+14",
+    "source_orientation": "meme sens que sur la capture du guide, compare a une capture du jeu le 22/11"
+   },
+   "case_arrivee": 395,
+   "case_devant": 318,
+   "source_cases": "MapReferenceData 224 et 666"
+  },
+  "93": {
+   "nom": "Miausolée du Pounicheur",
+   "gardien": {
+    "pnj": 3097,
+    "case": 233,
+    "orientation": 3,
+    "source_pnj": "NpcData du client : repliques « Reprendre ... » et « Donner la clef et entrer » de ce donjon",
+    "source_carte": "DungeonData 93 et objectif 10455 : 161742848",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/3590307_orig.jpg, calee sur la carte dessinee depuis le client ; case bloquee de la carte, case devant 246 = 233+13",
+    "source_orientation": "meme sens que sur la capture du guide, compare a une capture du jeu le 22/11"
+   },
+   "case_arrivee": 491,
+   "case_devant": 246,
+   "source_cases": "MapReferenceData 277 et 674",
+   "gardien_de_sortie": {
+    "carte": 161744896,
+    "pnj": 3097,
+    "case": 314,
+    "orientation": 3,
+    "reponse": 27271,
+    "source_carte": "DungeonData 93 exitMapId",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/5788095_orig.jpg, calee sur la carte dessinee depuis le client ; case bloquee de la carte, replique 27271 « Quitter le miausolee » a l'image",
+    "source_orientation": "meme sens qu au gardien de l entree, vu sur la capture du guide"
+   }
+  },
+  "133": {
+   "nom": "Mémoire d'Orukam",
+   "gardien": {
+    "pnj": 6020,
+    "case": 289,
+    "orientation": 3,
+    "source_pnj": "NpcData du client : repliques « Reprendre ... » et « Donner la clef et entrer » de ce donjon",
+    "source_carte": "DungeonData 133 et HintData 3520 : 210633732",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/dj18-1_orig.jpg, calee sur la carte dessinee depuis le client ; recouvrement verifie, pied au centre de la case",
+    "source_orientation": "meme sens que sur la capture du guide, compare a une capture du jeu le 22/11"
+   },
+   "combats": [
+    211551232
+   ],
+   "source_combats": "objectif 17035 du client ; guide : un seul combat a vagues",
+   "sortie": 210633732,
+   "source_sortie": "211552256 n'a ni porte ni PNJ pose : retour devant le gardien"
+  },
+  "134": {
+   "nom": "Souvenir d'Imagiro",
+   "gardien": {
+    "pnj": 6021,
+    "case": 245,
+    "orientation": 3,
+    "source_pnj": "NpcData du client : repliques « Reprendre ... » et « Donner la clef et entrer » de ce donjon",
+    "source_carte": "DungeonData 134 et HintData 3521 : 210765572",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/dj19-1_orig.jpg, calee sur la carte dessinee depuis le client ; case bloquee de la carte, 3 voisines marchables",
+    "source_orientation": "meme sens que sur la capture du guide, compare a une capture du jeu le 22/11"
+   },
+   "combats": [
+    211813376
+   ],
+   "source_combats": "objectif 17043 du client ; guide : un seul combat a vagues",
+   "sortie": 210765572,
+   "source_sortie": "DungeonData 134 exitMapId 211552256 est la sortie d'Orukam, sans issue : retour devant le gardien"
+  },
+  "163": {
+   "nom": "Poste de contrôle du Supervizœuf",
+   "gardien": {
+    "pnj": 7669,
+    "case": 344,
+    "orientation": 3,
+    "source_pnj": "NpcData du client : repliques « Reprendre ... » et « Donner la clef et entrer » de ce donjon",
+    "source_carte": "objectif 19307 et HintData 3689 : 235668239",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/14c4_orig.jpg, calee sur la carte dessinee depuis le client ; case bloquee de la carte, case devant 357 = 344+13",
+    "source_orientation": "meme sens que sur la capture du guide, compare a une capture du jeu le 22/11"
+   },
+   "case_arrivee": 505,
+   "case_devant": 357,
+   "source_cases": "MapReferenceData 649 et 677"
+  },
+  "164": {
+   "nom": "Breuil du Vénérable",
+   "gardien": {
+    "pnj": 7699,
+    "case": 386,
+    "orientation": 3,
+    "source_pnj": "NpcData du client : repliques « Reprendre ... » et « Donner la clef et entrer » de ce donjon",
+    "source_carte": "objectif 19361 et HintData 3716 : 235147011",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/14f5_orig.jpg, calee sur la carte dessinee depuis le client ; six reperes du decor, case devant 400 = 386+14",
+    "source_orientation": "meme sens que sur la capture du guide, compare a une capture du jeu le 22/11"
+   },
+   "case_arrivee": 353,
+   "case_devant": 400,
+   "source_cases": "MapReferenceData 650 et 678"
+  },
+  "165": {
+   "nom": "Autel de la Déchireuse",
+   "gardien": {
+    "pnj": 7701,
+    "case": 157,
+    "orientation": 1,
+    "source_pnj": "NpcData du client : repliques « Reprendre ... » et « Donner la clef et entrer » de ce donjon",
+    "source_carte": "DungeonData 165 et HintData 3717 : 235405571",
+    "source_case": "case lue sur la capture du guide https://www.dofuspourlesnoobs.com/uploads/1/3/0/1/13010384/dj74-1_orig.jpg, calee sur la carte dessinee depuis le client ; case bloquee de la carte, case devant 172 = 157+15",
+    "source_orientation": "meme sens que sur la capture du guide, compare a une capture du jeu le 22/11"
+   },
+   "case_arrivee": 330,
+   "case_devant": 172,
+   "source_cases": "MapReferenceData 651 et 679"
+  },
+  "38": {
+   "nom": "Maison du Papa Nowel",
+   "case_arrivee": 519,
+   "source_cases": "MapReferenceData 161"
+  },
+  "3": {
+   "nom": "Bibliothèque du Maître Corbac",
+   "gardien": {
+    "pnj": 774,
+    "carte": 158334976,
+    "case": 498,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 774, réplique de reprise 8872",
+    "source_carte": "DungeonData 3, entranceMapId 158334976",
+    "source_case": "graphe client, accès vers 158334977, case 542. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   },
+   "combats": [
+    159121666,
+    159124488,
+    159125512
+   ],
+   "source_combats": "MapReferenceData 286 (annexe), MapsInformation (antichambre puis trône), objectif 11394 (289). L'ordre annexe–antichambre est supposé."
+  },
+  "7": {
+   "nom": "Antre de Crocabulia",
+   "gardien": {
+    "pnj": 789,
+    "carte": 198967296,
+    "case": 269,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 789, réplique 8985 (Antre de Crocabulia), clef 47058",
+    "source_carte": "DungeonData 7, entranceMapId 198967296",
+    "source_case": "graphe client, accès vers 198182913, case 214. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "9": {
+   "nom": "Domaine Ancestral",
+   "gardien": {
+    "pnj": 1619,
+    "carte": 147851777,
+    "case": 379,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 1619, réplique de reprise 13464",
+    "source_carte": "DungeonData 9, entranceMapId 147851777",
+    "source_case": "graphe client, accès vers 147851265, case 420. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "10": {
+   "nom": "Clairière du Chêne Mou",
+   "gardien": {
+    "pnj": 797,
+    "carte": 149422080,
+    "case": 498,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 797, réplique de reprise 8852",
+    "source_carte": "DungeonData 10, entranceMapId 149422080",
+    "source_case": "graphe client, accès vers 147849218, case 542. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "11": {
+   "nom": "Clos des Blops",
+   "gardien": {
+    "pnj": 1034,
+    "case": 164,
+    "orientation": 3,
+    "source_pnj": "NpcData 1034 (Bibiblop) : 4531 « Donner la clef. », 6623 « Utiliser le trousseau de clefs. », 8854 « Reprendre le Clos des Blops… » ; trousseau 6623 supposé (premier des deux, groupé avec 4531 et 8854)",
+    "source_carte": "DungeonData : même entranceMapId pour deux donjons (D1b-236)",
+    "source_case": "pose déjà chargée par npc_spawns_derived.json (case 164)",
+    "source_orientation": "orientation de la pose existante",
+    "repliques": {
+     "clef": 4531,
+     "trousseau": 6623,
+     "reprise": 8854,
+     "source": "NpcData 1034 (Bibiblop) : 4531 « Donner la clef. », 6623 « Utiliser le trousseau de clefs. », 8854 « Reprendre le Clos des Blops… » ; trousseau 6623 supposé (premier des deux, groupé avec 4531 et 8854)"
+    }
+   },
+   "combats": [
+    166986752,
+    166987776,
+    166988800,
+    166989824,
+    166990848
+   ],
+   "source_combats": "MapReferenceData 115 et intitulés Première à Cinquième salle. Objectifs 9649 et 19227 en cinquième salle, 19228 à la sortie. Le serveur linéaire regroupe ici les variantes royales."
+  },
+  "14": {
+   "nom": "Grotte du Bworker",
+   "gardien": {
+    "pnj": 712,
+    "carte": 172493057,
+    "case": 330,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 712, réplique de reprise 8864",
+    "source_carte": "DungeonData 14, entranceMapId 172493057",
+    "source_case": "MapReferenceData 327, case 374. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "15": {
+   "nom": "Tanière du Meulou",
+   "gardien": {
+    "pnj": 3947,
+    "carte": 171706891,
+    "case": 421,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3947, réplique de reprise 33066",
+    "source_carte": "DungeonData 15, entranceMapId 171706891",
+    "source_case": "graphe client, accès vers 171706379, case 462. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   },
+   "combats": [
+    155713536,
+    155714560,
+    155715584,
+    155716608,
+    155717632,
+    155718656
+   ],
+   "source_combats": "MapReferenceData 124, intitulés Première à Sixième salle. Objectif de combat 9923 en sixième salle, 603 porte la carte de sortie. Quatrième bis est une variante."
+  },
+  "18": {
+   "nom": "Pitons Rocheux des Craqueleurs",
+   "combats": [
+    106954752,
+    106955776,
+    106956800,
+    106957824,
+    106958848,
+    106959872,
+    106960896
+   ],
+   "source_combats": "MapReferenceData 119, intitulés Première à Septième salle, objectifs 9675 et 9709. Plateau et cartes sans numéro hors de la chaîne de combat."
+  },
+  "19": {
+   "nom": "Château Ensablé",
+   "combats": [
+    193725440,
+    193726464,
+    193727488,
+    193728512,
+    193729536
+   ],
+   "source_combats": "MapsInformation Première à Cinquième salle, objectif 5524 (928). 193727490 est une annexe adjacente à la troisième salle."
+  },
+  "21": {
+   "nom": "Donjon des Forgerons",
+   "combats": [
+    87295489,
+    87296513,
+    87297537,
+    87294467,
+    87295491,
+    87296515
+   ],
+   "source_combats": "MapsInformation Première à Cinquième puis Salle finale, objectif 1595 (252). Le graphe client relie les salles 6 à 9 à l'aile de l'attitude, distincte du parcours direct."
+  },
+  "22": {
+   "nom": "Temple du Grand Ougah",
+   "gardien": {
+    "pnj": 1036,
+    "carte": 181146624,
+    "case": 253,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 1036, réplique de reprise 8893",
+    "source_carte": "DungeonData 22, entranceMapId 181146624",
+    "source_case": "graphe client, accès vers 181145600, case 294. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 4580,
+     "trousseau": 6622,
+     "reprise": 8893,
+     "source": "NpcData 1036, répliques 4580, 6622, 8893"
+    }
+   }
+  },
+  "24": {
+   "nom": "Gelaxième Dimension",
+   "entree_par_objet": {
+    "objet": 996,
+    "reference": 149,
+    "carte": 98566657,
+    "case": 420,
+    "source": "ItemData 996, effet 826, MapReferenceData 149. Aucun gardien dans ce mode d’entrée."
+   }
+  },
+  "28": {
+   "nom": "Canopée du Kimbo",
+   "gardien": {
+    "pnj": 946,
+    "carte": 25693696,
+    "case": 226,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 946, réplique de reprise 8911",
+    "source_carte": "DungeonData 28, entranceMapId 25693696",
+    "source_case": "MapReferenceData 328, case 213. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 3685,
+     "trousseau": 8909,
+     "reprise": 8911,
+     "source": "NpcData 946, répliques 3685, 8909, 8911"
+    }
+   }
+  },
+  "30": {
+   "nom": "Caverne du Koulosse",
+   "combats": [
+    107216896,
+    107217920,
+    107225088,
+    107226112,
+    107227136
+   ],
+   "source_combats": "MapsInformation, sous-zone 223 Première à Cinquième salle, objectifs 601 et 9932. L'autre série est dans la sous-zone 808 (objectifs 1641 et 1642)."
+  },
+  "41": {
+   "nom": "Goulet du Rasboul",
+   "gardien": {
+    "pnj": 945,
+    "carte": 89916416,
+    "case": 385,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 945, réplique de reprise 8943",
+    "source_carte": "DungeonData 41, entranceMapId 89916416",
+    "source_case": "graphe client, accès vers 89915392, case 401. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 3682,
+     "trousseau": 8941,
+     "reprise": 8943,
+     "source": "NpcData 945, répliques 3682, 8941, 8943"
+    }
+   }
+  },
+  "42": {
+   "nom": "Garde-manger du Rat Blanc",
+   "gardien": {
+    "pnj": 799,
+    "carte": 216402698,
+    "case": 351,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 799, réplique de reprise 8945 (ancien nom Donjon des Rats de Bonta, association supposée avec le Garde-manger)",
+    "source_carte": "DungeonData 42, entranceMapId 216402698",
+    "source_case": "graphe client, accès vers 216402696, case 408. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "pnj_suppose": true
+   }
+  },
+  "43": {
+   "nom": "Sousouricière du Rat Noir",
+   "gardien": {
+    "pnj": 800,
+    "carte": 216927751,
+    "case": 248,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 800, réplique de reprise 8947",
+    "source_carte": "DungeonData 43, entranceMapId 216927751",
+    "source_case": "graphe client, accès vers 212992514, case 278. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "44": {
+   "nom": "Repaire de Sphincter Cell",
+   "gardien": {
+    "pnj": 818,
+    "carte": 101714451,
+    "case": 416,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 818, réplique de reprise 8949",
+    "source_carte": "DungeonData 44, entranceMapId 101714451",
+    "source_case": "graphe client, accès vers 101715475, case 460. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 3032,
+     "trousseau": 8847,
+     "reprise": 8949,
+     "source": "NpcData 818, répliques 3032, 8847, 8949"
+    }
+   }
+  },
+  "45": {
+   "nom": "Donjon des Scarafeuilles",
+   "combats": [
+    94110720,
+    94111744,
+    94112768,
+    94113792,
+    94114816,
+    94115840
+   ],
+   "source_combats": "MapsInformation Première à Sixième salle, objectif 5368. Entrée et sous-sol hors du trajet numéroté. Combat en deuxième salle à confirmer (élément 472868 vers le sous-sol)."
+  },
+  "46": {
+   "nom": "Repaire de Skeunk",
+   "gardien": {
+    "pnj": 758,
+    "carte": 63310595,
+    "case": 316,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 758, réplique de reprise 8953",
+    "source_carte": "DungeonData 46, entranceMapId 63310595",
+    "source_case": "MapReferenceData 360, case 331. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   },
+   "combats": [
+    107481088,
+    107482112,
+    107483136,
+    107484160,
+    107485184
+   ],
+   "source_combats": "MapsInformation Première à Cinquième salle, MapScrolls chaîne continue. Les deux cartes d'accueil et la sortie sont des annexes. Dernière salle déduite de la numérotation.",
+   "sortie": 107486208,
+   "source_sortie": "étape D1b-244 : salle de sortie du client (MapTemplates « … - Salida »), où l'officiel apprend le sort commun après le boss ; Diamantine y apprend le Boomerang Perfide",
+   "gardien_de_sortie": {
+    "carte": 107486208,
+    "pnj": 763,
+    "case": 302,
+    "orientation": 1,
+    "reponse": 78072,
+    "source_carte": "MapTemplates du client : carte « … - Salida » du donjon (étape D1b-244)",
+    "source_case": "case supposée, marchable, à deux cases d'Émeraude (762, case 300)",
+    "source_reponse": "réplique 78072 « Mofarte y marcharte » du PNJ 763"
+   }
+  },
+  "50": {
+   "nom": "Tofulailler Royal",
+   "gardien": {
+    "pnj": 778,
+    "carte": 96338944,
+    "case": 345,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 778 (Kazy Ingalsse) : 2798 « Donner la clef du Tofulailler Royal. », 6630 « Utiliser le trousseau de clefs. », 13403 « Reprendre le Tofulailler Royal… »",
+    "source_carte": "DungeonData : même entranceMapId pour deux donjons (D1b-236)",
+    "source_case": "case supposée : la carte 96338944 n'a que 40 cases marchables ; 345 = deux rangées sous Kourk Ingalsse (317), marchable, voisines 331, 344 et 346 marchables, hors élément interactif (244)",
+    "source_orientation": "orientation 3 supposée, comme les poses de D1b-121b",
+    "repliques": {
+     "clef": 2798,
+     "trousseau": 6630,
+     "reprise": 13403,
+     "source": "NpcData 778 (Kazy Ingalsse) : 2798 « Donner la clef du Tofulailler Royal. », 6630 « Utiliser le trousseau de clefs. », 13403 « Reprendre le Tofulailler Royal… »"
+    }
+   },
+   "combats": [
+    96338948,
+    96338950,
+    96206854,
+    96207878,
+    96208902,
+    96209926
+   ],
+   "source_combats": "MapsInformation Première à Sixième salle, objectif 616 (382). 96207876 est le sous-sol."
+  },
+  "51": {
+   "nom": "Laboratoire du Tynril",
+   "gardien": {
+    "pnj": 943,
+    "carte": 63964672,
+    "case": 239,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 943, réplique de reprise 8962",
+    "source_carte": "DungeonData 51, entranceMapId 63964672",
+    "source_case": "graphe client, accès vers 63964160, case 252. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 3678,
+     "trousseau": 8960,
+     "reprise": 8962,
+     "source": "NpcData 943, répliques 3678, 8960, 8962"
+    }
+   }
+  },
+  "52": {
+   "nom": "Château du Wa Wabbit",
+   "combats": [
+    116392448,
+    116393472,
+    116394496,
+    116395520,
+    116392450
+   ],
+   "source_combats": "MapsInformation Première à Quatrième salle puis Salle du trône, objectifs 5279 et 5552 (180)."
+  },
+  "53": {
+   "nom": "Salle du Minotot",
+   "gardien": {
+    "pnj": 783,
+    "carte": 34473476,
+    "case": 295,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 783, répliques 8927, 2841 et 6625 de la Salle du Minotot",
+    "source_carte": "DungeonData 53, entranceMapId 34473476",
+    "source_case": "centre de la carte d’entrée, sans accès repéré dans le graphe client. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 2841,
+     "trousseau": 6625,
+     "reprise": 8927,
+     "source": "NpcData 783, répliques 2841, 6625, 8927"
+    }
+   }
+  },
+  "55": {
+   "nom": "Excavation du Mansot Royal",
+   "gardien": {
+    "pnj": 1300,
+    "carte": 55836672,
+    "case": 488,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 1300, réplique de reprise 8966",
+    "source_carte": "DungeonData 55, entranceMapId 55836672",
+    "source_case": "graphe client, accès vers 55837184, case 503. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 8211,
+     "trousseau": 8208,
+     "reprise": 8966,
+     "source": "NpcData 1300, répliques 8211, 8208, 8966"
+    }
+   }
+  },
+  "57": {
+   "nom": "Hypogée de l'Obsidiantre",
+   "combats": [
+    57148161,
+    57149697,
+    57151233,
+    57152769,
+    57154305,
+    57155841
+   ],
+   "source_combats": "MapsInformation Première à Sixième salle, objectif 10053 (2924). L'antichambre est la carte de la quête du S.L.I.P. (7220)."
+  },
+  "58": {
+   "nom": "Tanière Givrefoux",
+   "gardien": {
+    "pnj": 1385,
+    "carte": 59510784,
+    "case": 380,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 1385, réplique de reprise 8972 (ancien nom Cavernes Givrefoux), répliques 8347 et 8348",
+    "source_carte": "DungeonData 58, entranceMapId 59510784",
+    "source_case": "graphe client, retour vers 59509760, case 424. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 8347,
+     "trousseau": 8348,
+     "reprise": 8972,
+     "source": "NpcData 1385, répliques 8347, 8348, 8972"
+    }
+   },
+   "combats": [
+    59511808,
+    59512832,
+    59513856,
+    59514880,
+    59515138,
+    59516162
+   ],
+   "source_combats": "MapsInformation Première à Cinquième salle, puis Sixième salle bis (objectif 4143, 2967). La sixième salle et la sixième bis sont deux variantes, voir les réponses 9092 et 9093 du PNJ 1385."
+  },
+  "60": {
+   "nom": "Cavernes du Kolosso",
+   "combats": [
+    61865984,
+    61867008,
+    61868032,
+    61868034,
+    61868036
+   ],
+   "source_combats": "MapsInformation Première à Cinquième salle, graphe client 61868034 vers 61868036. Les quatre salles thématiques se branchent sur l'accueil. Carte précise du boss supposée."
+  },
+  "67": {
+   "nom": "Transporteur de Sylargh",
+   "combats": [
+    110100480,
+    110101504,
+    110103552,
+    110100482,
+    110101506
+   ],
+   "source_combats": "MapsInformation Première à Quatrième salle puis salle de Sylargh, objectifs 7166 et 13177 (3409)."
+  },
+  "75": {
+   "nom": "Grotte de Kanigroula",
+   "gardien": {
+    "pnj": 2314,
+    "carte": 125829633,
+    "case": 409,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 2314, réplique de reprise 20722",
+    "source_carte": "DungeonData 75, entranceMapId 125829633",
+    "source_case": "graphe client, accès vers 126091545, case 452. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "80": {
+   "nom": "Volière de la Haute Truche",
+   "gardien": {
+    "pnj": 2436,
+    "carte": 133171202,
+    "case": 452,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 2436, réplique de reprise 21567",
+    "source_carte": "DungeonData 80, entranceMapId 133171202",
+    "source_case": "graphe client, accès vers 133170178, case 507. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "82": {
+   "nom": "Cave du Toxoliath",
+   "gardien": {
+    "pnj": 2445,
+    "carte": 136839168,
+    "case": 394,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 2445, réplique de reprise 21909",
+    "source_carte": "DungeonData 82, entranceMapId 136839168",
+    "source_case": "graphe client, accès vers 135269891, case 437. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "83": {
+   "nom": "Trône de la Cour Sombre",
+   "combats": [
+    137101312
+   ],
+   "source_combats": "MapReferenceData 218, objectifs 9024 et 15500 (3726), graphe client de la transition 137102336 vers la carte suivante."
+  },
+  "96": {
+   "nom": "Temple Maudit d'Araknas",
+   "gardien": {
+    "pnj": 3212,
+    "case": 384,
+    "orientation": 1,
+    "source_pnj": "NpcData 3212, répliques 28172 et 28174",
+    "source_carte": "DungeonData 96, entranceMapId 182452224",
+    "source_case": "Pose déjà chargée par npc_spawns_derived.json",
+    "source_orientation": "Orientation de la pose existante",
+    "repliques": {
+     "clef": 28174,
+     "reprise": 28172,
+     "source": "NpcData 3212, répliques 28174 et 28172"
+    }
+   },
+   "combats": [
+    182453248,
+    182454272,
+    182455296
+   ],
+   "source_combats": "MapsInformation Première à Troisième salle, objectifs 10839 et 10849 (1195). 182456320 est l'autel avec le PNJ 3225.",
+   "boss": [
+    1195
+   ],
+   "source_boss": "QuestObjectiveData 10839 et 10849, combat contre 1195 en 182455296"
+  },
+  "97": {
+   "nom": "Vaisseau du Capitaine Meno",
+   "gardien": {
+    "pnj": 3256,
+    "carte": 169084930,
+    "case": 393,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3256, réplique de reprise 28551",
+    "source_carte": "DungeonData 97, entranceMapId 169084930",
+    "source_case": "graphe client, accès vers 169083906, case 434. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "98": {
+   "nom": "Temple de Koutoulou",
+   "gardien": {
+    "pnj": 3259,
+    "carte": 168560640,
+    "case": 281,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3259, réplique de reprise 29207",
+    "source_carte": "DungeonData 98, entranceMapId 168560640",
+    "source_case": "graphe client, accès vers 168559616, case 322. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "100": {
+   "nom": "Cimetière des Mastodontes",
+   "gardien": {
+    "pnj": 3646,
+    "carte": 173280513,
+    "case": 381,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3646, réplique de reprise 31179",
+    "source_carte": "DungeonData 100, entranceMapId 173280513",
+    "source_case": "MapReferenceData 321, case 425. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   },
+   "sortie": 174331392,
+   "source_sortie": "étape D1b-244 : salle de sortie du client (MapTemplates « … - Salida »), où l'officiel apprend le sort commun après le boss ; PNJ déjà posé là par npc_spawns_derived.json ; le crâne 528874 y donne le parchemin de Mantiscroc",
+   "gardien_de_sortie": {
+    "carte": 174331392,
+    "pnj": 3646,
+    "case": 328,
+    "orientation": 1,
+    "reponse": 31197,
+    "source_carte": "MapTemplates du client : carte « … - Salida » du donjon (étape D1b-244)",
+    "source_case": "npc_spawns_derived.json (voulu par la quête 1805)",
+    "source_reponse": "réplique 31197 « Salir del Cementerio de los Mastodontes » du PNJ 3646"
+   }
+  },
+  "101": {
+   "nom": "Caverne d'El Piko",
+   "gardien": {
+    "pnj": 3657,
+    "carte": 173540352,
+    "case": 294,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3657, réplique de reprise 31378",
+    "source_carte": "DungeonData 101, entranceMapId 173540352",
+    "source_case": "graphe client, accès vers 173934338, case 267. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "102": {
+   "nom": "Boyau du Père Ver",
+   "gardien": {
+    "pnj": 3679,
+    "carte": 174850048,
+    "case": 404,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3679, réplique de reprise 31728",
+    "source_carte": "DungeonData 102, entranceMapId 174850048",
+    "source_case": "graphe client, accès vers 174851072, case 447. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "104": {
+   "nom": "Camp du Comte Razof",
+   "gardien": {
+    "pnj": 3747,
+    "carte": 179438082,
+    "case": 492,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3747, réplique de reprise 32327",
+    "source_carte": "DungeonData 104, entranceMapId 179438082",
+    "source_case": "graphe client, accès vers 179438083, case 536. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "105": {
+   "nom": "Chapiteau des Magik Riktus",
+   "gardien": {
+    "pnj": 3966,
+    "carte": 181797888,
+    "case": 513,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 3966, réplique de reprise 33147",
+    "source_carte": "DungeonData 105, entranceMapId 181797888",
+    "source_case": "graphe client, accès vers 171969042, case 556. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   },
+   "combats": [
+    181665792,
+    181666816,
+    181667840,
+    181668864,
+    181669888
+   ],
+   "source_combats": "MapsInformation Première à Cinquième salle et sortie distincte, objectifs 12671, 15484 et 19237 (4860)."
+  },
+  "108": {
+   "nom": "Tour de Bethel",
+   "gardien": {
+    "pnj": 4189,
+    "carte": 186384896,
+    "case": 127,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 4189, réplique de reprise 36509",
+    "source_carte": "DungeonData 108, entranceMapId 186384896",
+    "source_case": "graphe client, accès vers 186515968, case 84. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "110": {
+   "nom": "Brasserie du roi Dazak",
+   "gardien": {
+    "pnj": 4499,
+    "carte": 194779138,
+    "case": 366,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 4499, réplique de reprise 38441",
+    "source_carte": "DungeonData 110, entranceMapId 194779138",
+    "source_case": "graphe client, accès vers 194778114, case 378. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "111": {
+   "nom": "Temple du dieu Kao",
+   "gardien": {
+    "pnj": 4818,
+    "carte": 197133314,
+    "case": 239,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 4818, réplique de reprise 43390",
+    "source_carte": "DungeonData 111, entranceMapId 197133314",
+    "source_case": "graphe client, accès vers 197132290, case 294. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 43391,
+     "trousseau": 43392,
+     "reprise": 43390,
+     "source": "NpcData 4818, répliques 43391, 43392, 43390"
+    }
+   }
+  },
+  "112": {
+   "nom": "Croquanterie",
+   "gardien": {
+    "pnj": 4817,
+    "carte": 197526528,
+    "case": 467,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 4817, réplique de reprise 43407",
+    "source_carte": "DungeonData 112, entranceMapId 197526528",
+    "source_case": "graphe client, accès vers 196870144, case 511. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 43408,
+     "trousseau": 43409,
+     "reprise": 43407,
+     "source": "NpcData 4817, répliques 43408, 43409, 43407"
+    }
+   }
+  },
+  "113": {
+   "nom": "Fonderie des Waddicts",
+   "gardien": {
+    "pnj": 4819,
+    "carte": 196346371,
+    "case": 239,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 4819, réplique de reprise 43398",
+    "source_carte": "DungeonData 113, entranceMapId 196346371",
+    "source_case": "graphe client, accès vers 196345859, case 224. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée",
+    "repliques": {
+     "clef": 43399,
+     "trousseau": 43400,
+     "reprise": 43398,
+     "source": "NpcData 4819, répliques 43399, 43400, 43398"
+    }
+   }
+  },
+  "115": {
+   "nom": "Repaire du Kharnozor",
+   "gardien": {
+    "pnj": 4975,
+    "carte": 84411905,
+    "case": 56,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 4975, réplique de reprise 47156",
+    "source_carte": "DungeonData 115, entranceMapId 84411905",
+    "source_case": "graphe client, accès vers 84411904, case 15. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "122": {
+   "nom": "Dojo du Vent",
+   "gardien": {
+    "pnj": 5734,
+    "carte": 209191685,
+    "case": 508,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 5734, réplique de reprise 54446",
+    "source_carte": "DungeonData 122, entranceMapId 209191685",
+    "source_case": "graphe client, accès vers 209191684, case 551. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "123": {
+   "nom": "Vallée de la Dame des eaux",
+   "gardien": {
+    "pnj": 5683,
+    "carte": 204999425,
+    "case": 294,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 5683, réplique de reprise 53991",
+    "source_carte": "DungeonData 123, entranceMapId 204999425",
+    "source_case": "graphe client, accès vers 204998913, case 336. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "125": {
+   "nom": "Bambusaie de Damadrya",
+   "gardien": {
+    "pnj": 5601,
+    "carte": 205521925,
+    "case": 491,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 5601, répliques 53749 et 53767 de la Bambusaie",
+    "source_carte": "DungeonData 125, entranceMapId 205521925",
+    "source_case": "graphe client, accès vers 205521413, case 504. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "131": {
+   "nom": "Demeure des Esprits",
+   "gardien": {
+    "pnj": 5831,
+    "carte": 207095299,
+    "case": 365,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 5831, réplique de reprise 56030",
+    "source_carte": "DungeonData 131, entranceMapId 207095299",
+    "source_case": "graphe client, accès vers 207094787, case 406. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "132": {
+   "nom": "Tombe du Shogun Tofugawa",
+   "gardien": {
+    "pnj": 5829,
+    "carte": 206832641,
+    "case": 295,
+    "orientation": 3,
+    "case_supposee": true,
+    "source_pnj": "NpcData 5829, réplique de reprise 55691",
+    "source_carte": "DungeonData 132, entranceMapId 206832641",
+    "source_case": "graphe client, accès vers 206832129, case 336. Case libre et marchable, à 3 pas du repère marchable le plus proche, avec au moins deux voisines libres.",
+    "source_orientation": "orientation de repli 3, supposée"
+   }
+  },
+  "4": {
+   "nom": "Centre du Labyrinthe du Minotoror",
+   "combats": [
+    34473474
+   ],
+   "source_combats": "MapsInformation Salle du Minotoror et objectif 8663 (121). L’antichambre abrite l’accès au Minotot.",
+   "si_parcours_absent": true
+  },
+  "6": {
+   "nom": "Antre du Dragon Cochon",
+   "combats": [
+    72351744,
+    72352768,
+    72353792,
+    72354816,
+    72355840,
+    72356864,
+    72357888,
+    72358146,
+    72358912,
+    72359170,
+    72359936,
+    72360960,
+    72361984
+   ],
+   "source_combats": "MapsInformation Première à Treizième salle, objectif 9947 (113). Le repli conserve les treize cartes du catalogue.",
+   "si_parcours_absent": true
+  },
+  "47": {
+   "nom": "Donjon des Squelettes",
+   "combats": [
+    87033344,
+    87034368,
+    87035392,
+    87032322,
+    87033346
+   ],
+   "source_combats": "MapsInformation Première à Cinquième salle, objectif 578 (3238). La carte 87035394 est une annexe.",
+   "si_parcours_absent": true,
+   "sortie": 87034370,
+   "source_sortie": "étape D1b-244 : salle de sortie du client (MapTemplates « … - Salida »), où l'officiel apprend le sort commun après le boss ; PNJ déjà posé là par npc_spawns_derived.json ; le Chaferfu y apprend l'Invocation de Chaferfu",
+   "gardien_de_sortie": {
+    "carte": 87034370,
+    "pnj": 6459,
+    "case": 385,
+    "orientation": 1,
+    "reponse": 65568,
+    "source_carte": "MapTemplates du client : carte « … - Salida » du donjon (étape D1b-244)",
+    "source_case": "npc_spawns_derived.json (placé à la main dans Giny)",
+    "source_reponse": "réplique 65568 « Solo quiero salir de este lugar » du PNJ 6459"
+   }
+  },
+  "72": {
+   "nom": "Théâtre de Dramak",
+   "combats": [
+    118226944,
+    118227968,
+    118228992,
+    118230016,
+    118231040
+   ],
+   "source_combats": "MapsInformation Auditorium 1 à 5, objectifs 7921 et 7943 (3476). Les coulisses sont hors du trajet de combat.",
+   "si_parcours_absent": true
+  },
+  "107": {
+   "nom": "Belvédère d’Ilyzaelle",
+   "combats": [
+    184690945,
+    184689921,
+    184688385,
+    184687361,
+    184686337
+   ],
+   "source_combats": "MapsInformation Première à Quatrième salle, objectifs 12997, 13007 et 19095 (4967) dans la Fissure d’Erzal.",
+   "si_parcours_absent": true
+  },
+  "139": {
+   "nom": "Tertre du long sommeil",
+   "gardien": {
+    "pnj": 2217,
+    "case": 299,
+    "orientation": 1,
+    "source_pnj": "NpcData 2217, répliques 67832, 67833 et 67838",
+    "source_carte": "DungeonData 139, entranceMapId 221250562",
+    "source_case": "Pose déjà chargée par content/npcs/spawns.json",
+    "source_orientation": "Orientation de la pose existante",
+    "repliques": {
+     "clef": 67833,
+     "trousseau": 67838,
+     "reprise": 67832,
+     "source": "NpcData 2217, répliques 67833, 67838 et 67832"
+    }
+   }
+  },
+  "49": {
+   "nom": "Antre du Blop Multicolore Royal",
+   "gardien": {
+    "pnj": 1034,
+    "case": 164,
+    "orientation": 3,
+    "source_pnj": "NpcData 1034 (Bibiblop) : 4544 « Donner la clef de l'antre du Blop Multicolore. », 6624 « Utiliser le trousseau de clefs. », 8856 « Reprendre l'Antre du Blop Multicolore Royal… » ; trousseau 6624 supposé",
+    "source_carte": "DungeonData : même entranceMapId pour deux donjons (D1b-236)",
+    "source_case": "pose déjà chargée par npc_spawns_derived.json (case 164)",
+    "source_orientation": "orientation de la pose existante",
+    "repliques": {
+     "clef": 4544,
+     "trousseau": 6624,
+     "reprise": 8856,
+     "source": "NpcData 1034 (Bibiblop) : 4544 « Donner la clef de l'antre du Blop Multicolore. », 6624 « Utiliser le trousseau de clefs. », 8856 « Reprendre l'Antre du Blop Multicolore Royal… » ; trousseau 6624 supposé"
+    }
+   }
+  },
+  "48": {
+   "nom": "Donjon des Tofus",
+   "gardien": {
+    "pnj": 777,
+    "case": 317,
+    "orientation": 3,
+    "source_pnj": "NpcData 777 (Kourk Ingalsse) : 2797 « Donner la clef du Tofulailler. », 6608 « Utiliser le trousseau de clefs. », 8957 « Reprendre le Donjon des Tofus… »",
+    "source_carte": "DungeonData : même entranceMapId pour deux donjons (D1b-236)",
+    "source_case": "pose déjà chargée par npc_spawns_derived.json (case 317)",
+    "source_orientation": "orientation de la pose existante",
+    "repliques": {
+     "clef": 2797,
+     "trousseau": 6608,
+     "reprise": 8957,
+     "source": "NpcData 777 (Kourk Ingalsse) : 2797 « Donner la clef du Tofulailler. », 6608 « Utiliser le trousseau de clefs. », 8957 « Reprendre le Donjon des Tofus… »"
+    }
+   }
+  },
+  "27": {
+   "nom": "Village Kanniboul",
+   "sortie": 157553664,
+   "source_sortie": "étape D1b-244 : salle de sortie du client (MapTemplates « … - Salida »), où l'officiel apprend le sort commun après le boss ; PNJ déjà posé là par npc_spawns_derived.json ; l'urne 528873 y donne le parchemin de Kannibulle",
+   "gardien_de_sortie": {
+    "carte": 157553664,
+    "pnj": 1384,
+    "case": 226,
+    "orientation": 1,
+    "reponse": 8307,
+    "source_carte": "MapTemplates du client : carte « … - Salida » du donjon (étape D1b-244)",
+    "source_case": "npc_spawns_derived.json (placé à la main dans Giny)",
+    "source_reponse": "réplique 8307 « Salir » du PNJ 1384"
+   }
+  },
+  "92": {
+   "nom": "Arbre de Moon",
+   "sortie": 157291520,
+   "source_sortie": "étape D1b-244 : salle de sortie du client (MapTemplates « … - Salida »), où l'officiel apprend le sort commun après le boss ; PNJ déjà posé là par npc_spawns_derived.json ; Moon y apprend le Marteau de Moon",
+   "gardien_de_sortie": {
+    "carte": 157291520,
+    "pnj": 160,
+    "case": 287,
+    "orientation": 1,
+    "reponse": 495,
+    "source_carte": "MapTemplates du client : carte « … - Salida » du donjon (étape D1b-244)",
+    "source_case": "npc_spawns_derived.json (voulu par la quête 1670)",
+    "source_reponse": "réplique 495 « Abandonar el árbol de Moon » du PNJ 160"
+   }
+  }
+ }
+}

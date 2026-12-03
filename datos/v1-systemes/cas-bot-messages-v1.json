@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "categorie": "messages-v1",
+ "section": "client.messages-v1-systemes",
+ "titre": "Messages des systèmes V1 retrouvés par REA : le serveur les reçoit sous leur code",
+ "fabrique": {
+  "par": "developpement/D1b-271-…/essais/outils/essai_trames.py",
+  "le": "2026-11-30",
+  "source": "docs/opcodes-v1-systemes.md",
+  "fige": false
+ },
+ "note": "À jouer par : lancer-bot.cmd <atelier D1b-271> --sans-client puis « campagne <chemin de ce fichier> ». Quand un lot code un message, son attendu change : la ligne « non géré » doit disparaître et la réponse du serveur apparaître.",
+ "cas": [
+  {
+   "id": "messages-v1-0001",
+   "titre": "Ouvrir la fenêtre des enclos : PaddockAccessibilityRequest (hue) arrive au serveur",
+   "etant_donne": {
+    "personnage": "admin",
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=hue f1.1=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "PAQUET CLIENT NON G.R. D.TECT. : hue "
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal du serveur : paquet client non géré (UnknownPackets), code hue",
+   "source": "étape D1b-271, docs/opcodes-v1-systemes.md",
+   "graine": null,
+   "etiquettes": [
+    "v1-systemes",
+    "montures"
+   ]
+  },
+  {
+   "id": "messages-v1-0002",
+   "titre": "Choisir le 1er enclos : PaddockOpenRequest (hrl) arrive au serveur",
+   "etant_donne": {
+    "personnage": "admin",
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=hrl f2=0",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "PAQUET CLIENT NON G.R. D.TECT. : hrl "
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal du serveur : paquet client non géré (UnknownPackets), code hrl",
+   "source": "étape D1b-271, docs/opcodes-v1-systemes.md",
+   "graine": null,
+   "etiquettes": [
+    "v1-systemes",
+    "montures"
+   ]
+  },
+  {
+   "id": "messages-v1-0003",
+   "titre": "Ouvrir l'élevage : demande de l'étable (hqx) arrive au serveur",
+   "etant_donne": {
+    "personnage": "admin",
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=hqx f1=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "PAQUET CLIENT NON G.R. D.TECT. : hqx "
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal du serveur : paquet client non géré (UnknownPackets), code hqx",
+   "source": "étape D1b-271, docs/opcodes-v1-systemes.md",
+   "graine": null,
+   "etiquettes": [
+    "v1-systemes",
+    "montures"
+   ]
+  },
+  {
+   "id": "messages-v1-0004",
+   "titre": "Valider un changement de classe : lwe arrive au serveur",
+   "etant_donne": {
+    "personnage": "admin",
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=lwe f1=8 f3=1 f5=\"Essai-classe\"",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "PAQUET CLIENT NON G.R. D.TECT. : lwe "
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal du serveur : paquet client non géré (UnknownPackets), code lwe",
+   "source": "étape D1b-271, docs/opcodes-v1-systemes.md",
+   "graine": null,
+   "etiquettes": [
+    "v1-systemes",
+    "classe"
+   ]
+  },
+  {
+   "id": "messages-v1-0005",
+   "titre": "Ouvrir les missions de guilde : GuildMissionViewStartListeningRequest (jfv) arrive au serveur",
+   "etant_donne": {
+    "personnage": "admin",
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=jfv f1.1=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "PAQUET CLIENT NON G.R. D.TECT. : jfv "
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal du serveur : paquet client non géré (UnknownPackets), code jfv",
+   "source": "étape D1b-271, docs/opcodes-v1-systemes.md",
+   "graine": null,
+   "etiquettes": [
+    "v1-systemes",
+    "guilde"
+   ]
+  },
+  {
+   "id": "messages-v1-0006",
+   "titre": "Chercher dans le classement Kolizéum : iqu arrive au serveur",
+   "etant_donne": {
+    "personnage": "admin",
+    "monstres": [],
+    "objets": [],
+    "quete": null
+   },
+   "quand": [
+    "envoyer op=iqu f3=1",
+    "attendre s=2"
+   ],
+   "alors": [
+    {
+     "type": "journal",
+     "motif": "PAQUET CLIENT NON G.R. D.TECT. : iqu "
+    }
+   ],
+   "mode": "sans-jeu",
+   "preuve_serveur": "journal du serveur : paquet client non géré (UnknownPackets), code iqu",
+   "source": "étape D1b-271, docs/opcodes-v1-systemes.md",
+   "graine": null,
+   "etiquettes": [
+    "v1-systemes",
+    "arene"
+   ]
+  }
+ ]
+}

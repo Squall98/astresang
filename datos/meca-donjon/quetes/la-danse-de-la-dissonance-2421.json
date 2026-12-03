@@ -1,0 +1,360 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2421,
+    "nom": "La danse de la dissonance",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "La danse de la dissonance (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/la-danse-de-la-dissonance.md",
+      "url": "https://www.dofuspourlesnoobs.com/la-danse-de-la-dissonance.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6748,
+      "nom": "Morte culottée",
+      "role": "monstre",
+      "pv": [
+        4400,
+        4400,
+        4400,
+        4400,
+        4400
+      ],
+      "sorts": [
+        20736,
+        20738,
+        20734
+      ]
+    },
+    {
+      "id": 6749,
+      "nom": "Morte bottée",
+      "role": "monstre",
+      "pv": [
+        3600,
+        3600,
+        3600,
+        3600,
+        3600
+      ],
+      "sorts": [
+        20742,
+        20743
+      ]
+    },
+    {
+      "id": 6747,
+      "nom": "Mort squelettique",
+      "role": "monstre",
+      "pv": [
+        3300,
+        3300,
+        3300,
+        3300,
+        3300
+      ],
+      "sorts": [
+        20719,
+        20721
+      ]
+    },
+    {
+      "id": 6746,
+      "nom": "Mort décharné",
+      "role": "monstre",
+      "pv": [
+        4100,
+        4100,
+        4100,
+        4100,
+        4100
+      ],
+      "sorts": [
+        20714,
+        20715,
+        20717
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "DIS-C1",
+      "nom": "Libérer les défunts",
+      "etape": 3078,
+      "objectifs": [
+        18262
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 205
+          }
+        ],
+        "pnj": 6449,
+        "reponse": 65709,
+        "position": "[3,1]",
+        "carte": 219940353,
+        "carte_pourquoi": "D1b-235 lot 17, supposé : le Trépassé douillet attend devant la machine qui change les morts en chafers (guide de fans) ; 219940353 = « Chafer Factory » en [3,1], seule carte de la sous-zone 971 (Cauchemar des Ravageurs, celle des objectifs 18268-18269) à la position du fichier."
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          6
+        ],
+        "taille": "6, puis 6, puis 8 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6748,
+              6749,
+              6747,
+              6746
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 210
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6748,
+                "nom": "Morte culottée",
+                "nombre": 1
+              },
+              {
+                "monstre": 6749,
+                "nom": "Morte bottée",
+                "nombre": 1
+              },
+              {
+                "monstre": 6747,
+                "nom": "Mort squelettique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6746,
+                "nom": "Mort décharné",
+                "nombre": 2
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6748,
+              6749,
+              6747,
+              6746
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 211
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6748,
+                "nom": "Morte culottée",
+                "nombre": 2
+              },
+              {
+                "monstre": 6749,
+                "nom": "Morte bottée",
+                "nombre": 2
+              },
+              {
+                "monstre": 6747,
+                "nom": "Mort squelettique",
+                "nombre": 1
+              },
+              {
+                "monstre": 6746,
+                "nom": "Mort décharné",
+                "nombre": 1
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6748,
+              6749,
+              6747,
+              6746
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 212
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6748,
+                "nom": "Morte culottée",
+                "nombre": 2
+              },
+              {
+                "monstre": 6749,
+                "nom": "Morte bottée",
+                "nombre": 2
+              },
+              {
+                "monstre": 6747,
+                "nom": "Mort squelettique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6746,
+                "nom": "Mort décharné",
+                "nombre": 2
+              }
+            ],
+            "tour": 6,
+            "dans_tours": 3
+          }
+        ],
+        "regles": [
+          {
+            "id": "DIS-C1-V1",
+            "porteur": null,
+            "nom": "Trois vagues",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Trois vagues, délais de 2 puis 3 tours.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                3,
+                6
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 207
+              },
+              {
+                "source": "G1",
+                "ligne": 210
+              },
+              {
+                "source": "G1",
+                "ligne": 211
+              },
+              {
+                "source": "G1",
+                "ligne": 212
+              }
+            ]
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [
+        {
+          "id": "DIS-C1-M1",
+          "porteur": null,
+          "nom": "Transformation en Tadoss",
+          "declencheur": {
+            "type": "seuil_pv",
+            "seuil": "41 PV"
+          },
+          "effet": "À 41 PV, chaque chafer devient un Tadoss invulnérable ; seuls les dommages de poussée le tuent.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 214
+            }
+          ],
+          "etats": [
+            {
+              "id": 2534,
+              "nom": "Tadoss"
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20709,
+              "nom": "Huesos (es)",
+              "certitude": "sûr"
+            },
+            {
+              "sort": 20710,
+              "nom": "Huesos (es)",
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "DIS-C1-M2",
+          "porteur": null,
+          "nom": "Résossement",
+          "declencheur": {
+            "type": "debut_tour_porteur"
+          },
+          "effet": "Si le Tadoss survit jusqu’à son tour, retire son état Tadoss, rejoue et gagne 800 PB pendant 3 tours.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 216
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20711,
+              "nom": "Rehuesamiento (es)",
+              "certitude": "sûr"
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 207
+        }
+      ],
+      "objectif_texte": "Permettre aux défunts de reposer en paix"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "dans 2 tours puis dans 3 tours",
+      "fiche": "1, 3, 6 ; délais relatifs à la précédente",
+      "accord": true
+    },
+    {
+      "quoi": "Tadoss",
+      "donnees": "État 2534 du passif commun 20708, via 20710 ; aucun monstre distinct nommé Tadoss dans le catalogue",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Carte numérique non fournie pour cet objectif ; position [3,1] conservée sans identifiant inventé."
+    },
+    {
+      "quoi": "Avance si vague vidée et placements non donnés."
+    }
+  ]
+}

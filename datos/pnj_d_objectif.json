@@ -1,0 +1,5049 @@
+{
+ "_lisez_moi": "D1b-235 : PNJ d'objectif posés nulle part dont l'objectif ne porte pas la carte : ils apparaissent sur ces cartes pour qui a l'étape en main (après l'objectif « apres » s'il est donné). Lu par Managers/PnjsDObjectif.cs. Lot 14 : « meme_si_pose »: true, le PNJ posé ailleurs vient aussi sur ces cartes (sinon une règle ne vaut que pour un PNJ posé nulle part).",
+ "pnj": [
+  {
+   "npc": 1622,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5772,
+   "pourquoi": "Méryde de la quête 955, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1623,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5776,
+   "pourquoi": "Méryde de la quête 956, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1624,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5780,
+   "pourquoi": "Méryde de la quête 957, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1629,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5784,
+   "pourquoi": "Méryde de la quête 958, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1630,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5788,
+   "pourquoi": "Méryde de la quête 959, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1631,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5792,
+   "pourquoi": "Méryde de la quête 960, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1632,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5796,
+   "pourquoi": "Méryde de la quête 961, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1633,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5800,
+   "pourquoi": "Méryde de la quête 962, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1647,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5804,
+   "pourquoi": "Méryde de la quête 963, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1652,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5808,
+   "pourquoi": "Méryde de la quête 964, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1638,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5812,
+   "pourquoi": "Méryde de la quête 965, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1642,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5816,
+   "pourquoi": "Méryde de la quête 966, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1648,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5820,
+   "pourquoi": "Méryde de la quête 967, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1646,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 5824,
+   "pourquoi": "Méryde de la quête 968, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1644,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 5828,
+   "pourquoi": "Méryde de la quête 969, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1643,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 5832,
+   "pourquoi": "Méryde de la quête 970, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1641,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5836,
+   "pourquoi": "Méryde de la quête 971, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1698,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5840,
+   "pourquoi": "Méryde de la quête 972, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1704,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5844,
+   "pourquoi": "Méryde de la quête 973, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1705,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5848,
+   "pourquoi": "Méryde de la quête 974, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1661,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5852,
+   "pourquoi": "Méryde de la quête 975, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1671,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5856,
+   "pourquoi": "Méryde de la quête 976, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1675,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5860,
+   "pourquoi": "Méryde de la quête 977, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1676,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5864,
+   "pourquoi": "Méryde de la quête 978, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1689,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5868,
+   "pourquoi": "Méryde de la quête 979, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1692,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5872,
+   "pourquoi": "Méryde de la quête 980, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1672,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5876,
+   "pourquoi": "Méryde de la quête 981, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1662,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5880,
+   "pourquoi": "Méryde de la quête 982, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1710,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5884,
+   "pourquoi": "Méryde de la quête 983, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1656,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5888,
+   "pourquoi": "Méryde de la quête 984, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1694,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5892,
+   "pourquoi": "Méryde de la quête 985, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1700,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5896,
+   "pourquoi": "Méryde de la quête 986, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1699,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5900,
+   "pourquoi": "Méryde de la quête 987, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1687,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5904,
+   "pourquoi": "Méryde de la quête 988, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1708,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5908,
+   "pourquoi": "Méryde de la quête 989, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1657,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5912,
+   "pourquoi": "Méryde de la quête 990, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1658,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5916,
+   "pourquoi": "Méryde de la quête 991, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1659,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5920,
+   "pourquoi": "Méryde de la quête 992, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1660,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5924,
+   "pourquoi": "Méryde de la quête 993, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1706,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5928,
+   "pourquoi": "Méryde de la quête 994, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1707,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5932,
+   "pourquoi": "Méryde de la quête 995, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1709,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5936,
+   "pourquoi": "Méryde de la quête 996, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1713,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5940,
+   "pourquoi": "Méryde de la quête 997, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1714,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5944,
+   "pourquoi": "Méryde de la quête 998, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1716,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5948,
+   "pourquoi": "Méryde de la quête 999, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1717,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5952,
+   "pourquoi": "Méryde de la quête 1000, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1718,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5956,
+   "pourquoi": "Méryde de la quête 1001, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1719,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5960,
+   "pourquoi": "Méryde de la quête 1002, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1715,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5964,
+   "pourquoi": "Méryde de la quête 1003, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1726,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 5968,
+   "pourquoi": "Méryde de la quête 1004, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1712,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5972,
+   "pourquoi": "Méryde de la quête 1005, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1725,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 5976,
+   "pourquoi": "Méryde de la quête 1006, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1645,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 5980,
+   "pourquoi": "Méryde de la quête 1007, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1651,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5984,
+   "pourquoi": "Méryde de la quête 1008, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1683,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5988,
+   "pourquoi": "Méryde de la quête 1009, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1720,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5992,
+   "pourquoi": "Méryde de la quête 1010, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1640,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 5996,
+   "pourquoi": "Méryde de la quête 1011, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1639,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6000,
+   "pourquoi": "Méryde de la quête 1012, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1637,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6004,
+   "pourquoi": "Méryde de la quête 1013, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1636,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6008,
+   "pourquoi": "Méryde de la quête 1014, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1635,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6012,
+   "pourquoi": "Méryde de la quête 1015, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1634,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6016,
+   "pourquoi": "Méryde de la quête 1016, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1649,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6020,
+   "pourquoi": "Méryde de la quête 1017, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1650,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6024,
+   "pourquoi": "Méryde de la quête 1018, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1653,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6028,
+   "pourquoi": "Méryde de la quête 1019, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1654,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6032,
+   "pourquoi": "Méryde de la quête 1020, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1655,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6036,
+   "pourquoi": "Méryde de la quête 1021, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1663,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6040,
+   "pourquoi": "Méryde de la quête 1022, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1664,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6044,
+   "pourquoi": "Méryde de la quête 1023, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1665,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6048,
+   "pourquoi": "Méryde de la quête 1024, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1666,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6052,
+   "pourquoi": "Méryde de la quête 1025, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1667,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6056,
+   "pourquoi": "Méryde de la quête 1026, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1668,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6060,
+   "pourquoi": "Méryde de la quête 1027, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1669,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6064,
+   "pourquoi": "Méryde de la quête 1028, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1670,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6068,
+   "pourquoi": "Méryde de la quête 1029, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1673,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6072,
+   "pourquoi": "Méryde de la quête 1030, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1674,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6076,
+   "pourquoi": "Méryde de la quête 1031, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1677,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6080,
+   "pourquoi": "Méryde de la quête 1032, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1678,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6084,
+   "pourquoi": "Méryde de la quête 1033, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1679,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6088,
+   "pourquoi": "Méryde de la quête 1034, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1680,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6092,
+   "pourquoi": "Méryde de la quête 1035, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1681,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6096,
+   "pourquoi": "Méryde de la quête 1036, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1682,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6100,
+   "pourquoi": "Méryde de la quête 1037, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1684,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6104,
+   "pourquoi": "Méryde de la quête 1038, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1685,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6108,
+   "pourquoi": "Méryde de la quête 1039, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1686,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6112,
+   "pourquoi": "Méryde de la quête 1040, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1688,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6116,
+   "pourquoi": "Méryde de la quête 1041, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1690,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6120,
+   "pourquoi": "Méryde de la quête 1042, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1691,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6124,
+   "pourquoi": "Méryde de la quête 1043, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1693,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6128,
+   "pourquoi": "Méryde de la quête 1044, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1695,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6132,
+   "pourquoi": "Méryde de la quête 1045, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1696,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6136,
+   "pourquoi": "Méryde de la quête 1046, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1711,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6140,
+   "pourquoi": "Méryde de la quête 1047, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1721,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6144,
+   "pourquoi": "Méryde de la quête 1048, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1722,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6148,
+   "pourquoi": "Méryde de la quête 1049, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1723,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6152,
+   "pourquoi": "Méryde de la quête 1050, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1724,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6156,
+   "pourquoi": "Méryde de la quête 1051, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1728,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6160,
+   "pourquoi": "Méryde de la quête 1052, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1729,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6164,
+   "pourquoi": "Méryde de la quête 1053, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1730,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6168,
+   "pourquoi": "Méryde de la quête 1054, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1731,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6172,
+   "pourquoi": "Méryde de la quête 1055, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1732,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6176,
+   "pourquoi": "Méryde de la quête 1056, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1697,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6180,
+   "pourquoi": "Méryde de la quête 1057, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1701,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6184,
+   "pourquoi": "Méryde de la quête 1058, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1702,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6188,
+   "pourquoi": "Méryde de la quête 1059, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1703,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6192,
+   "pourquoi": "Méryde de la quête 1060, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1727,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6196,
+   "pourquoi": "Méryde de la quête 1061, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1770,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6233,
+   "pourquoi": "Méryde de la quête 1072, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1771,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6237,
+   "pourquoi": "Méryde de la quête 1073, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1772,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6241,
+   "pourquoi": "Méryde de la quête 1074, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1773,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6245,
+   "pourquoi": "Méryde de la quête 1075, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1774,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6249,
+   "pourquoi": "Méryde de la quête 1076, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1775,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6253,
+   "pourquoi": "Méryde de la quête 1077, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1776,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6257,
+   "pourquoi": "Méryde de la quête 1078, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1777,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6261,
+   "pourquoi": "Méryde de la quête 1079, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1778,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6265,
+   "pourquoi": "Méryde de la quête 1080, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1779,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6269,
+   "pourquoi": "Méryde de la quête 1081, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1780,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6273,
+   "pourquoi": "Méryde de la quête 1082, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1781,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6277,
+   "pourquoi": "Méryde de la quête 1083, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1782,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6281,
+   "pourquoi": "Méryde de la quête 1084, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1783,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6285,
+   "pourquoi": "Méryde de la quête 1085, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1784,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6289,
+   "pourquoi": "Méryde de la quête 1086, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1785,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6293,
+   "pourquoi": "Méryde de la quête 1087, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1786,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6297,
+   "pourquoi": "Méryde de la quête 1088, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1787,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6301,
+   "pourquoi": "Méryde de la quête 1089, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1788,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6305,
+   "pourquoi": "Méryde de la quête 1090, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1789,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6309,
+   "pourquoi": "Méryde de la quête 1091, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1790,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6313,
+   "pourquoi": "Méryde de la quête 1092, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1791,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6317,
+   "pourquoi": "Méryde de la quête 1093, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1792,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6321,
+   "pourquoi": "Méryde de la quête 1094, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1793,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6325,
+   "pourquoi": "Méryde de la quête 1095, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1794,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6329,
+   "pourquoi": "Méryde de la quête 1096, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1795,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6333,
+   "pourquoi": "Méryde de la quête 1097, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1796,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6337,
+   "pourquoi": "Méryde de la quête 1098, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1797,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6341,
+   "pourquoi": "Méryde de la quête 1099, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1798,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6345,
+   "pourquoi": "Méryde de la quête 1100, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1799,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6349,
+   "pourquoi": "Méryde de la quête 1101, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1800,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6353,
+   "pourquoi": "Méryde de la quête 1102, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1801,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6357,
+   "pourquoi": "Méryde de la quête 1103, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1802,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6361,
+   "pourquoi": "Méryde de la quête 1104, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1803,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6365,
+   "pourquoi": "Méryde de la quête 1105, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1804,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6369,
+   "pourquoi": "Méryde de la quête 1106, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1805,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6373,
+   "pourquoi": "Méryde de la quête 1107, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1806,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6377,
+   "pourquoi": "Méryde de la quête 1108, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1807,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6381,
+   "pourquoi": "Méryde de la quête 1109, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1808,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6385,
+   "pourquoi": "Méryde de la quête 1110, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1809,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6389,
+   "pourquoi": "Méryde de la quête 1111, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1810,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6393,
+   "pourquoi": "Méryde de la quête 1112, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1811,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6397,
+   "pourquoi": "Méryde de la quête 1113, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1812,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6401,
+   "pourquoi": "Méryde de la quête 1114, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1813,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6405,
+   "pourquoi": "Méryde de la quête 1115, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1814,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6409,
+   "pourquoi": "Méryde de la quête 1116, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1815,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6413,
+   "pourquoi": "Méryde de la quête 1117, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1816,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6417,
+   "pourquoi": "Méryde de la quête 1118, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1817,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6421,
+   "pourquoi": "Méryde de la quête 1119, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1818,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6425,
+   "pourquoi": "Méryde de la quête 1120, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1819,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6429,
+   "pourquoi": "Méryde de la quête 1121, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1820,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6433,
+   "pourquoi": "Méryde de la quête 1122, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1821,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6437,
+   "pourquoi": "Méryde de la quête 1123, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1822,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6441,
+   "pourquoi": "Méryde de la quête 1124, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1823,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6445,
+   "pourquoi": "Méryde de la quête 1125, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1824,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6449,
+   "pourquoi": "Méryde de la quête 1126, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1825,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6453,
+   "pourquoi": "Méryde de la quête 1127, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1826,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6457,
+   "pourquoi": "Méryde de la quête 1128, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1827,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6461,
+   "pourquoi": "Méryde de la quête 1129, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1828,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6465,
+   "pourquoi": "Méryde de la quête 1130, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1829,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6469,
+   "pourquoi": "Méryde de la quête 1131, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1830,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6473,
+   "pourquoi": "Méryde de la quête 1132, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1831,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6477,
+   "pourquoi": "Méryde de la quête 1133, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1832,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6481,
+   "pourquoi": "Méryde de la quête 1134, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1833,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6485,
+   "pourquoi": "Méryde de la quête 1135, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1834,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6489,
+   "pourquoi": "Méryde de la quête 1136, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1835,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6493,
+   "pourquoi": "Méryde de la quête 1137, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1836,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6497,
+   "pourquoi": "Méryde de la quête 1138, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1837,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6501,
+   "pourquoi": "Méryde de la quête 1139, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1838,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6505,
+   "pourquoi": "Méryde de la quête 1140, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1839,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6509,
+   "pourquoi": "Méryde de la quête 1141, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1840,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6513,
+   "pourquoi": "Méryde de la quête 1142, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1841,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6517,
+   "pourquoi": "Méryde de la quête 1143, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1842,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6521,
+   "pourquoi": "Méryde de la quête 1144, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1843,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6525,
+   "pourquoi": "Méryde de la quête 1145, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1844,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6529,
+   "pourquoi": "Méryde de la quête 1146, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1845,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6533,
+   "pourquoi": "Méryde de la quête 1147, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1846,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6537,
+   "pourquoi": "Méryde de la quête 1148, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1847,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6541,
+   "pourquoi": "Méryde de la quête 1149, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1848,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6545,
+   "pourquoi": "Méryde de la quête 1150, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1849,
+   "cartes": [
+    101451265,
+    101451267,
+    101451269,
+    101451271
+   ],
+   "apres": 6549,
+   "pourquoi": "Méryde de la quête 1151, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1850,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6553,
+   "pourquoi": "Méryde de la quête 1152, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1851,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6557,
+   "pourquoi": "Méryde de la quête 1153, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1852,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6561,
+   "pourquoi": "Méryde de la quête 1154, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1853,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6565,
+   "pourquoi": "Méryde de la quête 1155, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1854,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6569,
+   "pourquoi": "Méryde de la quête 1156, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1855,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6573,
+   "pourquoi": "Méryde de la quête 1157, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1856,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6577,
+   "pourquoi": "Méryde de la quête 1158, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1857,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6581,
+   "pourquoi": "Méryde de la quête 1159, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1858,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6585,
+   "pourquoi": "Méryde de la quête 1160, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1859,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6589,
+   "pourquoi": "Méryde de la quête 1161, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1860,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6593,
+   "pourquoi": "Méryde de la quête 1162, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1861,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6597,
+   "pourquoi": "Méryde de la quête 1163, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1862,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6601,
+   "pourquoi": "Méryde de la quête 1164, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1863,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6605,
+   "pourquoi": "Méryde de la quête 1165, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1864,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6609,
+   "pourquoi": "Méryde de la quête 1166, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1865,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6613,
+   "pourquoi": "Méryde de la quête 1167, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1866,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6617,
+   "pourquoi": "Méryde de la quête 1168, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1867,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6621,
+   "pourquoi": "Méryde de la quête 1169, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1868,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6625,
+   "pourquoi": "Méryde de la quête 1170, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1869,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6629,
+   "pourquoi": "Méryde de la quête 1171, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1870,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6633,
+   "pourquoi": "Méryde de la quête 1172, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1871,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6637,
+   "pourquoi": "Méryde de la quête 1173, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1872,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6641,
+   "pourquoi": "Méryde de la quête 1174, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1873,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6645,
+   "pourquoi": "Méryde de la quête 1175, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1874,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6649,
+   "pourquoi": "Méryde de la quête 1176, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1875,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6653,
+   "pourquoi": "Méryde de la quête 1177, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1876,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6657,
+   "pourquoi": "Méryde de la quête 1178, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1877,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6661,
+   "pourquoi": "Méryde de la quête 1179, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1878,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6665,
+   "pourquoi": "Méryde de la quête 1180, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1879,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6669,
+   "pourquoi": "Méryde de la quête 1181, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1880,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6673,
+   "pourquoi": "Méryde de la quête 1182, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1881,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6677,
+   "pourquoi": "Méryde de la quête 1183, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1882,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6681,
+   "pourquoi": "Méryde de la quête 1184, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1883,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6685,
+   "pourquoi": "Méryde de la quête 1185, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1884,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6689,
+   "pourquoi": "Méryde de la quête 1186, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1885,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6693,
+   "pourquoi": "Méryde de la quête 1187, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1886,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6697,
+   "pourquoi": "Méryde de la quête 1188, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1887,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6701,
+   "pourquoi": "Méryde de la quête 1189, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1888,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6705,
+   "pourquoi": "Méryde de la quête 1190, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1889,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6709,
+   "pourquoi": "Méryde de la quête 1191, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1890,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6713,
+   "pourquoi": "Méryde de la quête 1192, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1891,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6717,
+   "pourquoi": "Méryde de la quête 1193, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1892,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6721,
+   "pourquoi": "Méryde de la quête 1194, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1923,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6776,
+   "pourquoi": "Méryde de la quête 1203, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1924,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6780,
+   "pourquoi": "Méryde de la quête 1204, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1925,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6784,
+   "pourquoi": "Méryde de la quête 1205, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1926,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6788,
+   "pourquoi": "Méryde de la quête 1206, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1927,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6792,
+   "pourquoi": "Méryde de la quête 1207, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1928,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6796,
+   "pourquoi": "Méryde de la quête 1208, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1929,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6800,
+   "pourquoi": "Méryde de la quête 1209, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1930,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6804,
+   "pourquoi": "Méryde de la quête 1210, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1931,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6808,
+   "pourquoi": "Méryde de la quête 1211, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1932,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6812,
+   "pourquoi": "Méryde de la quête 1212, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1933,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6816,
+   "pourquoi": "Méryde de la quête 1213, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1934,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6820,
+   "pourquoi": "Méryde de la quête 1214, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1935,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6824,
+   "pourquoi": "Méryde de la quête 1215, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1936,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6828,
+   "pourquoi": "Méryde de la quête 1216, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1937,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6832,
+   "pourquoi": "Méryde de la quête 1217, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1938,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6836,
+   "pourquoi": "Méryde de la quête 1218, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1939,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6840,
+   "pourquoi": "Méryde de la quête 1219, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1940,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6844,
+   "pourquoi": "Méryde de la quête 1220, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1941,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6848,
+   "pourquoi": "Méryde de la quête 1221, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1942,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6852,
+   "pourquoi": "Méryde de la quête 1222, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1943,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6856,
+   "pourquoi": "Méryde de la quête 1223, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1944,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6860,
+   "pourquoi": "Méryde de la quête 1224, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1945,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6864,
+   "pourquoi": "Méryde de la quête 1225, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1946,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6868,
+   "pourquoi": "Méryde de la quête 1226, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1947,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6872,
+   "pourquoi": "Méryde de la quête 1227, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1948,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6876,
+   "pourquoi": "Méryde de la quête 1228, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1949,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6880,
+   "pourquoi": "Méryde de la quête 1229, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1950,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6884,
+   "pourquoi": "Méryde de la quête 1230, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1951,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6888,
+   "pourquoi": "Méryde de la quête 1231, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1952,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6892,
+   "pourquoi": "Méryde de la quête 1232, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1953,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6896,
+   "pourquoi": "Méryde de la quête 1233, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1954,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6900,
+   "pourquoi": "Méryde de la quête 1234, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1955,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6904,
+   "pourquoi": "Méryde de la quête 1235, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1956,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6908,
+   "pourquoi": "Méryde de la quête 1236, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1957,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6912,
+   "pourquoi": "Méryde de la quête 1237, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1958,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6916,
+   "pourquoi": "Méryde de la quête 1238, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1959,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6920,
+   "pourquoi": "Méryde de la quête 1239, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1960,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6924,
+   "pourquoi": "Méryde de la quête 1240, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1961,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6928,
+   "pourquoi": "Méryde de la quête 1241, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1962,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6932,
+   "pourquoi": "Méryde de la quête 1242, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1963,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6936,
+   "pourquoi": "Méryde de la quête 1243, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1964,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6940,
+   "pourquoi": "Méryde de la quête 1244, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1965,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6944,
+   "pourquoi": "Méryde de la quête 1245, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1966,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6948,
+   "pourquoi": "Méryde de la quête 1246, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1967,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6952,
+   "pourquoi": "Méryde de la quête 1247, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1968,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6956,
+   "pourquoi": "Méryde de la quête 1248, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1969,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6960,
+   "pourquoi": "Méryde de la quête 1249, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1970,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6964,
+   "pourquoi": "Méryde de la quête 1250, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1971,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6968,
+   "pourquoi": "Méryde de la quête 1251, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1972,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6972,
+   "pourquoi": "Méryde de la quête 1252, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1973,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6976,
+   "pourquoi": "Méryde de la quête 1253, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1974,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6980,
+   "pourquoi": "Méryde de la quête 1254, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1975,
+   "cartes": [
+    101452289,
+    101452291,
+    101452293,
+    101452295
+   ],
+   "apres": 6984,
+   "pourquoi": "Méryde de la quête 1255, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1976,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 6988,
+   "pourquoi": "Méryde de la quête 1256, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1977,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 6992,
+   "pourquoi": "Méryde de la quête 1257, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1978,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 6996,
+   "pourquoi": "Méryde de la quête 1258, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1979,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7000,
+   "pourquoi": "Méryde de la quête 1259, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1980,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7004,
+   "pourquoi": "Méryde de la quête 1260, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1981,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7008,
+   "pourquoi": "Méryde de la quête 1261, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1982,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7012,
+   "pourquoi": "Méryde de la quête 1262, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1983,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7016,
+   "pourquoi": "Méryde de la quête 1263, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1984,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7020,
+   "pourquoi": "Méryde de la quête 1264, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1985,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7024,
+   "pourquoi": "Méryde de la quête 1265, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1736,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7516,
+   "pourquoi": "Méryde de la quête 1340, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1737,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7520,
+   "pourquoi": "Méryde de la quête 1341, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1740,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7524,
+   "pourquoi": "Méryde de la quête 1342, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1741,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7528,
+   "pourquoi": "Méryde de la quête 1343, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1743,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7532,
+   "pourquoi": "Méryde de la quête 1344, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1745,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7536,
+   "pourquoi": "Méryde de la quête 1345, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1746,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7540,
+   "pourquoi": "Méryde de la quête 1346, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1744,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7544,
+   "pourquoi": "Méryde de la quête 1347, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1748,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7548,
+   "pourquoi": "Méryde de la quête 1348, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1747,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7552,
+   "pourquoi": "Méryde de la quête 1349, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1750,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7556,
+   "pourquoi": "Méryde de la quête 1350, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1751,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7560,
+   "pourquoi": "Méryde de la quête 1351, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1752,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7564,
+   "pourquoi": "Méryde de la quête 1352, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1738,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7568,
+   "pourquoi": "Méryde de la quête 1353, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1742,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7572,
+   "pourquoi": "Méryde de la quête 1354, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1739,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7576,
+   "pourquoi": "Méryde de la quête 1355, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1749,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7580,
+   "pourquoi": "Méryde de la quête 1356, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2075,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7584,
+   "pourquoi": "Méryde de la quête 1357, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2072,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7588,
+   "pourquoi": "Méryde de la quête 1358, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2073,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7592,
+   "pourquoi": "Méryde de la quête 1359, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2074,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7596,
+   "pourquoi": "Méryde de la quête 1360, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2076,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7600,
+   "pourquoi": "Méryde de la quête 1361, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2077,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7604,
+   "pourquoi": "Méryde de la quête 1362, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2078,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7608,
+   "pourquoi": "Méryde de la quête 1363, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2079,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7612,
+   "pourquoi": "Méryde de la quête 1364, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2080,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7616,
+   "pourquoi": "Méryde de la quête 1365, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2081,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7620,
+   "pourquoi": "Méryde de la quête 1366, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2082,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7624,
+   "pourquoi": "Méryde de la quête 1367, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2083,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7628,
+   "pourquoi": "Méryde de la quête 1368, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2084,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7632,
+   "pourquoi": "Méryde de la quête 1369, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2085,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7636,
+   "pourquoi": "Méryde de la quête 1370, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2086,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7640,
+   "pourquoi": "Méryde de la quête 1371, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2087,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7644,
+   "pourquoi": "Méryde de la quête 1372, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2088,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7648,
+   "pourquoi": "Méryde de la quête 1373, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2089,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7652,
+   "pourquoi": "Méryde de la quête 1374, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2090,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7656,
+   "pourquoi": "Méryde de la quête 1375, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2091,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7660,
+   "pourquoi": "Méryde de la quête 1376, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2092,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7664,
+   "pourquoi": "Méryde de la quête 1377, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2093,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7668,
+   "pourquoi": "Méryde de la quête 1378, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2094,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7672,
+   "pourquoi": "Méryde de la quête 1379, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2095,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7676,
+   "pourquoi": "Méryde de la quête 1380, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2096,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7680,
+   "pourquoi": "Méryde de la quête 1381, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2097,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7684,
+   "pourquoi": "Méryde de la quête 1382, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2098,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7688,
+   "pourquoi": "Méryde de la quête 1383, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2099,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7692,
+   "pourquoi": "Méryde de la quête 1384, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2100,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7696,
+   "pourquoi": "Méryde de la quête 1385, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2101,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7700,
+   "pourquoi": "Méryde de la quête 1386, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2102,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7704,
+   "pourquoi": "Méryde de la quête 1387, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2103,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7708,
+   "pourquoi": "Méryde de la quête 1388, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2104,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7712,
+   "pourquoi": "Méryde de la quête 1389, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2105,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7716,
+   "pourquoi": "Méryde de la quête 1390, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2106,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7720,
+   "pourquoi": "Méryde de la quête 1391, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2107,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7724,
+   "pourquoi": "Méryde de la quête 1392, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2108,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7728,
+   "pourquoi": "Méryde de la quête 1393, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2109,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7732,
+   "pourquoi": "Méryde de la quête 1394, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2110,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7736,
+   "pourquoi": "Méryde de la quête 1395, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2111,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7740,
+   "pourquoi": "Méryde de la quête 1396, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2112,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7744,
+   "pourquoi": "Méryde de la quête 1397, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2113,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7748,
+   "pourquoi": "Méryde de la quête 1398, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2114,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7752,
+   "pourquoi": "Méryde de la quête 1399, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2115,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7756,
+   "pourquoi": "Méryde de la quête 1400, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2116,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7760,
+   "pourquoi": "Méryde de la quête 1401, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2117,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7764,
+   "pourquoi": "Méryde de la quête 1402, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2118,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7768,
+   "pourquoi": "Méryde de la quête 1403, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2119,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7772,
+   "pourquoi": "Méryde de la quête 1404, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2120,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7776,
+   "pourquoi": "Méryde de la quête 1405, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2121,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7780,
+   "pourquoi": "Méryde de la quête 1406, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2122,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7784,
+   "pourquoi": "Méryde de la quête 1407, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2123,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7788,
+   "pourquoi": "Méryde de la quête 1408, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2124,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7792,
+   "pourquoi": "Méryde de la quête 1409, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2125,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7796,
+   "pourquoi": "Méryde de la quête 1410, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2126,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7800,
+   "pourquoi": "Méryde de la quête 1411, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2127,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7804,
+   "pourquoi": "Méryde de la quête 1412, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2128,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7808,
+   "pourquoi": "Méryde de la quête 1413, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2129,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7812,
+   "pourquoi": "Méryde de la quête 1414, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2130,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7816,
+   "pourquoi": "Méryde de la quête 1415, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2131,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7820,
+   "pourquoi": "Méryde de la quête 1416, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2132,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7824,
+   "pourquoi": "Méryde de la quête 1417, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 2133,
+   "cartes": [
+    101453313,
+    101453315,
+    101453317,
+    101453319
+   ],
+   "apres": 7828,
+   "pourquoi": "Méryde de la quête 1418, apparaît dans la salle de la saison après la prière (D1b-235)"
+  },
+  {
+   "npc": 1470,
+   "cartes": [
+    76283906
+   ],
+   "apres": 0,
+   "pourquoi": "quête 757 (D1b-235, lot H) : objectif et guide : Capitaine Hébreuze sur la plage de la baie Tarad [-55,36] ; carte 76283906 [-55,36] « Tarada Bay » (l'autre carte, 75762689, est le Cratère Mopyle)."
+  },
+  {
+   "npc": 1457,
+   "cartes": [
+    76289546
+   ],
+   "apres": 0,
+   "pourquoi": "quête 758 (D1b-235, lot H) : guide : Pikie en [-44,44] ; le guide de 759 met Juju et « Pinkie » au Bar Akouda en [-44,44] (consommables) ; carte 76289546 [-44,44] « Bar Racuda »."
+  },
+  {
+   "npc": 1456,
+   "cartes": [
+    76289546
+   ],
+   "apres": 0,
+   "pourquoi": "quête 759 (D1b-235, lot H) : guide : en [-44,44] entrer dans le Bar Akouda et parler à Juju ; carte intérieure 76289546 [-44,44] « Bar Racuda »."
+  },
+  {
+   "npc": 101,
+   "cartes": [
+    88081158
+   ],
+   "apres": 0,
+   "pourquoi": "quête 936 (D1b-235, lot H) : objectif et guide : Loopine en [2,17] ; carte 88081158 [2,17] Bord de la forêt maléfique (l'autre carte, 54526993, est classée « La Bourgade », sans rapport)."
+  },
+  {
+   "npc": 5225,
+   "cartes": [
+    68552707
+   ],
+   "apres": 0,
+   "pourquoi": "quête 2108 (D1b-235, lot H) : guide : Cosili change de place dans l'enceinte du château d'Amakna selon l'heure ([3,-4], [5,-4], [2,-5]…) ; même carte que la liaison talk de l'objectif 15626 (lot F) : 68552707 [3,-4]."
+  },
+  {
+   "npc": 1518,
+   "cartes": [
+    85985792
+   ],
+   "apres": 0,
+   "pourquoi": "quête 849 (D1b-235, lot H) : objectif et guide : Glugubrr dans sa cabane en [-28,-88] ; des deux cartes à ces coordonnées, 85985792 est de la série des intérieurs de Nowel (8598xxxx, comme l'atelier 85986816) ; l'extérieur est 66"
+  },
+  {
+   "npc": 307,
+   "cartes": [
+    217058304
+   ],
+   "apres": 0,
+   "pourquoi": "quête 433 (D1b-235, lot H) : guide : Tabach à la taverne de la Bagrutte [-29,-59] ; carte 217058304 [-29,-59] « Bagrutte Inn »."
+  },
+  {
+   "npc": 309,
+   "cartes": [
+    217055234
+   ],
+   "apres": 0,
+   "pourquoi": "quête 434 (D1b-235, lot H) : guide : Ybaul à la Taverne Alakarte [-36,-58] ; carte 217055234 [-36,-58] (auberge, avec Agatha Lakarte)."
+  },
+  {
+   "npc": 308,
+   "cartes": [
+    217055232
+   ],
+   "apres": 0,
+   "pourquoi": "quête 435 (D1b-235, lot H) : guide : Aigurraf le Greffier à la taverne de la Tabasse [-35,-55] ; carte 217055232 [-35,-55], seule auberge à ces coordonnées."
+  },
+  {
+   "npc": 2996,
+   "cartes": [
+    214433794,
+    214434818,
+    219416064,
+    214696960
+   ],
+   "apres": 0,
+   "pourquoi": "quête 436 (D1b-235, lot H) : guide : Lache Welesa en [-23,34] (La Marmite) ; carte non précisée : les quatre cartes de La Marmite à ces coordonnées (Entrailles de Brâkmar exclue)."
+  },
+  {
+   "npc": 2997,
+   "cartes": [
+    214696966
+   ],
+   "apres": 0,
+   "pourquoi": "quête 437 (D1b-235, lot H) : guide : Avoranfist à la taverne de la misère [-21,39] ; carte 214696966 [-21,39] « Misery Inn »."
+  },
+  {
+   "npc": 2998,
+   "cartes": [
+    214696962
+   ],
+   "apres": 0,
+   "pourquoi": "quête 438 (D1b-235, lot H) : guide : Paul Hitik à la taverne Atolmond [-27,33] ; carte 214696962 [-27,33] « Atolmond Inn »."
+  },
+  {
+   "npc": 1519,
+   "cartes": [
+    85984770
+   ],
+   "apres": 0,
+   "pourquoi": "quête 850 (D1b-235, lot H) : objectif et guide : Redolphe dans sa cabane en [-33,-91] ; 85984770 est l'intérieur (série 8598xxxx), l'extérieur 66061059. À vérifier."
+  },
+  {
+   "npc": 932,
+   "cartes": [
+    90181632
+   ],
+   "apres": 0,
+   "pourquoi": "quête 237 (D1b-235, lot H) : objectif en [-55,4] ; guide : on est téléporté dans un mini-donjon et l'on trouve Jean Nauh au bout ; le Laboratoire caché [-55,4] a 5 salles, la dernière « Exit » 90181632. À vérifier."
+  },
+  {
+   "npc": 2851,
+   "cartes": [
+    147981057,
+    149947394
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1618 (D1b-235, lot H) : guide : en [-15,-16] parler au petit Arbabra devant la maison abandonnée ; deux cartes Bois des Arak-haï à ces coordonnées, les deux mises."
+  },
+  {
+   "npc": 1243,
+   "cartes": [
+    58465798,
+    54176548
+   ],
+   "apres": 0,
+   "pourquoi": "quête 614 (D1b-235, lot H) : objectif et guide : Capitaine Gneux dans son phare en [-85,-36] ; deux cartes à ces coordonnées (58465798 à un élément, sans doute l'intérieur ; 54176548 l'extérieur), les deux mises."
+  },
+  {
+   "npc": 1348,
+   "cartes": [
+    54792207
+   ],
+   "apres": 0,
+   "pourquoi": "quête 643 (D1b-235, lot H) : objectif et guide : Ghislaine dans sa petite maison en [-81,-40] ; 54792207 est l'intérieur (série 5479xxxx comme la taverne 54791183), l'extérieur 54174504."
+  },
+  {
+   "npc": 3096,
+   "cartes": [
+    161218568
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1695 (D1b-235, lot H) : guide : Kantik en [-1,-4] ; carte de l'objectif 10590 de la même quête (Rapporter les étincelles à Kantik) : 161218568 [-1,-4], déjà prise par la liaison du lot F."
+  },
+  {
+   "npc": 4618,
+   "cartes": [
+    101193730
+   ],
+   "apres": 0,
+   "pourquoi": "quête 2034 (D1b-235, lot H) : guide : Halouine dans la dernière salle du donjon Potager d'Halouine ; l'objectif 14468 donne la carte 1193730 (absente du monde) et l'objectif 14447 de la même quête (lui remettre la Citwouille) la c"
+  },
+  {
+   "npc": 1113,
+   "cartes": [
+    142086660,
+    165155844
+   ],
+   "apres": 0,
+   "pourquoi": "quête 260 (D1b-235, lot H) : guide : Gueurle, chef du convoi, en [-29,-46] (142086660), puis sur la dernière carte du trajet en [-6,-31] (165155844) ; la carte de l'objectif, 134431, est absente du monde."
+  },
+  {
+   "npc": 1322,
+   "cartes": [
+    54172454
+   ],
+   "apres": 0,
+   "pourquoi": "quête 631 (D1b-235, lot H) : objectif et guide : le Docker enrubé en [-77,-38] ; carte extérieure du port 54172454 (les deux autres sont la taverne)."
+  },
+  {
+   "npc": 1520,
+   "cartes": [
+    85983746
+   ],
+   "apres": 0,
+   "pourquoi": "quête 851 (D1b-235, lot H) : objectif et guide : le Cafard Fadet dans sa cabane en [-37,-87] ; 85983746 est l'intérieur (série 8598xxxx), l'extérieur 66192897. À vérifier."
+  },
+  {
+   "npc": 1541,
+   "cartes": [
+    156169,
+    25427968,
+    25428225,
+    25428226,
+    88604680,
+    88604682,
+    88605704,
+    88606728
+   ],
+   "apres": 0,
+   "pourquoi": "quête 867 (D1b-235, lot H) : guide : sur l'île d'Otomaï en [-49,9] parler au Docteur Erbaf ; 8 cartes Plage de Corail à ces coordonnées, sans indice de laquelle : toutes mises."
+  },
+  {
+   "npc": 1290,
+   "cartes": [
+    54531097,
+    54532121
+   ],
+   "apres": 0,
+   "pourquoi": "quête 577 (D1b-235, lot H) : objectif et guide : Valy Domidat, bricoleur de la Bourgade, en [-75,-38] ; les deux intérieurs à ces coordonnées (série 5453xxxx), 54531097 abritant Francky (1291) ; l'extérieur 54171430 exclu."
+  },
+  {
+   "npc": 3599,
+   "cartes": [
+    173539841,
+    173934340
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1813 (D1b-235, lot H) : guide : l'Érudit Cactoblongo en [14,-64] ; deux cartes Territoire Cacterre à ces coordonnées, les deux mises."
+  },
+  {
+   "npc": 1300,
+   "cartes": [
+    55836672,
+    54165815
+   ],
+   "apres": 0,
+   "pourquoi": "quête 583 (D1b-235, lot H) : client : Waldos FieldChester Potcobble est donneur de 620 sur 55836672 et de 1286 sur 54165815 (datos quests, givers), toutes deux en [-64,-55] Lac gelé comme le dit le guide."
+  },
+  {
+   "npc": 1521,
+   "cartes": [
+    85985794
+   ],
+   "apres": 0,
+   "pourquoi": "quête 852 (D1b-235, lot H) : objectif et guide : Oogie Betty dans sa cabane en [-35,-89] ; 85985794 est l'intérieur (série 8598xxxx), l'extérieur 66192129. À vérifier."
+  },
+  {
+   "npc": 4734,
+   "cartes": [
+    195299340
+   ],
+   "apres": 0,
+   "pourquoi": "quête 2055 (D1b-235, lot H) : guide : parler au Chef Glutin Tapageur ; l'objectif donne la carte 1195299340 (absente du monde) ; sans le 1 de tête c'est 195299340 [-31,-85] Havre de Nowel, où est posé Groocse (4768) qui mène cette"
+  },
+  {
+   "npc": 770,
+   "cartes": [
+    167381514
+   ],
+   "apres": 0,
+   "pourquoi": "quête 314 (D1b-235, lot H) : guide : Nikos Monote devant son embarcation en [-36,-10] (une fois [-36,-9], aucune carte) ; carte 167381514 [-36,-10] Baie de Cania ; la carte de l'objectif, 149769, est absente du monde."
+  },
+  {
+   "npc": 956,
+   "cartes": [
+    156169,
+    25427968,
+    25428225,
+    25428226,
+    88604680,
+    88604682,
+    88605704,
+    88606728
+   ],
+   "apres": 0,
+   "pourquoi": "quête 640 (D1b-235, lot H) : objectif et guide : Kimiya en [-49,9] (zaap -46,18) ; 8 cartes Plage de Corail à ces coordonnées : toutes mises."
+  },
+  {
+   "npc": 2291,
+   "cartes": [
+    126091544
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1475 (D1b-235, lot H) : guide : l'Esclave Affamée en [-5,-53] ; seule carte à ces coordonnées : 126091544."
+  },
+  {
+   "npc": 3112,
+   "cartes": [
+    88081687,
+    99353600
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1709 (D1b-235, lot H) : guide : Chabruti en [3,0] ; les deux cartes Village d'Amakna à ces coordonnées (les 12 autres sont d'autres mondes) ; à vérifier."
+  },
+  {
+   "npc": 1371,
+   "cartes": [
+    54171467
+   ],
+   "apres": 0,
+   "pourquoi": "quête 683 (D1b-235, lot H) : objectif en [-75,-75] (le guide de 669 met aussi Aimé Ryckeno au village enseveli [-75,-75]) ; carte 54171467, seule du Village enseveli (les autres sont la Tanière Givrefoux)."
+  },
+  {
+   "npc": 1370,
+   "cartes": [
+    54172489,
+    59509764
+   ],
+   "apres": 0,
+   "pourquoi": "quête 596 (D1b-235, lot H) : objectif et guide : Père Doby en [-77,-73] ; deux cartes (Village enseveli, Cavernes des Givrefoux), les deux mises."
+  },
+  {
+   "npc": 1379,
+   "cartes": [
+    57148161
+   ],
+   "apres": 0,
+   "pourquoi": "quête 678 (D1b-235, lot H) : guide : Lulu Cotte dans la première salle du donjon de l'Obsidiantre ; carte 57148161 « The Obsidemon's Hypogeum - First Room »."
+  },
+  {
+   "npc": 1405,
+   "cartes": [
+    62129672
+   ],
+   "apres": 0,
+   "pourquoi": "quête 598 (D1b-235, lot H) : objectif en [-63,-75] ; guide : en parlant à Willy La Bille, Maya apparaît sur la carte ; Willy (1394) posé sur 62129672 [-63,-75]."
+  },
+  {
+   "npc": 3795,
+   "cartes": [
+    179307521
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1850 (D1b-235, lot H) : guide : en [-65,29] parler à Dentel Castor ; carte extérieure 179307521 Nimotopia (les trois autres sont le sanctuaire et deux salles de Rainikron)."
+  },
+  {
+   "npc": 2431,
+   "cartes": [
+    129764354,
+    129762304
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1511 (D1b-235, lot H) : guide : l'Orpailleur clandestin en [-7,-4] ou [-9,-5] (il bouge) ; cartes Retraite des Éternels (Enutrosor) à ces coordonnées : 129764354 et 129762304."
+  },
+  {
+   "npc": 2758,
+   "cartes": [
+    144573698,
+    145491968,
+    144968704
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1602 (D1b-235, lot H) : cartes des objectifs « Aller voir le Crapaud temporel » de la quête (9353/9355 : 144573698, 9357 : 145491968, 9360 : 144968704)."
+  },
+  {
+   "npc": 3308,
+   "cartes": [
+    90702336
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1746 (D1b-235, lot H) : guide : l'attaque a lieu en retournant voir Skaille en [11,25], puis « parlez à votre agresseur » (l'Adepte des Profondeurs) ; seule carte à ces coordonnées : 90702336. À vérifier."
+  },
+  {
+   "npc": 3333,
+   "cartes": [
+    88084998
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1752 (D1b-235, lot H) : guide : le Colonel Ilkor dans la péninsule des gelées, « Allez en [10,29] » ; carte 88084998 [10,29] Péninsule des gelées."
+  },
+  {
+   "npc": 5315,
+   "cartes": [
+    202115594
+   ],
+   "apres": 0,
+   "pourquoi": "quête 2113 (D1b-235, lot H) : guide : en Galère de Servitude [0,0], on parle à l'Artefact enchaîné puis à l'Âme prisonnière de Draconiros au même endroit ; l'Artefact enchaîné (5309) est posé sur 202115594 « Inside of the Figurehe"
+  },
+  {
+   "npc": 6000,
+   "cartes": [
+    204998144
+   ],
+   "apres": 0,
+   "pourquoi": "quête 2160 (D1b-235, lot H) : guide : « Rendez-vous en [20,-23] pour parler à la Kwamabie » ; seule carte : 204998144 Akwadala."
+  },
+  {
+   "npc": 1464,
+   "cartes": [
+    76285443
+   ],
+   "pourquoi": "Quête 758 : objectif et guide : G.O. Lozie en [-52,37] ; deux cartes à ces coordonnées, 76285443 « Forêt des Strates » est de la même série 7628xxxx que les autres PNJ de Vulkania de cette quête (Cortek 76285958, Seb Hultur 76284934, Nevark 76288008), l'autre (75760646 Cratère Nehr) non. (D1b-235 lot R)"
+  },
+  {
+   "npc": 4808,
+   "cartes": [
+    106434562,
+    197398530,
+    197660674,
+    196345858
+   ],
+   "pourquoi": "Quête 2058 : guide : on lui parle à la fin du donjon de sa tranche puis en [-4,-5] ; les objectifs liés « Retrouver l'intendante » portent les trois fins de donjon (106434562, 197398530, 197660674) et « Amener les ressources » la carte 196345858 [-4,-5]. (D1b-235 lot R)"
+  },
+  {
+   "npc": 851,
+   "cartes": [
+    104861185
+   ],
+   "pourquoi": "Quête 177 : objectif et guide : Bworkcine dans sa hutte en [-3,11!] ; la porte 478512 de la carte extérieure 104072709 mène à 104861185, l'intérieur (hutte) du Village des Bworks. (D1b-235 lot R)"
+  },
+  {
+   "npc": 1587,
+   "cartes": [
+    99091983
+   ],
+   "pourquoi": "Quête 920 : guide : descendre par la statue (88083719 → 99090959), passer la porte wabbit (→ 99091983) puis cliquer la grosse statue du fond, et l'Espwit apparaît ; l'objectif lié 5603 met ce clic sur 99091983. (D1b-235 lot R)",
+   "apres": 5603
+  },
+  {
+   "npc": 5294,
+   "cartes": [
+    95684099,
+    88605700,
+    54537239,
+    183768074
+   ],
+   "pourquoi": "Quête 2099 : guide : parler au Boufton onirique du lieu de repos où l'on se trouve (château d'Allister [4,-6], maison d'Otomaï [-55,15], hôtel de ville de Frigost [-77,-42], temple Sadida [-1,9]) ; ce sont les quatre cartes des marques et des combats d'Horlemar de la quête. (D1b-235 lot R)"
+  },
+  {
+   "npc": 5470,
+   "cartes": [
+    54534169,
+    54535193,
+    54536217
+   ],
+   "pourquoi": "Quête 2135 : guide : Richard Hue se trouve à la Taverne d'Argent en [-77,-44] ; la salle n'est pas dite, donc les trois salles de la taverne (« Silver Tavern », entrée par la porte de 54172460). (D1b-235 lot R)"
+  },
+  {
+   "npc": 1275,
+   "cartes": [
+    55836672
+   ],
+   "pourquoi": "Quête 555 : objectif et guide : Kyrie Lawache à l'entrée du donjon Mansot en [-64,-55] ; 55836672 est la carte d'entrée du donjon (DungeonData 55, entrees_donjons.json). (D1b-235 lot R)"
+  },
+  {
+   "npc": 1352,
+   "cartes": [
+    54534169,
+    54535193,
+    54536217
+   ],
+   "pourquoi": "Quête 634 : objectif et guide : Vieux Capoué en [-77,-44], qui accepte de faire connaissance « autour d'un verre » ; les trois salles de la Taverne d'Argent à ces coordonnées (salle non précisée). (D1b-235 lot R)"
+  },
+  {
+   "npc": 3579,
+   "cartes": [
+    173937152,
+    173539840,
+    173936388
+   ],
+   "pourquoi": "Quête 1815 : cartes des objectifs 11871/11878 (173937152, la Pikantina [15,-64] du guide) et 11883 (173936388, la mine de Méteur) ; pour 11880/11882 le guide le fait rejoindre la carte de Tolerro, liée sur 173539840 (objectif 11879). (D1b-235 lot R)"
+  },
+  {
+   "npc": 1308,
+   "cartes": [
+    54162771
+   ],
+   "pourquoi": "Quête 592 : objectifs 3932/3830 en [-58,-83] (récifs du nord où l'on emmène l'âme) ; seule carte extérieure du Berceau d'Alma à ces coordonnées. Le 3832 (sortie du mini-donjon) peut demander une autre carte, non prouvée. (D1b-235 lot R)",
+   "apres": 3829
+  },
+  {
+   "npc": 1381,
+   "cartes": [
+    54532127
+   ],
+   "pourquoi": "Quête 608 : objectif et guides : Mamie Rexpress en [-77,-45], à l'épicerie où elle remplace Ernest Laye ; Ernest Laye est posé sur 54532127, l'intérieur à ces coordonnées. (D1b-235 lot R) ; guide : ramener la caisse à Mamie Rexpress en [-77,-45] ; même épicerie 54532127 (Ernest Laye posé) que pour la quête 608. (D1b-235 lot R)"
+  },
+  {
+   "npc": 1263,
+   "cartes": [
+    54534161,
+    54789135
+   ],
+   "pourquoi": "Quête 595 : objectif 4479 et guide : Quentin Flush dans la taverne en [-81,-41] ; 54789135 « Lisa Kaya's Tavern ». Ses objectifs à la milice [-76,-42] (4483-4489) restent sans carte (voir non placés). (D1b-235 lot R) ; objectif et guide : Quentin Flush dans la taverne de Lisa Kaya en [-81,-41] ; carte 54789135 « Lisa Kaya's Tavern ». (D1b-235 lot R) ; ajout (même quête) : Quentin Flush à la milice (objectifs 4483, 4485, 4488, 4489), même pièce que Bonnie Barrow : 54534161, découverte par l'objectif 4482 ; sa carte de la taverne 54789135 reste (lot R). (D1b-235 lot U)"
+  },
+  {
+   "npc": 1383,
+   "cartes": [
+    59770888,
+    59771912
+   ],
+   "pourquoi": "Quête 683 : objectif et guide : Salah Connol à la taverne du Dernier Refuge [-78,-75] ; les deux salles « Last Chance Saloon » (entrée 59770888 depuis 54173003, puis 59771912), salle non précisée. (D1b-235 lot R) ; objectif et guide : Salah Connol dans la taverne du Dernier Refuge [-78,-75] ; mêmes deux salles « Last Chance Saloon ». (D1b-235 lot R)"
+  },
+  {
+   "npc": 2660,
+   "cartes": [
+    144707846
+   ],
+   "pourquoi": "Quête 1586 : guide : se rendre devant le Gardien de l'Horologium ; c'est le gardien du donjon 86, carte d'entrée 144707846 [7,-2] (DungeonData, entrees_donjons.json). (D1b-235 lot R)"
+  },
+  {
+   "npc": 5840,
+   "cartes": [
+    207094785,
+    207095812,
+    207095302
+   ],
+   "pourquoi": "Quête 2180 : guide : l'esprit se trouve à l'une des tombes anonymes [38,-46], [40,-43], [39,-41], la bonne étant au hasard ; les trois cartes des tombes de l'objectif lié 16907. (D1b-235 lot R)",
+   "apres": 16907
+  },
+  {
+   "npc": 986,
+   "cartes": [
+    158860291
+   ],
+   "pourquoi": "Quête 320 : guide : insulter Tequelest au cimetière de Bonta en [-19,-59] ; seule carte à ces coordonnées, 158860291 Cimetière des Héros. (D1b-235 lot R)"
+  },
+  {
+   "npc": 3047,
+   "cartes": [
+    216795653
+   ],
+   "pourquoi": "Quête 331 : carte des objectifs 3118, 3119, 3122 (216795653 [-21,36] Entrailles de Brâkmar) ; l'objectif 3129 porte 29622272, carte absente du monde, non posée. (D1b-235 lot R)"
+  },
+  {
+   "npc": 3878,
+   "cartes": [
+    172755456
+   ],
+   "pourquoi": "Quête 1862 : guide : parler au Bwork Mercenaire à droite en [-14,22] ; seule carte à ces coordonnées 172755456 (celle de l'objectif lié 12541) ; la carte de l'objectif, 172493319, est absente du monde. (D1b-235 lot R)"
+  },
+  {
+   "npc": 2539,
+   "cartes": [
+    138152449
+   ],
+   "pourquoi": "Quête 1556 : guide : après s'être caché dans la pièce voisine, revenir dans la première pièce chez Baal Hans où les Vauriens attaquent ; l'objectif 8888 fait découvrir 138152449 [4,0], où Baal Hans est posé. (D1b-235 lot R)",
+   "apres": 8888
+  },
+  {
+   "npc": 2665,
+   "cartes": [
+    144445702
+   ],
+   "pourquoi": "Quête 1581 : guide : l'agent Colle se trouve à l'entrée de l'Oeil de Vortex ; carte d'entrée du donjon 87 : 144445702 [7,-7] Lendemains incertains (DungeonData). (D1b-235 lot R)"
+  },
+  {
+   "npc": 3309,
+   "cartes": [
+    90703360
+   ],
+   "pourquoi": "Quête 1746 : guide : chez le Mage Hellan en [13,25], le Mage annonce que des gardes sont là et l'on parle au Sergent ; carte du Mage (objectif 11135) 90703360, seule à ces coordonnées. (D1b-235 lot R)"
+  },
+  {
+   "npc": 3262,
+   "cartes": [
+    170132490
+   ],
+   "pourquoi": "Quête 1747 : guide : depuis la prison, Pollie et le Prêtre en jaune se trouvent dans la salle où l'on est mené ; le combat qui suit la discussion (objectif 11209) porte la carte 170132490, la prison de la Ville submergée. (D1b-235 lot R)"
+  },
+  {
+   "npc": 3353,
+   "cartes": [
+    117964800
+   ],
+   "pourquoi": "Quête 1766 : guide : parler à Paula Rice sur l'île de Kartonpath [21,8] ; seule carte extérieure à ces coordonnées 117964800, où l'objectif lié 11299 la met déjà. (D1b-235 lot R)"
+  },
+  {
+   "npc": 4070,
+   "cartes": [
+    185077248
+   ],
+   "pourquoi": "Quête 1907 : guide : l'huissier apparaît dans la salle d'attente de la Citadelle après avoir parlé aux mânes ; objectifs liés 13052/13053 sur 185077248 « Citadel Waiting Room ». (D1b-235 lot R)"
+  },
+  {
+   "npc": 4951,
+   "cartes": [
+    198443010
+   ],
+   "pourquoi": "Quête 2081 : guide : cliquer le socle au centre de la carte [-84,-16] pour rejoindre la déesse ; le socle 517292 de 197918722 mène à 198443010 [-85,-16] (graphe du client). (D1b-235 lot R)",
+   "apres": 15020
+  },
+  {
+   "npc": 5320,
+   "cartes": [
+    202901510
+   ],
+   "pourquoi": "Quête 2114 : guide : téléporté dans le passé dans la Tour des Voyageurs Dimensionnels pour parler à Pandora ; la montre du retour n'est utilisable que sur 202901510 [-22,-24] (condition Pm), carte du passé où l'on rejoint Pandora. (D1b-235 lot R)"
+  },
+  {
+   "npc": 5942,
+   "cartes": [
+    205259265
+   ],
+   "pourquoi": "Quête 2158 : guide : parler à Wujinsha dans la grotte aux Calliglyphes [23,-25] ; carte de la grotte 205259265 (objectifs 16962 et 16963 liés). (D1b-235 lot R)"
+  },
+  {
+   "npc": 5570,
+   "cartes": [
+    207618048
+   ],
+   "pourquoi": "Quête 2200 : carte de l'objectif 16978 (207618048 Croisée des mondes [21,-33]) ; le guide met aussi la première rencontre (16974) dans l'éther, à deux cartes à gauche du réceptacle, même carte. (D1b-235 lot R)"
+  },
+  {
+   "npc": 5961,
+   "cartes": [
+    211290112,
+    211291136
+   ],
+   "pourquoi": "Quête 2202 : guide : Keltra apparaît dans le jardin secret après le clic sur le rocher ; ce clic est lié sur les deux cartes du jardin [21,-33] (211290112, 211291136). (D1b-235 lot R)",
+   "apres": 17067
+  },
+  {
+   "npc": 6400,
+   "cartes": [
+    185074176,
+    219938824
+   ],
+   "pourquoi": "Quête 2420 : guide : à l'entrée d'Externam, le médaillon guide Allisterine ; objectifs liés 18306/18307 sur 185074176 « Gates of Onekros ». (D1b-235 lot R) ; guide : après le combat des Cavaliers on reparle à Allisterine ; ce combat se lance au Long Descendre, carte 219938824 de l'objectif lié 18309. (D1b-235 lot R)",
+   "apres": 18307
+  },
+  {
+   "npc": 6921,
+   "cartes": [
+    227281156
+   ],
+   "pourquoi": "Quête 2477 : guide : Pier Osh devant les portes de la caverne de Cire Momore en [36,-70], avec le Craqueboule de Cendrepierre ; Craqueboule posé sur 227281156 [36,-70], carte de l'objectif suivant. (D1b-235 lot R)"
+  },
+  {
+   "npc": 852,
+   "cartes": [
+    104861185
+   ],
+   "pourquoi": "Quête 177 : guide gobmichet-vibre-pour-gobrose.md : Gobrose est dans la hutte de Bworkcine en [-3,11!] (on lui parle juste après avoir payé Bworkcine, puis après le combat des pious) ; 104861185 est l'intérieur de la hutte, déjà la carte de Bworkcine (851) pour cette quête. (D1b-235 lot U)"
+  },
+  {
+   "npc": 1588,
+   "cartes": [
+    99091983
+   ],
+   "pourquoi": "Quête 920 : guide guewwe-et-paix.md : à la fin du combat contre l'Espwit Wabbit Affamé, reparler à l'Espwit de Gésa au fond du Grand Terrier [7,16] ; même salle 99091983 que l'Espwit Wabbit Affamé (1587) de cette quête, après le combat 5606. (D1b-235 lot U)",
+   "apres": 5606
+  },
+  {
+   "npc": 1628,
+   "cartes": [
+    101450249,
+    101450251,
+    101451273,
+    101452297,
+    101453321
+   ],
+   "pourquoi": "Quête 953 : client (pas de guide de quête) : objectif en [-4,-24] ; les guides presence-d-esprits.md, qui-nous-protege-du-protecteur.md, mise-a-jour-271.md placent Xanamla au Bibliotemple / sanctuaire de l'Almanax en [-4,-24] sans dire la salle : les cinq cartes « Temple of Scriptures » à ces coordonnées (101450251 = salle de Théodoran Ax, objectif 5761 ; les quatre autres = antichambres des saisons avec Vermô), pas les salles des saisons. (D1b-235 lot U)"
+  },
+  {
+   "npc": 1626,
+   "cartes": [
+    101450251
+   ],
+   "pourquoi": "Quête 953 : ajout (même quête, aussi posée nulle part) : guide le-temps-des-secrets.md : Yacinthe Ax au sanctuaire de l'Almanax [-4,-24], qui renvoie à la pile de livres en bas de la même salle ; ce clic (objectif 15056, quête 2083) est sur 101450251. (D1b-235 lot U)"
+  },
+  {
+   "npc": 1252,
+   "cartes": [
+    54534161
+   ],
+   "pourquoi": "Quête 595 : guide a-qui-profite-le-boufmouth.md : à la milice [-76,-42], Clyde (posé sur 54534159) dit que Quentin est avec Bonnie Barrow dans la pièce derrière lui à droite ; la quête fait justement découvrir la carte 54534161 (objectif 4482) entre Clyde (4481) et Quentin/Bonnie (4483-4486). (D1b-235 lot U) ; guide full-contact.md : Bonnie Barrow à la milice en [-76,-42] ; même pièce 54534161 que pour la quête 595 (découverte par l'objectif 4482, derrière Clyde). (D1b-235 lot U)"
+  },
+  {
+   "npc": 1012,
+   "cartes": [
+    216530946
+   ],
+   "pourquoi": "Quête 291 : guide attaque-a-retardement.md : Kapi Taigne au sous-sol de la milice de Brâkmar [-25,33] ; 216530946 [-25,33] est la carte d'objectif de la quête 352 où le guide le-trou-duk.md le met aussi au sous-sol de la milice (liaison lot D). (D1b-235 lot U)"
+  },
+  {
+   "npc": 5632,
+   "cartes": [
+    207884288
+   ],
+   "pourquoi": "Quête 2155 : guide l-equilibre-des-forces.md : le donjon Dojo du Vent fini, ne pas sortir et parler à Hanshi ; la carte de l'objectif (7884290) n'existe pas ; 207884288 est la dernière salle du Dojo du Vent (dungeons.json n°122, entrée 209191685 = objectif 16510, boss 6212 = objectif 16507), carte déjà prise par le lot E pour l'objectif 16509. (D1b-235 lot U)",
+   "apres": 16507
+  },
+  {
+   "npc": 2658,
+   "cartes": [
+    143917569
+   ],
+   "pourquoi": "Quête 1586 : guide la-vie-lhormonde-et-le-reste.md : à la fin du donjon Horologium de XLII, parler à XLII ; le donjon n'a qu'une salle, 143917569 (dungeons.json n°86, boss 3849 = objectif 9320, entrée 144707846 où est déjà le Gardien 2660). (D1b-235 lot U)",
+   "apres": 9320
+  },
+  {
+   "npc": 3603,
+   "cartes": [
+    173540352,
+    173934338,
+    173935362
+   ],
+   "pourquoi": "Quête 1813 : guide taper-ou-parler-il-faut-choisir.md : Ancien Cactana en [15,-65] ; trois cartes Territoire Cacterre à ces coordonnées (les autres sont la Caverne d'El Piko), salle non dite : les trois, comme l'Érudit Cactoblongo (3599, lot H, deux cartes). (D1b-235 lot U)"
+  },
+  {
+   "npc": 3604,
+   "cartes": [
+    173539844,
+    173938436,
+    175112192
+   ],
+   "pourquoi": "Quête 1813 : ajout (même quête, aussi posé nulle part) : guide : Jeune Pampactus en [14,-61] ; les trois cartes Territoire Cacterre à ces coordonnées (dont la mine Mynol 173938436), salle non dite : les trois. (D1b-235 lot U)"
+  },
+  {
+   "npc": 4530,
+   "cartes": [
+    194774022,
+    194775042
+   ],
+   "pourquoi": "Quête 2013 : guide la-bible-des-rancunes.md : Shea en [-66,-70] ; les deux seules cartes à ces coordonnées (Royaume des Martegel), rien ne dit laquelle : les deux. (D1b-235 lot U)"
+  },
+  {
+   "npc": 4960,
+   "cartes": [
+    196083724,
+    196084748,
+    204211202,
+    204215300
+   ],
+   "pourquoi": "Quête 2083 : guide le-temps-des-secrets.md : Fraouctor dans l'Horloge de Xélor (dès l'arrivée, puis « la map du haut ») ; les quatre cartes de la sous-zone 921 Horloge de Xélor (196084748 est au-dessus de 196083724 d'après MapScrolls). ATTENTION : aucune InteractiveTeleport ne mène à ces cartes (l'horloge du temple 183763982 ne téléporte pas dedans), à régler à part. (D1b-235 lot U)"
+  },
+  {
+   "npc": 5986,
+   "cartes": [
+    211290112,
+    211291136
+   ],
+   "pourquoi": "Quête 2202 : guide en-ce-jardin-qui-nous-unit.md : après le combat contre le reflet (jardin paradoxal), parler au dragon Imagirorukam qui a repris sa vraie apparence ; son dialogue (5986) parle du jardin et propose de « quitter le jardin » ; les deux cartes du jardin [21,-33], comme Keltra (5961, lot R). (D1b-235 lot U)",
+   "apres": 17069
+  },
+  {
+   "npc": 1167,
+   "cartes": [
+    134223876
+   ],
+   "pourquoi": "Gi Jaws de la quête 424 (objectif 3133) : le guide dit « Partez pour Srambad et allez en [8,4]. Parlez à Gi Jaws » ; une seule carte de Srambad (zone 54) en [8,4] : 134223876, Ruelles des Eaux-Suaires. (D1b-235 lot 5)",
+   "apres": 1693
+  },
+  {
+   "npc": 5423,
+   "cartes": [
+    173016577
+   ],
+   "pourquoi": "Dek de la quête 2131 (objectif 16052) : le guide dit « Allez voir Dek en [-27,17] » ; seule carte extérieure en [-27,17] : 173016577, Désolation de Sidimote. Source : guide un-pouvoir-merydique.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 5424,
+   "cartes": [
+    190843392
+   ],
+   "pourquoi": "Jébédaï de la quête 2131 (objectif 16053) : le guide dit « Allez voir Jébédaï en [2,-14] » ; une seule carte en [2,-14] : 190843392, Cimetière d'Astrub. Source : guide un-pouvoir-merydique.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 5290,
+   "cartes": [
+    134913
+   ],
+   "pourquoi": "Grüg de la quête 2131 (objectif 16054) : le guide dit « Allez voir Grüg en [-7,-1] devant l'ancien donjon des familiers » ; carte extérieure des Marécages nauséabonds en [-7,-1] : 134913. Source : guide un-pouvoir-merydique.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 5422,
+   "cartes": [
+    140641537
+   ],
+   "pourquoi": "Inkola de la quête 2131 (objectif 16055) : le guide dit « Allez voir Inkola en [-85,-59] » ; seule carte extérieure en [-85,-59] : 140641537, Roc des Salbatroces. Source : guide un-pouvoir-merydique.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 5425,
+   "cartes": [
+    180357120
+   ],
+   "pourquoi": "Eidnas de la quête 2131 (objectif 16056) : le guide dit « Allez voir Eidnas en [-9,29] (hors caverne, il est en haut) » ; carte hors caverne en [-9,29] : 180357120, Domaine des Fungus. Source : guide un-pouvoir-merydique.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 1256,
+   "cartes": [
+    54534169,
+    54535193,
+    54536217,
+    54172460
+   ],
+   "pourquoi": "Paul Igam de la quête 614 (objectif 3688) : le client porte les coordonnées [-77,-44], le guide dit « à l'étage » ; les cartes de la Bourgade en [-77,-44] (la taverne d'argent d'abord). Source : client + guide full-contact.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 6985,
+   "cartes": [
+    224789255
+   ],
+   "pourquoi": "« Bobby Glourson » de la quête 2475 (objectif 18863) : le guide dit « En [26,-87], récupérez le livre Les aventures de Bobby Glourson » ; une seule carte en [26,-87] : 224789255, Ephedrya. Supposée : le PNJ tient lieu du livre (aucun élément lié). Source : guide la-sorciere-exilee.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 6990,
+   "cartes": [
+    224659205
+   ],
+   "pourquoi": "« Nissun Shibo » de la quête 2475 (objectif 18868) : le guide dit « En [27,-86], récupérez le livre Le conte de Nissun Shibo » ; une seule carte en [27,-86] : 224659205, Ephedrya. Supposée : le PNJ tient lieu du livre. Source : guide la-sorciere-exilee.md. (D1b-235 lot 7)"
+  },
+  {
+   "npc": 3879,
+   "cartes": [
+    176820229
+   ],
+   "pourquoi": "Sectateur discret de la quête 1862 (objectif 12601) : le guide dit qu'après le levier de l'entrée de la tour « un Sectateur discret fait alors son apparition » ; le levier 510408 est sur 176820229 (liaison de l'objectif 12571). Il apparaît là après cet objectif. Source : guide l-entree-des-artistes.md. (D1b-235 lot 7)",
+   "apres": 12571
+  },
+  {
+   "npc": 1380,
+   "cartes": [
+    57148161
+   ],
+   "apres": 0,
+   "pourquoi": "Lebar de la quête 678 (objectifs 4185, 4187) : le guide met Surlah Taite, Lulu Cotte, Lebar et Lesson ensemble dans la première salle du donjon de l'Obsidiantre ; même carte que Lulu Cotte (1379). Source : guide chaud-du-slip.md. (D1b-235 lot 11)"
+  },
+  {
+   "npc": 1754,
+   "cartes": [
+    101450241,
+    101450243,
+    101450245,
+    101450247
+   ],
+   "apres": 6226,
+   "pourquoi": "Bryss de la quête 1065 (objectif 6227), Méryde de l'Almanax : comme les autres Mérydes, apparaît dans la salle de la saison après la prière à l'autel (6226). Supposée (pas de guide). (D1b-235 lot 11)"
+  },
+  {
+   "npc": 4076,
+   "cartes": [
+    195300364,
+    185074176
+   ],
+   "apres": 0,
+   "pourquoi": "Reine Thanatena de la quête 1908 (objectif 13064, sans carte) : les autres objectifs qui la nomment la mettent en 195300364 (Citadel Hall, Nécropole, quête 2051) et 185074176 (Gates of Onekros, quête 1915). Supposée. (D1b-235 lot 11)"
+  },
+  {
+   "npc": 4640,
+   "cartes": [
+    238683394
+   ],
+   "apres": 0,
+   "pourquoi": "Marchand de sable de la quête 2049 (objectifs 14657, 14659) : la carte de l'objectif 195559426 est une carte du client absente du monde du serveur ; le guide le met « sur la map à gauche de la map d'arrivée dans les songes » : 238683394 (Dream Market), à gauche de 238551040 (Entrance to the Well of Dreams). Supposée. Source : guide s-armer-contre-le-destin.md. (D1b-235 lot 11)"
+  },
+  {
+   "npc": 5266,
+   "cartes": [
+    201064964
+   ],
+   "apres": 15195,
+   "pourquoi": "Ralag Vivargent de la quête 2097 (objectif 15196, liaison talk réponse 50348 sur 201064964) : posé nulle part (seulement par les vagues sur 99352588, où le combat ne se lance pas) ; le guide le met dans le rêve de Valdi en [-4,8] (201064964 « Valdi's Nightmare », carte du serveur), après l'entrée dans le cauchemar (15195). Supposée. Source : guide cauchemars-premonitoires.md. (D1b-235 lot 12)"
+  },
+  {
+   "npc": 7699,
+   "cartes": [
+    236453888,
+    235405573
+   ],
+   "apres": 0,
+   "pourquoi": "quêtes 2531 et 2535 (D1b-235, lot 14) : la garde-chasse 7699, posée ailleurs (235147011, objectif 19361), est à parler sur 236453888 pour 19364 « Se défendre contre l'attaque provoquée par la garde-chasse » (liaison, carte de l'objectif) et sur 235405573 pour 19476 (objectif « parler à » de 2535, sa carte) ; le bot ne l'y voyait pas (lot 13 et 14). meme_si_pose : elle vient sur ces cartes pour qui a l'objectif en main. Supposé, source : client.",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 789,
+   "cartes": [
+    199230724
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1466 (D1b-235, lot 14) : la liaison de 8141 « En savoir plus sur le village dévasté » dit de parler à Ziho (789) au Kanojedo 199230724 [-4,24] (guide lamour-perdu-de-nabur.md) ; Ziho n'est posé nulle part. Supposé. Posé ailleurs dans le monde : meme_si_pose.",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 2399,
+   "cartes": [
+    128977924
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1507 : objectif 8500 « parler à Drayefontaine » sans carte ; supposée (web, D1b-235 lot 16) : Drayefontaine sur la carte voisine de Grabergue, [3,-3] (Carrière Aurifère, sous-zone 821 comme le donneur 128977922).",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 6536,
+   "cartes": [
+    171444230
+   ],
+   "apres": 0,
+   "pourquoi": "quête 2427 : objectif 18333 « parler à Sinane Sonotom » sans carte ; supposée (web, D1b-235 lot 16) : Sinane en [-13,41] (seule carte à ces coordonnées).",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 5456,
+   "cartes": [
+    201327619,
+    202642432
+   ],
+   "apres": 0,
+   "pourquoi": "quête 2132 : objectif 16110 « parler à l'Avatar de l'arbre de mort » sans carte ; supposée (web, D1b-235 lot 16) : toucher la racine (16109, 201327619) téléporte à la sortie de l'arbre où l'Avatar attend ; 202642432 = « Tree of Death - Exit », carte des objectifs suivants (16113-16117). Les deux cartes, faute de savoir si le clic déplace.",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 4080,
+   "cartes": [
+    183241225
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1909 : objectif 13091 « parler à Maewin » sans carte ; supposée (web, D1b-235 lot 16) : « parler aux deux déesses » en [-87,-86] (Mer Kantil) ; 183241225 = carte de l'objectif 13093 (Galaethiel 4083).",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 4082,
+   "cartes": [
+    183241225
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1909 : objectif 13092 « parler à Galaethiel » (4082) sans carte ; supposée (web, D1b-235 lot 16) : même carte que Maewin et la Galaethiel 4083 de 13093, [-87,-86].",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 2541,
+   "cartes": [
+    135269891,
+    187304450
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1934 : objectif 13417 « parler à 2541 » sans carte ; supposée (web, D1b-235 lot 16) : la suite de l'évasion aux Catacombes de Srambad [8,8] (dofuspourlesnoobs) ; 135269891 et 187304450 = cartes des objectifs 13418 et 13419 du même PNJ.",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 2802,
+   "cartes": [
+    139723266
+   ],
+   "apres": 0,
+   "pourquoi": "quête 1769 : objectifs 11345 et 11347 « parler à Septange » sans carte ; supposée (web, D1b-235 lot 16) : Septange attend « de l'autre côté du portail » de la tente de la Foire du Trool [-13,-40], carte que ni les guides ni le client ne donnent : posée sur la carte de la tente (139723266, celle du portail 11344). Approximation à revoir en jeu.",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 934,
+   "cartes": [
+    25691144
+   ],
+   "apres": 0,
+   "pourquoi": "quête 238 : objectif 971 « parler à Jeanne Morose » sans carte ; supposée (web, D1b-235 lot 16) : Jeanne est dans la 6e salle du mini-donjon du Docteur Morose, salles sans coordonnées et absentes des données : posée sur la carte du Docteur (25691144, [-52,16]). Approximation à revoir en jeu.",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 1536,
+   "cartes": [
+    68422664
+   ],
+   "apres": 0,
+   "pourquoi": "quête 862 : objectif 5407 « parler à Kana Suhkr » sans carte ; supposée (web, D1b-235 lot 17) : la fournisseuse de rhum au port de Madrestam [13,1] (dofus2.org, papycha) ; 68422664 = seule carte de la sous-zone 1 (Amakna) à ces coordonnées.",
+   "meme_si_pose": true
+  },
+  {
+   "npc": 1155,
+   "cartes": [
+    84938247
+   ],
+   "apres": 0,
+   "meme_si_pose": true,
+   "pourquoi": "quête 335 : objectif 1283 « trouver des informations sur l'emplacement de la dalle Enutrof » (liaison talk 1155) ; supposée (guide esprit-es-tu-la.md, D1b-235 lot 18) : Annapelle, femme de Grepin (1154), chez lui en [-18,8] ; 84938247 = carte de Grepin (objectif 1282)."
+  }
+ ]
+}

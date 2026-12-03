@@ -1,0 +1,186 @@
+{
+ "_comment": [
+  "Ce que les fiches de quête ne disent pas et dont le lancement a besoin (étape D1a-35).",
+  "Fait par developpement/D1a-35-quetes-a-vagues-en-jeu/essais/complements.py, puis complements2.py et complements3.py de D1a-35b : ne pas éditer à la main",
+  "sans le dire dans « pourquoi ». Clé : « <n° de quête>/<id du combat> ». Passe avant la fiche."
+ ],
+ "combats": {
+  "1943/COT-C1": {
+   "pool": [
+    5112,
+    5113,
+    5114,
+    5115
+   ],
+   "pourquoi": "vagues [1, 2, 3] sans monstres nommés (images) : groupes de la carte 186515970"
+  },
+  "2097/CAP-C1": {
+   "carte": 99352588,
+   "pool": [
+    4582,
+    4583,
+    4584
+   ],
+   "pourquoi": "carte de l'objectif 15196 dans le catalogue ; vagues [1, 2, 3] sans monstres nommés (images) : groupes de la carte 99352588 ; D1a-35b : le guide dit « des Bworks » sans leurs noms : trois Bworks du jeu (provisoire)"
+  },
+  "2097/CAP-C2": {
+   "carte": 99352588,
+   "pool": [
+    4582,
+    4583,
+    4584
+   ],
+   "pourquoi": "carte de l'objectif 15196 dans le catalogue ; combat sans vagues décrites : une seule vague, monstres des groupes de la carte 99352588 ; D1a-35b : le guide dit « des Bworks » sans leurs noms : trois Bworks du jeu (provisoire)"
+  },
+  "1585/FIL-C1": {
+   "pool": [
+    3895,
+    3896,
+    3897
+   ],
+   "pourquoi": "vagues [1, 2, 3] sans monstres nommés (images) : groupes de la carte 145228291 ; D1a-35b : Seith Curieux, Trantroa Fouinard, Trezz Envahissant (fin de combat en image du guide)"
+  },
+  "1590/DTP-C1": {
+   "pnj": 2727,
+   "pool": [
+    3379,
+    3396,
+    3407,
+    3389,
+    3866,
+    3823,
+    3412,
+    3543,
+    3869,
+    3870,
+    3867,
+    3868
+   ],
+   "pourquoi": "PNJ « Créature d'autre-temps » : homonymes [2727, 2728, 2729, 2730], le premier retenu ; vagues [1, 2, 3] sans monstres nommés (images) : groupes de la carte 144967680 ; D1a-35b : les douze de la fin de combat en image du guide ; la répartition par vague n'y est pas"
+  },
+  "2523/DER-C1": {
+   "pnj": 7707,
+   "pool": [
+    8142
+   ],
+   "pourquoi": "PNJ « Kabombz stasifié » : homonymes [7707, 7708, 7709, 7710, 7739, 7740, 7741, 7742], le premier retenu ; vagues [1, 2, 3] sans monstres nommés (images) : monstre « Kabombz stasifié » (premier homonyme)"
+  },
+  "1572/ENR-C1": {
+   "pool": [
+    3880,
+    3881,
+    3882,
+    3884
+   ],
+   "pourquoi": "vagues [1, 2, 3] sans monstres nommés (images) : groupes de la carte 144968704 ; la victoire ne ferme pas l'objectif : l'orichor se prend après un second combat, sans vagues (fiche, « non_dit ») ; D1a-35b : la victoire ferme l'objectif (le second combat, sans vagues, avec le Krosmoglob, n'a pas de fiche) ; tout clic sur la carte le lance, sans les 23 Minutes du Xélorium ni le coffre ouvert ; D1a-35b : Farfacette Agacé, Brikablak Dérangé, Gromorso Querelleur, Éklatleth Agressif (fiches en image du guide)"
+  },
+  "2489/FLO-C1": {
+   "carte": 223217173,
+   "pourquoi": "carte aux coordonnées [31,-62] (1 carte(s) à ces coordonnées, aucune dans la zone des autres cartes de la quête : la première en extérieur) ; la victoire ne ferme pas l'objectif : le guide fait reparler à Huskri après la victoire (bilan D1a-32) ; D1a-35b : la victoire ferme l'objectif (reparler à Huskri n'est pas codé, l'objectif resterait ouvert pour toujours)"
+  },
+  "1891/AUB-C1": {
+   "pool": [
+    5051,
+    5052,
+    5054,
+    5055,
+    5056,
+    5057
+   ],
+   "pourquoi": "vagues [2, 3, 4] sans monstres nommés (images) : groupes de la carte 158860805 ; D1a-35b : l'Individu 5018 n'est pas à battre (mécanique AUB-C1-M2 de la fiche) ; D1a-35b : les Vieux Chafers des fiches en image du guide",
+   "ne_comptent_pas": [
+    5018
+   ]
+  },
+  "2421/DIS-C1": {
+   "carte": 219940353,
+   "pourquoi": "carte aux coordonnées [3,1] (29 carte(s) à ces coordonnées, prise dans la zone des autres cartes de la quête [57, 78, 86, 88])"
+  },
+  "1892/CMV-C1": {
+   "pool": [
+    5051,
+    5052,
+    5054,
+    5055,
+    5056,
+    5057
+   ],
+   "pourquoi": "vagues [2, 3, 4] sans monstres nommés (images) : groupes de la carte 171444742 ; D1a-35b : l'Individu 5049 n'est pas à battre (mécanique CMV-M2 de la fiche) ; D1a-35b : les Vieux Chafers des fiches en image du guide",
+   "ne_comptent_pas": [
+    5049
+   ]
+  },
+  "2121/SDG-C1": {
+   "carte": 139992583,
+   "pourquoi": "carte de l'objectif 15967 dans le catalogue ; D1a-35b : les « 3 Kanigs » du guide, sans noms : les trois monstres kanigs du jeu (provisoire)",
+   "allies": [
+    {
+     "monstre": 6067
+    },
+    {
+     "monstre": 6068
+    },
+    {
+     "monstre": 6069
+    }
+   ]
+  },
+  "2445/RPL-C1": {
+   "pourquoi": "la victoire ne ferme pas l'objectif : le guide fait recliquer la statue après la victoire (bilan D1a-32) ; D1a-35b : la victoire ferme l'objectif (recliquer la statue n'est pas codé, l'objectif resterait ouvert pour toujours)"
+  },
+  "2414/SOS-C1": {
+   "carte": 126095642,
+   "pourquoi": "carte aux coordonnées [3,-55] (1 carte(s) à ces coordonnées, aucune dans la zone des autres cartes de la quête : la première en extérieur)"
+  },
+  "2414/SOS-C2": {
+   "carte": 99617026,
+   "pourquoi": "carte aux coordonnées [28,-12] (11 carte(s) à ces coordonnées, aucune dans la zone des autres cartes de la quête : la première en extérieur)"
+  },
+  "2414/SOS-C3": {
+   "carte": 173277185,
+   "pourquoi": "carte aux coordonnées [13,-59] (1 carte(s) à ces coordonnées, aucune dans la zone des autres cartes de la quête : la première en extérieur)"
+  },
+  "2487/CUL-C1": {
+   "mort_defaite": [
+    7392
+   ],
+   "victoire_ronde": 12,
+   "pourquoi": "D1a-35b : Simple mort = défaite ; il élimine tous les monstres au tour 12 (guide) ; D1a-35b : guide « dans 2, 4 et 7 tours » lu depuis le début du combat (1, 3, 5, 8) : lue vague après vague, la 4 tomberait au tour 14, après la fin du tour 12",
+   "tours": [
+    1,
+    3,
+    5,
+    8
+   ]
+  },
+  "2487/CUL-C2": {
+   "mort_defaite": [
+    7392
+   ],
+   "victoire_ronde": 12,
+   "pourquoi": "D1a-35b : Simple mort = défaite ; il élimine tous les monstres au tour 12 (guide)"
+  },
+  "2158/EMP-C1": {
+   "mort_defaite": [
+    6308
+   ],
+   "victoire_ronde": 11,
+   "pourquoi": "D1a-35b : Zangzang mort = défaite ; le combat est gagné après 10 tours complets (guide)"
+  },
+  "2119/AVT-C1": {
+   "pv_par_joueurs": {
+    "seul": 1500,
+    "a_quatre": 7000
+   },
+   "pourquoi": "D1a-35b : guide « 1 500 PV seul, 7 000 à 4 » : les PV de la base multipliés par cette pente au-delà d'un joueur"
+  },
+  "2091/MAL-C1": {
+   "carte": 189793289,
+   "pourquoi": "D1a-35b : la zone change selon le personnage dans le jeu (guide) ; une seule ici, Champs d'Astrub [5,-22]"
+  },
+  "2473/MAR-C1": {
+   "rejoindre": "quete",
+   "pourquoi": "D1b-84 : MAR-C1-M1, seuls ceux qui ont la quête à cette étape (ou plus loin, ou finie) entrent avec le groupe (guide, ligne 127)"
+  }
+ }
+}

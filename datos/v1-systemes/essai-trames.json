@@ -1,0 +1,125 @@
+{
+ "_lisez_moi": "Contrôle hors ligne (D1b-271) : trames fabriquées comme le bot (proto.py), relues, comparées aux champs du client. Ce n'est pas l'essai au serveur (voir cas-bot-messages-v1.json).",
+ "le": "2026-11-30",
+ "trames": [
+  {
+   "cas": "messages-v1-0001",
+   "code": "hue",
+   "trame_hexa": "2a12280a1b0a13747970652e616e6b616d612e636f6d2f68756512040a02080110ffffffffffffffffff01",
+   "racine": 2,
+   "opcode_relu": "hue",
+   "champs_relus": [
+    {
+     "n": 1,
+     "fil": 2
+    }
+   ],
+   "champs_client": {
+    "1": "huc"
+   },
+   "conforme": true
+  },
+  {
+   "cas": "messages-v1-0002",
+   "code": "hrl",
+   "trame_hexa": "2812260a190a13747970652e616e6b616d612e636f6d2f68726c1202100010ffffffffffffffffff01",
+   "racine": 2,
+   "opcode_relu": "hrl",
+   "champs_relus": [
+    {
+     "n": 2,
+     "fil": 0
+    }
+   ],
+   "champs_client": {
+    "1": "hrj (oneof)",
+    "2": "int (oneof)"
+   },
+   "conforme": true
+  },
+  {
+   "cas": "messages-v1-0003",
+   "code": "hqx",
+   "trame_hexa": "2812260a190a13747970652e616e6b616d612e636f6d2f6871781202080110ffffffffffffffffff01",
+   "racine": 2,
+   "opcode_relu": "hqx",
+   "champs_relus": [
+    {
+     "n": 1,
+     "fil": 0
+    }
+   ],
+   "champs_client": {
+    "1": "bool"
+   },
+   "conforme": true
+  },
+  {
+   "cas": "messages-v1-0004",
+   "code": "lwe",
+   "trame_hexa": "3812360a290a13747970652e616e6b616d612e636f6d2f6c77651212080818012a0c45737361692d636c6173736510ffffffffffffffffff01",
+   "racine": 2,
+   "opcode_relu": "lwe",
+   "champs_relus": [
+    {
+     "n": 1,
+     "fil": 0
+    },
+    {
+     "n": 3,
+     "fil": 0
+    },
+    {
+     "n": 5,
+     "fil": 2
+    }
+   ],
+   "champs_client": {
+    "1": "int",
+    "2": "int",
+    "3": "lba",
+    "4": "int",
+    "5": "string",
+    "6": "repeated<int>"
+   },
+   "conforme": true
+  },
+  {
+   "cas": "messages-v1-0005",
+   "code": "jfv",
+   "trame_hexa": "2a12280a1b0a13747970652e616e6b616d612e636f6d2f6a667612040a02080110ffffffffffffffffff01",
+   "racine": 2,
+   "opcode_relu": "jfv",
+   "champs_relus": [
+    {
+     "n": 1,
+     "fil": 2
+    }
+   ],
+   "champs_client": {
+    "1": "jft"
+   },
+   "conforme": true
+  },
+  {
+   "cas": "messages-v1-0006",
+   "code": "iqu",
+   "trame_hexa": "2812260a190a13747970652e616e6b616d612e636f6d2f6971751202180110ffffffffffffffffff01",
+   "racine": 2,
+   "opcode_relu": "iqu",
+   "champs_relus": [
+    {
+     "n": 3,
+     "fil": 0
+    }
+   ],
+   "champs_client": {
+    "1": "int",
+    "2": "int",
+    "3": "lsg",
+    "4": "int"
+   },
+   "conforme": true
+  }
+ ]
+}

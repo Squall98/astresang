@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "Les objets qui ferment un objectif de quête quand on les utilise (effet 30 du jeu, étape D1b-92).",
+    "La valeur de l'effet 30 est l'objectif. L'objet n'agit que si cet objectif attend dans l'étape en cours",
+    "d'une quête du personnage ; sinon il reste dans le sac (« Vous ne remplissez pas les conditions »).",
+    "Utiliser l'objet le CONSOMME. C'est pourquoi la liste est fermée et non « tout l'effet 30 » : 327 objets",
+    "le portent, et 16 d'entre eux sont ensuite demandés par un objectif « apporter » ou « montrer »",
+    "(developpement/D1b-92-quete-l-arme-fatale-1939/essais/verifs.txt) ; les consommer bloquerait leur quête.",
+    "On n'ajoute ici qu'un objet dont une source dit qu'il disparaît à l'usage.",
+    "objectif = la valeur de l'effet 30 ; objet = le modèle qui le porte ; pourquoi = la source.",
+    "Redémarrer le serveur après un changement."
+  ],
+  "objets": [
+    { "objectif": 9805, "objet": 16517, "document": 437, "pourquoi": "Recette de la galette d'Incarnam (1637). Effet 30 = 9805 et effet 620 = document 437 ; « Double-cliquer pour utiliser ». Avec un document, l'objet se relit et reste dans le sac (D1b-127)." },
+    { "objectif": 13485, "objet": 19517, "pourquoi": "Sacrifice d'Armutins, L'arme fatale (1939). Description : « En détruisant cet objet, vous assouvirez la faim de la poupée » ; guide : « double-cliquer dessus afin de nourrir la poupée »." },
+    { "objectif": 13486, "objet": 19518, "pourquoi": "Sacrifice de Goules, L'arme fatale (1939). Même description et même guide." },
+    { "objectif": 13488, "objet": 19519, "pourquoi": "Sacrifice de Brûlâmes, L'arme fatale (1939). Même description et même guide." },
+    { "objectif": 13487, "objet": 19520, "pourquoi": "Sacrifice de Maudits, L'arme fatale (1939). Même description et même guide." }
+  ]
+}

@@ -1,0 +1,1113 @@
+{
+  "_lisez_moi": "Textes du jeu servis par le serveur (étape D1a-21) : liste des serveurs, monnaie, astuces de chargement ; les réponses des commandes sont recopiées dans CommandTexts.cs. Validés en D1a-09 ; « a-valider » = ajouté en D1a-21. Un texte se change ici sans recompiler (relu par le serveur dès qu'il change).",
+  "format": "astresang-textes/1",
+  "etat": "valide",
+  "date": "2026-10-25",
+  "langues": [
+    "fr"
+  ],
+  "ton": "vous (comme les textes d'Ankama dans le même chat) ; clair d'abord, une touche d'Éclipse ; les mots maison seulement dans les astuces et les descriptions",
+  "textes": {
+    "fenetre.titre": {
+      "fr": "Astresang",
+      "cible": "mod : préfixe Harmony sur TrySetTitleToWindow (AP-30)",
+      "etat": "valide"
+    },
+    "serveur.officiel.nom": {
+      "fr": "Astropia",
+      "cible": "liste des serveurs, serveur 290",
+      "cle_client": 980596,
+      "note": "affiché « Osatopia » depuis le 26/09 ; renommé « Astropia » (fusion d'Astre et d'Osatopia) le 25/10, à la validation",
+      "etat": "valide",
+      "revu": {
+        "n": 1,
+        "avis": "J'avais pensé à mettre Astreosant mais j'ai peur que ça fasse redondant et qu'il y ait Astresangpartout. À Osatopia, ça peut être sympa donc peut-être essayer de trouver, pour le nom du serveur, une fusion entre Osatopia et Astresang. Voilà la figure. Comme ça, ça change un peu. Après le mieux, ça serait que le nom du serveur, ça soit aussi Astresang. Pourquoi pas ? Osatopia, c'est plus un mode de jeu qu'un nom, vraiment.",
+        "reponse": "Je propose « Astresang » tout court : un seul nom partout, c'est le plus simple à retenir pour un joueur. Variante : une fusion d'Astre et d'Osatopia, « Astropia ». Coche celle que tu préfères, ou écris ton idée."
+      },
+      "propose": "Astresang"
+    },
+    "serveur.officiel.description": {
+      "fr": "L'Éclipse rouge s'est levée sur le Monde des Douze. Devenez dresseur, gagnez la confiance des Altérés et vivez l'histoire, chapitre après chapitre.",
+      "variante_avant_alteres": "L'Éclipse rouge s'est levée sur le Monde des Douze. Tout est ouvert dès le départ, et l'histoire ne fait que commencer.",
+      "cible": "liste des serveurs, description du serveur 290 (commentId)",
+      "cle_client": 968496,
+      "note": "la variante sert tant que les Altérés ne sont pas là (phase 2)",
+      "etat": "valide"
+    },
+    "serveur.beta.nom": {
+      "fr": "Astropia · Bêta",
+      "cible": "liste des serveurs, serveur de test (numéro choisi par D1a-21)",
+      "etat": "valide",
+      "revu": {
+        "n": 1,
+        "avis": "Du coup le côté bêta, après, par contre, je suis d'accord, mais comme j'ai dit dans l'autre question d'avant, par rapport à Osatopia : essayer de trouver le bon nom du serveur, ou alors on garde le nom Astresang.",
+        "reponse": "Le serveur de test reprendra le nom choisi pour l'officiel, suivi de « · Bêta »."
+      },
+      "propose": "Astresang · Bêta"
+    },
+    "serveur.beta.description": {
+      "fr": "Le serveur d'essai : chaque nouveauté y passe avant d'arriver sur Astropia. Réservé aux bêta-testeurs et à l'équipe.",
+      "cible": "liste des serveurs, description du serveur de test",
+      "etat": "a-valider",
+      "note": "D1a-21 : « Osatopia » remplacé par « Astropia » (nom choisi après la validation de ce texte)"
+    },
+    "serveur.autre.description": {
+      "fr": "Un monde fermé pour l'instant.",
+      "cible": "liste des serveurs, description de tout autre serveur (VJ.8 : 22 serveurs sans description dans fr.bin)",
+      "etat": "a-valider"
+    },
+    "serveur.etat.1": {
+      "fr": "En maintenance : revenez un peu plus tard.",
+      "cible": "infobulle du point d'état d'un serveur en maintenance (carte grisée)",
+      "etat": "a-valider"
+    },
+    "serveur.etat.2": {
+      "fr": "Fermé pour l'instant.",
+      "cible": "infobulle du point d'état d'un serveur fermé (carte grisée)",
+      "etat": "a-valider"
+    },
+    "monnaie.nom": {
+      "fr": "Ogrine",
+      "cible": "nom de l'objet 20440 (ex-« Astresang Coin ») : AstresangRenames.ById",
+      "objet": 20440,
+      "note": "« Ogrines » décidé (S4.29, S6.6) ; au singulier comme tout nom d'objet. Nom d'Ankama : réglable dans le panel, changé avant toute diffusion publique (réserve : Couronnes, Éclats d'Astre, Halos). Monnaie coupée jusqu'à la séance boutique (MA.13) : texte prêt pour le jour où elle se rallume.",
+      "etat": "valide"
+    },
+    "monnaie.description": {
+      "fr": "Pièce précieuse qui permet d'obtenir des objets et des services particuliers.",
+      "cible": "description de l'objet 20440",
+      "cle_client": 777280,
+      "note": "n'écrit jamais le nom de la monnaie : elle reste juste quand le nom change",
+      "etat": "valide",
+      "revu": {
+        "n": 1,
+        "avis": "Alors pour la description, on est d'accord que le Astresang Coin est censé être une pièce, normalement, qui sert pour la boutique, comme les Ogreen pour Dofus. Donc peut-être mettre un truc un peu plus standardisé, qui n'a rien à voir avec le serveur. C'est pour ça que je pense garder pour l'instant Ogreen et qu'on changera à la fin.",
+        "reponse": "D'accord : une description neutre de monnaie de boutique, sans lien avec l'univers ni avec la façon de la gagner. On garde « Ogrine » jusqu'à la fin."
+      }
+    },
+    "marchand.5548.nom": {
+      "fr": "Aurel, chapelier",
+      "pnj": 5548,
+      "cle_client": 835835,
+      "ancien": "Sombreros",
+      "cible": "nom du PNJ : datos/vendedores_astresang.json (« nombre ») et AstresangRenames.NameByTextKey",
+      "etat": "valide",
+      "propose": "Marchand de coiffes"
+    },
+    "marchand.5546.nom": {
+      "fr": "Corvin, tailleur de capes",
+      "pnj": 5546,
+      "cle_client": 835833,
+      "ancien": "Capas",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Marchand de capes"
+    },
+    "marchand.5545.nom": {
+      "fr": "Barnabé, bottier",
+      "pnj": 5545,
+      "cle_client": 835832,
+      "ancien": "Botas",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Marchand de bottes"
+    },
+    "marchand.5547.nom": {
+      "fr": "Ysolde, ceinturière",
+      "pnj": 5547,
+      "cle_client": 835834,
+      "ancien": "Cinturones",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Marchande de ceintures"
+    },
+    "marchand.5543.nom": {
+      "fr": "Séléné, joaillière",
+      "pnj": 5543,
+      "cle_client": 835830,
+      "ancien": "Amuletos",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Marchande d'amulettes"
+    },
+    "marchand.5544.nom": {
+      "fr": "Orfeo, bijoutier",
+      "pnj": 5544,
+      "cle_client": 1085882,
+      "ancien": "Anillos",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Marchand d'anneaux"
+    },
+    "marchand.5520.nom": {
+      "fr": "Maëlle, gardienne des trophées",
+      "pnj": 5520,
+      "cle_client": 835802,
+      "ancien": "Trofeos",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Marchande de trophées"
+    },
+    "marchand.5542.nom": {
+      "fr": "Brunehilde, armurière (niv. 1 à 99)",
+      "pnj": 5542,
+      "cle_client": 835829,
+      "ancien": "Armas 1 - 99",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Armurière · niv. 1 à 99"
+    },
+    "marchand.5528.nom": {
+      "fr": "Gerda, armurière (niv. 100 à 200)",
+      "pnj": 5528,
+      "cle_client": 835810,
+      "ancien": "Armas 100 - 200",
+      "cible": "nom du PNJ",
+      "etat": "valide",
+      "propose": "Armurière · niv. 100 à 200"
+    },
+    "astuce.01": {
+      "fr": "Toutes les zones sont ouvertes dès le départ : l'histoire ne bloque jamais votre route.",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.02": {
+      "fr": "Vous commencez à Incarnam, équipé et prêt : pas de tutoriel, votre kit est déjà dans votre sac.",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.03": {
+      "fr": "Vaincu hors d'un donjon ? Vous repartez de votre point de sauvegarde avec la moitié de vos points de vie.",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.04": {
+      "fr": "Une défaite en donjon ne vous oblige pas à racheter de clef : vous reprendrez là où vous en étiez.",
+      "des": "regle-defaite-donjon",
+      "etat": "valide"
+    },
+    "astuce.05": {
+      "fr": "Un seul personnage peut apprendre tous les métiers : inutile d'en créer un par métier.",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.06": {
+      "fr": "Les clefs de donjon tombent aussi sur les monstres : gardez l'œil ouvert.",
+      "des": "regle-clefs-monstres",
+      "etat": "valide"
+    },
+    "astuce.07": {
+      "fr": "L'équipe ne vous demandera jamais votre mot de passe. Personne ne doit le connaître, pas même un ami.",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.08": {
+      "fr": "Protégez votre compte avec la double authentification : un code de plus, et votre personnage reste à vous.",
+      "des": "double-authentification",
+      "etat": "valide"
+    },
+    "astuce.09": {
+      "fr": "Depuis l'Éclipse rouge, le soleil du Monde des Douze n'est plus tout à fait le même…",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.10": {
+      "fr": "Les anciens Observatoires scrutaient le ciel bien avant l'Éclipse. Qu'avaient-ils vu venir ?",
+      "des": "ouverture",
+      "note": "« Observatoires » : mot de l'univers encore à définir (S3.3)",
+      "etat": "valide"
+    },
+    "astuce.11": {
+      "fr": "Aucune progression ne repart de zéro : d'un chapitre à l'autre, vous gardez tout.",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.12": {
+      "fr": "La commande .taux affiche le vrai total de vos bonus, couche par couche.",
+      "des": "commande-taux",
+      "etat": "valide"
+    },
+    "astuce.13": {
+      "fr": "Les bonus personnels s'additionnent jusqu'à un plafond : au-delà, inutile d'en empiler.",
+      "des": "ouverture",
+      "etat": "valide"
+    },
+    "astuce.14": {
+      "fr": "Passez par la recherche de donjon : en duo comme en équipe, chacun gagne un bonus d'expérience et de butin.",
+      "des": "phase-1b-recherche-donjon",
+      "etat": "valide"
+    },
+    "astuce.15": {
+      "fr": "Changez de tenue autant que vous voulez : votre apparence ne touche pas à vos caractéristiques.",
+      "des": "phase-1b-tenues",
+      "etat": "valide"
+    },
+    "astuce.16": {
+      "fr": "Enregistrez plusieurs équipements et passez de l'un à l'autre en un clic.",
+      "des": "phase-1b-prereglages",
+      "etat": "valide"
+    },
+    "astuce.17": {
+      "fr": "Créez vos propres onglets d'inventaire et rangez vos objets à votre façon.",
+      "des": "phase-1b-onglets",
+      "etat": "valide"
+    },
+    "astuce.18": {
+      "fr": "Un dresseur ne combat jamais seul : ses Altérés se battent à ses côtés.",
+      "des": "phase-2-alteres",
+      "etat": "valide"
+    },
+    "astuce.19": {
+      "fr": "Votre premier compagnon Altéré vous attend à Incarnam.",
+      "des": "phase-2-alteres",
+      "etat": "valide"
+    },
+    "astuce.20": {
+      "fr": "Un nom en rouge ? C'est un Éclipsé : un peu plus d'expérience et de butin. Un nom doré ? Un Ardent, rare et bien plus généreux.",
+      "des": "phase-2-alteres",
+      "etat": "valide"
+    },
+    "astuce.21": {
+      "fr": "Les dresseurs croisés dans la nature acceptent volontiers un duel : il suffit de leur parler.",
+      "des": "phase-2-alteres",
+      "etat": "valide"
+    },
+    "astuce.22": {
+      "fr": "Les Osatons renforcent vos Altérés, les braises servent à ce que le dresseur fabrique : chaque ressource a son rôle.",
+      "des": "phase-2-alteres",
+      "etat": "valide"
+    },
+    "astuce.23": {
+      "fr": "À chaque chapitre, l'Éclipse frappe une région : nouveaux Altérés, quêtes et donjons à paliers.",
+      "des": "phase-3-chapitres",
+      "etat": "valide"
+    },
+    "astuce.24": {
+      "fr": "Un chapitre se referme quand l'Émissaire de l'Astresang tombe. Le suivant commence aussitôt.",
+      "des": "phase-3-chapitres",
+      "etat": "valide"
+    },
+    "astuce.25": {
+      "fr": "On dit que l'Astresang ne s'est jamais montré. Son Émissaire, lui, approche.",
+      "des": "phase-3-chapitres",
+      "etat": "valide"
+    },
+    "astuce.26": {
+      "fr": "Un bug, un tricheur, un joueur malveillant ? Signalez-le : chaque signalement est lu par l'équipe.",
+      "des": "commande-signaler",
+      "etat": "valide"
+    },
+    "commande.usage.kamas": {
+      "fr": "Utilisation : .kamas <quantité> — par exemple .kamas 10000 (un nombre négatif en retire)",
+      "situation": "Un membre du staff tape .kamas sans nombre ou mal écrit : le jeu lui rappelle comment l'écrire. La commande donne (ou retire) des kamas à son personnage.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.level": {
+      "fr": "Utilisation : .niveau <niveau> — par exemple .niveau 200",
+      "situation": "Le staff tape .niveau sans niveau ou mal écrit. La commande met son personnage au niveau voulu.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.teleport": {
+      "fr": "Utilisation : .teleport [x,y] ou .teleport <n° de carte> — par exemple .teleport [-1,0]",
+      "situation": "Le staff tape .teleport mal écrit. La commande l'envoie sur une carte, par ses coordonnées [x,y] ou par son numéro.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.teleport.no_such_map": {
+      "fr": "Aucune carte ne porte le numéro {0}.",
+      "situation": "Le staff tape .teleport avec un numéro de carte qui n'existe pas (case grise = le numéro).",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.relative": {
+      "fr": "Utilisation : .relative — passe à la carte suivante aux mêmes coordonnées",
+      "situation": "Le staff tape .relative avec quelque chose derrière. La commande passe à une autre carte qui a les mêmes coordonnées (par exemple l'intérieur d'une maison).",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.shop": {
+      "fr": "Utilisation : .shop — sans rien derrière",
+      "situation": "On tape .shop avec quelque chose derrière. La commande mène à la salle des marchands de la bêta, ou en ramène.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.size": {
+      "fr": "Utilisation : .taille <n> — 100 est la taille normale, par exemple .taille 200",
+      "situation": "Le staff tape .taille mal écrit. La commande grandit ou rapetisse son personnage.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.item": {
+      "fr": "Utilisation : .objet <n°> [quantité] — par exemple .objet 10784 1",
+      "situation": "Le staff tape .objet mal écrit. La commande lui donne un objet, par son numéro.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.itemset": {
+      "fr": "Utilisation : .panoplie <n° de panoplie> — par exemple .panoplie 1",
+      "situation": "Le staff tape .panoplie mal écrit. La commande lui donne tous les objets d'une panoplie.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.recipe": {
+      "fr": "Utilisation : .recette <n° de l'objet> [fois, de 1 à 100] — met les ingrédients de sa recette dans l'inventaire, par exemple .recette 44",
+      "situation": "Le staff tape .recette mal écrit. La commande lui donne les ingrédients pour fabriquer un objet.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.packets": {
+      "fr": "Utilisation : .paquets [nombre] — ce que le client envoie et que le serveur ne traite pas encore",
+      "situation": "Le staff tape .paquets mal écrit. Outil de développement : il liste ce que le jeu envoie et que le serveur ne sait pas encore traiter.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.guild": {
+      "fr": "Utilisation : .guilde créer <nom> | inviter <personnage> | exclure <personnage> | rang <personnage> <n> | quitter | postuler <guilde> [message]",
+      "situation": "Un joueur tape .guilde seul ou mal écrit : le jeu lui rappelle ce qu'il peut faire.",
+      "public": "depannage",
+      "etat": "pour-info",
+      "revu": {
+        "n": 1,
+        "avis": "Alors là j'ai pas compris cette commande parce qu'il y aura pas de commande pour créer une guilde, pour inviter ou quoi que ce soit. Ça se fait, ça, directement in game, avec, comme sur le jeu officiel, une guilde à logement pour créer sa guilde. Ensuite à l'interface guilde, où tu invites tes amis et tout, y a pas besoin de commande pour ce style de choses-là.",
+        "reponse": "Tu as raison. La création se fait déjà en jeu (autel du temple des guildes). La commande .guilde n'existe que parce que les boutons « Inviter » et « Postuler » de la fenêtre de guilde ne marchent pas encore sur le serveur ; elle disparaîtra quand ils marcheront. Ses messages sont rangés dans l'onglet « Dépannage » : rien à valider."
+      }
+    },
+    "commande.guild.create.nocharacter": {
+      "fr": "Votre personnage n'est pas encore chargé : réessayez dans un instant.",
+      "situation": "Presque jamais vu : la demande de création de guilde arrive au serveur avant que le personnage soit chargé (en pleine connexion).",
+      "public": "technique",
+      "etat": "pour-info",
+      "revu": {
+        "n": 1,
+        "avis": "Là je pense qu'il manque des infos parce que je comprends rien du tout. Je vois pas de quoi tu parles même.",
+        "reponse": "C'est un garde-fou du serveur qui ne devrait jamais s'afficher (demande arrivée avant que le personnage soit chargé). Rangé dans « Messages techniques », avec un texte plus clair : rien à valider."
+      }
+    },
+    "commande.guild.create.hasguild": {
+      "fr": "Vous avez déjà une guilde.",
+      "situation": "En jeu, à l'autel du temple des guildes : un joueur déjà dans une guilde essaie d'en fonder une autre.",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.guild.create.invalidname": {
+      "fr": "Le nom doit faire de 3 à 30 caractères : lettres, chiffres, espaces, tirets ou apostrophes.",
+      "situation": "En jeu, à l'autel du temple des guildes : le nom choisi est trop court, trop long ou contient des caractères interdits.",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.guild.create.exists": {
+      "fr": "Une guilde s'appelle déjà {0}.",
+      "situation": "En jeu, à l'autel du temple des guildes : le nom choisi est déjà pris (case grise = le nom tapé).",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.guild.create.nogem": {
+      "fr": "Il vous faut une guildalogemme pour fonder une guilde.",
+      "situation": "En jeu, à l'autel du temple des guildes : le joueur n'a pas de guildalogemme dans son sac.",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.guild.create.done": {
+      "fr": "La guilde {0} est fondée ! Une guildalogemme a été utilisée.",
+      "situation": "La guilde vient d'être fondée (case grise = son nom).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.invite.noguild": {
+      "fr": "Vous n'avez pas de guilde.",
+      "situation": "Un joueur sans guilde essaie d'inviter quelqu'un (.guilde inviter Pseudo).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.invite.notfound": {
+      "fr": "{0} n'est pas connecté.",
+      "situation": "Le joueur qu'on invite n'est pas connecté (case grise = son pseudo).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.invite.hasguild": {
+      "fr": "{0} a déjà une guilde.",
+      "situation": "Le joueur qu'on invite est déjà dans une guilde (case grise = son pseudo).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.invite.sent": {
+      "fr": "Invitation envoyée à {0}.",
+      "situation": "L'invitation est partie (case grise = le pseudo invité).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.left": {
+      "fr": "Vous avez quitté la guilde {0}.",
+      "situation": "Le joueur vient de quitter sa guilde par .guilde quitter (case grise = le nom de la guilde).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.noguild": {
+      "fr": "Vous n'avez pas de guilde.",
+      "situation": "Un joueur sans guilde essaie de changer un rang ou d'exclure quelqu'un.",
+      "public": "depannage",
+      "etat": "pour-info",
+      "revu": {
+        "n": 1,
+        "avis": "Je suis d'accord avec ta suggestion. Par contre il y a juste un truc qui me paraît bizarre : logiquement un joueur sans guild qui essaie de changer de run ou de discuter à quelqu'un, techniquement ne peut pas, vu qu'il n'a pas le panel guild. Il essaie d'ouvrir le panel guild, ça ne met rien dedans vu qu'il n'est pas dans une guild. Donc c'est pour ça. Celui-là, je ne comprends pas trop comment il peut exister, on va dire.",
+        "reponse": "Exact : par la fenêtre de guilde c'est impossible. Il n'existe que si quelqu'un tape la commande de dépannage sans avoir de guilde. Rangé dans « Dépannage » : rien à valider."
+      }
+    },
+    "commande.guild.kick.notleader": {
+      "fr": "Vous n'avez pas le droit d'exclure des membres de cette guilde.",
+      "situation": "Un membre qui n'est pas le meneur essaie d'exclure quelqu'un.",
+      "public": "depannage",
+      "etat": "pour-info",
+      "revu": {
+        "n": 1,
+        "avis": "Alors le message est à modifier parce que ce ne serait pas que le meneur qui peut exclure quelqu'un, mais aussi peut-être si le meneur a créé un rang qui donne le droit d'exclure. Plutôt un truc du style : « Vous n'avez pas les droits pour exclure le membre de la guilde », ou un truc dans ce style-là.",
+        "reponse": "Texte changé comme tu dis. Et tu as trouvé un vrai manque : aujourd'hui le serveur ne laisse exclure que le meneur, il ne regarde pas les droits des rangs. Noté pour l'étape qui branchera la fenêtre de guilde."
+      }
+    },
+    "commande.guild.kick.notmember": {
+      "fr": "{0} ne fait pas partie de votre guilde.",
+      "situation": "Le joueur qu'on veut exclure n'est pas dans la guilde (case grise = son pseudo).",
+      "public": "depannage",
+      "etat": "pour-info",
+      "revu": {
+        "n": 1,
+        "avis": "Ce champ-là aussi, techniquement, il n'est pas possible, donc à vérifier aussi.",
+        "reponse": "Vérifié : impossible par la fenêtre de guilde, possible seulement en tapant un pseudo au hasard dans la commande de dépannage. Rangé dans « Dépannage »."
+      }
+    },
+    "commande.guild.kick.self": {
+      "fr": "Pour partir vous-même : .guilde quitter",
+      "situation": "Le joueur essaie de s'exclure lui-même : le jeu lui dit comment partir.",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.kick.done": {
+      "fr": "{0} a été exclu de la guilde.",
+      "situation": "Le meneur vient d'exclure un membre (case grise = son pseudo).",
+      "public": "depannage",
+      "etat": "pour-info",
+      "revu": {
+        "n": 1,
+        "avis": "Le message de base est très bien. Peut-être juste, ça se peut que, si quelqu’un veut être exclu, on puisse mettre aussi un message sur pourquoi il a été exclu. Exemple : « ... a été exclu de la guild. Cause : ... » Et du coup il met la cause qu’il veut ou il n’en met pas comme il veut.",
+        "reponse": "Bonne idée, mais le jeu officiel n'a pas de motif d'exclusion : il faut l'ajouter à la fenêtre (mod) et au serveur. Notée comme idée pour l'étape des guildes ; le texte, lui, est prêt : « … a été exclu de la guilde. Motif : … »."
+      }
+    },
+    "commande.guild.rank.notleader": {
+      "fr": "Vous n'avez pas le droit de changer les rangs de cette guilde.",
+      "situation": "Un membre qui n'est pas le meneur essaie de changer le rang de quelqu'un.",
+      "public": "depannage",
+      "etat": "pour-info",
+      "revu": {
+        "n": 1,
+        "avis": "Pareil pour les exclusions : au lieu de dire que seul le meneur... plutôt dire un truc du style qu'il n'a pas les autorisations pour pouvoir faire cette action, ou un truc dans ce style-là (il n'a pas l'autorisation pour changer le rang ou quoi que ce soit). Après pareil, c'est des trucs que je comprends pas parce que logiquement, s'il n'a pas l'accès, il ne peut pas le faire. Enfin je sais pas comment l'expliquer, mais c'est bizarre, quoi.",
+        "reponse": "Texte changé. Et oui, par la fenêtre de guilde un membre sans le droit n'a même pas le bouton : ce message ne sert que pour la commande de dépannage. Le serveur devra aussi regarder les droits des rangs (noté)."
+      }
+    },
+    "commande.guild.rank.norank": {
+      "fr": "Ce rang n'existe pas.",
+      "situation": "Le numéro de rang demandé n'existe pas dans la guilde.",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.rank.self": {
+      "fr": "Le meneur ne peut pas changer son propre rang.",
+      "situation": "Le meneur essaie de changer son propre rang.",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.rank.done": {
+      "fr": "{0} passe au rang {1}.",
+      "situation": "Le rang d'un membre vient d'être changé (cases grises = son pseudo, puis le rang).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.apply.hasguild": {
+      "fr": "Vous avez déjà une guilde.",
+      "situation": "Un joueur déjà dans une guilde postule dans une autre (.guilde postuler NomDeLaGuilde).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.apply.notfound": {
+      "fr": "Aucune guilde ne s'appelle {0}.",
+      "situation": "Le joueur postule dans une guilde dont le nom n'existe pas (case grise = le nom tapé).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.guild.apply.sent": {
+      "fr": "Candidature envoyée à {0}.",
+      "situation": "La candidature est partie (case grise = le nom de la guilde).",
+      "public": "depannage",
+      "etat": "pour-info"
+    },
+    "commande.usage.raid": {
+      "fr": "Utilisation : .raid | acheter <1|2> | lancer <1|2> | entrer | sortir | fin | classement [1|2]",
+      "situation": "Le staff tape .raid mal écrit. Les raids de guilde (Gouffre du Gigalodon, Sanctuaire des Jardins éternels) se pilotent par cette commande pour l'instant.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.job": {
+      "fr": "Utilisation : .metier <n° du métier> <niveau> — par exemple .metier 27 200 (tailleur) ; .metier tous <niveau> pour tous les métiers",
+      "situation": "Le staff tape .metier mal écrit. La commande met un de ses métiers au niveau voulu.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.jobs": {
+      "fr": "Utilisation : .metiers [niveau] — tous les métiers à ce niveau (200 si rien n'est précisé)",
+      "situation": "Le staff tape .metiers mal écrit. La commande met tous ses métiers au même niveau.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.jobs.result": {
+      "fr": "{0} métiers passés au niveau {1}.",
+      "situation": "Après .metiers : combien de métiers ont changé, et à quel niveau.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.job.result": {
+      "fr": "Métier {0} : niveau {1} (avant : {2}).",
+      "situation": "Après .metier : le métier changé, son nouveau niveau et l'ancien.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.forgegod": {
+      "fr": "Utilisation : .forgedieu on | off",
+      "situation": "Le staff tape .forgedieu sans « on » ni « off ». C'est un mode d'essai de la forgemagie.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.forgegod.on": {
+      "fr": "Mode forgedieu activé : aucune rune n'échoue et la forge n'a plus de limite, jusqu'à ce que vous le coupiez ou vous déconnectiez.",
+      "situation": "Le staff vient d'allumer le mode forgedieu.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.forgegod.off": {
+      "fr": "Mode forgedieu désactivé.",
+      "situation": "Le staff vient de couper le mode forgedieu.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.unknown": {
+      "fr": "Ce raid n'existe pas : 1 pour le Gouffre du Gigalodon, 2 pour le Sanctuaire des Jardins éternels.",
+      "situation": "Le staff demande un raid avec un autre numéro que 1 ou 2.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.noguild": {
+      "fr": "Vous n'avez pas de guilde.",
+      "situation": "Le staff tape .raid alors que son personnage n'a pas de guilde.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.owned": {
+      "fr": "Votre guilde possède déjà ce raid.",
+      "situation": "Après .raid acheter : la guilde a déjà ce raid.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.nokamas": {
+      "fr": "Votre guilde n'a pas assez de kamas.",
+      "situation": "Après .raid acheter : la guilde n'a pas assez de kamas.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.notbought": {
+      "fr": "Votre guilde n'a pas acheté ce raid.",
+      "situation": "Après .raid lancer : la guilde n'a pas acheté ce raid.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.already": {
+      "fr": "Votre guilde a déjà un raid en cours.",
+      "situation": "Après .raid lancer : un autre raid de la guilde est déjà en cours.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.none": {
+      "fr": "Votre guilde n'a aucun raid en cours.",
+      "situation": "Après .raid entrer ou .raid fin : la guilde n'a aucun raid en cours.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.inside": {
+      "fr": "Vous êtes déjà dans le raid.",
+      "situation": "Après .raid entrer : on est déjà dans le raid.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.notinside": {
+      "fr": "Vous n'êtes dans aucun raid.",
+      "situation": "Après .raid sortir : on n'est dans aucun raid.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.full": {
+      "fr": "Le raid est complet.",
+      "situation": "Après .raid entrer : le raid a déjà son nombre maximum de joueurs.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.offline": {
+      "fr": "Vous n'apparaissez pas comme connecté.",
+      "situation": "Cas rare, après .raid entrer : le serveur ne retrouve pas la connexion du personnage.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.raid.notcaptain": {
+      "fr": "Seul celui qui a lancé le raid peut le terminer.",
+      "situation": "Après .raid fin : seul celui qui a lancé le raid peut le terminer.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.status.none": {
+      "fr": "aucun",
+      "situation": "Mot de l'état des raids quand la guilde n'en a acheté aucun.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.status.idle": {
+      "fr": "Aucun raid en cours. Raids achetés : {0}. Kamas de la guilde : {1}.",
+      "situation": "Après .raid seul, hors raid : les raids achetés et les kamas de la guilde.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.status.running": {
+      "fr": "{0} : {1} min restantes, {2} points, {3} joueur(s) dedans, étage {4}.",
+      "situation": "Après .raid seul, pendant un raid : nom, minutes restantes, points, joueurs dedans, étage.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.status.light": {
+      "fr": " Lumière par étage : {0}. Sel dans le sac : {1}.",
+      "situation": "Morceau ajouté à l'état du raid : la lumière de chaque étage et le sel dans le sac.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.light.lit": {
+      "fr": "La luminomachine avale {2} sel(s) : l'étage {0} est à {1} bande(s) de lumière.",
+      "situation": "Pendant un raid de guilde (aujourd'hui lancé et rejoint seulement par l'équipe, avec .raid) : on nourrit la luminomachine avec du sel des profondeurs.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.light.nosalt": {
+      "fr": "Pas assez de sel des profondeurs : il en faut {0}.",
+      "situation": "Pendant un raid de guilde : on veut nourrir la luminomachine sans assez de sel.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.light.changed": {
+      "fr": "La lumière de l'étage a changé avant votre réponse. Votre sel retourne dans le sac.",
+      "situation": "Pendant un raid de guilde : la lumière a changé pendant qu'on répondait à la luminomachine, le sel est rendu.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.chest.dropped": {
+      "fr": "{0} trésor(s) déposé(s) dans le coffre : +{1} points. Le raid en est à {2}.",
+      "situation": "Pendant un raid de guilde : on dépose des trésors dans le coffre.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.chest.taken": {
+      "fr": "Vous emportez le coffre et fuyez avec {0} points : place n° {1} de la semaine dans {2}.",
+      "situation": "Pendant un raid de guilde : on s'enfuit avec le coffre ; points gagnés et place au classement de la semaine.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.chest.taken.none": {
+      "fr": "Vous emportez le coffre… et fuyez les mains vides.",
+      "situation": "Pendant un raid de guilde : on s'enfuit avec le coffre, mais il est vide.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.chest.gone": {
+      "fr": "Les trésors ne sont plus dans votre sac.",
+      "situation": "Pendant un raid, en jeu : les trésors ne sont plus dans le sac au moment de les déposer.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.dopeul.today": {
+      "fr": "Vous avez déjà affronté ce Dopeul aujourd'hui. Revenez demain.",
+      "situation": "Chez le maître des Dopeuls d'un temple : le Dopeul a déjà été combattu ce jour-là (réglage dopeul.un_combat_par_jour).",
+      "public": "joueur",
+      "etat": "pour-info"
+    },
+    "commande.raid.ladder.head": {
+      "fr": "Classement de {0}, semaine du {1} :",
+      "situation": "Après .raid classement : le titre du classement de la semaine.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.ladder.row": {
+      "fr": "{0}. {1} — {2} points en {3} raid(s).{4}",
+      "situation": "Après .raid classement : une ligne par guilde (place, nom, points, nombre de raids, ornement).",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.ladder.podium": {
+      "fr": " Ornement : {0}.",
+      "situation": "Morceau ajouté aux 3 premières lignes du classement : l'ornement gagné.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.raid.ladder.empty": {
+      "fr": "Personne n'a encore marqué de points cette semaine dans {0}.",
+      "situation": "Après .raid classement : personne n'a encore de points cette semaine.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.command.unknown": {
+      "fr": "La commande {0} n'existe pas. Commandes disponibles : {1}.",
+      "situation": "Un joueur tape dans le chat un mot qui commence par un point et qui n'est pas une commande (cases grises = ce qu'il a tapé, puis la liste des commandes qu'il a le droit d'utiliser).",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.command.denied": {
+      "fr": "Vous n'avez pas le droit d'utiliser {0}.",
+      "situation": "Un joueur tape une commande réservée à l'équipe, par exemple .kamas (case grise = la commande).",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.command.failed": {
+      "fr": "La commande {0} a échoué : {1}",
+      "situation": "Une commande plante côté serveur (cases grises = la commande, puis la raison technique). Ne devrait jamais arriver.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.kamas.result": {
+      "fr": "Kamas : {0} ({1}{2}).",
+      "situation": "Après .kamas : le nouveau total de kamas et ce qui a été ajouté ou retiré (ex. « Kamas : 15 000 (+10000) »).",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.level.requested": {
+      "fr": " (niveau demandé : {0})",
+      "situation": "Morceau ajouté au résultat de .niveau quand le niveau obtenu n'est pas celui demandé.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.level.omega": {
+      "fr": " Au-delà du niveau 200, on ne gagne plus de points de caractéristique.",
+      "situation": "Morceau ajouté au résultat de .niveau au-delà du niveau 200.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.level.result": {
+      "fr": "Niveau {0}{1} (avant : {2}). Expérience : {3}. Points disponibles : {4}/{5}. {6}{7}",
+      "situation": "Après .niveau : nouveau niveau, ancien niveau, expérience, points de caractéristique, sorts gagnés.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.spells.table_missing": {
+      "fr": "Sorts inchangés : la liste des sorts n'est pas chargée.",
+      "situation": "Après .niveau, si le serveur n'a pas pu charger la liste des sorts.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.spells.breed_missing": {
+      "fr": "Sorts inchangés : aucun sort n'est enregistré pour la classe {0}.",
+      "situation": "Après .niveau, si la classe du personnage n'a aucun sort dans les données.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.spells.result": {
+      "fr": "Sorts : {0} (+{1}, -{2}, {3} changent de rang).",
+      "situation": "Après .niveau : combien de sorts gagnés, perdus ou changés de rang.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.teleport.in_fight": {
+      "fr": "Impossible de se téléporter pendant un combat.",
+      "situation": "Le staff tape .teleport pendant un combat.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.teleport.no_map": {
+      "fr": "Aucune carte en [{0},{1}].",
+      "situation": "Le staff tape .teleport [x,y] et aucune carte n'existe à ces coordonnées.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.teleport.load_failed": {
+      "fr": "La carte {0} en [{1},{2}] n'a pas pu être chargée.",
+      "situation": "La carte existe, mais le serveur n'arrive pas à la charger.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.teleport.multiple": {
+      "fr": " {0} cartes existent à ces coordonnées : celle de la sous-zone la plus praticable a été choisie ({1}).",
+      "situation": "Morceau ajouté au résultat de .teleport : plusieurs cartes ont ces coordonnées, le serveur a pris la plus grande.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.teleport.result": {
+      "fr": "En [{0},{1}] : carte {2}, {3}, cellule {4}.{5}",
+      "situation": "Après .teleport réussi : coordonnées, numéro de carte, sous-zone, case d'arrivée.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.map.subarea": {
+      "fr": "sous-zone {0}",
+      "situation": "Morceau de phrase des résultats de téléportation : le numéro de la sous-zone.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.relative.current_missing": {
+      "fr": "La carte actuelle {0} est absente de la liste des positions.",
+      "situation": "Après .relative : la carte où l'on est n'a pas de position connue.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.relative.none": {
+      "fr": "Aucune autre carte en [{0},{1}].",
+      "situation": "Après .relative : aucune autre carte n'a ces coordonnées.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.relative.load_failed": {
+      "fr": "La carte {0} n'a pas pu être chargée.",
+      "situation": "Après .relative : l'autre carte n'arrive pas à se charger.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.relative.wrapped": {
+      "fr": " Retour à la première carte.",
+      "situation": "Morceau ajouté au résultat de .relative : on est revenu à la première des cartes.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.relative.result": {
+      "fr": "Relative [{0},{1}] : {2} → {3} ({4}/{5}), {6}, cellule {7}.{8}",
+      "situation": "Après .relative réussi : de quelle carte à quelle carte on est passé.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.shop.no_npcs": {
+      "fr": "Aucun marchand n'est enregistré dans la base.",
+      "situation": "Après .shop : aucun marchand n'est enregistré.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.shop.map_missing": {
+      "fr": "La carte des marchands ({0}) est absente des données du monde.",
+      "situation": "Après .shop : la carte des marchands n'existe pas dans les données.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.shop.sala": {
+      "fr": "Salle des marchands de la bêta. Tape .shop pour revenir au zaap d'Amakna.",
+      "situation": "Après .shop : le joueur (pendant la bêta) ou le staff arrive dans la salle des marchands.",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.shop.vuelta": {
+      "fr": "Retour au zaap d'Amakna.",
+      "situation": "Après .shop tapé dans la salle des marchands : retour au zaap.",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.size.character_missing": {
+      "fr": "Votre personnage est introuvable dans la base : impossible de mettre à jour son apparence.",
+      "situation": "Après .taille : le personnage n'est pas retrouvé dans la base.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.size.clamped": {
+      "fr": " (taille demandée : {0} ; de {1} à {2} seulement)",
+      "situation": "Morceau ajouté au résultat de .taille : la taille demandée était trop grande ou trop petite.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.size.result": {
+      "fr": "Taille : {0} %{1}. Taille normale : {2}.",
+      "situation": "Après .taille réussi : la nouvelle taille.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.item.quantity": {
+      "fr": "La quantité doit être supérieure à zéro.",
+      "situation": "Après .objet avec une quantité de 0 ou moins.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.item.template_missing": {
+      "fr": "L'objet n° {0} n'existe pas.",
+      "situation": "Après .objet avec un numéro d'objet qui n'existe pas.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.item.added": {
+      "fr": "Objet {0} ×{1} ajouté à l'inventaire.",
+      "situation": "Après .objet réussi (cases grises = l'objet, puis la quantité).",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.itemset.missing": {
+      "fr": "La panoplie n° {0} n'existe pas.",
+      "situation": "Après .panoplie avec un numéro qui n'existe pas.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.itemset.templates_missing": {
+      "fr": " Objets introuvables : {0}.",
+      "situation": "Morceau ajouté au résultat de .panoplie : des objets de la panoplie manquent dans les données.",
+      "public": "technique",
+      "etat": "pour-info"
+    },
+    "commande.itemset.added": {
+      "fr": "Panoplie {0} : {1} objet(s) sur {2} ajouté(s).{3}",
+      "situation": "Après .panoplie réussi : combien d'objets ont été donnés.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.recipe.missing": {
+      "fr": "L'objet {0} n'a pas de recette.",
+      "situation": "Après .recette sur un objet qui ne se fabrique pas.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.recipe.added": {
+      "fr": "Recette de {0} ×{1} (métier {2}, niveau {3}) : {4}.{5}",
+      "situation": "Après .recette réussi : la recette, le métier, le niveau, les ingrédients donnés.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.usage.dream": {
+      "fr": "Utilisation : .reve [rangée] — mène votre Songe en cours jusqu'à une salle de cette rangée, ou jusqu'à la salle finale sans rangée ; les salles du chemin comptent comme gagnées. Par exemple .reve ou .reve 25",
+      "situation": "Le staff tape .reve mal écrit. Outil d'essai des Songes : avancer d'un coup dans un Songe.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.dream.none": {
+      "fr": "Vous n'avez aucun Songe en cours : commencez-en un au puits du Plan Astral.",
+      "situation": "Après .reve sans Songe en cours.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.dream.in_fight": {
+      "fr": "Impossible pendant un combat.",
+      "situation": "Après .reve pendant un combat.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.dream.behind": {
+      "fr": "Vous êtes déjà à la rangée {0} : un Songe ne fait qu'avancer.",
+      "situation": "Après .reve vers une rangée déjà passée.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.dream.past": {
+      "fr": "Ce Songe s'arrête à la rangée {0}.",
+      "situation": "Après .reve vers une rangée plus loin que la fin du Songe.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.dream.skipped": {
+      "fr": "Salle {0} de la rangée {1} : {2} combat(s) du chemin comptés comme gagnés ; {3} points de Songe.",
+      "situation": "Après .reve réussi : la salle atteinte et les combats comptés comme gagnés.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.dream.completed": {
+      "fr": "Songe accompli ! {0} vague(s) vaincue(s) dans la salle finale.",
+      "situation": "En jouant un Songe : le joueur vient de finir la salle finale (case grise = le nombre de vagues vaincues).",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.dream.over": {
+      "fr": "Ce Songe est terminé.",
+      "situation": "En jouant un Songe : le joueur perd un combat, le Songe s'arrête et il ressort.",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.dream.arena": {
+      "fr": "Arène de Draconiros : la salle peut être retentée.",
+      "situation": "En jouant un Songe : le joueur perd dans l'arène de Draconiros, mais il lui reste un essai pour la refaire.",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.dream.wave": {
+      "fr": "Vague {0} de la salle finale : niveau {1}.",
+      "situation": "En jouant un Songe, dans la salle finale : une nouvelle vague de monstres arrive (cases grises = son numéro, puis son niveau).",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.vague.arrivee": {
+      "fr": "Vague {0} sur {1} !",
+      "situation": "Dans un donjon ou une quête à vagues : une nouvelle vague de monstres arrive (cases grises = son numéro, puis le nombre de vagues du combat).",
+      "public": "joueur",
+      "etat": "valide"
+    },
+    "commande.packets.none": {
+      "fr": "Aucun message non traité n'a été relevé.",
+      "situation": "Après .paquets : rien à signaler.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.packets.summary": {
+      "fr": "{0} forme(s) pour {1} code(s) : {2} non traitée(s), {3} ignorée(s), {4} illisible(s)",
+      "situation": "Après .paquets : le résumé de ce qui n'est pas traité.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.packets.silenced": {
+      "fr": "ignoré",
+      "situation": "Mot du résumé de .paquets.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.packets.undecodable": {
+      "fr": "illisible",
+      "situation": "Mot du résumé de .paquets.",
+      "public": "staff",
+      "etat": "valide"
+    },
+    "commande.packets.unhandled": {
+      "fr": "non traité",
+      "situation": "Mot du résumé de .paquets.",
+      "public": "staff",
+      "etat": "valide"
+    }
+  },
+  "alias_de_commandes": {
+    "_lisez_moi": "Noms français des commandes que les textes ci-dessus emploient. Le serveur doit les accepter AVANT qu'on branche les textes (sinon l'aide citerait une commande inconnue). Les anciens noms continuent de marcher. Ajout dans CommandHandler.cs : hors de la zone de D1a-09 et de D1a-21, à faire par DP-13 (catalogue des commandes) ou à demander par D1a-21.",
+    "commandes": {
+      ".niveau": ".level",
+      ".boutique": ".shop",
+      ".taille": ".size",
+      ".objet": ".item",
+      ".panoplie": ".itemset",
+      ".recette": ".receta",
+      ".paquets": ".packets",
+      ".guilde": ".gremio",
+      ".metier": ".oficio",
+      ".metiers": ".oficios",
+      ".forgedieu": "(existe déjà)",
+      ".reve": "(existe déjà)"
+    },
+    "mots_apres_la_commande": {
+      ".guilde": {
+        "créer": "crear",
+        "inviter": "invitar",
+        "exclure": "expulsar",
+        "rang": "rango",
+        "quitter": "salir",
+        "postuler": "solicitar"
+      },
+      ".raid": {
+        "acheter": "comprar",
+        "lancer": "lanzar",
+        "entrer": "entrar",
+        "sortir": "salir",
+        "fin": "fin",
+        "classement": "clasificacion"
+      },
+      ".metier": {
+        "tous": "(existe déjà)"
+      }
+    }
+  },
+  "date_validation": "2026-10-25"
+}

@@ -1,0 +1,59 @@
+{
+  // Lancement rapide (étape DL-16, reprise adaptée de la branche launcher-rapide ; cahier 11.2, corrections L0 à L4 et F1).
+  // Un fichier du même nom posé à côté de l'exe remplace ces valeurs clé par clé ; une clé absente garde la
+  // valeur d'ici, puis celle du code.
+  "prechauffage": {
+    // L0 : le launcher crée la « section d'image » de chaque DLL que le jeu charge (sans rien exécuter), pour que
+    // l'antivirus les analyse tout de suite, en parallèle, au lieu de bloquer le jeu une DLL après l'autre.
+    "actif": true,
+    "au_demarrage": true,
+    "au_clic": true,
+    "fils": 32,
+    // Ce que le jeu charge vraiment avec MelonLoader en .NET 6 ; chemins relatifs au dossier du jeu.
+    // Le reste de MelonLoader (net35, net472, couches de compatibilité, générateur) n'est pas chargé au démarrage.
+    "dossiers": [
+      { "chemin": "", "motif": "*.dll" },
+      { "chemin": "", "motif": "*.exe" },
+      { "chemin": "Dofus_Data/Plugins", "motif": "*.dll", "sous_dossiers": true },
+      { "chemin": "MelonLoader/net6", "motif": "*.dll", "sous_dossiers": true },
+      { "chemin": "MelonLoader/Il2CppAssemblies", "motif": "*.dll" },
+      { "chemin": "MelonLoader/Dependencies", "motif": "*.dll" },
+      { "chemin": "MelonLoader/Dependencies/SupportModules", "motif": "*.dll" },
+      { "chemin": "MelonLoader/Dependencies/Il2CppAssemblyGenerator", "motif": "*.dll" },
+      { "chemin": "Mods", "motif": "*.dll" },
+      { "chemin": "Plugins", "motif": "*.dll" },
+      { "chemin": "UserLibs", "motif": "*.dll" },
+      // Le .NET 6 portable de MelonLoader, livré dans le jeu depuis DL-11 (il n'existait pas lors des mesures du 16/10).
+      { "chemin": "dotnet/host/fxr", "motif": "*.dll", "sous_dossiers": true },
+      { "chemin": "dotnet/shared/Microsoft.NETCore.App", "motif": "*.dll", "sous_dossiers": true }
+    ]
+  },
+  "fenetre": {
+    // L3 : la fenêtre s'ouvre tout de suite, le serveur d'à côté démarre en arrière-plan.
+    // La nouvelle fenêtre attend encore le serveur avant de s'ouvrir : sa reprise de connexion au démarrage
+    // n'attend pas le serveur (Ecrans\ControleurLanceur.cs, réécrit par DL-10) ; à passer à true après DL-10.
+    "immediate_ancienne": true,
+    "immediate_nouvelle": false
+  },
+  "serveur": {
+    // L2 : le verrou système du serveur (pris dès son démarrage) dit en quelques millisecondes s'il existe.
+    "verrou": "AstresangServidor",
+    // Sondes vers le serveur de CE PC : un port fermé en local répond en millisecondes ; sans délai de connexion
+    // court, Windows réessaie et la sonde prend 2 s.
+    "sonde_connexion_ms": 300,
+    "attente_entre_sondes_ms": 100,
+    // « Jouer » pendant que le serveur démarre : on l'attend au plus ce temps avant de répondre « hors ligne ».
+    "attente_avant_jouer_secondes": 90
+  },
+  "jeu": {
+    // F1 : --quitfix (force_quit de MelonLoader) termine le jeu juste après l'enregistrement, avant le nettoyage
+    // d'Unity qui plante ; la sortie immédiate du mod (F2, AstresangFix\Astresang\SortieImmediate.cs) passe avant.
+    "arguments_en_plus": "--quitfix"
+  },
+  "journal": {
+    // Journal horodaté du launcher, dans %APPDATA%\Astresang (un par copie, comme lanzador.cfg) : temps et faits, jamais
+    // de compte, de jeton ni de chemin personnel.
+    "fichier": "lanzador.log",
+    "taille_max_ko": 512
+  }
+}

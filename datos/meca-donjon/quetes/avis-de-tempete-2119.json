@@ -1,0 +1,411 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2119,
+    "nom": "Avis de tempête",
+    "niveau": 200,
+    "categorie": "Eliocalypse",
+    "succes": "Jugement dernier"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Avis de tempête (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/avis-de-tempete.md",
+      "url": "https://www.dofuspourlesnoobs.com/avis-de-tempete.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6042,
+      "nom": "Ouroboulos eliocalyptique",
+      "role": "monstre",
+      "pv": [
+        1600,
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "sorts": [
+        15617,
+        15618,
+        15619
+      ]
+    },
+    {
+      "id": 6041,
+      "nom": "Scordion Bleu eliocalyptique",
+      "role": "monstre",
+      "pv": [
+        1600,
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "sorts": [
+        15626,
+        15628,
+        15629
+      ]
+    },
+    {
+      "id": 6040,
+      "nom": "Robionicle eliocalyptique",
+      "role": "monstre",
+      "pv": [
+        1600,
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "sorts": [
+        15621,
+        15624,
+        15625
+      ]
+    },
+    {
+      "id": 6039,
+      "nom": "Mansordide eliocalyptique",
+      "role": "monstre",
+      "pv": [
+        1600,
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "sorts": [
+        15608,
+        15609,
+        15610
+      ]
+    },
+    {
+      "id": 6038,
+      "nom": "Morsquale eliocalyptique",
+      "role": "monstre",
+      "pv": [
+        1600,
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "sorts": [
+        15611,
+        15612
+      ]
+    },
+    {
+      "id": 6037,
+      "nom": "Corbémisère",
+      "role": "monstre",
+      "pv": [
+        2200,
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "sorts": [
+        15604,
+        15605,
+        15606,
+        15607
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "AVT-C1",
+      "nom": "La garde personnelle de Misère",
+      "etape": 2774,
+      "objectifs": [
+        15931
+      ],
+      "objectif_texte": "Repousser la garde personnelle de Misère",
+      "lancement": {
+        "type": "pnj",
+        "pnj": 5352,
+        "reponse": 51459,
+        "reponse_texte": "Tenter de vous justifier en vain.",
+        "carte": 203427842,
+        "detail": "dans la Sentence de la Balance, en parlant à Misère ; la carte est celle de l'objectif 15931 dans le catalogue",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 70
+          },
+          {
+            "source": "G1",
+            "ligne": 70
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          4,
+          7
+        ],
+        "taille": "8 monstres par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              6042,
+              6041,
+              6040,
+              6039,
+              6038
+            ],
+            "composition": [
+              {
+                "monstre": 6042,
+                "nom": "Ouroboulos eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6041,
+                "nom": "Scordion Bleu eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6040,
+                "nom": "Robionicle eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6039,
+                "nom": "Mansordide eliocalyptique",
+                "nombre": 1
+              },
+              {
+                "monstre": 6038,
+                "nom": "Morsquale eliocalyptique",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 76
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 4,
+            "dans_tours": 3,
+            "pool": [
+              6042,
+              6041,
+              6040,
+              6039,
+              6038
+            ],
+            "composition": [
+              {
+                "monstre": 6042,
+                "nom": "Ouroboulos eliocalyptique",
+                "nombre": 1
+              },
+              {
+                "monstre": 6041,
+                "nom": "Scordion Bleu eliocalyptique",
+                "nombre": 1
+              },
+              {
+                "monstre": 6040,
+                "nom": "Robionicle eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6039,
+                "nom": "Mansordide eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6038,
+                "nom": "Morsquale eliocalyptique",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 77
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 7,
+            "dans_tours": 3,
+            "pool": [
+              6042,
+              6041,
+              6039,
+              6038,
+              6037
+            ],
+            "composition": [
+              {
+                "monstre": 6042,
+                "nom": "Ouroboulos eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6041,
+                "nom": "Scordion Bleu eliocalyptique",
+                "nombre": 1
+              },
+              {
+                "monstre": 6039,
+                "nom": "Mansordide eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6038,
+                "nom": "Morsquale eliocalyptique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6037,
+                "nom": "Corbémisère",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 78
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "AVT-V1",
+            "porteur": null,
+            "nom": "3 vagues de 8 monstres",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "le combat compte 3 vagues de 8 monstres",
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": 8
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 72
+              }
+            ]
+          },
+          {
+            "id": "AVT-V2",
+            "porteur": null,
+            "nom": "Une vague tous les 3 tours",
+            "declencheur": {
+              "type": "tour_global",
+              "tours": [
+                4,
+                7
+              ],
+              "tous_les": 3
+            },
+            "effet": "vague 2 trois tours après la 1, vague 3 trois tours après la 2",
+            "parametres": {
+              "intervalle_tours": 3,
+              "tours": [
+                4,
+                7
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 77
+              },
+              {
+                "source": "G1",
+                "ligne": 78
+              }
+            ]
+          },
+          {
+            "id": "AVT-V3",
+            "porteur": null,
+            "nom": "PV selon le nombre de personnages",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "les PV des monstres dépendent du nombre de personnages : 1 500 seul, 7 000 à 4",
+            "parametres": {
+              "pv_selon_nombre_joueurs": {
+                "1": 1500,
+                "4": 7000
+              }
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 74
+              }
+            ]
+          }
+        ]
+      },
+      "mecaniques": [],
+      "issue": "victoire : l'objectif 15931 est rempli",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 72
+        }
+      ]
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "PV des monstres",
+      "guide": "1 500 seul, 7 000 à 4",
+      "world_db": "1 600 (5 grades) ; Corbémisère 2 200",
+      "accord": false,
+      "note": "world.db n'a qu'une valeur par grade : la mise à l'échelle selon le nombre de personnages est à faire par le moteur"
+    },
+    {
+      "quoi": "tours des vagues",
+      "guide": "« dans 3 tours » après la précédente",
+      "fiche": "tours 1, 4, 7 (lecture : 3 tours après la vague précédente)",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "tour exact d'arrivée des vagues",
+      "detail": "le guide écrit « dans 3 tours » : la fiche lit tours 4 et 7 ; à confirmer en jeu officiel"
+    },
+    {
+      "quoi": "vague suivante en avance si la vague est vidée",
+      "detail": "le guide n'en dit rien"
+    },
+    {
+      "quoi": "carte du combat",
+      "detail": "la carte 203427842 est celle de l'objectif ; le guide ne donne pas les placements"
+    },
+    {
+      "quoi": "sorts des monstres",
+      "detail": "le guide décrit les sorts sans dire à quel monstre ils sont (en-têtes en image) : non reliés ici"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  // Réglages du nouveau launcher (étape DL-02). Un fichier du même nom posé à côté de l'exe remplace ces
+  // valeurs clé par clé ; une clé absente garde la valeur d'ici, puis celle du code.
+  "fenetre": {
+    // « nouvelle » depuis D1b-165 (décision de la conversation principale du 23/11) : l'ancienne passe par l'ancien
+    // chemin, coupé en production. L'argument --ancienne-fenetre (ou --nouvelle-fenetre) passe devant.
+    "par_defaut": "nouvelle",
+    // Le paquet joueur (Astresang.exe publié, lot L01) : mises à jour, contrôle et « Réparer » n'existent que là.
+    "paquet_joueur": "nouvelle",
+    "installation_largeur": 720,
+    "installation_hauteur": 420,
+    "largeur": 1280,
+    "hauteur": 720,
+    "largeur_min": 1100,
+    "hauteur_min": 640
+  },
+  "profil": {
+    // Où le launcher garde ses préférences et son journal horodaté ; vide : %APPDATA%\\Astresang (un essai isolé met le sien).
+    "dossier": ""
+  },
+  "reseau": {
+    "delai_sonde_secondes": 2,
+    "delai_requete_secondes": 15,
+    "intervalle_etat_secondes": 5,
+    "attente_serveur_secondes": 90
+  },
+  "lancement": {
+    "langue": "fr",
+    "maximiser_apres_secondes": 2.5,
+    "maximiser_attente_max_secondes": 90,
+    "sonde_fenetre_secondes": 0.5,
+    "ecran_repli_largeur": 1920,
+    "ecran_repli_hauteur": 1080
+  },
+  "connexion": {
+    // Étape DL-10. Mots de passe refusés à la suite avant de renvoyer au site.
+    "echecs_avant_site": 3,
+    // La page d'aide du site (« Mot de passe oublié ? »), après liens.site.
+    "chemin_aide": "compte/mot-de-passe-oublie"
+  },
+  "site": {
+    // « Se connecter avec le site » (contrat DP-15) : le chemin du retour sur 127.0.0.1 et l'attente au plus.
+    "chemin_retour": "astresang",
+    "attente_minutes": 10
+  },
+  "comptes": {
+    // Comptes gardés sur ce PC (le plus ancien part le premier) ; vérifier la connexion quand le jeu se ferme.
+    "max_memorises": 8,
+    "verifier_apres_jeu": true
+  },
+  "relais": {
+    // En distant : ports en plus du relais, « décalage depuis le port de jeu = service » (D1b-04 : monde de test à + 50).
+    "ports_en_plus": ["50=jeu-test/1"]
+  },
+  "installation": {
+    "exe_jeu": "Dofus.exe",
+    "dossier_donnees": "Dofus_Data",
+    "exiger_dossier_donnees": true,
+    // Endroits regardés après le choix du joueur et le dossier d'à côté (variables d'environnement permises).
+    "dossiers": [
+      "%LOCALAPPDATA%\\Astresang\\jeu"
+    ]
+  },
+  "liens": {
+    // Vide = demandé au serveur (sa vitrine, D1b-224), puis bouton caché (en haut et dans « Liens officiels » de
+    // l'accueil). Seulement http ou https. L'adresse publique du site : comptes.adresse_site du serveur, un seul réglage.
+    "site": "",
+    "voter": "",
+    "discord": "",
+    "streams": "",
+    // « Mot de passe oublié ? » : vide = celui du serveur, sinon le site + connexion.chemin_aide.
+    "mot_de_passe_oublie": "",
+    // Le site quand ni ce fichier ni le serveur n'en donnent un, et seulement avec le serveur de ce PC.
+    "site_local": "https://127.0.0.1:8891"
+  },
+  "accueil": {
+    // Étape DL-07. La vitrine du serveur : GET /api/lanceur/<route_vitrine>, toutes les N secondes.
+    "route_vitrine": "vitrine",
+    // Le nom du monde (D1b-224) : celui que dit le serveur, sinon celui-ci.
+    "nom_du_monde": "Astresang",
+    "intervalle_vitrine_secondes": 15,
+    // Les actualités du site (DP-18). Adresse complète, ou vide = le site (liens.site, celui du serveur, ou le site
+    // local) + actualites_chemin ; sans site : aucun appel.
+    "actualites_adresse": "",
+    "actualites_chemin": "api/launcher/actualites",
+    "intervalle_actualites_secondes": 600,
+    "delai_actualites_secondes": 8,
+    "actualites_max": 4,
+    // L'ordre des boutons de « Liens officiels » (les noms de « liens »).
+    "liens": ["site", "voter", "discord", "streams"]
+  },
+  "options": {
+    // Valeurs de départ des options du joueur (tant qu'il n'a rien choisi sur ce PC).
+    "musique": false,
+    "fond": "anime",
+    "pendant_jeu": "reduire",
+    "entree_directe": false,
+    // La variable donnée au jeu pour l'entrée directe (lue par le mod du jeu).
+    "variable_entree_directe": "ASTRESANG_ENTREE_DIRECTE"
+  },
+  "son": {
+    // Dans le dossier launcher_assets.
+    "musique": "theme.mp3"
+  },
+  "fond": {
+    // Le fond animé : un aller-retour en N secondes, zoom de 6 %, glissement de 18 px, une image toutes les 50 ms.
+    "periode_secondes": 40,
+    "zoom": 0.06,
+    "glissement_pixels": 18,
+    "pas_millisecondes": 50
+  },
+  "theme": {
+    // Charte S3.9 : rouge éclipse + or ; violet réservé aux Altérés.
+    "rouge": "#FF3B1F",
+    "rouge_fonce": "#C4200C",
+    "or": "#FFB347",
+    "sang": "#5C0F06",
+    "ombre": "#0A0303",
+    "texte": "#F1E6DE",
+    "texte_doux": "#B9A79C",
+    "panneau": "#C2140707",
+    "panneau_clair": "#1FFFFFFF",
+    "bord": "#40FFB347",
+    "vert": "#3DDC84",
+    "image_fond": "eclipse.webp",
+    "police_titre": "Cinzel Decorative, Cinzel, Georgia, serif",
+    "police_texte": "Inter, Segoe UI, sans-serif"
+  }
+}

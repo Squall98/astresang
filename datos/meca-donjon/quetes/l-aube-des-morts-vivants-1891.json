@@ -1,0 +1,238 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1891,
+    "nom": "L'aube des morts-vivants",
+    "niveau": 194
+  },
+  "sources": {
+    "G1": {
+      "titre": "L'aube des morts-vivants (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/l-aube-des-morts-vivants.md",
+      "url": "https://www.dofuspourlesnoobs.com/l-aube-des-morts-vivants.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 5018,
+      "nom": "Individu Encapuchonné",
+      "role": "boss",
+      "pv": [
+        5200,
+        5200,
+        5200,
+        5200,
+        5200
+      ],
+      "sorts": [
+        9228,
+        9229,
+        9230
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "AUB-C1",
+      "nom": "Individu Encapuchonné et chafers",
+      "etape": 2531,
+      "objectifs": [
+        12857
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 70
+          }
+        ],
+        "pnj": 4043,
+        "reponse": 34195,
+        "position": "[-18,-57]",
+        "carte": 158860805
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "taille": "1 Individu Encapuchonné + 6 monstres, puis 5, 4 et 3 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              5018
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 77
+              }
+            ],
+            "tour": 1,
+            "taille": "1 Individu Encapuchonné + 6 monstres",
+            "composition": [
+              {
+                "monstre": 5018,
+                "nom": "Individu Encapuchonné",
+                "nombre": 1
+              }
+            ],
+            "composition_partielle": true
+          },
+          {
+            "numero": 2,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 78
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2,
+            "taille": "5 monstres"
+          },
+          {
+            "numero": 3,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 79
+              }
+            ],
+            "tour": 6,
+            "dans_tours": 3,
+            "taille": "4 monstres"
+          },
+          {
+            "numero": 4,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 80
+              }
+            ],
+            "tour": 9,
+            "dans_tours": 3,
+            "taille": "3 monstres"
+          }
+        ],
+        "regles": [
+          {
+            "id": "AUB-C1-V1",
+            "porteur": null,
+            "nom": "Quatre vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Quatre vagues, la première avec l’Individu Encapuchonné.",
+            "parametres": {
+              "nombre_vagues": 4,
+              "boss_vague": 1
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 77
+              },
+              {
+                "source": "G1",
+                "ligne": 78
+              },
+              {
+                "source": "G1",
+                "ligne": 79
+              },
+              {
+                "source": "G1",
+                "ligne": 80
+              }
+            ]
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [
+        {
+          "id": "AUB-C1-M1",
+          "porteur": 5018,
+          "nom": "Imprégnation Noire",
+          "declencheur": {
+            "type": "debut_combat"
+          },
+          "effet": "Au début du combat : Invulnérable infini sur le porteur, renvoi de 10 dommages sur tous les monstres.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 82
+            },
+            {
+              "source": "G1",
+              "ligne": 86
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 9226,
+              "nom": "Impregnación Negra (es)",
+              "certitude": "sûr"
+            }
+          ],
+          "etats": [
+            {
+              "id": 56,
+              "nom": "Invulnérable"
+            }
+          ]
+        },
+        {
+          "id": "AUB-C1-M2",
+          "porteur": null,
+          "nom": "Fin automatique",
+          "declencheur": {
+            "type": "vague_videe"
+          },
+          "effet": "Éliminer les monstres de toutes les vagues termine le combat sans frapper l’Individu Encapuchonné.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 84
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 72
+        }
+      ],
+      "objectif_texte": "Vaincre x#2 #1 en un seul combat"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "dans 2 tours, puis dans 3 tours, puis dans 3 tours",
+      "fiche": "1, 3, 6, 9 ; délais relatifs à la vague précédente, vague initiale au tour 1",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Vague 1 : seul le boss 5018 est nommé, composition partielle (six accompagnants inconnus). Vagues 2 à 4 : noms des monstres absents, pools vides."
+    },
+    {
+      "quoi": "Avance si une vague est vidée et placements non donnés. Tours calculés à confirmer en jeu."
+    }
+  ]
+}

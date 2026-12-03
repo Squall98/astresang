@@ -1,0 +1,132 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1572,
+    "nom": "Énergie renouvelable"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Énergie renouvelable (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/eacutenergie-renouvelable.md",
+      "url": "https://www.dofuspourlesnoobs.com/eacutenergie-renouvelable.html"
+    }
+  },
+  "monstres": [],
+  "combats": [
+    {
+      "id": "ENR-C1",
+      "nom": "Agression à l'ouverture du coffre",
+      "etape": 2192,
+      "objectifs": [
+        9255
+      ],
+      "objectif_texte": "Prendre l'orichor instable dans le coffre",
+      "lancement": {
+        "type": "element",
+        "carte": 144968704,
+        "element": 486716, "element_pourquoi": "D1b-235 lot 15 : le coffre de [6,6], élément de la liaison de 9254/9255 (objectives.json) ; le serveur lance au clic de n'importe quel élément de la carte, la fiche du bot a besoin d'un élément.",
+        "position": "[6,6]",
+        "detail": "Recliquer sur le coffre ouvert pour prendre l'orichor.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 49
+          },
+          {
+            "source": "G1",
+            "ligne": 51
+          }
+        ]
+      },
+      "groupe": "seul",
+      "vagues": {
+        "nombre": 3,
+        "tours": [],
+        "taille": "Non donnée dans le texte exporté",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 51
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 51
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 51
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "ENR-V1",
+            "porteur": null,
+            "nom": "Trois vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Combat solo en trois vagues.",
+            "parametres": {
+              "nombre_vagues": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 51
+              }
+            ]
+          }
+        ]
+      },
+      "mecaniques": [],
+      "issue": "Un second combat sans vagues se lance immédiatement ; l'orichor est récupéré ensuite.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 51
+        },
+        {
+          "source": "G1",
+          "ligne": 64
+        },
+        {
+          "source": "G1",
+          "ligne": 71
+        }
+      ]
+    }
+  ],
+  "controles": [],
+  "non_dit": [
+    {
+      "quoi": "Composition, taille et calendrier des trois vagues",
+      "detail": "Aucun nom de combattant explicitement rattaché aux vagues dans le texte ; images non exportées. Aucun calendrier chiffré."
+    },
+    {
+      "quoi": "Objectif 9255",
+      "detail": "Objectif de récupération choisi ; ce premier combat ne le clôt pas à lui seul. Le second combat sans vagues n'est pas une fiche de combat à vagues."
+    },
+    {
+      "quoi": "Sorts",
+      "detail": "En-têtes des porteurs absents (images) : descriptions non attribuées."
+    }
+  ]
+}

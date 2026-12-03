@@ -1,0 +1,36 @@
+{
+  "_note": "Phrases du lien du launcher et de l'attente après trop d'essais (Astresang, étape DP-38). {0} : la durée d'attente. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code. Le nouveau launcher affiche sa propre phrase sur le motif ; celles-ci sont celles du serveur (ancien launcher, site, journaux).",
+  "fr": {
+    "attente.minutes": "Trop d'essais. Réessayez dans {0} min.",
+    "attente.secondes": "Trop d'essais. Réessayez dans {0} s.",
+    "lanceur.methode": "Cette route se demande en POST.",
+    "lanceur.service": "Les comptes ne sont pas prêts sur ce serveur.",
+    "lanceur.session": "Reconnectez-vous.",
+    "lanceur.route": "Cette route n'existe pas.",
+    "lanceur.compte_deja_ouvert": "Ce compte a déjà un jeu ouvert.",
+    "lanceur.trop_de_jeux": "Trop de jeux ouverts depuis cette adresse.",
+    "lanceur.version": "Une mise à jour du launcher est nécessaire pour jouer."
+  },
+  "es": {
+    "attente.minutes": "Demasiados intentos. Vuelve a intentarlo dentro de {0} min.",
+    "attente.secondes": "Demasiados intentos. Vuelve a intentarlo dentro de {0} s.",
+    "lanceur.methode": "Esta ruta se pide por POST.",
+    "lanceur.service": "Las cuentas no están listas en este servidor.",
+    "lanceur.session": "Vuelve a conectarte.",
+    "lanceur.route": "Esta ruta no existe.",
+    "lanceur.compte_deja_ouvert": "Esta cuenta ya tiene un juego abierto.",
+    "lanceur.trop_de_jeux": "Demasiados juegos abiertos desde esta dirección.",
+    "lanceur.version": "Hay que actualizar el launcher para jugar."
+  },
+  "en": {
+    "attente.minutes": "Too many attempts. Try again in {0} min.",
+    "attente.secondes": "Too many attempts. Try again in {0} s.",
+    "lanceur.methode": "This route only accepts POST.",
+    "lanceur.service": "Accounts are not ready on this server.",
+    "lanceur.session": "Please log in again.",
+    "lanceur.route": "This route does not exist.",
+    "lanceur.compte_deja_ouvert": "This account already has a game open.",
+    "lanceur.trop_de_jeux": "Too many games open from this address.",
+    "lanceur.version": "The launcher must be updated before you can play."
+  }
+}

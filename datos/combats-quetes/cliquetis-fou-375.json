@@ -1,0 +1,16 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": { "id": 375 },
+  "monstres": [{ "id": 369, "role": "monstre" }],
+  "combats": [{
+    "id": "Mak",
+    "etape": 726,
+    "objectifs": [1541],
+    "lancement": { "type": "pnj", "pnj": 6401, "reponse": 63952, "carte": 216530944 },
+    "rejoindre": "quete",
+    "source": "D1b-180, client 3.6.10.11 : objectif 1541, Oto demande de combattre Mak (message 48047). Liaison au dialogue supposée d'après la réponse 63952.",
+    "vagues": { "nombre": 1, "liste": [{
+      "numero": 1, "tour": 1, "composition": [{ "monstre": 369, "nombre": 1 }]
+    }] }
+  }]
+}

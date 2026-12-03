@@ -1,0 +1,366 @@
+{
+ "source": "client 3.6.10.11, ArenaLeaguesDataRoot et ArenaLeagueSeasonsDataRoot (étape D1b-278)",
+ "ligues": [
+  {
+   "id": 6,
+   "nom": "Bronze I",
+   "nameId": 1048152,
+   "ornement": 127,
+   "icone": "icon_kolizeum02",
+   "derniere": false,
+   "min": 0,
+   "max": 419
+  },
+  {
+   "id": 7,
+   "nom": "Bronze II",
+   "nameId": 1048153,
+   "ornement": 127,
+   "icone": "icon_kolizeum02",
+   "derniere": false,
+   "min": 370,
+   "max": 569
+  },
+  {
+   "id": 8,
+   "nom": "Bronze III",
+   "nameId": 1048154,
+   "ornement": 127,
+   "icone": "icon_kolizeum02",
+   "derniere": false,
+   "min": 520,
+   "max": 719
+  },
+  {
+   "id": 9,
+   "nom": "Bronze IV",
+   "nameId": 1048157,
+   "ornement": 127,
+   "icone": "icon_kolizeum02",
+   "derniere": false,
+   "min": 670,
+   "max": 869
+  },
+  {
+   "id": 10,
+   "nom": "Bronze V",
+   "nameId": 1048156,
+   "ornement": 127,
+   "icone": "icon_kolizeum02",
+   "derniere": false,
+   "min": 820,
+   "max": 1019
+  },
+  {
+   "id": 16,
+   "nom": "Argent I",
+   "nameId": 766756,
+   "ornement": 128,
+   "icone": "icon_kolizeum03",
+   "derniere": false,
+   "min": 970,
+   "max": 1169
+  },
+  {
+   "id": 17,
+   "nom": "Argent II",
+   "nameId": 766758,
+   "ornement": 128,
+   "icone": "icon_kolizeum03",
+   "derniere": false,
+   "min": 1120,
+   "max": 1319
+  },
+  {
+   "id": 18,
+   "nom": "Argent III",
+   "nameId": 766760,
+   "ornement": 128,
+   "icone": "icon_kolizeum03",
+   "derniere": false,
+   "min": 1270,
+   "max": 1469
+  },
+  {
+   "id": 20,
+   "nom": "Argent IV",
+   "nameId": 766764,
+   "ornement": 128,
+   "icone": "icon_kolizeum03",
+   "derniere": false,
+   "min": 1420,
+   "max": 1619
+  },
+  {
+   "id": 21,
+   "nom": "Argent V",
+   "nameId": 766766,
+   "ornement": 128,
+   "icone": "icon_kolizeum03",
+   "derniere": false,
+   "min": 1570,
+   "max": 1769
+  },
+  {
+   "id": 27,
+   "nom": "Or I",
+   "nameId": 766780,
+   "ornement": 129,
+   "icone": "icon_kolizeum04",
+   "derniere": false,
+   "min": 1720,
+   "max": 1919
+  },
+  {
+   "id": 28,
+   "nom": "Or II",
+   "nameId": 766782,
+   "ornement": 129,
+   "icone": "icon_kolizeum04",
+   "derniere": false,
+   "min": 1870,
+   "max": 2069
+  },
+  {
+   "id": 29,
+   "nom": "Or III",
+   "nameId": 766784,
+   "ornement": 129,
+   "icone": "icon_kolizeum04",
+   "derniere": false,
+   "min": 2020,
+   "max": 2219
+  },
+  {
+   "id": 30,
+   "nom": "Or IV",
+   "nameId": 766786,
+   "ornement": 129,
+   "icone": "icon_kolizeum04",
+   "derniere": false,
+   "min": 2170,
+   "max": 2369
+  },
+  {
+   "id": 31,
+   "nom": "Or V",
+   "nameId": 766788,
+   "ornement": 129,
+   "icone": "icon_kolizeum04",
+   "derniere": false,
+   "min": 2320,
+   "max": 2519
+  },
+  {
+   "id": 36,
+   "nom": "Platine I",
+   "nameId": 1048158,
+   "ornement": 130,
+   "icone": "icon_kolizeum05",
+   "derniere": false,
+   "min": 2470,
+   "max": 2669
+  },
+  {
+   "id": 37,
+   "nom": "Platine II",
+   "nameId": 1048159,
+   "ornement": 130,
+   "icone": "icon_kolizeum05",
+   "derniere": false,
+   "min": 2620,
+   "max": 2819
+  },
+  {
+   "id": 38,
+   "nom": "Platine III",
+   "nameId": 1048160,
+   "ornement": 130,
+   "icone": "icon_kolizeum05",
+   "derniere": false,
+   "min": 2770,
+   "max": 2969
+  },
+  {
+   "id": 39,
+   "nom": "Platine IV",
+   "nameId": 1048161,
+   "ornement": 130,
+   "icone": "icon_kolizeum05",
+   "derniere": false,
+   "min": 2920,
+   "max": 3119
+  },
+  {
+   "id": 40,
+   "nom": "Platine V",
+   "nameId": 1048162,
+   "ornement": 130,
+   "icone": "icon_kolizeum05",
+   "derniere": false,
+   "min": 3070,
+   "max": 3269
+  },
+  {
+   "id": 42,
+   "nom": "Diamant I",
+   "nameId": 766811,
+   "ornement": 131,
+   "icone": "icon_kolizeum06",
+   "derniere": false,
+   "min": 3220,
+   "max": 3419
+  },
+  {
+   "id": 43,
+   "nom": "Diamant II",
+   "nameId": 766813,
+   "ornement": 131,
+   "icone": "icon_kolizeum06",
+   "derniere": false,
+   "min": 3370,
+   "max": 3569
+  },
+  {
+   "id": 44,
+   "nom": "Diamant III",
+   "nameId": 766815,
+   "ornement": 131,
+   "icone": "icon_kolizeum06",
+   "derniere": false,
+   "min": 3520,
+   "max": 3719
+  },
+  {
+   "id": 45,
+   "nom": "Diamant IV",
+   "nameId": 766817,
+   "ornement": 131,
+   "icone": "icon_kolizeum06",
+   "derniere": false,
+   "min": 3670,
+   "max": 3869
+  },
+  {
+   "id": 46,
+   "nom": "Diamant V",
+   "nameId": 766819,
+   "ornement": 131,
+   "icone": "icon_kolizeum06",
+   "derniere": false,
+   "min": 3820,
+   "max": 4000
+  },
+  {
+   "id": 47,
+   "nom": "Légende",
+   "nameId": 766821,
+   "ornement": 132,
+   "icone": "icon_kolizeum07",
+   "derniere": true,
+   "min": 3999,
+   "max": 4001
+  }
+ ],
+ "saisons": [
+  {
+   "id": 28,
+   "nom": "Saison Kolizéum 1",
+   "nameId": 1057974,
+   "debut": "2023-12-05T07:30:00Z",
+   "fin": "2024-03-26T07:30:00Z",
+   "remise": "",
+   "drapeau": 29425
+  },
+  {
+   "id": 60,
+   "nom": "Saison Kolizéum 2",
+   "nameId": 1068065,
+   "debut": "2024-03-26T07:31:00Z",
+   "fin": "2024-06-07T08:30:00Z",
+   "remise": "",
+   "drapeau": 29753
+  },
+  {
+   "id": 61,
+   "nom": "Saison Kolizéum 3",
+   "nameId": 1082436,
+   "debut": "2024-06-07T08:31:00Z",
+   "fin": "2024-09-17T06:30:00Z",
+   "remise": "",
+   "drapeau": 30148
+  },
+  {
+   "id": 62,
+   "nom": "Saison Kolizéum 4",
+   "nameId": 1100679,
+   "debut": "2024-09-17T06:30:00Z",
+   "fin": "2024-12-03T07:30:00Z",
+   "remise": "",
+   "drapeau": 30466
+  },
+  {
+   "id": 63,
+   "nom": "Saison Kolizéum 5",
+   "nameId": 1115714,
+   "debut": "2024-12-03T07:30:00Z",
+   "fin": "2025-04-22T06:30:00Z",
+   "remise": "",
+   "drapeau": 30854
+  },
+  {
+   "id": 64,
+   "nom": "Saison Kolizéum 6",
+   "nameId": 1129371,
+   "debut": "2025-04-22T06:30:00Z",
+   "fin": "2025-07-22T06:30:00Z",
+   "remise": "",
+   "drapeau": 31534
+  },
+  {
+   "id": 65,
+   "nom": "Saison Kolizéum 7",
+   "nameId": 1141432,
+   "debut": "2025-07-22T06:30:00Z",
+   "fin": "2025-09-23T06:30:00Z",
+   "remise": "",
+   "drapeau": 31902
+  },
+  {
+   "id": 66,
+   "nom": "Saison Kolizéum 8",
+   "nameId": 1148912,
+   "debut": "2025-09-23T06:30:00Z",
+   "fin": "2025-12-09T07:30:00Z",
+   "remise": "",
+   "drapeau": 32120
+  },
+  {
+   "id": 67,
+   "nom": "Saison Kolizéum 9",
+   "nameId": 1155992,
+   "debut": "2025-12-09T07:30:00Z",
+   "fin": "2026-03-03T07:30:00Z",
+   "remise": "",
+   "drapeau": 32415
+  },
+  {
+   "id": 70,
+   "nom": "Saison Kolizéum 10",
+   "nameId": 1175674,
+   "debut": "2026-03-03T07:30:00Z",
+   "fin": "2026-06-23T06:30:00Z",
+   "remise": "",
+   "drapeau": 34204
+  },
+  {
+   "id": 71,
+   "nom": "Saison Kolizéum 11",
+   "nameId": 1189366,
+   "debut": "2026-06-23T06:30:00Z",
+   "fin": "2026-10-06T06:30:00Z",
+   "remise": "",
+   "drapeau": 34478
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": [
+    "Les sorts qu'une quête apprend quand elle se termine (étape D1b-92).",
+    "Le catalogue d'Ankama ne le dit pas toujours : la récompense 5706 de L'arme fatale ne porte ni sort ni objet,",
+    "le sort venait d'un geste de leur serveur. Un sort appris vaut pour le personnage, sa vie durant (comme",
+    "datos/sorts_apprenables.json). quete = id de la quête ; sort = id du sort ; pourquoi = la source.",
+    "Redémarrer le serveur après un changement."
+  ],
+  "sorts": [
+    { "quete": 1939, "sort": 9348, "nom": "Nécronyx", "pourquoi": "Guide de L'arme fatale : « Le Dieu Sadida fait son apparition et vous obtenez alors le sort permanent Necronyx » ; Dieu Sadida, texte 30145 : « La sombre magie du nécronyx sera ton alliée »." }
+  ]
+}

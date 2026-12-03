@@ -1,0 +1,315 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2091,
+    "nom": "Le monde à l'envers",
+    "niveau": 20
+  },
+  "sources": {
+    "G1": {
+      "titre": "Le monde à l'envers (partie 1) (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/le-monde-a-l-envers-partie1.md",
+      "url": "https://www.dofuspourlesnoobs.com/le-monde-a-l-envers-partie1.html"
+    },
+    "G2": {
+      "titre": "Le monde à l'envers (partie 2) (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/le-monde-a-l-envers-partie2.md",
+      "url": "https://www.dofuspourlesnoobs.com/le-monde-a-l-envers-partie2.html"
+    },
+    "G3": {
+      "titre": "Le monde à l'envers (partie 3) (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/le-monde-a-l-envers-partie3.md",
+      "url": "https://www.dofuspourlesnoobs.com/le-monde-a-l-envers-partie3.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 5946,
+      "nom": "Chienchien mouillé",
+      "role": "monstre",
+      "pv": [
+        200,
+        480,
+        850,
+        1100,
+        1600,
+        2200,
+        2800,
+        3400,
+        4200,
+        4900
+      ],
+      "sorts": [
+        14861
+      ]
+    },
+    {
+      "id": 5947,
+      "nom": "Chienchien enragé",
+      "role": "monstre",
+      "pv": [
+        200,
+        480,
+        850,
+        1100,
+        1600,
+        2200,
+        2800,
+        3400,
+        4200,
+        4900
+      ],
+      "sorts": [
+        8520,
+        8521
+      ]
+    },
+    {
+      "id": 5948,
+      "nom": "Chienchien foufou",
+      "role": "monstre",
+      "pv": [
+        200,
+        480,
+        850,
+        1100,
+        1600,
+        2200,
+        2800,
+        3400,
+        4200,
+        4900
+      ],
+      "sorts": [
+        7220,
+        7221,
+        7222
+      ]
+    },
+    {
+      "id": 5945,
+      "nom": "Chienchien méchant",
+      "role": "monstre",
+      "pv": [
+        260,
+        640,
+        1100,
+        1500,
+        2100,
+        2900,
+        3700,
+        4600,
+        5500,
+        8200
+      ],
+      "sorts": [
+        3841,
+        3842,
+        3844
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "MAL-C1",
+      "nom": "La meute de Droupik",
+      "etape": 2748,
+      "objectifs": [
+        15176
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 5253,
+        "reponse": 50171,
+        "reponse_texte": "Affronter la meute de Droupik.",
+        "detail": "Parler à Droupik à la position variable indiquée par la peluche ; ne pas confondre avec la carte [-1,0] après la victoire.",
+        "preuves": [
+          {
+            "source": "G3",
+            "ligne": 103
+          },
+          {
+            "source": "G3",
+            "ligne": 152
+          }
+        ],
+        "carte": 104072961,
+        "carte_pourquoi": "D1b-235 lot 17, supposé : Droupik change de carte selon la peluche (guide : position variable, changée pour les 20 ans) ; une des positions données par un guide de fans, Campement des Gobelins [-3,5] (104072961, seule carte à ces coordonnées), prise pour le bot ; en jeu il faudra la position tirée par la peluche."
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [
+          1,
+          5,
+          9
+        ],
+        "taille": "2, 2 puis 3 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              5946,
+              5947
+            ],
+            "preuves": [
+              {
+                "source": "G3",
+                "ligne": 156
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5946,
+                "nom": "Chienchien mouillé",
+                "nombre": 1
+              },
+              {
+                "monstre": 5947,
+                "nom": "Chienchien enragé",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              5947,
+              5948
+            ],
+            "preuves": [
+              {
+                "source": "G3",
+                "ligne": 157
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5947,
+                "nom": "Chienchien enragé",
+                "nombre": 1
+              },
+              {
+                "monstre": 5948,
+                "nom": "Chienchien foufou",
+                "nombre": 1
+              }
+            ],
+            "tour": 5,
+            "dans_tours": 4
+          },
+          {
+            "numero": 3,
+            "pool": [
+              5945,
+              5948,
+              5946
+            ],
+            "preuves": [
+              {
+                "source": "G3",
+                "ligne": 158
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5945,
+                "nom": "Chienchien méchant",
+                "nombre": 1
+              },
+              {
+                "monstre": 5948,
+                "nom": "Chienchien foufou",
+                "nombre": 1
+              },
+              {
+                "monstre": 5946,
+                "nom": "Chienchien mouillé",
+                "nombre": 1
+              }
+            ],
+            "tour": 9,
+            "dans_tours": 4
+          }
+        ],
+        "regles": [
+          {
+            "id": "MAL-V1",
+            "porteur": null,
+            "nom": "Trois vagues de chienchiens",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Vagues espacées de quatre tours après la première.",
+            "preuves": [
+              {
+                "source": "G3",
+                "ligne": 156
+              },
+              {
+                "source": "G3",
+                "ligne": 157
+              },
+              {
+                "source": "G3",
+                "ligne": 158
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "intervalle_tours": 4,
+              "tours": [
+                1,
+                5,
+                9
+              ],
+              "monstres_par_vague": [
+                2,
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G3",
+          "ligne": 154
+        }
+      ],
+      "objectif_texte": "Renvoyer Droupik sur Saharach"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "dans 4 tours",
+      "fiche": "Tours 1, 5, 9 : quatre tours après la précédente ; à confirmer en jeu.",
+      "accord": true
+    },
+    {
+      "quoi": "PNJ de lancement",
+      "world_db": "5253 porte le message 38481 sur sa meute et la réponse 50171 Affronter la meute de Droupik.",
+      "fiche": "Homonymes 3597 et 3718 écartés sur cette concordance textuelle.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Carte de lancement",
+      "detail": "Objectif 15176 sans carte ; positions variables et modifiées selon le guide. Pas de carte arbitraire."
+    },
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Non précisée."
+    },
+    {
+      "quoi": "Sorts décrits",
+      "detail": "Les porteurs des lignes 160–170 sont dans des en-têtes en images : attribution non déduite de l'ordre."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "aide": {
+    "fr": "Niveau d’alignement {0}, rang d’ordre {1}, grade {2}, honneur {3}. .ailes montrer ou .ailes cacher.",
+    "en": "Alignment level {0}, order rank {1}, PvP grade {2}, honour {3}. .wings show or .wings hide.",
+    "es": "Nivel de alineamiento {0}, rango de orden {1}, grado JcJ {2}, honor {3}. .wings show o .wings hide."
+  },
+  "indisponible": {
+    "fr": "Les ailes demandent un alignement et se règlent hors combat.",
+    "en": "Wings require an alignment and can be changed outside combat.",
+    "es": "Las alas requieren un alineamiento y se cambian fuera del combate."
+  }
+}

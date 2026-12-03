@@ -1,0 +1,2545 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 163,
+  "id_world_db": 163,
+  "nom": "Poste de contrôle du Supervizœuf",
+  "nom_world_db": "Puesto de Control del Bzupervibzor (es)",
+  "niveau": 170,
+  "boss": [
+   8052
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 236978176
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Poste de contrôle du Supervizœuf (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\poste-de-controle-du-supervizoeuf.md",
+   "remarque": "Guide 3.7 confronté à world.db 3.6 ; images non exportées."
+  }
+ },
+ "monstres": [
+  {
+   "id": 8052,
+   "nom": "Supervizœuf",
+   "nom_world_db": "Bzupervibzor (es)",
+   "role": "boss",
+   "pv": [
+    8800,
+    9700,
+    11000,
+    12000,
+    13000,
+    13000
+   ],
+   "sorts": [
+    31406,
+    31084,
+    31089,
+    31090,
+    31092,
+    31093,
+    31095
+   ],
+   "passifs": [
+    {
+     "sort": 31078,
+     "grade": 1,
+     "nom": "Vigilanbzia (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 8048,
+   "nom": "Balebz",
+   "nom_world_db": "Fortachobz (es)",
+   "role": "monstre",
+   "pv": [
+    4500,
+    4600,
+    4700,
+    4800,
+    4800,
+    4800
+   ],
+   "sorts": [
+    31036,
+    31067,
+    31068
+   ],
+   "passifs": [
+    {
+     "sort": 31027,
+     "grade": 1,
+     "nom": "Kabombz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 8049,
+   "nom": "Toubibz",
+   "nom_world_db": "Doctobz (es)",
+   "role": "monstre",
+   "pv": [
+    3300,
+    3400,
+    3400,
+    3500,
+    3600,
+    3600
+   ],
+   "sorts": [
+    31069,
+    31070,
+    31071
+   ],
+   "passifs": [
+    {
+     "sort": 31027,
+     "grade": 1,
+     "nom": "Kabombz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 8050,
+   "nom": "Kamikabz",
+   "nom_world_db": "Kamikabz (es)",
+   "role": "monstre",
+   "pv": [
+    3500,
+    3600,
+    3600,
+    3700,
+    3800,
+    3800
+   ],
+   "sorts": [
+    31072,
+    31073,
+    31074
+   ],
+   "passifs": [
+    {
+     "sort": 31027,
+     "grade": 1,
+     "nom": "Kabombz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 8051,
+   "nom": "Quadrabz",
+   "nom_world_db": "Cuadrabz (es)",
+   "role": "monstre",
+   "pv": [
+    3900,
+    4000,
+    4100,
+    4100,
+    4200,
+    4200
+   ],
+   "sorts": [
+    31075,
+    31076,
+    31077
+   ],
+   "passifs": [
+    {
+     "sort": 31027,
+     "grade": 1,
+     "nom": "Kabombz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 8053,
+   "nom": "Zœuf",
+   "nom_world_db": "Bzuevo (es)",
+   "role": "invocation",
+   "pv": [
+    1600,
+    1600,
+    1600,
+    1700,
+    1700
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 31031,
+     "grade": 1,
+     "nom": "Ovobz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ],
+   "type_zoeuf": "Balebz"
+  },
+  {
+   "id": 8054,
+   "nom": "Zœuf",
+   "nom_world_db": "Bzuevo (es)",
+   "role": "invocation",
+   "pv": [
+    1600,
+    1600,
+    1600,
+    1700,
+    1700
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 31031,
+     "grade": 1,
+     "nom": "Ovobz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ],
+   "type_zoeuf": "Toubibz"
+  },
+  {
+   "id": 8055,
+   "nom": "Zœuf",
+   "nom_world_db": "Bzuevo (es)",
+   "role": "invocation",
+   "pv": [
+    1600,
+    1600,
+    1600,
+    1700,
+    1700
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 31031,
+     "grade": 1,
+     "nom": "Ovobz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ],
+   "type_zoeuf": "Kamikabz"
+  },
+  {
+   "id": 8056,
+   "nom": "Zœuf",
+   "nom_world_db": "Bzuevo (es)",
+   "role": "invocation",
+   "pv": [
+    1600,
+    1600,
+    1600,
+    1700,
+    1700
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 31031,
+     "grade": 1,
+     "nom": "Ovobz (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ],
+   "type_zoeuf": "Quadrabz"
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "SUP-1",
+   "porteur": null,
+   "nom": "Modificateur de saison : Naissance",
+   "declencheur": {
+    "type": "saison"
+   },
+   "effet": "Saison de la naissance : Lorsqu'un allié termine son tour sur sa case de début de tour, il gagne 100% de son niveau en bouclier pour 1 tour. Il est également soignée de 5% de sa vie s'il n'a pas attaqué durant son tour de jeu.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 53
+    },
+    {
+     "source": "G1",
+     "ligne": 55
+    }
+   ]
+  },
+  {
+   "id": "SUP-2",
+   "porteur": null,
+   "nom": "Modificateur de saison : Chasse",
+   "declencheur": {
+    "type": "saison"
+   },
+   "effet": "Saison de la chasse : Lorsqu'un allié achève un ennemi, lui et ses invocations gagnent 1PA et 3% de dommages finaux (2 tours, cumulable 3 fois).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 53
+    },
+    {
+     "source": "G1",
+     "ligne": 56
+    }
+   ]
+  },
+  {
+   "id": "SUP-3",
+   "porteur": null,
+   "nom": "Modificateur de saison : Repos",
+   "declencheur": {
+    "type": "saison"
+   },
+   "effet": "Saison du repos : Lorsqu'une entité invoque, elle et son invocation gagnent 1PM (2 tours, cumulable 2 fois). À la fin du tour de l'invocation, ses alliés dans un cercle de taille 2 autour d'elle gagnent 15 de Tacle et de Fuite.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 53
+    },
+    {
+     "source": "G1",
+     "ligne": 57
+    }
+   ]
+  },
+  {
+   "id": "SUP-4",
+   "porteur": null,
+   "nom": "Apparence saisonnière",
+   "declencheur": {
+    "type": "saison"
+   },
+   "effet": "L’apparence des monstres change avec la saison.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 59
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 30992,
+     "nom": "[!] Initial Saison (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-5",
+   "porteur": 8048,
+   "nom": "Kabombz : Balebz / Naissance",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Naissance"
+   },
+   "effet": "Balebz : Échange de place avec l'entité la plus proche du Balebz dans une zone cercle de taille 4 et lui inflige 480 de dégâts feu.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 80
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31190,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-6",
+   "porteur": 8050,
+   "nom": "Kabombz : Kamikabz / Naissance",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Naissance"
+   },
+   "effet": "Kamikabz : Inflige 300 de dégâts terre dans une zone carré de taille 1.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 81
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31188,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-7",
+   "porteur": 8051,
+   "nom": "Kabombz : Quadrabz / Naissance",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Naissance"
+   },
+   "effet": "Quadrabz : Inflige 270 de dégâts eau dans une zone anneau de taille 2.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 82
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31189,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-8",
+   "porteur": 8049,
+   "nom": "Kabombz : Toubibz / Naissance",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Naissance"
+   },
+   "effet": "Toubibz : Soigne du 400 dans une zone cercle de taille 2.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 83
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31187,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-9",
+   "porteur": 8048,
+   "nom": "Kabombz : Balebz / Chasse",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Chasse"
+   },
+   "effet": "Balebz : Échange de place avec l'entité la plus proche du Balebz dans une zone cercle de taille 5 et lui inflige 460 de dégâts feu.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 86
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31190,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-10",
+   "porteur": 8050,
+   "nom": "Kabombz : Kamikabz / Chasse",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Chasse"
+   },
+   "effet": "Kamikabz : Inflige 460 de dégâts terre dans une zone carré de taille 1.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 87
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31188,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-11",
+   "porteur": 8051,
+   "nom": "Kabombz : Quadrabz / Chasse",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Chasse"
+   },
+   "effet": "Quadrabz : Inflige 400 de dégâts eau dans une zone anneau de taille 2.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 88
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31189,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-12",
+   "porteur": 8049,
+   "nom": "Kabombz : Toubibz / Chasse",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Chasse"
+   },
+   "effet": "Toubibz : Soigne du 500 dans une zone cercle de taille 2.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 89
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31187,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-13",
+   "porteur": 8048,
+   "nom": "Kabombz : Balebz / Repos",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Repos"
+   },
+   "effet": "Balebz : Échange de place avec l'entité la plus proche du Balebz dans une zone cercle de taille 3 et lui inflige 430 de dégâts feu.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 92
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31190,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-14",
+   "porteur": 8050,
+   "nom": "Kabombz : Kamikabz / Repos",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Repos"
+   },
+   "effet": "Kamikabz : Inflige 380 de dégâts terre dans une zone carré de taille 1.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 93
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31188,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-15",
+   "porteur": 8051,
+   "nom": "Kabombz : Quadrabz / Repos",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Repos"
+   },
+   "effet": "Quadrabz : Inflige 340 de dégâts eau dans une zone anneau de taille 2.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 94
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31189,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-16",
+   "porteur": 8049,
+   "nom": "Kabombz : Toubibz / Repos",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X",
+    "detail": "Repos"
+   },
+   "effet": "Toubibz : Soigne de 450 dans une zone cercle de taille 2.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    },
+    {
+     "source": "G1",
+     "ligne": 75
+    },
+    {
+     "source": "G1",
+     "ligne": 95
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31027,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31028,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31029,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31187,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-17",
+   "porteur": null,
+   "nom": "Ovobz : invocation limitée",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Chaque monstre invoque un type de Zœuf ; un seul simultanément par invocateur. Les monstres invoquent uniquement si leur sort principal de dégâts peut être utilisé.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 98
+    },
+    {
+     "source": "G1",
+     "ligne": 100
+    },
+    {
+     "source": "G1",
+     "ligne": 241
+    },
+    {
+     "source": "G1",
+     "ligne": 285
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31363,
+     "nom": "Explobzuevo (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31364,
+     "nom": "Bzuevazo (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31365,
+     "nom": "Vapovorizador (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31366,
+     "nom": "Ovokuración (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-18",
+   "porteur": null,
+   "nom": "éclosion saisonnière et croissance",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Naissance : 3 tours ; Chasse : 2 ; Repos : 4. +20 % de taille par tour sans éclosion. Prêt à éclore un tour avant, éclosion au prochain tour de l’invocateur.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 102
+    },
+    {
+     "source": "G1",
+     "ligne": 105
+    },
+    {
+     "source": "G1",
+     "ligne": 106
+    },
+    {
+     "source": "G1",
+     "ligne": 107
+    },
+    {
+     "source": "G1",
+     "ligne": 109
+    },
+    {
+     "source": "G1",
+     "ligne": 111
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31031,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31032,
+     "nom": "[!] Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31033,
+     "nom": "[!] Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31034,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31035,
+     "nom": "[!] Ovobz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-19",
+   "porteur": null,
+   "nom": "Bébé et déplacement forcé",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "à l’éclosion, même espèce que l’invocateur ; -50 % vitalité, -10 % résistances, -10 % dommages finaux, taille -10 %. Se colle à son invocateur par déplacement sans PM, bloqué par obstacles, pendant le tour de l’invocateur.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 113
+    },
+    {
+     "source": "G1",
+     "ligne": 115
+    },
+    {
+     "source": "G1",
+     "ligne": 117
+    },
+    {
+     "source": "G1",
+     "ligne": 119
+    },
+    {
+     "source": "G1",
+     "ligne": 121
+    },
+    {
+     "source": "G1",
+     "ligne": 122
+    },
+    {
+     "source": "G1",
+     "ligne": 123
+    },
+    {
+     "source": "G1",
+     "ligne": 124
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31030,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31035,
+     "nom": "[!] Ovobz (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 6266,
+     "nom": "Bébé (État serveur sans nom public)"
+    }
+   ]
+  },
+  {
+   "id": "SUP-20",
+   "porteur": null,
+   "nom": "Bonus puis malus des bébés",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Selon espèce et saison : bonus immédiat pendant un tour puis malus au tour suivant pour le reste du combat ; valeurs absentes du texte.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 126
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31412,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-21",
+   "porteur": null,
+   "nom": "Explosion des Zœufs : règles communes",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "éliminé avant éclosion : explosion avec dommages et/ou bonus 2 tours aux deux camps ; même bonus non cumulable, types différents cumulables.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 128
+    },
+    {
+     "source": "G1",
+     "ligne": 130
+    },
+    {
+     "source": "G1",
+     "ligne": 132
+    },
+    {
+     "source": "G1",
+     "ligne": 154
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31031,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31032,
+     "nom": "[!] Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31058,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-22",
+   "porteur": 8053,
+   "nom": "Explosion du Zœuf / Naissance",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Balebz : Échange de place avec l'entité la plus proche du Balebz dans une zone cercle de taille 4 et lui inflige 380 de dégâts feu. Applique également 200% de son niveau en bouclier pour 2 tours à la cible.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 137
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31062,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31059,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-23",
+   "porteur": 8055,
+   "nom": "Explosion du Zœuf / Naissance",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Kamikabz : Inflige 300 de dégâts terre dans une zone carré de taille 1. Donne également 2PM pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 138
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31064,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-24",
+   "porteur": 8056,
+   "nom": "Explosion du Zœuf / Naissance",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Quadrabz : Inflige 270 de dégâts eau dans une zone anneau de taille 2. Donne également 50 retrait PM pour 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 139
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31065,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-25",
+   "porteur": 8054,
+   "nom": "Explosion du Zœuf / Naissance",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Toubibz : Soigne du 400 dans une zone cercle de taille 2. Donne également 50 de fuite pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 140
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31063,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-26",
+   "porteur": 8053,
+   "nom": "Explosion du Zœuf / Chasse",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Balebz : Échange de place avec l'entité la plus proche du Balebz dans une zone cercle de taille 5 et lui inflige 460 de dégâts feu. Donne également 50 dommages pendant 2 tours à la cible.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 143
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31062,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31059,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-27",
+   "porteur": 8055,
+   "nom": "Explosion du Zœuf / Chasse",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Kamikabz : Inflige 460 de dégâts terre dans une zone carré de taille 1. Donne également 7% de dommages finaux pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 144
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31064,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-28",
+   "porteur": 8056,
+   "nom": "Explosion du Zœuf / Chasse",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Quadrabz : Inflige 400 de dégâts eau dans une zone anneau de taille 2. Donne également 2PO pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 145
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31065,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-29",
+   "porteur": 8054,
+   "nom": "Explosion du Zœuf / Chasse",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Toubibz : Soigne du 500 dans une zone cercle de taille 2. Donne également 100 de statistiques dans tous les éléments (terre, feu, eau, air) pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 146
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31063,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-30",
+   "porteur": 8053,
+   "nom": "Explosion du Zœuf / Repos",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Balebz : Échange de place avec l'entité la plus proche du Balebz dans une zone cercle de taille 3 et lui inflige 430 de dégâts feu. Donne également 100 de résistances fixes dans tous les éléments (neutre, terre, feu, eau, air) pendant 2 tours à la cible.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 149
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31062,
+     "nom": "Ovobz (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31059,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-31",
+   "porteur": 8055,
+   "nom": "Explosion du Zœuf / Repos",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Kamikabz : Inflige 380 de dégâts terre dans une zone carré de taille 1. Donne également 2PA pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 150
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31064,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-32",
+   "porteur": 8056,
+   "nom": "Explosion du Zœuf / Repos",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Quadrabz : Inflige 340 de dégâts eau dans une zone anneau de taille 2. Donne également 50 retrait PA pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 151
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31065,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-33",
+   "porteur": 8054,
+   "nom": "Explosion du Zœuf / Repos",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "Zoeuf de Toubibz : Soigne de 450 dans une zone cercle de taille 2. Donne également 50 de tacle pendant 2 tours aux entités dans la zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 152
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31063,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-34",
+   "porteur": 8048,
+   "nom": "Explozoeuf",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Explozoeuf : Inflige 650 de dégâts feu dans une zone cercle de taille 2 et invoque un Zoeuf de Balebz sur la case ciblée. Se lance jusqu'à 6PO modifiable sans ligne de vue (relance de 2 tours et relance globale d'un tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 165
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31036,
+     "nom": "Explozœuf",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31363,
+     "nom": "Explobzuevo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-35",
+   "porteur": 8048,
+   "nom": "Aegibz",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Aegibz : Applique 200% du niveau du Balebz en bouclier au Balebz et au monstre allié ciblé. Se lance jusqu'à 4PO modifiable sans ligne de vue (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 166
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31067,
+     "nom": "Vampibombz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-36",
+   "porteur": 8048,
+   "nom": "Vampibombz",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Vampibombz : Inflige 270 de dégâts feu en vol de vie et vole 10 de tacle pour un tour à la cible. Se lance jusqu'à 6PO (lançable 2 fois par tour, 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 167
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31068,
+     "nom": "Aegibz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-37",
+   "porteur": 8050,
+   "nom": "Frakazoeuf",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Frakazoeuf : Inflige 700 de dégâts terre dans une zone carré de taille 1 et invoque un Zoeuf de Kamikabz sur la case ciblée. Se lance jusqu'à 4PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 169
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31072,
+     "nom": "Frakazœuf",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31364,
+     "nom": "Bzuevazo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-38",
+   "porteur": 8050,
+   "nom": "Aspibz",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Aspibz : Le Kamikabz s'attire sur sa cible et lui inflige 250 de dégâts terre en vol de vie. Se lance uniquement en ligne jusqu'à 8PO (lançable 2 fois par tour, 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 170
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31073,
+     "nom": "Aspibz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-39",
+   "porteur": 8050,
+   "nom": "Bzimpact",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bzimpact : Inflige 2 fois 175 de dégâts terre à la cible. Le Kamikabz gagne 50 puissance pour 2 tours (cumulable 4 fois). Se lance jusqu'à 5PO modifiable (lançable 4 fois par tour, 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 171
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31074,
+     "nom": "Bzimpact",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-40",
+   "porteur": 8051,
+   "nom": "Vaporizoeuf",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Vaporizoeuf : Inflige 550 de dégâts eau dans une zone cercle de taille 2. Retire également 2PO pour un tour et révèle les invisibles dans la même zone. Invoque un Zoeuf de Quadrabz sur la case ciblée. Se lance jusqu'à 6PO modifiable (relance de 3 tours et relance globale d'un tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 173
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31075,
+     "nom": "Vaporizœuf",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31365,
+     "nom": "Vapovorizador (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-41",
+   "porteur": 8051,
+   "nom": "Bzéklabouss",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bzéklabouss : Inflige 250 de dégâts eau et retire 1PM à la cible pour 1 tour. Se lance de 2 à 6PO modifiable (lançable 2 fois par tour, 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 174
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31077,
+     "nom": "Bzéklabouss",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-42",
+   "porteur": 8051,
+   "nom": "Akuabz",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Akuabz : Inflige 350 de dégâts eau et retire 1PA à la cible pour 1 tour. Se lance jusqu'à 8PO (lançable 2 fois par tour, 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 175
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31076,
+     "nom": "Akuabz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-43",
+   "porteur": 8049,
+   "nom": "Guérizoeuf",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Guérizoeuf : Applique l'état insoignable pour 1 tour (débuffable) dans une zone cercle de taille 2. Les monstres alliés dans la zone sont soignés de 700. Invoque un Zoeuf de Toubibz sur la case ciblée. Se lance jusqu'à 8PO modifiable (relance de 2 tours, se lance uniquement à partir du tour 2 et relance globale d'un tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 177
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31069,
+     "nom": "Guérizœuf",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31366,
+     "nom": "Ovokuración (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-44",
+   "porteur": 8049,
+   "nom": "Évabzion",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Évabzion : Le Toubibz se téléporte sur la case ciblée. Boost les monstres alliés de 2PA et 50 fuite pour 2 tours dans une zone cercle de taille 2 autour de sa case d'arrivée. Se lance jusqu'à 5PO (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 178
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31071,
+     "nom": "Évabzion",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-45",
+   "porteur": 8049,
+   "nom": "Tornabz",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tornabz : Inflige 620 de dégâts air dans une zone ligne de taille 3 et boost les monstres alliés dans la zone de 100 puissance pour 1 tour. Se lance uniquement en ligne jusqu'à 9PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 179
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31070,
+     "nom": "Tornabz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-46",
+   "porteur": 8052,
+   "nom": "Vibzilance / phase 1",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Vibzilance : Rend le Supervizoeuf invulnérable. Pour plus de détails voir la partie Principe du combat.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 186
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31078,
+     "nom": "Vigilanbzia (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-47",
+   "porteur": 8052,
+   "nom": "Abzlation / phase 1",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Abzlation : Inflige 250 de dégâts air et repousse la cible de 2 cases. Se lance uniquement en ligne et en diagonale jusqu'à 5PO modifiable (lançable 3 fois par tour, 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 187
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31092,
+     "nom": "Abzlation",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-48",
+   "porteur": 8052,
+   "nom": "Bzélan / phase 1",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bzélan : Le Supervizoeuf se téléporte sur la case ciblée et inflige 450 de dégâts terre en zone cercle de taille 2 autour de sa case d'arrivée. Se lance jusqu'à 5PO sans ligne de vue (relance de 2 tours). Ce sort ne peut pas être lancé si le Supervizoeuf est dans l'état Pesanteur.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 188
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31084,
+     "nom": "Bzélan",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31107,
+     "nom": "Impulbzo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-49",
+   "porteur": 8052,
+   "nom": "Bzovolution / phase 1",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bzovolution : Fais directement éclore le Zoeuf ciblé. Se lance jusqu'à 12PO sans ligne de vue (relance de 3 tours, lançable uniquement à partir du tour 2).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 189
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31093,
+     "nom": "Bzovolution",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31094,
+     "nom": "Bzuevolución (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-50",
+   "porteur": 8052,
+   "nom": "Carapabz / phase 1",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Carapabz : Applique 300% de son niveau en bouclier à tous les monstres alliés pour 1 tour. Se lance sur lui-même (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 190
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31089,
+     "nom": "Carapabz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-51",
+   "porteur": 8052,
+   "nom": "Invokabombz / phase 1",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Invokabombz : Invoque aléatoirement un des monstres du donjon. Se lance jusqu'à 2PO sans ligne de vue (relance de 4 tours, lançable uniquement à partir du tour 2).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 191
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31406,
+     "nom": "Invokabombz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-52",
+   "porteur": 8052,
+   "nom": "Abzlation / phase 2",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Abzlation : Inflige 250 de dégâts air et repousse la cible de 2 cases. Retire également 1PO pour 1 tour. Se lance uniquement en ligne et en diagonale jusqu'à 5PO modifiable (lançable 3 fois par tour, 1 fois par cible).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 194
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31092,
+     "nom": "Abzlation",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-53",
+   "porteur": 8052,
+   "nom": "Bzélan / phase 2",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bzélan : Le Supervizoeuf se téléporte sur la case ciblée, attire les entités de 2 cases dans une zone étoile de taille 2 autour de sa case d'arrivée puis inflige 450 de dégâts terre en zone cercle de taille 2. Se lance jusqu'à 5PO sans ligne de vue (relance de 2 tours). En phase 2, le Supervizoeuf ne peut pas être mis dans l'état Pesanteur pour empêcher l'utilisation de ce sort.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 195
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31084,
+     "nom": "Bzélan",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31107,
+     "nom": "Impulbzo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-54",
+   "porteur": 8052,
+   "nom": "Bzovolution / phase 2",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bzovolution : Fais directement éclore le Zoeuf ciblé. Le délai de relance des sorts d'invocation de Zoeuf de tous les monstres alliés est réduit de 1 tour. Se lance jusqu'à 12PO sans ligne de vue (relance de 3 tours, lançable uniquement à partir du tour 2).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 196
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31093,
+     "nom": "Bzovolution",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31095,
+     "nom": "Bzovolution",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-55",
+   "porteur": 8052,
+   "nom": "Carapabz / phase 2",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Carapabz : Applique 300% de son niveau en bouclier à tous les monstres alliés pour 1 tour. Applique également 400% de niveau en bouclier sur lui-même. De plus, tous les monstres alliés dans l'état « Bébé » (qui sont invoqués via l'éclosion des Zoeufs) se déplace pour se coller au Supervizoeuf via un déplacement forcé. Se lance sur lui-même (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 197
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31089,
+     "nom": "Carapabz",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-56",
+   "porteur": 8052,
+   "nom": "Clonabz / phase 2",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Clonabz : Invoque un double du Supervizoeuf. Ce double a la moitié des PV du Supervizoeuf. Il gagne 4PM et 1 000 de tacle pour le reste du combat. Au bout de 2 tours, il explose et inflige 500 de dégâts feu à toutes les entités à 3PO ou moins de lui. Si le double est éliminé, il n'explose pas, le Supervizoeuf subit 20% de dégâts supplémentaires pendant 1 tour. Se lance jusqu'à 2PO sans ligne de vue (relance de 5 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 198
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31090,
+     "nom": "Clonabz",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31091,
+     "nom": "Clonabzión (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-57",
+   "porteur": 8052,
+   "nom": "Déverrouillage par quatre explosions",
+   "declencheur": {
+    "type": "etat",
+    "code_world_db": "EON6279"
+   },
+   "effet": "Invulnérable au départ. Chaque explosion de Zœuf atteignant le boss incrémente Zœuf’d ; au quatrième, vulnérable immédiatement jusqu’à la fin. Balebz doit sélectionner le boss comme entité la plus proche.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 201
+    },
+    {
+     "source": "G1",
+     "ligne": 203
+    },
+    {
+     "source": "G1",
+     "ligne": 205
+    },
+    {
+     "source": "G1",
+     "ligne": 207
+    },
+    {
+     "source": "G1",
+     "ligne": 215
+    },
+    {
+     "source": "G1",
+     "ligne": 305
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31078,
+     "nom": "Vigilanbzia (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31079,
+     "nom": "Vigilanbzia (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31081,
+     "nom": "Vigilanbzia (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31059,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31063,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31064,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31065,
+     "nom": "Explovozión (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 56,
+     "nom": "Invulnérable"
+    },
+    {
+     "id": 6270,
+     "nom": "Zœuf’d"
+    },
+    {
+     "id": 6274,
+     "nom": "Supervizœuf - Phase 1"
+    },
+    {
+     "id": 6275,
+     "nom": "Supervizœuf - Phase 2"
+    },
+    {
+     "id": 6279,
+     "nom": "Compteur quatrième explosion (sans nom public)"
+    }
+   ]
+  },
+  {
+   "id": "SUP-58",
+   "porteur": 8052,
+   "nom": "Phase 2 : boosts et immunité Pesanteur",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "+20 % critiques et +10 % dommages finaux jusqu’à la fin ; retire immédiatement Pesanteur.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 215
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31081,
+     "nom": "Vigilanbzia (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 31407,
+     "nom": "Vigilanbzia (es)",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 7,
+     "nom": "Pesanteur"
+    }
+   ]
+  },
+  {
+   "id": "SUP-59",
+   "porteur": 8052,
+   "nom": "Phase 2 : téléportation de début de tour",
+   "declencheur": {
+    "type": "debut_tour_porteur",
+    "code_world_db": "TB"
+   },
+   "effet": "Se téléporte sur le personnage le plus proche ; case selon priorité horaire.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 219
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31082,
+     "nom": "Vigilanbzia (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "SUP-60",
+   "porteur": 8052,
+   "nom": "Mort du boss",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X"
+   },
+   "effet": "250 dégâts dans chacun des éléments terre, feu, eau et air en cercle 3, aux deux camps.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 221
+    },
+    {
+     "source": "G1",
+     "ligne": 267
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 31083,
+     "nom": "Kabombz (es)",
+     "certitude": "sûr"
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Conquérant",
+   "condition": "(Lorsqu'un combattant allié tue un ou plusieurs ennemis, il doit finir son tour sur la case qu'occupait l'un de ce ou ces ennemis).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 317
+    },
+    {
+     "source": "G1",
+     "ligne": 319
+    },
+    {
+     "source": "G1",
+     "ligne": 323
+    }
+   ],
+   "precisions": [
+    "Lorsqu'un combattant allié tue un ou plusieurs ennemis, il doit finir son tour sur la case qu'occupait l'un de ce ou ces ennemis. Le succès Conquérant ajoute une contrainte de placement supplémentaire. Encore une fois, le Balebz et son Zoeuf seront vos plus grands ennemis dans ce combat. En effet, leur échange de place s'effectue avant leur décès. Il faudra donc bien faire attention de terminer son tour sur la case où le Balebz (ou son Zoeuf) a échangé de place.",
+    "ATTENTION : Le succès prend en compte les invocations. Quand vous éliminez un Zoeuf, il vous faut terminer votre tour sur la case où il a été achevé.L'autre difficulté de ce succès est qu'il vous force à être proche des ennemis pour pouvoir vous placer sur leurs cases. Vous allez donc prendre plus de dégâts. Une classe de soin et/ou de protection est conseillée pour ce succès."
+   ]
+  },
+  {
+   "nom": "Collant",
+   "condition": "(Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d'un autre combattant allié).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 326
+    },
+    {
+     "source": "G1",
+     "ligne": 337
+    }
+   ],
+   "precisions": [
+    "Si vous n'avez plus de PM et que vous éliminez un Balebz ou son Zoeuf proche de vous, vous échangerez alors de place et vous ne pourrez pas respecter le succès Collant.ATTENTION : Les invocations ne sont pas prises en compte dans ce succès, il faut absolument finir son tour à côté d'un personnage ou d'un compagnon allié."
+   ]
+  },
+  {
+   "nom": "Bombzerman (spécial)",
+   "condition": "(Le Superviszoeuf ne doit plus être invulnérable à l'arrivée de la deuxième vague).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 341
+    },
+    {
+     "source": "G1",
+     "ligne": 343
+    }
+   ],
+   "precisions": [
+    "Pour ce succès, on vous conseille d'éliminer aucun monstre avant que le Supervizoeuf ne soit vulnérable afin d'avoir un maximum de Zoeuf à votre disposition pour le délock. Le Supervizoeuf doit être vulnérable avant le début du tour 6. Vous avez donc 5 tours pour placer et éliminer 4 Zoeufs proches de lui. Pas de panique, vous avez largement le temps. Placez vos personnages ou des invocations suffisamment proches des monstres pour qu'ils invoquent des Zoeufs dès le tour 1.À raison d'incrémenter l'état Zoeuf'd du Supervizoeuf une fois par tour, vous pouvez lui retirer son invulnérabilité dès le tour 4.Vous pouvez être encore plus rapide en plaçant plusieurs Zoeufs dans le même tour.ATTENTION : Le Supervizoeuf fait directement éclore un Zoeuf sur le terrain au tour 2 puis au tour 5. Prenez en compte cette information afin de ne pas vous faire surprendre."
+   ]
+  },
+  {
+   "nom": "Duo",
+   "condition": "(Vaincre tous les monstres avec 2 personnages maximum et en moins de 60 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 347
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Pool et présence du boss",
+   "guide": "Boss avant tour 6 (343), quatre espèces présentées.",
+   "donnees": {
+    "MapMobs": [
+     8048,
+     8049,
+     8050,
+     8051
+    ],
+    "Dungeons.Bosses": [
+     8052
+    ]
+   },
+   "accord": false,
+   "detail": "Le boss 8052 est absent des groupes de salle observés ; pool hors boss conservé tel quel."
+  },
+  {
+   "quoi": "PV par grade",
+   "guide": "Clone : moitié des PV du boss ; aucun chiffre de PV de base exporté.",
+   "donnees": {
+    "8052": [
+     8800,
+     9700,
+     11000,
+     12000,
+     13000,
+     13000
+    ],
+    "8048": [
+     4500,
+     4600,
+     4700,
+     4800,
+     4800,
+     4800
+    ],
+    "8049": [
+     3300,
+     3400,
+     3400,
+     3500,
+     3600,
+     3600
+    ],
+    "8050": [
+     3500,
+     3600,
+     3600,
+     3700,
+     3800,
+     3800
+    ],
+    "8051": [
+     3900,
+     4000,
+     4100,
+     4100,
+     4200,
+     4200
+    ],
+    "8053": [
+     1600,
+     1600,
+     1600,
+     1700,
+     1700
+    ],
+    "8054": [
+     1600,
+     1600,
+     1600,
+     1700,
+     1700
+    ],
+    "8055": [
+     1600,
+     1600,
+     1600,
+     1700,
+     1700
+    ],
+    "8056": [
+     1600,
+     1600,
+     1600,
+     1700,
+     1700
+    ]
+   },
+   "accord": null
+  },
+  {
+   "quoi": "Rayon Balebz",
+   "guide": "Rappel 213 : maximum 4 PO ; saisons 137/143/149 et rappel 299 : 4/5/3.",
+   "donnees": "31190 et 31062 déclinent leurs grades selon la saison.",
+   "accord": false
+  },
+  {
+   "quoi": "Déverrouillage et phase 2",
+   "guide": "4 explosions, +20 % critique, +10 % dommages finaux, retire Pesanteur.",
+   "donnees": "31081 grades 1-2 : compteur 6276→6279, EON6279, désactive 56, pose 6275 ; 31407 sur EACT7.",
+   "accord": true
+  },
+  {
+   "quoi": "Clone",
+   "guide": "Moitié PV, +4 PM, +1000 tacle (198), explosion après 2 tours.",
+   "donnees": "31090 effet 1189 clone sans identifiant de nouvelle espèce ; 31091 effet 2845=50, PM=4, tacle=1000, explosion différée et vulnérabilité à la mort.",
+   "accord": true
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Taille et composition exacte de chaque vague",
+   "consequence": "Pool tiré de world.db, tableaux non exportés ; ni multiplicité ni tirage ne sont imposés."
+  },
+  {
+   "quoi": "Valeurs des bonus/malus des bébés par saison",
+   "consequence": "Le guide annonce un tableau absent ; mécanisme conservé sans inventer ses valeurs."
+  },
+  {
+   "quoi": "Sorts des modificateurs de saison des joueurs",
+   "consequence": "Les sorts d’initialisation de saison des monstres ne prouvent pas ces effets joueurs ; pas de lien de sort inventé."
+  },
+  {
+   "quoi": "PV de base du guide, cases d’arrivée et timeline des vagues",
+   "consequence": "Non précisés dans le texte exporté."
+  },
+  {
+   "quoi": "Identité du clone",
+   "consequence": "Clonabz utilise effet 1189, clone de 8052 ; aucun nouvel identifiant de monstre ajouté."
+  },
+  {
+   "quoi": "Taille des vagues non précisée",
+   "consequence": "Le guide ne dit pas si la taille égale le nombre de combattants ; les autres dimensions donnent cette règle modulaire. Ne pas la transposer sans preuve."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [
+   1,
+   6,
+   11,
+   16,
+   21
+  ],
+  "taille": "Non précisée dans le texte exporté.",
+  "liste": [
+   {
+    "numero": 1,
+    "tour": 1,
+    "avec_boss": true,
+    "pool": [
+     8048,
+     8049,
+     8050,
+     8051
+    ],
+    "pv_pourcent": 100
+   },
+   {
+    "numero": 2,
+    "tour": 6,
+    "avec_boss": false,
+    "pool": [
+     8048,
+     8049,
+     8050,
+     8051
+    ],
+    "pv_pourcent": 75
+   },
+   {
+    "numero": 3,
+    "tour": 11,
+    "avec_boss": false,
+    "pool": [
+     8048,
+     8049,
+     8050,
+     8051
+    ],
+    "pv_pourcent": 75
+   },
+   {
+    "numero": 4,
+    "tour": 16,
+    "avec_boss": false,
+    "pool": [
+     8048,
+     8049,
+     8050,
+     8051
+    ],
+    "pv_pourcent": 75
+   },
+   {
+    "numero": 5,
+    "tour": 21,
+    "avec_boss": false,
+    "pool": [
+     8048,
+     8049,
+     8050,
+     8051
+    ],
+    "pv_pourcent": 75
+   }
+  ],
+  "regles": [
+   {
+    "id": "SUP-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "tous_les": 5,
+     "a_partir_du_tour": 1
+    },
+    "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "intervalle_tours": 5
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 48
+     }
+    ]
+   },
+   {
+    "id": "SUP-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 48
+     }
+    ]
+   },
+   {
+    "id": "SUP-V3",
+    "porteur": null,
+    "nom": "Place du boss",
+    "declencheur": {
+     "type": "debut_combat",
+     "detail": "Présence initiale déduite de la condition du succès."
+    },
+    "effet": "Le boss est déjà présent avant l’arrivée de la deuxième vague.",
+    "parametres": {
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 341
+     }
+    ]
+   },
+   {
+    "id": "SUP-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Les monstres arrivants sont invulnérables jusqu’à la fin de leur premier tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 50
+     }
+    ]
+   },
+   {
+    "id": "SUP-V5",
+    "porteur": null,
+    "nom": "PV réduits dès la vague 2",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Les monstres ont 25 % de PV en moins à partir de la deuxième vague.",
+    "parametres": {
+     "pv_pourcent_des_vague": {
+      "a_partir_de": 2,
+      "pv_pourcent": 75
+     }
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 50
+     }
+    ]
+   }
+  ]
+ }
+}

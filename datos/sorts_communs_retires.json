@@ -1,0 +1,13 @@
+{
+  "_comment": [
+    "Les sorts communs retirés du jeu : ni donnés, ni choisissables, ni dans la barre. Choix du 31/10/2026, étape D1a-38.",
+    "base = le sort de base de la paire ; retirer une ligne remet le sort à tout le monde, au redémarrage du serveur,",
+    "sauf si la paire est dans sorts_communs_a_gagner.json : elle se gagne alors comme à l'officiel (étape D1b-244).",
+    "Restent ici les sorts dont l'obtention n'est pas encore branchée (voir developpement/D1b-244-sorts-communs/BILAN.md).",
+    "Reste donnée à tous : Libération (368). Maîtrise des Invocations (18646) se gagne depuis D1b-235 (DV.210), voir sorts_communs_a_gagner.json. Flamiche : Pépita, 2 000 pépites (alliances coupées, DV.172) : question au responsable (D1b-261d)."
+  ],
+  "retires": [
+    { "base": 24006, "nom": "Flamiche" },
+    { "base": 3506, "nom": "Maîtrise d'Arme" }
+  ]
+}

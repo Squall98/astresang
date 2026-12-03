@@ -1,0 +1,170 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1905,
+    "nom": "Le dragon blanc"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Le dragon blanc (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/le-dragon-blanc.md",
+      "url": "https://www.dofuspourlesnoobs.com/le-dragon-blanc.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 4975,
+      "nom": "Milicien zélé",
+      "role": "monstre",
+      "pv": [
+        2200,
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "sorts": [
+        648,
+        649,
+        9280,
+        9281
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "DRB-C1",
+      "nom": "Les miliciens zélés",
+      "etape": 2543,
+      "objectifs": [
+        13018
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 4052,
+        "reponse": 34429,
+        "reponse_texte": "Insister.",
+        "carte": 212862721,
+        "position": "[-25,32]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 61
+          },
+          {
+            "source": "G1",
+            "ligne": 63
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "nombre": 3,
+        "tours": [],
+        "taille": "3 miliciens par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              4975
+            ],
+            "composition": [
+              {
+                "monstre": 4975,
+                "nom": "Milicien zélé",
+                "nombre": 3
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 65
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [
+              4975
+            ],
+            "composition": [
+              {
+                "monstre": 4975,
+                "nom": "Milicien zélé",
+                "nombre": 3
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 65
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [
+              4975
+            ],
+            "composition": [
+              {
+                "monstre": 4975,
+                "nom": "Milicien zélé",
+                "nombre": 3
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 65
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "DRB-V1",
+            "porteur": null,
+            "nom": "Trois vagues de trois miliciens",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Trois miliciens annoncés à 5500 PV par vague.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 65
+              }
+            ]
+          }
+        ]
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 65
+        }
+      ],
+      "objectif_texte": "Vaincre les miliciens zélés"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Identité et PV des miliciens",
+      "guide": "Milicien, 5500 PV",
+      "world_db": "Milicien zélé 4975 : 2200 PV à chacun des 5 grades ; Milicien 296 : 570 à 1400 PV.",
+      "accord": false,
+      "note": "4975 retenu d'après le PNJ Milicien zélé et l'objectif « Vaincre les miliciens zélés ». Correspondance à confirmer par Claude ; aucune adaptation de PV inventée."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Calendrier des vagues et anticipation",
+      "detail": "Non indiqués dans le guide."
+    }
+  ]
+}

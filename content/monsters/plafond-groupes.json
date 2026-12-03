@@ -1,0 +1,24 @@
+{
+  "_comment": [
+    "Taille maximale des groupes de monstres par zone (etape D1b-182, decision DV.164).",
+    "Les groupes de la base et ceux tires au hasard vont de 1 a 8 monstres a parts egales partout, premier combat",
+    "d'Incarnam compris : ce n'est pas une mesure du jeu officiel. Un groupe plus grand que le plafond de sa sous-zone",
+    "est coupe a cette taille (base, groupes ecrits dans groups.json) et les groupes tires au hasard ne le depassent pas.",
+    "Les groupes poses par le staff, les quetes et les donjons ne sont pas touches.",
+    "Une zone a la fois : nom (pour la lecture), taille_max (1 a 8), sous_zones (identifiants de SubAreaTemplates).",
+    "Liste vide ou fichier absent = ancien comportement (aucun plafond).",
+    "Champs d'Incarnam (moulin et boulangerie de la quete Produits naturels) : sous-zone 444 dans MapSubareas, mais 20663 dans MapPositions (ce que lit le serveur) pour ses 21 cartes ; les deux sont listes (etape D1b-193, groupe de 7 vu en jeu en -1,-4)."
+  ],
+  "plafonds": [
+    {
+      "nom": "Incarnam (chemin des Ames, lac, foret, paturages, mine, cimetiere, champs)",
+      "taille_max": 3,
+      "sous_zones": [450, 442, 443, 445, 778, 449, 444, 20663]
+    },
+    {
+      "nom": "Cite d'Astrub",
+      "taille_max": 4,
+      "sous_zones": [95]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "fr": {
+    "erreur.ferme": "Les classements et les profils ne sont pas ouverts pour l'instant.",
+    "erreur.route_absente": "Cette route n'existe pas.",
+    "erreur.introuvable": "Aucun profil public à ce nom.",
+    "erreur.session": "Session absente ou expirée.",
+    "erreur.demande": "Ce réglage n'existe pas.",
+    "erreur.pas_le_tien": "Ce personnage n'est pas sur votre compte."
+  }
+}

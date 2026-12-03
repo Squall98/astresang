@@ -1,0 +1,143 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1585,
+    "nom": "De fil en aiguille",
+    "niveau": 170
+  },
+  "sources": {
+    "G1": {
+      "titre": "De fil en aiguille (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/de-fil-en-aiguille.md",
+      "url": "https://www.dofuspourlesnoobs.com/de-fil-en-aiguille.html"
+    }
+  },
+  "monstres": [],
+  "combats": [
+    {
+      "id": "FIL-C1",
+      "nom": "Repousser la vague d'Hordémons",
+      "etape": 2205,
+      "objectifs": [
+        9315
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 69
+          },
+          {
+            "source": "G1",
+            "ligne": 71
+          }
+        ],
+        "pnj": 646,
+        "position": "[3,6]",
+        "carte": 145228291,
+        "detail": "Henual prépare la fermeture de la faille ; la réponse exacte qui lance le combat n'est pas donnée par le guide."
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [],
+        "taille": "non dite",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 73
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 73
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 73
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "FIL-C1-V1",
+            "porteur": null,
+            "nom": "Trois vagues croissantes",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Trois vagues avec de plus en plus de monstres.",
+            "parametres": {
+              "nombre_vagues": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 73
+              }
+            ]
+          },
+          {
+            "id": "FIL-C1-V2",
+            "porteur": null,
+            "nom": "Intervalle des vagues",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Les vagues arrivent tous les 3 tours ; point de départ absolu non écrit.",
+            "parametres": {
+              "intervalle_tours": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 77
+              }
+            ]
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 71
+        },
+        {
+          "source": "G1",
+          "ligne": 73
+        }
+      ],
+      "objectif_texte": "Repousser la vague d'Hordémons"
+    }
+  ],
+  "controles": [],
+  "non_dit": [
+    {
+      "quoi": "Composition et effectifs de chaque vague : images non exportées. Aucun monstre individuel nommé dans le texte du combat."
+    },
+    {
+      "quoi": "Tours absolus non donnés ; intervalle de 3 tours conservé sans calendrier inventé."
+    },
+    {
+      "quoi": "Réponse de lancement, placements et avance éventuelle si une vague est vidée non précisés."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1648,
+    "nom": "Des chafers qui marchent"
+  },
+  "monstres": [
+    {
+      "id": 4053,
+      "role": "monstre"
+    }
+  ],
+  "combats": [
+    {
+      "id": "PER",
+      "etape": 2268,
+      "objectifs": [
+        9857
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 2938,
+        "reponse": 25086,
+        "carte": 153356288
+      },
+      "rejoindre": "quete",
+      "source": "Étape D1b-127. Guide de la quête (base de référence 3.7) : « parlez à Percy Klop afin de l'attaquer » ; monstre 4053 et carte de l'objectif 9857.",
+      "vagues": {
+        "nombre": 1,
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "avec_boss": false,
+            "composition": [
+              {
+                "monstre": 4053,
+                "nombre": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

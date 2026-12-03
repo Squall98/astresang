@@ -1,0 +1,57 @@
+{
+  // Astresang (étape DL-11) : première installation, chargeur de mods et désinstalleur [S8.5, VD.5].
+  // Un fichier du même nom à côté de l'exe remplace ces valeurs clé par clé ; chaque valeur a son repli dans le code.
+  "installation": {
+    // Dossier proposé : dans le profil du joueur, donc jamais besoin des droits administrateur.
+    "dossier_par_defaut": "%LOCALAPPDATA%\\Programs\\Astresang",
+    "exe": "Astresang.exe",
+    "sous_dossier_jeu": "jeu",
+    // Le repère posé à côté du launcher installé (version, dossier du jeu, date).
+    "repere": "astresang-installation.json",
+    "nom_affiche": "Astresang",
+    "editeur": "Astresang",
+    // Inscription dans « Applications installées » de Windows, pour ce joueur seulement (HKCU, sans droits).
+    "cle_desinstallation": "Astresang",
+    // false : rien n'est écrit ni retiré dans Windows, ni registre ni raccourci (installations d'essai).
+    "inscrire_windows": true,
+    // Écran « Où installer Astresang ? » (lot L01) : « paquet-joueur » (l'exe publié pour les joueurs, pas encore
+    // installé), « toujours » ou « jamais ».
+    "proposer": "paquet-joueur",
+    // « Parcourir » vers un dossier qui sert déjà ou une racine de disque : ce sous-dossier y est ajouté.
+    "sous_dossier_choisi": "Astresang",
+    // La place à dire avant d'installer (client 13,1 Go, chargeur 0,4 Go, marge).
+    "place_jeu_go": 14,
+    "raccourci_menu_demarrer": true,
+    "raccourci_bureau": true,
+    "nom_raccourci": "Astresang",
+    // Recopiés à côté de l'exe installé s'ils sont à côté de l'exe téléchargé (bêta : dépôt et clés d'essai, tant que les
+    // vraies clés ne sont pas embarquées dans l'exe ; un nom absent ne fait rien).
+    "recopier_a_cote": [ "distribution.json", "cles-publiques.json", "installation.json" ],
+    // Dossiers refusés : ceux qui demandent les droits administrateur.
+    "dossiers_refuses": [ "%ProgramFiles%", "%ProgramFiles(x86)%", "%ProgramW6432%", "%SystemRoot%" ]
+  },
+  "desinstallation": {
+    "argument": "--desinstaller",
+    "argument_suite": "--desinstaller-suite",
+    "attente_ancien_secondes": 30,
+    // Fichiers fabriqués par le jeu ou le chargeur, retirés aussi (rien d'autre du joueur n'est touché).
+    "fabriques": [ "UserData/Loader.cfg", "UserData/MelonPreferences.cfg", "MelonLoader/Latest.log", "MelonLoader/Logs/**" ],
+    // Fichiers d'à côté du launcher retirés avec lui.
+    "a_cote_du_launcher": [ "*.precedent", "*.annule", "mise-a-jour/**", "distribution.json", "cles-publiques.json", "installation.json", "journal.txt", "licences/**" ]
+  },
+  "chargeur": {
+    // MelonLoader veut le chemin ABSOLU de hostfxr (un chemin relatif dépend du dossier de travail) : le launcher
+    // réécrit ce réglage à chaque installation et avant chaque lancement (le dossier du jeu peut avoir bougé).
+    "fichier": "UserData/Loader.cfg",
+    "hostfxr": "dotnet/host/fxr/6.0.36/hostfxr.dll",
+    "dll_requise": "version.dll",
+    // Réglages posés dans Loader.cfg (section.clé) : hors ligne, console cachée, sans écran de démarrage (cahier 11.5).
+    "reglages": {
+      "loader.disable": false,
+      "loader.disable_start_screen": true,
+      "console.hide_console": true,
+      "unityengine.force_offline_generation": true,
+      "unityengine.force_regeneration": false
+    }
+  }
+}

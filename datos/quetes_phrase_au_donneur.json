@@ -1,0 +1,24 @@
+{
+  "_lisez_moi": "Étape D1b-235, lot 13 (1/12) : quêtes dont la phrase de 1re étape (dialogId) n'est dite, dans le client, que par un PNJ qui n'est pas leur donneur déclaré (givers) ; DV.211 ne la suppose alors jamais et personne n'offrait la quête (comme 1630 au lot 12). Écrites ici une par une : le donneur déclaré dit la phrase et donne la quête (Managers/Quests.cs, PhraseAuDonneurEcrite). Supposé : le client nomme le donneur, pas qui dit la phrase.",
+  "quetes": {
+    "221": "phrase 3918 dite seulement par le PNJ 307 ; donneur déclaré 904 sur 171706890 (lot 13, supposé)",
+    "906": "phrase 55946 dite seulement par le PNJ 1578 ; donneur déclaré 1579 sur 73400321 (lot 13, supposé)",
+    "907": "phrase 55952 dite seulement par le PNJ 1578 ; donneur déclaré 1579 sur 73400321 (lot 13, supposé)",
+    "1533": "phrase 18138 dite seulement par le PNJ 2503 ; donneur déclaré 2337 sur 130024961 (lot 13, supposé)",
+    "1667": "phrase 21866 dite seulement par le PNJ 151 ; donneur déclaré 3015 sur 156893704 (lot 13, supposé)",
+    "1701": "phrase 23081 dite seulement par le PNJ 3123 ; donneur déclaré 3124 sur 161481986 (lot 13, supposé)",
+    "1792": "phrase 26113 dite seulement par le PNJ 2205 ; donneur déclaré 914 sur 88604676 (lot 13, supposé)",
+    "1831": "phrase 26542 dite seulement par le PNJ 3674 ; donneur déclaré 3678 sur 174854152 (lot 13, supposé)",
+    "2059": "phrase 9183 dite seulement par le PNJ 1461 ; donneur déclaré 4813 sur 197264388 (lot 13, supposé)",
+    "2061": "phrase 9175 dite seulement par le PNJ 1450 ; donneur déclaré 4816 sur 196870152 (lot 13, supposé)",
+    "2066": "phrase 9232 dite seulement par le PNJ 1461 ; donneur déclaré 4860 sur 185863685 (lot 13, supposé)",
+    "2466": "phrase 12216 dite seulement par le PNJ 1625 ; donneur déclaré 6802 sur 223346946 (lot 13, supposé)",
+    "2500": "phrase 55553 dite seulement par le PNJ 7451 ; donneur déclaré 7453 sur 200807424 (lot 13, supposé)",
+    "2508": "phrase 55970 dite seulement par le PNJ 1579 ; donneur déclaré 1580 sur 154131 (lot 13, supposé)",
+    "2155": "phrase 40791 dite seulement par le PNJ 5625 ; donneur déclaré 5560 sur 207624194 (lot 14, supposé)",
+    "1734": "phrase 23972 dite seulement par le PNJ 3266 ; donneur déclaré 3252 sur 169082884 (lot 14, supposé)",
+    "2113": "phrase 38895 dite seulement par le PNJ 5315 ; donneur déclaré 5309 sur 202115594 (lot 14, supposé)",
+    "2530": "phrase 57915 dite seulement par le PNJ 7641 ; donneur déclaré 7657 sur 234752517 (lot 14, supposé)",
+    "335": "phrase 46953 dite seulement par le PNJ 6312 (Elviana Tirips, objectif 1278 de la même étape) ; donneur déclaré 6309 sur 217318404 (lot 18, supposé)"
+  }
+}

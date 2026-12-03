@@ -1,0 +1,74 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Targets net10.0-windows because it references Astresang.Server, which is a WinForms
+       executable: the server owns its own log window. Nothing here touches the UI. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="11.2.3" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Astresang.World\Astresang.World.csproj" />
+    <ProjectReference Include="..\Astresang.Server\Astresang.Server.csproj" />
+    <ProjectReference Include="..\Astresang.Rejeu\Astresang.Rejeu.csproj" />
+    <!-- The editor, for the parts of it that are not user interface. The frame decoder and
+         the packet observations are ordinary logic that happens to live in a GUI project,
+         and they are exactly the kind of code that is wrong in ways looking at a window
+         does not reveal: a zigzagged integer or a packed array shows a plausible number
+         either way. Nothing here constructs a control. -->
+    <ProjectReference Include="..\Astresang.Studio\Astresang.Studio.csproj" />
+    <ProjectReference Include="..\Astresang.Launcher\Astresang.Launcher.csproj" />
+    <!-- Les listes signées et l'outil de publication (étape DL-03) : tests dans Manifeste\. -->
+    <ProjectReference Include="..\Astresang.Manifeste\Astresang.Manifeste.csproj" />
+    <ProjectReference Include="..\Astresang.Publication\Astresang.Publication.csproj" />
+  </ItemGroup>
+
+  <!-- Le noyau du journal du client (mod AstresangJournal, net6 pour MelonLoader) : compilé ici
+       tel quel, sans Unity ni MelonLoader. Tests dans JournalClient\. -->
+  <ItemGroup>
+    <Compile Include="..\AstresangJournal\Noyau\*.cs" Link="JournalClient\Noyau\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Le texte d'aide des donjons (mod AstresangFix) : ce fichier-là n'a besoin ni d'Unity ni de MelonLoader. -->
+  <ItemGroup>
+    <Compile Include="..\AstresangFix\Astresang\AideDonjons\Texte.cs" Link="Mod\AideDonjons\Texte.cs" />
+    <!-- La forge lisible (mod AstresangFix, étape D1b-26) : la vue du serveur et les textes de la fenêtre, sans Unity. -->
+    <Compile Include="..\AstresangFix\Astresang\ForgeLisible\Vue.cs" Link="Mod\ForgeLisible\Vue.cs" />
+    <!-- L'onglet Percepteurs de la guilde (mod AstresangFix, étape D1b-221) : la vue du serveur, sans Unity. -->
+    <Compile Include="..\AstresangFix\Astresang\OngletPercepteurs.Vue.cs" Link="Mod\OngletPercepteurs.Vue.cs" />
+    <!-- La couleur de la marque du staff (mod AstresangFix, étape DP-41) : le texte seul, sans Unity. -->
+    <Compile Include="..\AstresangFix\Astresang\ConseilsHameconnage.cs" Link="Mod\ConseilsHameconnage.cs" />
+    <EmbeddedResource Include="..\AstresangFix\Astresang\conseils-hameconnage.json" LogicalName="conseils-hameconnage.json" />
+    <Compile Include="..\AstresangFix\Astresang\MarqueStaff\Pose.cs" Link="Mod\MarqueStaff\Pose.cs" />
+    <Compile Include="..\AstresangFix\Astresang\MarqueStaff\Texte.cs" Link="Mod\MarqueStaff\Texte.cs" />
+    <!-- « Signaler un bug » (mod AstresangFix, étape DL-04) : la touche, le journal nettoyé, le paquet, sans Unity. -->
+    <Compile Include="..\AstresangFix\Astresang\SignalerBug.Paquet.cs" Link="Mod\SignalerBug.Paquet.cs" />
+    <Compile Include="..\AstresangFix\Astresang\Signaler.Paquet.cs" Link="Mod\Signaler.Paquet.cs" />
+    <!-- « Voir le profil » (mod AstresangFix, étape D4-13) : ce que le serveur publie au mod, sans Unity. -->
+    <Compile Include="..\AstresangFix\Astresang\VoirProfil.Reglages.cs" Link="Mod\VoirProfil.Reglages.cs" />
+    <!-- La version du paquet publié dite par le mod (étape DL-18), sans Unity. -->
+    <Compile Include="..\AstresangFix\Astresang\VersionPaquet.cs" Link="Mod\VersionPaquet.cs" />
+    <!-- Le sac à côté de l'HDV (mod AstresangFix, étape D1b-22) : le calcul de la place, sans Unity. -->
+    <Compile Include="..\AstresangFix\Astresang\HdvInventaire.Place.cs" Link="Mod\HdvInventaire.Place.cs" />
+  </ItemGroup>
+
+  <!-- Le journal réseau d'exemple figé (étape D1b-95) : copié à côté des tests, jamais le vrai journal. -->
+  <ItemGroup>
+    <None Include="Protocol/Exemples/trafic_exemple.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Les cases de changement de carte du client des cartes d'arrivée supposée (étape D1b-233w). -->
+    <None Include="World/Donnees/bords-client-arrivees-supposees.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+{
+  "_note": "Phrases des marchands PNJ dites au joueur (Astresang, étape D1b-157). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "boutique.vide": "Ce marchand n'a rien à vendre pour le moment.",
+    "boutique.cosmetiques_fermee": "Cette boutique de cosmétiques n'est pas encore ouverte."
+  },
+  "es": {
+    "boutique.vide": "Este comerciante no tiene nada que vender por ahora.",
+    "boutique.cosmetiques_fermee": "Esta tienda de cosméticos aún no está abierta."
+  },
+  "en": {
+    "boutique.vide": "This merchant has nothing to sell for now.",
+    "boutique.cosmetiques_fermee": "This cosmetics shop is not open yet."
+  }
+}

@@ -1,0 +1,2793 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 87,
+  "id_world_db": 87,
+  "nom": "Œil de Vortex",
+  "nom_world_db": "Ojo de Vórtex (es)",
+  "niveau": 200,
+  "boss": [
+   3835
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 143393281
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Œil de Vortex (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\quetes\\oeil-de-vortex.md",
+   "remarque": "Export Markdown local du guide 3.7 ; images non exportées. Serveur 3.6.10.11."
+  }
+ },
+ "monstres": [
+  {
+   "id": 3833,
+   "nom": "Auroraire",
+   "role": "objet_de_combat",
+   "pv": [
+    5500,
+    5500,
+    5500,
+    5500,
+    5500,
+    5500
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 4999,
+     "nom": "Hora del Tiempo (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "4999:1"
+    }
+   ]
+  },
+  {
+   "id": 3834,
+   "nom": "Ikargn",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "sorts": [
+    5015,
+    5016,
+    5017
+   ],
+   "passifs": [
+    {
+     "sort": 5002,
+     "nom": "Glifo Teletransportador (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "5002:1"
+    }
+   ]
+  },
+  {
+   "id": 3835,
+   "nom": "Vortex",
+   "role": "boss",
+   "pv": [
+    15000,
+    17000,
+    18000,
+    20000,
+    22000,
+    22000
+   ],
+   "sorts": [
+    5068,
+    5070,
+    5062,
+    5066,
+    5064
+   ],
+   "passifs": [
+    {
+     "sort": 5006,
+     "nom": "Vortexiphan (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "5006:1"
+    }
+   ]
+  },
+  {
+   "id": 3836,
+   "nom": "Méjaire",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "sorts": [
+    5022,
+    5023,
+    5024
+   ],
+   "passifs": [
+    {
+     "sort": 5002,
+     "nom": "Glifo Teletransportador (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "5002:1"
+    }
+   ]
+  },
+  {
+   "id": 3837,
+   "nom": "Harpille",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "sorts": [
+    5018,
+    5019,
+    5021
+   ],
+   "passifs": [
+    {
+     "sort": 5002,
+     "nom": "Glifo Teletransportador (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "5002:1"
+    }
+   ]
+  },
+  {
+   "id": 3838,
+   "nom": "Buboxor",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "sorts": [
+    5026,
+    5027,
+    5028
+   ],
+   "passifs": [
+    {
+     "sort": 5002,
+     "nom": "Glifo Teletransportador (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "5002:1"
+    }
+   ]
+  },
+  {
+   "id": 3839,
+   "nom": "Brabuzar",
+   "role": "monstre",
+   "pv": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "sorts": [
+    5030,
+    5032,
+    5033
+   ],
+   "passifs": [
+    {
+     "sort": 5002,
+     "nom": "Glifo Teletransportador (es)",
+     "source": "Monsters.Grades[].startingSpellId -> SpellLevels.Id",
+     "racine_arbre": "5002:1"
+    }
+   ]
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [
+   1,
+   7
+  ],
+  "taille": "Autant de monstres que de combattants ; boss compris dans la première vague.",
+  "liste": [
+   {
+    "numero": 1,
+    "avec_boss": true,
+    "pool": [
+     3834,
+     3836,
+     3837,
+     3838,
+     3839
+    ],
+    "tour": 1
+   },
+   {
+    "numero": 2,
+    "avec_boss": false,
+    "pool": [
+     3834,
+     3836,
+     3837,
+     3838,
+     3839
+    ],
+    "tour": 7
+   },
+   {
+    "numero": 3,
+    "avec_boss": false,
+    "pool": [
+     3834,
+     3836,
+     3837,
+     3838,
+     3839
+    ]
+   },
+   {
+    "numero": 4,
+    "avec_boss": false,
+    "pool": [
+     3834,
+     3836,
+     3837,
+     3838,
+     3839
+    ]
+   },
+   {
+    "numero": 5,
+    "avec_boss": false,
+    "pool": [
+     3834,
+     3836,
+     3837,
+     3838,
+     3839
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "VOR-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      7
+     ],
+     "detail": "Calendrier partiel."
+    },
+    "effet": "Le combat compte cinq vagues ; seule la deuxième est datée explicitement, au tour 7. Les tours des trois dernières restent inconnus.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": [
+      1,
+      7
+     ]
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     },
+     {
+      "source": "G1",
+      "ligne": 178
+     }
+    ]
+   },
+   {
+    "id": "VOR-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "VOR-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     },
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "VOR-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Une vague arrivante est invulnérable pendant un tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "VOR-V5",
+    "porteur": null,
+    "nom": "Résurrection des monstres",
+    "declencheur": {
+     "type": "mort",
+     "detail": "Heure de l’Auroraire lors de la mort d’un monstre."
+    },
+    "effet": "Vortex ressuscite les monstres tués. Pour les éliminer définitivement, il faut les tuer de nouveau à une heure déjà enregistrée.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 132
+     },
+     {
+      "source": "G1",
+      "ligne": 132
+     }
+    ]
+   },
+   {
+    "id": "VOR-V6",
+    "porteur": null,
+    "nom": "Nouvelle mort à une autre heure",
+    "declencheur": {
+     "type": "mort",
+     "detail": "Monstre ressuscité, à une heure différente."
+    },
+    "effet": "Un monstre ressuscité tué à une autre heure revient encore ; les deux heures permettent ensuite son élimination définitive.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 138
+     }
+    ]
+   },
+   {
+    "id": "VOR-V7",
+    "porteur": null,
+    "nom": "Fin des vagues et vulnérabilité du boss",
+    "declencheur": {
+     "type": "vague_videe",
+     "detail": "Dernier monstre ressuscité de la dernière vague éliminé définitivement."
+    },
+    "effet": "L’élimination définitive des cinq vagues permet de rendre Vortex vulnérable, après un délai de plusieurs tours.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 132
+     },
+     {
+      "source": "G1",
+      "ligne": 150
+     }
+    ]
+   }
+  ]
+ },
+ "mecaniques": [
+  {
+   "id": "VOR-1",
+   "porteur": 3839,
+   "nom": "Décollage",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Décollage : Applique un malus de 300 résistances de poussée pour un tour à tous ses ennemis (ne peut pas être lancé tour 1, relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 69
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5032,
+     "nom": "Décollage",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-2",
+   "porteur": 3839,
+   "nom": "Mise en Situation",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Mise en Situation : Repousse de 4 cases et se boost de 200 dommages de poussée. Se lance uniquement en ligne jusqu’à 3PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 70
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5030,
+     "nom": "Mise en situation",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-3",
+   "porteur": 3839,
+   "nom": "Neutralisation",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Neutralisation : Frappe du 400 dans l’élément neutre et téléporte la cible symétriquement par rapport à lui. Peut également retirer 3PM pour 1 tour si la cible reçoit des dommages de poussée. Se lance uniquement en ligne jusqu’à 3PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 71
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5033,
+     "nom": "Neutralisation",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-4",
+   "porteur": 3838,
+   "nom": "Bouclier Absorbant",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bouclier Absorbant : Se boost de 100 Puissance et 1PM pour 1 tour dans la limite de 3 à chaque fois qu'il subit une attaque à distance (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5026,
+     "nom": "Bouclier absorbant",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-5",
+   "porteur": 3838,
+   "nom": "Feinterception",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Feinterception : Frappe du 700 dans l’élément air en vol de vie et applique un buff qui soigne le prochain monstre qui tapera la cible de la moitié des dégâts infligés. Se lance uniquement au càc (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 74
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5027,
+     "nom": "Feinterception",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-6",
+   "porteur": 3838,
+   "nom": "Hoxor",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Hoxor : Frappe du 700 dans l’élément eau et vole 2PM pour 1 tour. Se lance uniquement en ligne jusqu’à 3PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 75
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5028,
+     "nom": "Hoxor",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-7",
+   "porteur": 3837,
+   "nom": "Petit poison",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Petit poison : Applique un poison qui frappe du 550 dans l'élément eau à tous les personnages pendant 3 tours. Le poison est retiré si la cible reçoit du soin. Se lance sur tous ses ennemis (ne peut pas être lancé avant le tour 4, relance de 3 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 77
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5021,
+     "nom": "Petit poison",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-8",
+   "porteur": 3837,
+   "nom": "Superfidie",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Superfidie : Frappe du 500 dans l’élément feu et retire 4PM pour 1 tour. Le retrait PM est annulé si la cible est déplacée. Se lance uniquement en ligne jusqu’à 7PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 78
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5019,
+     "nom": "Superfidie",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-9",
+   "porteur": 3837,
+   "nom": "Tirs optiques",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tirs optiques : Frappe du 400 dans l’élément neutre et les dommages de la prochaine attaque que la cible subira seront multipliés par 2. Se lance uniquement en diagonale jusqu’à 5PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 79
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5018,
+     "nom": "Tirs optiques",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-10",
+   "porteur": 3834,
+   "nom": "Attraction ailée",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Attraction ailée : Attire les cibles de 3 dans un rayon de 3 cases autour de lui, retire 3PM et applique l'état pesanteur pour 1 tour, vole 100 d'agilité pour 2 tours (ne peut pas être lancé tour 1, relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 81
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5015,
+     "nom": "Attraction ailée",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-11",
+   "porteur": 3834,
+   "nom": "Cercle de feu",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Cercle de feu : Frappe du 800 dans l’élément feu et vole 100 intelligence pour 2 tours dans une zone cercle de rayon 2 autour de lui (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 82
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5016,
+     "nom": "Cercle de feu",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-12",
+   "porteur": 3834,
+   "nom": "Terre Mythe",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Terre Mythe : Frappe du 700 dans l’élément terre, retire 3PA et vole 100 force pour 1 tour. Se lance uniquement au càc (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 83
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5017,
+     "nom": "Terre mythe",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-13",
+   "porteur": 3836,
+   "nom": "Envolupté",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Envolupté : Échange de place avec un de ses alliés, les entités à 2PO de la case ciblée sont repoussées de 2 cases. Se lance de 8 à 10PO (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 85
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5024,
+     "nom": "Envolupté",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-14",
+   "porteur": 3836,
+   "nom": "Plumière",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Plumière : Frappe du 400 dans l’élément terre et augmente les dégâts subis de la cible de 50% pour 1 tour. Se lance uniquement en ligne de 3 à 7PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 86
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5023,
+     "nom": "Plumière",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-15",
+   "porteur": 3836,
+   "nom": "Rayonirique",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Rayonirique : Frappe du  400 dans l’élément eau et applique l'état Pacifiste pour 1 tour à la cible (non-débuffable). Se lance uniquement en ligne jusqu’à 3PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 87
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5022,
+     "nom": "Rayonirique",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-16",
+   "porteur": 3835,
+   "nom": "Contamination zombie",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Contamination zombie : Applique l'état insoignable dans une zone 2PO autour d'un monstre ressuscité (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 94
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5064,
+     "nom": "Contamination zombie",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-17",
+   "porteur": 3835,
+   "nom": "En temps et en heure",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "En temps et en heure : Frappe du 800 dans l’élément terre + 50% des PV érodés de la cible et applique 20% d'érosion à tous les personnages et invocations en ligne avec l'Auroraire (lançable 1 fois par tour automatiquement à chaque tour du Vortex). Plus de détails dans la partie fonctionnement de l'Auroraire.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 95
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5062,
+     "nom": "En temps et en heure",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-18",
+   "porteur": 3835,
+   "nom": "Heurage",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Heurage : Téléporte le Vortex au CàC de l'Auroraire (relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 98
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5066,
+     "nom": "Heurage",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-19",
+   "porteur": 3835,
+   "nom": "Heuristique",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Heuristique : Frappe du 1200 dans les éléments air et feu, réduit les envoûtements de 2 tours et applique l'état Pacifiste pour 1 tour (débuffable). Se lance uniquement en ligne jusqu’à 8PO et sans ligne de vue (lançable 3 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 99
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5068,
+     "nom": "Heuristique",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-20",
+   "porteur": 3835,
+   "nom": "Morfaille",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Morfaille : Inflige 20% des PV érodés de la cible en dommages terre et frappe du 1000 dans les éléments eau et neutre en zone cercle de rayon 2 autour de la cible (la cible se prend uniquement les dommages terre, les autres à 2PO prennent tous les dommages (terre, eau et neutre)), vous téléporte à votre position précédente et applique un poison sur la cible qui répétera ce sort au prochain tour du Vortex. Se lance jusqu’à 4PO (lançable 3 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 100
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5070,
+     "nom": "Morfaille",
+     "certitude": "probable",
+     "role": "Correspondance du nom du sort actif ; les paramètres et le comportement du guide restent à recouper dans EffectsJson."
+    }
+   ]
+  },
+  {
+   "id": "VOR-21",
+   "porteur": 3833,
+   "nom": "Avancée horaire et mémorisation du bonus",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "À chaque début de tour d'un personnage l'Auroraire avance d'une heure, chaque heure correspond à un buff qui sera appliqué au monstre que vous venez de tuer pour sa prochaine résurrection. Ce buff est cumulable si vous tuez plusieurs fois le monstre à différentes horaires.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 103
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4996,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr",
+     "role": "Cycle des états 221-232, lancé par le passif 4999 sur TB."
+    }
+   ]
+  },
+  {
+   "id": "VOR-22",
+   "porteur": 3835,
+   "nom": "Bonus distincts gagnés par Vortex",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "De plus, le vortex gagne les buffs des monstres tués à raison de une seule fois pour une même heure (si vous tuez cinq monstres à 3 heure il ne gagnera que une fois les boost de 400 intelligence, cependant si vous tuez un monstre à 3 heure et un autre à 4 heure il gagnera 300 intelligence et 2PM).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 105
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5009,
+     "nom": "Vortexiphan (es)",
+     "certitude": "sûr",
+     "role": "Pose les états horaires 221-232 sur Vortex et alliés avec masques anti-cumul ; lancé par 5060 sur TB."
+    }
+   ]
+  },
+  {
+   "id": "VOR-23",
+   "porteur": 3833,
+   "nom": "Échange sur la case arrivée de l’Auroraire",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Si une entité est présente sur la case d'arrivée de l'Auroraire, elle échange de place avec (personnage, monstre, invocation statique ou non).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    }
+   ]
+  },
+  {
+   "id": "VOR-24",
+   "porteur": null,
+   "nom": "Glyphe avance heure",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Si vous marchez dans un glyphe au sol posé par un des mobs au début de son tour, l’Auroraire avancera instantanément d’une heure.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 109
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4996,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr",
+     "role": "Décalage horaire atteint par 5025 depuis les glyphes."
+    }
+   ]
+  },
+  {
+   "id": "VOR-25",
+   "porteur": 3835,
+   "nom": "Vortex initial et double élimination à même heure",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Le Vortex perd tous ses PM en début de combat, il est indéplaçable et invulnérable. Tout au long du combat, il va ressusciter tous les monstres que vous tuez. Pour le rendre vulnérable, il faut éliminer définitivement les 5 vagues de mobs, pour cela il faut tuer chaque monstre une seconde fois à la même heure où vous l'avez tué précédemment.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 132
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5006,
+     "nom": "Vortexiphan (es)",
+     "certitude": "sûr",
+     "role": "Passif initial : invulnérable 56, indéplaçable 97, Marginal 236 et invocation Auroraire 3833."
+    },
+    {
+     "sort": 5002,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "sûr",
+     "role": "Passif commun : mort X -> 5001 -> 5000 mémorise les heures ; état 6611 sur c,E234."
+    }
+   ]
+  },
+  {
+   "id": "VOR-26",
+   "porteur": null,
+   "nom": "Signal visuel de bonne heure",
+   "declencheur": {
+    "type": "etat"
+   },
+   "effet": "Afin de faciliter le combat un état avec une étoile jaune va apparaitre au-dessus d’un monstre déjà tué lorsqu’il est à l’heure où il doit être de nouveau tué.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 134
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4996,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr",
+     "role": "Pose Même heure 234 conditionné par les états horaires et 6611."
+    }
+   ]
+  },
+  {
+   "id": "VOR-27",
+   "porteur": null,
+   "nom": "Mémorisation de plusieurs heures et cumul",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "NOTE : Si vous tuez un monstre déjà ressuscité à une autre heure, il sera de nouveau ressuscité et pourra être tué définitivement aux deux horaires ou vous l’avez tuez les premières foisExemple : Pour reprendre l’exemple précédent, vous avez tuez la Méjaire à la 7ème heure mais vous la tuez de nouveau la 3ème, le Vortex va la ressusciter et elle gagnera en plus des 150 résistances critiques, les 400 intelligences, et pour la tuer définitivement, vous pouvez désormais la tuer à la 3ème ou à la 7ème heure. Depuis la 3.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 138
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "sûr",
+     "role": "Pose chaque état horaire seulement si absent (*E221 etc.)."
+    }
+   ]
+  },
+  {
+   "id": "VOR-28",
+   "porteur": null,
+   "nom": "Glyphes de début de tour et échange",
+   "declencheur": {
+    "type": "debut_tour_porteur"
+   },
+   "effet": "Chaque monstre au début de son tour laisse un glyphe sur la case où il le commence, si vous marchez dans ce glyphe, vous échangez de place avec le monstre et l'Auroraire avance d'une heure.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 142
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5002,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "sûr",
+     "role": "Passif des monstres : TB -> 5012 -> 5011 -> 5025 -> 4996."
+    }
+   ]
+  },
+  {
+   "id": "VOR-29",
+   "porteur": 3835,
+   "nom": "Fin définitive de la dernière vague",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "Une fois que vous avez achevé le dernier monstre ressuscité de la dernière vague pour l'éliminer définitivement, plusieurs tours vont se passer avant que le Vortex ne devienne vulnérable.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 150
+    }
+   ]
+  },
+  {
+   "id": "VOR-30",
+   "porteur": 3835,
+   "nom": "Tour de transition : retour aux positions initiales",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "Vortex reste Invulnérable et ne joue pas son tour, tous les personnages retournent à leur position de départ.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 154
+    }
+   ]
+  },
+  {
+   "id": "VOR-31",
+   "porteur": 3835,
+   "nom": "Vortex devient vulnérable au tour suivant",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "Au prochain tour, Vortex perdra son état Invulnérable et jouera son tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 155
+    }
+   ]
+  },
+  {
+   "id": "VOR-32",
+   "porteur": 3835,
+   "nom": "Heurage pendant la transition",
+   "declencheur": {
+    "type": "phase"
+   },
+   "effet": "Lors du tour où il est invulnérable, le Vortex peut utiliser son sort « Heurage » qui le téléporte au contact de l’Auroraire. Il ne l’utilisera que s’il est disponible (ce qui n’est pas forcément le cas selon le tour auquel vous achevez le dernier monstre). Retenez bien ce tour puisque tous les 3 tours il pourra de nouveau l’utiliser. S’il ne l’utilise pas le tour où il est invulnérable, il l’utilisera forcément le tour où il devient vulnérable.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 159
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5066,
+     "nom": "Heurage",
+     "certitude": "probable",
+     "role": "Nom actif Heurage et sous-sorts 5065/5067 ; délai à confirmer."
+    }
+   ]
+  },
+  {
+   "id": "VOR-33",
+   "porteur": 3833,
+   "nom": "Bonus de la 1e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "1ère Heure : +10% critique et +200 dommages critiques.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 112
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-34",
+   "porteur": 3833,
+   "nom": "Bonus de la 2e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "2ème Heure : État Intaclable.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 113
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-35",
+   "porteur": 3833,
+   "nom": "Bonus de la 3e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "3ème Heure : +400 Intelligence.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 114
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-36",
+   "porteur": 3833,
+   "nom": "Bonus de la 4e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "4ème Heure : +2PM.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 115
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-37",
+   "porteur": 3833,
+   "nom": "Bonus de la 5e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "5ème Heure : Dégâts Subis x70%.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 116
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-38",
+   "porteur": 3833,
+   "nom": "Bonus de la 6e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "6ème Heure : +400 Chance.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 117
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-39",
+   "porteur": 3833,
+   "nom": "Bonus de la 7e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "7ème Heure : +150 Résistances Critique.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 118
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-40",
+   "porteur": 3833,
+   "nom": "Bonus de la 8e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "8ème Heure : +4PA.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 119
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-41",
+   "porteur": 3833,
+   "nom": "Bonus de la 9e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "9ème Heure : +400 Force.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 120
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-42",
+   "porteur": 3833,
+   "nom": "Bonus de la 10e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "10ème Heure : État Inébranlable (aucun déplacement du monstre possible à part Karcham/Chamrak).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 121
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-43",
+   "porteur": 3833,
+   "nom": "Bonus de la 11e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "11ème Heure : +30% Vitalité supplémentaire.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 122
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-44",
+   "porteur": 3833,
+   "nom": "Bonus de la 12e heure",
+   "declencheur": {
+    "type": "mort"
+   },
+   "effet": "12ème Heure : +400 Agilité.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 123
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5000,
+     "nom": "Glifo Teletransportador (es)",
+     "certitude": "probable",
+     "role": "5000 mémorise les états horaires ; correspondance avec la valeur du bonus à confirmer dans EffectsJson de 5002/5009."
+    }
+   ]
+  },
+  {
+   "id": "VOR-45",
+   "porteur": null,
+   "nom": "Bonus du glyphe : Brabuzar ",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Brabuzar : +200 dommages de poussé pour les deux (1 tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 145
+    }
+   ]
+  },
+  {
+   "id": "VOR-46",
+   "porteur": null,
+   "nom": "Bonus du glyphe : Buboxor ",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Buboxor : Dommages subis x50% pour les deux (1 tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 146
+    }
+   ]
+  },
+  {
+   "id": "VOR-47",
+   "porteur": null,
+   "nom": "Bonus du glyphe : Harpille ",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Harpille : +200 puissance pour les deux (1 tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 147
+    }
+   ]
+  },
+  {
+   "id": "VOR-48",
+   "porteur": null,
+   "nom": "Bonus du glyphe : Ikargn ",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Ikargn : 1PM pour les deux (1 tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 148
+    }
+   ]
+  },
+  {
+   "id": "VOR-49",
+   "porteur": null,
+   "nom": "Bonus du glyphe : Méjaire ",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Méjaire : Soins de 400 environ pour les deux.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 149
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Hardi",
+   "condition": "(Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d'un ennemi).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 220
+    }
+   ]
+  },
+  {
+   "nom": "Focus",
+   "condition": "(Lorsqu'un ennemi est attaqué par un allié, il doit être achevé avant qu'un autre ennemi ne soit attaqué).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 228
+    }
+   ]
+  },
+  {
+   "nom": "Heure de la mort",
+   "condition": "(Tous les ennemis doivent être achevés à la même heure).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 233
+    },
+    {
+     "source": "G1",
+     "ligne": 254
+    },
+    {
+     "source": "G1",
+     "ligne": 256
+    },
+    {
+     "source": "G1",
+     "ligne": 262
+    }
+   ]
+  },
+  {
+   "nom": "Trio",
+   "condition": "(Vaincre tous les monstres avec 3 personnages maximum et en moins de 80 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 304
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Pool de famille, pas composition par vague",
+   "donnees": [
+    {
+     "map": 143393281,
+     "groupes": [
+      [
+       {
+        "id": 3837,
+        "grade": 3,
+        "level": 209
+       }
+      ],
+      [
+       {
+        "id": 3839,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3835,
+        "grade": 2,
+        "level": 220
+       },
+       {
+        "id": 3839,
+        "grade": 4,
+        "level": 212
+       },
+       {
+        "id": 3839,
+        "grade": 1,
+        "level": 203
+       },
+       {
+        "id": 3835,
+        "grade": 3,
+        "level": 220
+       },
+       {
+        "id": 3834,
+        "grade": 4,
+        "level": 212
+       }
+      ]
+     ]
+    }
+   ],
+   "methode": "Union des identifiants placés dans MapMobs via DungeonRooms, boss exclu. Le tableau du guide est une image ; le même pool de candidats est fourni pour chaque vague, sans affirmer que chaque espèce apparaît à chaque vague."
+  },
+  {
+   "quoi": "PV de Auroraire",
+   "donnees": [
+    5500,
+    5500,
+    5500,
+    5500,
+    5500,
+    5500
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Ikargn",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Vortex",
+   "donnees": [
+    15000,
+    17000,
+    18000,
+    20000,
+    22000,
+    22000
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Méjaire",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Harpille",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Buboxor",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "PV de Brabuzar",
+   "donnees": [
+    6000,
+    6200,
+    6300,
+    6500,
+    6600
+   ],
+   "guide": "PV non transcrits dans le texte lu ; aucune valeur tirée des images."
+  },
+  {
+   "quoi": "Pool complété par le guide",
+   "guide": "Brabuzar, Buboxor, Harpille, Ikargn, Méjaire : lignes 145-149",
+   "donnees": "MapMobs ne place que 3834, 3837, 3839 ; 3836 et 3838 vérifiés dans Monsters.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 145
+    },
+    {
+     "source": "G1",
+     "ligne": 146
+    },
+    {
+     "source": "G1",
+     "ligne": 147
+    },
+    {
+     "source": "G1",
+     "ligne": 148
+    },
+    {
+     "source": "G1",
+     "ligne": 149
+    }
+   ]
+  },
+  {
+   "quoi": "Phrase coupée sur la version 3.7",
+   "guide": "NOTE : Si vous tuez un monstre déjà ressuscité à une autre heure, il sera de nouveau ressuscité et pourra être tué définitivement aux deux horaires ou vous l’avez tuez les premières foisExemple : Pour reprendre l’exemple précédent, vous avez tuez la Méjaire à la 7ème heure mais vous la tuez de nouveau la 3ème, le Vortex va la ressusciter et elle gagnera en plus des 150 résistances critiques, les 400 intelligences, et pour la tuer définitivement, vous pouvez désormais la tuer à la 3ème ou à la 7ème heure. Depuis la 3. 7, les monstres qui ont été éliminés 2 fois à même heure ne sont plus réinvoqués par le Vortex.",
+   "donnees": "5002 pose 6611 pour une cible c,E234 ; conditions de réinvocation à relire dans EffectsJson avant intégration.",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 138
+    },
+    {
+     "source": "G1",
+     "ligne": 140
+    }
+   ]
+  },
+  {
+   "quoi": "Bonus intelligence dans le guide",
+   "guide": "ligne 105 : exemple 300 intelligence ; ligne 114 : 400 intelligence",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 105
+    },
+    {
+     "source": "G1",
+     "ligne": 114
+    }
+   ]
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte par vague, multiplicité et adaptation au nombre de joueurs non lisibles dans les images. Pool tiré de world.db, pas une reconstitution du tableau du guide."
+  },
+  {
+   "quoi": "Seuls le début du combat (tour 1) et la vague 2 (tour 7) sont établis par le texte. Calendrier des vagues 3-5 inconnu ; tours=[1,7] est partiel."
+  },
+  {
+   "quoi": "Chronologie exacte des résurrections par rapport au tour du boss non précisée par le texte."
+  },
+  {
+   "quoi": "Règles des modificateurs et cartes des heures absentes des images exportées."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  },
+  {
+   "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+   "consequence": "Les autres dimensions : souvent tous les 5 tours ; ce calendrier ne vaut pas preuve ici. Tours conservés : [1, 7]."
+  },
+  {
+   "quoi": "Portée de l’anticipation générique avec Vortex",
+   "consequence": "Le guide donne une anticipation générique, mais Vortex demeure invulnérable pendant les vagues et ressuscite les monstres. La disparition des monstres hors boss ne prouve pas une anticipation ; les autres dimensions ne tranchent pas ce cas."
+  }
+ ],
+ "variantes": [],
+ "arbre_sorts_world_db": {
+  "lecture": "Nœuds dédupliqués identifiés sort:grade ; extrait de outils/arbre_sorts.py, profondeur limitée à 6. Les liens et états prouvent les chaînes observées, pas l’exécution du moteur.",
+  "noeuds": {
+   "4999:1": {
+    "grade": 1,
+    "nom": "Hora del Tiempo (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "a,A"
+     },
+     {
+      "action": "pose",
+      "id": 97,
+      "nom": "Indéplaçable",
+      "condition": "a,A"
+     },
+     {
+      "action": "pose",
+      "id": 232,
+      "nom": "Douzième heure",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 4999,
+    "sous_sorts": [
+     {
+      "sort": 4996,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "L"
+     },
+     {
+      "sort": 4998,
+      "grade": 1,
+      "declencheur": "D",
+      "condition": "C"
+     }
+    ]
+   },
+   "4996:1": {
+    "grade": 1,
+    "nom": "Desajuste Horario (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E221,*E232,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E222,*E221,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E223,*E222,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E224,*E223,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E225,*E224,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E226,*E225,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E227,*E226,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E228,*E227,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E229,*E228,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E230,*E229,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E231,*E230,e6611"
+     },
+     {
+      "action": "pose",
+      "id": 234,
+      "nom": "Même heure",
+      "condition": "g,E232,*E231,e6611"
+     },
+     {
+      "action": "retire",
+      "id": 232,
+      "nom": "Douzième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 221,
+      "nom": "Première heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 222,
+      "nom": "Deuxième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 223,
+      "nom": "Troisième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 224,
+      "nom": "Quatrième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 225,
+      "nom": "Cinquième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 226,
+      "nom": "Sixième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 227,
+      "nom": "Septième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 228,
+      "nom": "Huitième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 229,
+      "nom": "Neuvième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 230,
+      "nom": "Dixième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 231,
+      "nom": "Onzième heure",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 221,
+      "nom": "Première heure",
+      "condition": "C,*E232"
+     },
+     {
+      "action": "pose",
+      "id": 222,
+      "nom": "Deuxième heure",
+      "condition": "C,*E221"
+     },
+     {
+      "action": "pose",
+      "id": 223,
+      "nom": "Troisième heure",
+      "condition": "C,*E222"
+     },
+     {
+      "action": "pose",
+      "id": 224,
+      "nom": "Quatrième heure",
+      "condition": "C,*E223"
+     },
+     {
+      "action": "pose",
+      "id": 225,
+      "nom": "Cinquième heure",
+      "condition": "C,*E224"
+     },
+     {
+      "action": "pose",
+      "id": 226,
+      "nom": "Sixième heure",
+      "condition": "C,*E225"
+     },
+     {
+      "action": "pose",
+      "id": 227,
+      "nom": "Septième heure",
+      "condition": "C,*E226"
+     },
+     {
+      "action": "pose",
+      "id": 228,
+      "nom": "Huitième heure",
+      "condition": "C,*E227"
+     },
+     {
+      "action": "pose",
+      "id": 229,
+      "nom": "Neuvième heure",
+      "condition": "C,*E228"
+     },
+     {
+      "action": "pose",
+      "id": 230,
+      "nom": "Dixième heure",
+      "condition": "C,*E229"
+     },
+     {
+      "action": "pose",
+      "id": 231,
+      "nom": "Onzième heure",
+      "condition": "C,*E230"
+     },
+     {
+      "action": "pose",
+      "id": 232,
+      "nom": "Douzième heure",
+      "condition": "C,*E231"
+     },
+     {
+      "action": "retire",
+      "id": 6502,
+      "nom": "Xélorium (Songes) - 12",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6491,
+      "nom": "Xélorium (Songes) - 1",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6492,
+      "nom": "Xélorium (Songes) - 2",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6493,
+      "nom": "Xélorium (Songes) - 3",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6494,
+      "nom": "Xélorium (Songes) - 4",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6495,
+      "nom": "Xélorium (Songes) - 5",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6496,
+      "nom": "Xélorium (Songes) - 6",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6497,
+      "nom": "Xélorium (Songes) - 7",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6498,
+      "nom": "Xélorium (Songes) - 8",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6499,
+      "nom": "Xélorium (Songes) - 9",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6500,
+      "nom": "Xélorium (Songes) - 10",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "retire",
+      "id": 6501,
+      "nom": "Xélorium (Songes) - 11",
+      "condition": "C,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6491,
+      "nom": "Xélorium (Songes) - 1",
+      "condition": "C,*E232,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6492,
+      "nom": "Xélorium (Songes) - 2",
+      "condition": "C,*E221,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6493,
+      "nom": "Xélorium (Songes) - 3",
+      "condition": "C,*E222,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6494,
+      "nom": "Xélorium (Songes) - 4",
+      "condition": "C,*E223,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6495,
+      "nom": "Xélorium (Songes) - 5",
+      "condition": "C,*E224,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6496,
+      "nom": "Xélorium (Songes) - 6",
+      "condition": "C,*E225,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6497,
+      "nom": "Xélorium (Songes) - 7",
+      "condition": "C,*E226,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6498,
+      "nom": "Xélorium (Songes) - 8",
+      "condition": "C,*E227,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6499,
+      "nom": "Xélorium (Songes) - 9",
+      "condition": "C,*E228,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6500,
+      "nom": "Xélorium (Songes) - 10",
+      "condition": "C,*E229,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6501,
+      "nom": "Xélorium (Songes) - 11",
+      "condition": "C,*E230,*E6490"
+     },
+     {
+      "action": "pose",
+      "id": 6502,
+      "nom": "Xélorium (Songes) - 12",
+      "condition": "C,*E231,*E6490"
+     }
+    ],
+    "invocations": [],
+    "sort": 4996,
+    "sous_sorts": []
+   },
+   "4998:1": {
+    "grade": 1,
+    "nom": "Hora del Tiempo (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "retire",
+      "id": 237,
+      "nom": "Feinte",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 4998,
+    "sous_sorts": [
+     {
+      "sort": 4997,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "A,T"
+     },
+     {
+      "sort": 5005,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 4996,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C,*E6490"
+     }
+    ]
+   },
+   "4997:1": {
+    "grade": 1,
+    "nom": "Hora del Tiempo (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 237,
+      "nom": "Feinte",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 4997,
+    "sous_sorts": []
+   },
+   "5005:1": {
+    "grade": 1,
+    "nom": "Hora del Tiempo (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 5005,
+    "sous_sorts": [
+     {
+      "sort": 4996,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "c,E237"
+     }
+    ]
+   },
+   "5002:1": {
+    "grade": 1,
+    "nom": "Glifo Teletransportador (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "c,E234"
+     },
+     {
+      "action": "pose",
+      "id": 96,
+      "nom": "Intaclable",
+      "condition": "c,E222"
+     },
+     {
+      "action": "pose",
+      "id": 157,
+      "nom": "Inébranlable",
+      "condition": "c,E230"
+     },
+     {
+      "action": "pose",
+      "id": 6611,
+      "nom": "Vortex (monstre tué à la même heure)",
+      "condition": "c,E234"
+     }
+    ],
+    "invocations": [],
+    "sort": 5002,
+    "sous_sorts": [
+     {
+      "sort": 5001,
+      "grade": 1,
+      "declencheur": "X",
+      "condition": "C"
+     },
+     {
+      "sort": 5012,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "5001:1": {
+    "grade": 1,
+    "nom": "Glifo Teletransportador (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 233,
+      "nom": "Mort latente",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 5001,
+    "sous_sorts": [
+     {
+      "sort": 5000,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,F3833"
+     }
+    ]
+   },
+   "5000:1": {
+    "grade": 1,
+    "nom": "Glifo Teletransportador (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 221,
+      "nom": "Première heure",
+      "condition": "a,E233,*E221"
+     },
+     {
+      "action": "pose",
+      "id": 222,
+      "nom": "Deuxième heure",
+      "condition": "a,E233,*E222"
+     },
+     {
+      "action": "pose",
+      "id": 223,
+      "nom": "Troisième heure",
+      "condition": "a,E233,*E223"
+     },
+     {
+      "action": "pose",
+      "id": 224,
+      "nom": "Quatrième heure",
+      "condition": "a,E233,*E224"
+     },
+     {
+      "action": "pose",
+      "id": 225,
+      "nom": "Cinquième heure",
+      "condition": "a,E233,*E225"
+     },
+     {
+      "action": "pose",
+      "id": 226,
+      "nom": "Sixième heure",
+      "condition": "a,E233,*E226"
+     },
+     {
+      "action": "pose",
+      "id": 227,
+      "nom": "Septième heure",
+      "condition": "a,E233,*E227"
+     },
+     {
+      "action": "pose",
+      "id": 228,
+      "nom": "Huitième heure",
+      "condition": "a,E233,*E228"
+     },
+     {
+      "action": "pose",
+      "id": 229,
+      "nom": "Neuvième heure",
+      "condition": "a,E233,*E229"
+     },
+     {
+      "action": "pose",
+      "id": 230,
+      "nom": "Dixième heure",
+      "condition": "a,E233,*E230"
+     },
+     {
+      "action": "pose",
+      "id": 231,
+      "nom": "Onzième heure",
+      "condition": "a,E233,*E231"
+     },
+     {
+      "action": "pose",
+      "id": 232,
+      "nom": "Douzième heure",
+      "condition": "a,E233,*E232"
+     }
+    ],
+    "invocations": [],
+    "sort": 5000,
+    "sous_sorts": []
+   },
+   "5012:1": {
+    "grade": 1,
+    "nom": "Glifo Teletransportador (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 5012,
+    "sous_sorts": [
+     {
+      "sort": 5011,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A,*e56"
+     }
+    ]
+   },
+   "5011:1": {
+    "grade": 1,
+    "nom": "Glifo Teletransportador (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 5011,
+    "sous_sorts": [
+     {
+      "sort": 5025,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "L"
+     }
+    ]
+   },
+   "5025:1": {
+    "grade": 1,
+    "nom": "Glifo Teletransportador (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 5025,
+    "sous_sorts": [
+     {
+      "sort": 4996,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,F3833"
+     }
+    ]
+   },
+   "5006:1": {
+    "grade": 1,
+    "nom": "Vortexiphan (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 97,
+      "nom": "Indéplaçable",
+      "condition": "C"
+     },
+     {
+      "action": "pose",
+      "id": 236,
+      "nom": "Marginal",
+      "condition": "C"
+     }
+    ],
+    "invocations": [
+     {
+      "id": 3833,
+      "nom": "Auroraire"
+     }
+    ],
+    "sort": 5006,
+    "sous_sorts": [
+     {
+      "sort": 5006,
+      "grade": 2,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 5003,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     },
+     {
+      "sort": 5008,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     },
+     {
+      "sort": 5060,
+      "grade": 1,
+      "declencheur": "TB",
+      "condition": "C"
+     }
+    ]
+   },
+   "5006:2": {
+    "grade": 2,
+    "nom": "Vortexiphan (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 5006,
+    "sous_sorts": [
+     {
+      "sort": 5006,
+      "grade": 3,
+      "declencheur": "I",
+      "condition": "a,f3833,f3839,f3838,f3837,f3834,f3836,f3835,e945"
+     }
+    ]
+   },
+   "5006:3": {
+    "grade": 3,
+    "nom": "Vortexiphan (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 945,
+      "nom": "état n° 945 (sans nom public)",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 5006,
+    "sous_sorts": [
+     {
+      "sort": 5002,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "C"
+     },
+     {
+      "sort": 5006,
+      "grade": 2,
+      "declencheur": "CI",
+      "condition": "C"
+     }
+    ]
+   },
+   "5003:1": {
+    "grade": 1,
+    "nom": "Vortexiphan (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 5003,
+    "sous_sorts": [
+     {
+      "sort": 5002,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "a,A,U"
+     }
+    ]
+   },
+   "5008:1": {
+    "grade": 1,
+    "nom": "Vortexiphan (es)",
+    "existe_world_db": true,
+    "etats": [],
+    "invocations": [],
+    "sort": 5008,
+    "sous_sorts": [
+     {
+      "sort": 5007,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "h,m,d,e6611"
+     }
+    ]
+   },
+   "5007:1": {
+    "grade": 1,
+    "nom": "Vortexiphan (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 236,
+      "nom": "Marginal",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 5007,
+    "sous_sorts": []
+   },
+   "5060:1": {
+    "grade": 1,
+    "nom": "¡Acción! (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 56,
+      "nom": "Invulnérable",
+      "condition": "c,*e236"
+     },
+     {
+      "action": "retire",
+      "id": 221,
+      "nom": "Première heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 222,
+      "nom": "Deuxième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 223,
+      "nom": "Troisième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 224,
+      "nom": "Quatrième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 225,
+      "nom": "Cinquième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 226,
+      "nom": "Sixième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 227,
+      "nom": "Septième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 228,
+      "nom": "Huitième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 229,
+      "nom": "Neuvième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 230,
+      "nom": "Dixième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 231,
+      "nom": "Onzième heure",
+      "condition": "C"
+     },
+     {
+      "action": "retire",
+      "id": 232,
+      "nom": "Douzième heure",
+      "condition": "C"
+     }
+    ],
+    "invocations": [],
+    "sort": 5060,
+    "sous_sorts": [
+     {
+      "sort": 5009,
+      "grade": 1,
+      "declencheur": "I",
+      "condition": "g,*e236,f3833"
+     }
+    ]
+   },
+   "5009:1": {
+    "grade": 1,
+    "nom": "Vortexiphan (es)",
+    "existe_world_db": true,
+    "etats": [
+     {
+      "action": "pose",
+      "id": 96,
+      "nom": "Intaclable",
+      "condition": "a,A,F3835,*E222"
+     },
+     {
+      "action": "pose",
+      "id": 157,
+      "nom": "Inébranlable",
+      "condition": "a,A,F3835,*E230"
+     },
+     {
+      "action": "pose",
+      "id": 221,
+      "nom": "Première heure",
+      "condition": "a,A,F3835,*E221"
+     },
+     {
+      "action": "pose",
+      "id": 222,
+      "nom": "Deuxième heure",
+      "condition": "a,A,F3835,*E222"
+     },
+     {
+      "action": "pose",
+      "id": 223,
+      "nom": "Troisième heure",
+      "condition": "a,A,F3835,*E223"
+     },
+     {
+      "action": "pose",
+      "id": 224,
+      "nom": "Quatrième heure",
+      "condition": "a,A,F3835,*E224"
+     },
+     {
+      "action": "pose",
+      "id": 225,
+      "nom": "Cinquième heure",
+      "condition": "a,A,F3835,*E225"
+     },
+     {
+      "action": "pose",
+      "id": 226,
+      "nom": "Sixième heure",
+      "condition": "a,A,F3835,*E226"
+     },
+     {
+      "action": "pose",
+      "id": 227,
+      "nom": "Septième heure",
+      "condition": "a,A,F3835,*E227"
+     },
+     {
+      "action": "pose",
+      "id": 228,
+      "nom": "Huitième heure",
+      "condition": "a,A,F3835,*E228"
+     },
+     {
+      "action": "pose",
+      "id": 229,
+      "nom": "Neuvième heure",
+      "condition": "a,A,F3835,*E229"
+     },
+     {
+      "action": "pose",
+      "id": 230,
+      "nom": "Dixième heure",
+      "condition": "a,A,F3835,*E230"
+     },
+     {
+      "action": "pose",
+      "id": 231,
+      "nom": "Onzième heure",
+      "condition": "a,A,F3835,*E231"
+     },
+     {
+      "action": "pose",
+      "id": 232,
+      "nom": "Douzième heure",
+      "condition": "a,A,F3835,*E232"
+     }
+    ],
+    "invocations": [],
+    "sort": 5009,
+    "sous_sorts": []
+   }
+  }
+ }
+}

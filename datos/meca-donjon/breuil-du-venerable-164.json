@@ -1,0 +1,1282 @@
+{
+  "format": "meca-donjon/0.1",
+  "donjon": {
+    "id_donjon": 164,
+    "id_world_db": 164,
+    "nom": "Breuil du Vénérable",
+    "nom_world_db": "Coto del Venerable",
+    "niveau": 200,
+    "sous_zone": 1045,
+    "entree": [
+      6,
+      9
+    ],
+    "boss": [
+      8047
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+      {
+        "position": 0,
+        "map": 236454912
+      }
+    ]
+  },
+  "sources": {
+    "G1": {
+      "titre": "Breuil du Vénérable (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/breuil-du-venerable.md",
+      "url": "https://www.dofuspourlesnoobs.com/breuil-du-venerable.html",
+      "remarque": "décrit la 3.7 + la maintenance du 13/10/2026 ; le serveur est en 3.6.10.11"
+    }
+  },
+  "monstres": [
+    {
+      "id": 8047,
+      "nom": "Vénérable Endormi",
+      "role": "boss",
+      "pv": [
+        27000,
+        28000,
+        29000,
+        31000,
+        32000,
+        32000
+      ],
+      "sorts": [
+        31100,
+        31101,
+        31102,
+        31103,
+        31104,
+        31105
+      ],
+      "passif": {
+        "sort": 31108,
+        "nom": "Cacería Fantástica (es)",
+        "role": "sommeil (31356), réveil (EOFF6298|EON6312), seuil 50 % (TR31427), Gare au Gorille",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8120,
+      "nom": "Monture du Vénérable",
+      "role": "invocation",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [],
+      "ia": {
+        "type": "fuyarde",
+        "detail": "10 PM, Intacleur et Intaclable, ne peut pas être portée",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 215
+          },
+          {
+            "source": "G1",
+            "ligne": 221
+          }
+        ]
+      },
+      "passif": {
+        "sort": 31357,
+        "nom": "Cacería Fantástica (es)",
+        "role": "Intacleur, Intaclable ; à sa mort (X) 31358 pose l'état 6484 sur le Vénérable",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8042,
+      "nom": "Gyrafor",
+      "role": "monstre",
+      "pv": [
+        10000,
+        11000,
+        12000,
+        13000,
+        14000,
+        14000
+      ],
+      "sorts": [
+        30997,
+        30999,
+        31080,
+        30996
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8043,
+      "nom": "Lapilope",
+      "role": "monstre",
+      "pv": [
+        8800,
+        9600,
+        10000,
+        11000,
+        12000,
+        12000
+      ],
+      "sorts": [
+        31003,
+        31005,
+        31006,
+        31008
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8044,
+      "nom": "Brutapir",
+      "role": "monstre",
+      "pv": [
+        9300,
+        10000,
+        11000,
+        12000,
+        13000,
+        13000
+      ],
+      "sorts": [
+        31007,
+        31009,
+        31011,
+        31096
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8045,
+      "nom": "Gropotam",
+      "role": "monstre",
+      "pv": [
+        10000,
+        11000,
+        12000,
+        13000,
+        14000,
+        14000
+      ],
+      "sorts": [
+        31012,
+        31013,
+        31014,
+        31015
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8046,
+      "nom": "Amphibouc",
+      "role": "monstre",
+      "pv": [
+        10000,
+        11000,
+        12000,
+        13000,
+        14000,
+        14000
+      ],
+      "sorts": [
+        31085,
+        31086,
+        31087,
+        31088
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8057,
+      "nom": "Bébé Gyrafor",
+      "role": "invocation",
+      "pv": [
+        4900,
+        5300,
+        5800,
+        6200,
+        6600
+      ],
+      "sorts": [
+        30996,
+        30997,
+        30999,
+        31080
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8058,
+      "nom": "Bébé Lapilope",
+      "role": "invocation",
+      "pv": [
+        4900,
+        5300,
+        5800,
+        6200,
+        6600
+      ],
+      "sorts": [
+        31003,
+        31005,
+        31006,
+        31008
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8059,
+      "nom": "Bébé Brutapir",
+      "role": "invocation",
+      "pv": [
+        4900,
+        5300,
+        5800,
+        6200,
+        6600
+      ],
+      "sorts": [
+        31007,
+        31009,
+        31011,
+        31096
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8060,
+      "nom": "Bébé Gropotam",
+      "role": "invocation",
+      "pv": [
+        4900,
+        5300,
+        5800,
+        6200,
+        6600
+      ],
+      "sorts": [
+        31012,
+        31013,
+        31014,
+        31015
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 8061,
+      "nom": "Bébé Amphibouc",
+      "role": "invocation",
+      "pv": [
+        4900,
+        5300,
+        5800,
+        6200,
+        6600
+      ],
+      "sorts": [
+        31085,
+        31086,
+        31087,
+        31088
+      ],
+      "passif": {
+        "sort": 31042,
+        "nom": "[!] Comportement Zarbivores (es)",
+        "role": "saison, bébés (31047), Apathique (31049), troupeau (31259), Alerté (31304), état de saison (31758)",
+        "source": "grades[].startingSpellId"
+      }
+    }
+  ],
+  "vagues": {
+    "nombre": 5,
+    "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+    ],
+    "taille": "Vague 1 : boss présent, nombre de monstres non précisé ; dès la vague 2 : 4 monstres selon le guide, sans effectif de personnages précisé.",
+    "liste": [
+      {
+        "numero": 1,
+        "tour": 1,
+        "pv_pourcent": 100,
+        "avec_boss": true,
+        "pool": [
+          8042,
+          8043,
+          8044,
+          8045,
+          8046
+        ]
+      },
+      {
+        "numero": 2,
+        "tour": 6,
+        "pv_pourcent": 75,
+        "pool": [
+          8042,
+          8043,
+          8044,
+          8045,
+          8046
+        ]
+      },
+      {
+        "numero": 3,
+        "tour": 11,
+        "pv_pourcent": 75,
+        "pool": [
+          8042,
+          8043,
+          8044,
+          8045,
+          8046
+        ]
+      },
+      {
+        "numero": 4,
+        "tour": 16,
+        "pv_pourcent": 75,
+        "pool": [
+          8042,
+          8043,
+          8044,
+          8045,
+          8046
+        ]
+      },
+      {
+        "numero": 5,
+        "tour": 21,
+        "pv_pourcent": 75,
+        "pool": [
+          8042,
+          8043,
+          8044,
+          8045,
+          8046
+        ]
+      }
+    ],
+    "regles": [
+      {
+        "id": "BRE-V1",
+        "porteur": null,
+        "nom": "Calendrier des vagues",
+        "declencheur": {
+          "type": "tour_global",
+          "tours": [
+            1,
+            6,
+            11,
+            16,
+            21
+          ],
+          "tous_les": 5,
+          "a_partir_du_tour": 1
+        },
+        "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 47
+          }
+        ],
+        "parametres": {
+          "nombre_vagues": 5,
+          "tours": [
+            1,
+            6,
+            11,
+            16,
+            21
+          ],
+          "intervalle_tours": 5
+        }
+      },
+      {
+        "id": "BRE-V2",
+        "porteur": null,
+        "nom": "Invulnérabilité à l'arrivée",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "arrivée d'une vague"
+        },
+        "effet": "Chaque monstre d'une nouvelle vague est invulnérable jusqu'à la fin de son premier tour.",
+        "etats": [
+          {
+            "id": 56,
+            "nom": "Invulnérable"
+          }
+        ],
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 49
+          }
+        ],
+        "parametres": {
+          "invulnerable_a_l_arrivee": true
+        }
+      },
+      {
+        "id": "BRE-V3",
+        "porteur": null,
+        "nom": "PV réduits dès la vague 2",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "vagues 2 à 5"
+        },
+        "effet": "Les monstres des vagues 2 à 5 ont 25 % de PV en moins.",
+        "parametres": {
+          "pv_pourcent_des_vague": {
+            "a_partir_de": 2,
+            "pv_pourcent": 75
+          }
+        },
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 49
+          }
+        ]
+      },
+      {
+        "id": "BRE-V4",
+        "porteur": null,
+        "nom": "Taille des vagues 2 à 5",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "Arrivée des vagues 2 à 5."
+        },
+        "effet": "À partir de la deuxième vague, le guide indique quatre monstres à gérer sans préciser ici le nombre de personnages.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 283
+          }
+        ],
+        "parametres": {
+          "monstres_par_vague": "4 à partir de la vague 2 ; nombre de personnages non précisé"
+        }
+      },
+      {
+        "id": "BRE-V5",
+        "porteur": null,
+        "nom": "Vague suivante en avance",
+        "declencheur": {
+          "type": "vague_videe"
+        },
+        "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+        "parametres": {
+          "avance_si_vague_videe": true
+        },
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 47
+          }
+        ]
+      },
+      {
+        "id": "BRE-V6",
+        "porteur": null,
+        "nom": "Place du boss",
+        "declencheur": {
+          "type": "debut_combat"
+        },
+        "effet": "Le Vénérable est présent dès la première vague et commence endormi.",
+        "parametres": {
+          "boss_vague": 1
+        },
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 195
+          }
+        ]
+      }
+    ]
+  },
+  "mecaniques": [
+    {
+      "id": "BRE-01",
+      "porteur": null,
+      "nom": "Saison (Naissance / Chasse / Repos) : état de départ des monstres",
+      "declencheur": {
+        "type": "saison",
+        "detail": "début du combat, selon la saison du serveur"
+      },
+      "effet": "Naissance → Agressif : +100 tacle et Charge Chimérique (frappé, il se colle à son attaquant, sans PM, bloqué par les obstacles). Chasse → Paniqué : +3 PM, +100 fuite. Repos → Protecteur : Inébranlable 1 tour à chaque fin de tour (débuffable), soin d'Apathique porté à 20 %. Actif même en Apathique.",
+      "etats": [
+        {
+          "id": 6245,
+          "nom": "Naissance"
+        },
+        {
+          "id": 6246,
+          "nom": "Chasse"
+        },
+        {
+          "id": 6247,
+          "nom": "Repos"
+        },
+        {
+          "id": 6263,
+          "nom": "Agressif (nom déduit du sort Agresivo)"
+        },
+        {
+          "id": 6262,
+          "nom": "Paniqué (nom déduit du sort En Pánico)"
+        },
+        {
+          "id": 6264,
+          "nom": "Protecteur (nom déduit du sort Protector)"
+        },
+        {
+          "id": 157,
+          "nom": "Inébranlable"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 30992,
+          "nom": "[!] Initial Saison (es)",
+          "role": "pose l'état de saison 6245 / 6246 / 6247",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31758,
+          "nom": "[!] État Saison (es)",
+          "role": "selon la saison lance 31044 / 31043 / 31045",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31044,
+          "nom": "Agresivo (es)",
+          "role": "état 6263 + Carga Quimérica (31060)",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31043,
+          "nom": "En Pánico (es)",
+          "role": "état 6262",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31045,
+          "nom": "Protector (es)",
+          "role": "état 6264",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Naissance : un monstre à la fois ; Chasse : zone + retrait PM ; Repos : débuff sans dégâts pour pouvoir les déplacer.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 83
+        },
+        {
+          "source": "G1",
+          "ligne": 84
+        },
+        {
+          "source": "G1",
+          "ligne": 85
+        },
+        {
+          "source": "G1",
+          "ligne": 88
+        },
+        {
+          "source": "G1",
+          "ligne": 90
+        },
+        {
+          "source": "G1",
+          "ligne": 91
+        },
+        {
+          "source": "G1",
+          "ligne": 93
+        }
+      ]
+    },
+    {
+      "id": "BRE-02",
+      "porteur": null,
+      "nom": "État Apathique (tous les Zarbivores)",
+      "declencheur": {
+        "type": "debut_combat"
+      },
+      "effet": "Au départ, tous les monstres sont Apathiques : -80 % PM, aucun sort, Intacleur, soin de 10 % PV max au début de leur tour (20 % en Repos).",
+      "parametres": {
+        "pm_perdus_pourcent": 80,
+        "soin_debut_tour_pourcent": 10,
+        "soin_repos_pourcent": 20
+      },
+      "etats": [
+        {
+          "id": 95,
+          "nom": "Intacleur"
+        },
+        {
+          "id": 6261,
+          "nom": "Apathique (posé par Apático 31049 grade 2, sans nom public)"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 31042,
+          "nom": "[!] Comportement Zarbivores (es)",
+          "role": "passif de départ des Zarbivores et des bébés : lance Apático au début et en fin de tour (TE)",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31049,
+          "nom": "Apático (es)",
+          "role": "grade 2 : pose 6261 + Intacleur, hors Alerté ; en fin de tour (TE) lance 31759",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31759,
+          "nom": "[!] Soin Apathique (es)",
+          "role": "soin de fin de tour en Apathique",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 76
+        }
+      ]
+    },
+    {
+      "id": "BRE-03",
+      "porteur": null,
+      "nom": "État Alerté (contagion à 3 PO)",
+      "declencheur": {
+        "type": "subit_degats",
+        "detail": "dégâts directs, poussée ou poison ; ou mort d'un monstre / d'un bébé",
+        "code_world_db": "VE|X"
+      },
+      "effet": "Le monstre frappé passe Alerté 2 tours (il retrouve ses PM et ses sorts), ainsi que tous les monstres à 3 PO ou moins de lui. La mort d'un monstre (ou de son bébé, qui meurt avec lui) déclenche aussi Alerté à 3 PO. Le partage de dégâts ne déclenche rien.",
+      "parametres": {
+        "rayon_po": 3,
+        "duree_tours": 2
+      },
+      "etats": [
+        {
+          "id": 6312,
+          "nom": "Alerté"
+        },
+        {
+          "id": 6313,
+          "nom": "état n° 6313 (posé par Alertado sur les ennemis, sans nom public)"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 31304,
+          "nom": "Alertado (es)",
+          "role": "état 6312 2 tours aux alliés de la zone + retire Apático ; lancé par 31042 sur VE|X",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Isoler un monstre (à plus de 3 PO des autres) et le tuer pendant que les autres dorment.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 96
+        },
+        {
+          "source": "G1",
+          "ligne": 98
+        },
+        {
+          "source": "G1",
+          "ligne": 104
+        },
+        {
+          "source": "G1",
+          "ligne": 119
+        },
+        {
+          "source": "G1",
+          "ligne": 136
+        }
+      ]
+    },
+    {
+      "id": "BRE-04",
+      "porteur": null,
+      "nom": "Cycle automatique Apathique / Alerté (3.7)",
+      "declencheur": {
+        "type": "tour_global",
+        "a_partir_du_tour": 3,
+        "tous_les": 2,
+        "detail": "au début du tour global, pas du tour du monstre"
+      },
+      "effet": "Sans dégâts, un monstre passe Alerté au bout de 2 tours (tours 3-4), redevient Apathique 2 tours (5-6), etc. S'il est frappé au tour 1, il est Alerté tout de suite et redevient Apathique au tour 3.",
+      "etats": [
+        {
+          "id": 6312,
+          "nom": "Alerté"
+        }
+      ],
+      "world_db": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 67
+        },
+        {
+          "source": "G1",
+          "ligne": 68
+        },
+        {
+          "source": "G1",
+          "ligne": 70
+        },
+        {
+          "source": "G1",
+          "ligne": 112
+        }
+      ]
+    },
+    {
+      "id": "BRE-05",
+      "porteur": null,
+      "nom": "Troupeau : partage de dégâts + bonus de fin de tour",
+      "declencheur": {
+        "type": "fin_tour_porteur",
+        "code_world_db": "TE"
+      },
+      "effet": "En fin de tour, chaque monstre partage les dommages avec les monstres alliés à 3 PO ou moins (non débuffable) et gagne un bonus cumulable 2 tours : Amphibouc +50 rés. critiques ; Brutapir +50 dommages de poussée ; Gropotam +30 tacle ; Gyrafor dévoile les invisibles et +2 PO en cercle 3 ; Lapilope +60 fuite en cercle 3.",
+      "parametres": {
+        "rayon_po": 3,
+        "duree_bonus_tours": 2
+      },
+      "world_db": [
+        {
+          "sort": 31259,
+          "nom": "Efecto de la Manada (es)",
+          "role": "en fin de tour (TE) lance 31053",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31053,
+          "nom": "Manada de Raribóvoros (es)",
+          "role": "partage des dégâts (effet 1061) zone 3 + bonus par espèce : 30998 (Gyrafor), 31004 (Lapilope), 31010 (Brutapir), 31290 (Gropotam), 31291 (Amphibouc)",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Les sorts de zone rentabilisent le partage.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 117
+        },
+        {
+          "source": "G1",
+          "ligne": 122
+        },
+        {
+          "source": "G1",
+          "ligne": 123
+        },
+        {
+          "source": "G1",
+          "ligne": 124
+        },
+        {
+          "source": "G1",
+          "ligne": 125
+        },
+        {
+          "source": "G1",
+          "ligne": 126
+        }
+      ]
+    },
+    {
+      "id": "BRE-06",
+      "porteur": null,
+      "nom": "Bébés Zarbivores",
+      "declencheur": {
+        "type": "etat",
+        "detail": "3.7 : sort actif, seulement en Apathique, 1 bébé par tour pour tout le combat, relance 5 tours"
+      },
+      "effet": "Chaque Zarbivore peut invoquer un bébé de son espèce à 2 PO (un seul à la fois par Zarbivore). Bébé : 4 900 à 6 600 PV, moitié des stats de l'invocateur, -10 % de résistances, entre aussi en Apathique ; il meurt avec son invocateur.",
+      "parametres": {
+        "portee_po": 2,
+        "relance_tours": 5,
+        "bebes_par_tour_global": 1
+      },
+      "world_db": [
+        {
+          "sort": 31047,
+          "nom": "[!] Invocation bébés zarbivores (es)",
+          "role": "3.6 : invoque 8057-8061 dès le début (lancé par 31042, déclencheur I)",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 33348,
+          "nom": "Nouveau-né",
+          "role": "sort actif de la 3.7, ABSENT de world.db 3.6",
+          "certitude": "sûr",
+          "absent_attendu": true
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 72
+        },
+        {
+          "source": "G1",
+          "ligne": 132
+        },
+        {
+          "source": "G1",
+          "ligne": 134
+        }
+      ]
+    },
+    {
+      "id": "BRE-07",
+      "porteur": 8047,
+      "nom": "Vénérable : état Endormi",
+      "declencheur": {
+        "type": "debut_combat"
+      },
+      "effet": "Il commence Endormi : -100 PM, passe ses tours, indéplaçable, Intacleur, invulnérable, soin de 5 % PV max par tour.",
+      "parametres": {
+        "pm": -100,
+        "soin_par_tour_pourcent": 5
+      },
+      "etats": [
+        {
+          "id": 6298,
+          "nom": "Endormi"
+        },
+        {
+          "id": 56,
+          "nom": "Invulnérable"
+        },
+        {
+          "id": 95,
+          "nom": "Intacleur"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 31108,
+          "nom": "Cacería Fantástica (es)",
+          "role": "passif du Vénérable : lance le sommeil (31356) au début et en fin de tour (TE)",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31356,
+          "nom": "Sueño del Venerable (es)",
+          "role": "grades 2-3 : posent Endormi (6298), Intacleur, Invulnérable ; le grade 3 (début du combat) invoque la Monture (31359) ; jamais si Alerté (6312) ou débloqué (6484)",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 195
+        },
+        {
+          "source": "G1",
+          "ligne": 197
+        },
+        {
+          "source": "G1",
+          "ligne": 199
+        }
+      ]
+    },
+    {
+      "id": "BRE-08",
+      "porteur": 8047,
+      "nom": "Vénérable : réveil par un monstre Alerté",
+      "declencheur": {
+        "type": "etat",
+        "detail": "un monstre passe Alerté à 3 PO ou moins du Vénérable (sauf contagion d'Alerté) ; jamais par des dégâts sur lui",
+        "code_world_db": "EOFF6298|EON6312"
+      },
+      "effet": "Le Vénérable passe Alerté, se réveille et devient vulnérable 2 tours, joue normalement, puis se rendort s'il n'est plus Alerté.",
+      "parametres": {
+        "rayon_po": 3,
+        "duree_tours": 2
+      },
+      "etats": [
+        {
+          "id": 6312,
+          "nom": "Alerté"
+        },
+        {
+          "id": 6298,
+          "nom": "Endormi"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 31360,
+          "nom": "Despertar del Venerable (es)",
+          "role": "retire le sommeil (31356), change l'apparence selon la saison, pose Alerté 2 tours ; déclencheur EOFF6298|EON6312",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Ne jamais frapper un monstre à 3 PO ou moins du Vénérable ; éloigner les monstres de lui avant le tour 3 ; se cacher derrière un obstacle à son réveil (Cri Vénérable).",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 201
+        },
+        {
+          "source": "G1",
+          "ligne": 203
+        },
+        {
+          "source": "G1",
+          "ligne": 205
+        },
+        {
+          "source": "G1",
+          "ligne": 207
+        }
+      ]
+    },
+    {
+      "id": "BRE-09",
+      "porteur": 8047,
+      "nom": "Monture du Vénérable",
+      "declencheur": {
+        "type": "tour_global",
+        "tours": [
+          1
+        ]
+      },
+      "effet": "Au tour 1, il invoque sa Monture (5 500 PV). Tant qu'elle vit : +2 % de dommages finaux par tour à tous les monstres (plafond 20 %), retirés à sa mort. Sa mort réveille le Vénérable, vulnérable jusqu'à la fin du combat.",
+      "parametres": {
+        "dommages_finaux_par_tour_pourcent": 2,
+        "plafond_pourcent": 20
+      },
+      "world_db": [
+        {
+          "sort": 31359,
+          "nom": "Invocación de Montura (es)",
+          "role": "invoque 8120, lancé par le sommeil du début de combat",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31357,
+          "nom": "Cacería Fantástica (es)",
+          "role": "passif de la Monture : Intacleur, Intaclable ; à sa mort (X) lance 31358",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31358,
+          "nom": "Montura Desbloq (es)",
+          "role": "pose l'état 6484 sur le Vénérable (F8047) : il ne peut plus se rendormir",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Tuer la Monture avec le personnage qui joue juste après le Vénérable.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 215
+        },
+        {
+          "source": "G1",
+          "ligne": 217
+        },
+        {
+          "source": "G1",
+          "ligne": 219
+        },
+        {
+          "source": "G1",
+          "ligne": 223
+        },
+        {
+          "source": "G1",
+          "ligne": 310
+        }
+      ],
+      "etats": [
+        {
+          "id": 6484,
+          "nom": "Vénérable débloqué (posé à la mort de la Monture, sans nom public)"
+        }
+      ]
+    },
+    {
+      "id": "BRE-10",
+      "porteur": 8047,
+      "nom": "Seuil 50 % : Gare au Gorille",
+      "declencheur": {
+        "type": "seuil_pv",
+        "seuil": "50 % (16 000 PV au grade max)",
+        "code_world_db": "TR31427"
+      },
+      "effet": "Jusqu'à la fin du combat : +20 % de dommages finaux, +4 PO, +100 dommages de poussée, +60 retrait PA, +60 retrait PM.",
+      "parametres": {
+        "dommages_finaux_pourcent": 20,
+        "po": 4,
+        "dommages_poussee": 100,
+        "retrait_pa": 60,
+        "retrait_pm": 60
+      },
+      "etats": [
+        {
+          "id": 6483,
+          "nom": "Gare au Gorille"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 31427,
+          "nom": "[!] Seuil PV Vénérable 50% (es)",
+          "role": "seuil de PV (effet 2872)",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 31428,
+          "nom": "Ojo al Gorila (es)",
+          "role": "pose l'état 6483, déclenché par TR31427",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 231
+        },
+        {
+          "source": "G1",
+          "ligne": 233
+        },
+        {
+          "source": "G1",
+          "ligne": 235
+        },
+        {
+          "source": "G1",
+          "ligne": 236
+        },
+        {
+          "source": "G1",
+          "ligne": 237
+        },
+        {
+          "source": "G1",
+          "ligne": 238
+        },
+        {
+          "source": "G1",
+          "ligne": 239
+        }
+      ]
+    },
+    {
+      "id": "BRE-11",
+      "porteur": 8047,
+      "nom": "Vénérable : jamais porté, téléport bloqué par Pesanteur",
+      "declencheur": {
+        "type": "permanent"
+      },
+      "effet": "Le Vénérable ne peut pas être porté par un Pandawa, même réveillé ; Saut Impérieux ne se lance pas sous Pesanteur.",
+      "etats": [
+        {
+          "id": 7,
+          "nom": "Pesanteur"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 31100,
+          "nom": "Saut Impérieux",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 227
+        },
+        {
+          "source": "G1",
+          "ligne": 190
+        }
+      ]
+    }
+  ],
+  "succes": [
+    {
+      "nom": "Premier",
+      "condition": "Vénérable achevé en premier",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 337
+        }
+      ]
+    },
+    {
+      "nom": "Hardi",
+      "condition": "finir son tour au contact d'un ennemi",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 346
+        }
+      ]
+    },
+    {
+      "nom": "Dernier (spécial)",
+      "condition": "Vénérable achevé en dernier",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 374
+        }
+      ]
+    },
+    {
+      "nom": "Trio",
+      "condition": "3 personnages maximum, moins de 80 tours",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 384
+        }
+      ]
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "PV du Vénérable",
+      "guide": "32 000, seuil 16 000, « même PV en butin 4 ou 8 »",
+      "donnees": "grades 1→6 : 27 000 → 32 000",
+      "accord": false
+    },
+    {
+      "quoi": "PV des bébés",
+      "guide": "4 900 à 6 600",
+      "donnees": "grades 1→5 : 4 900 → 6 600",
+      "accord": true
+    },
+    {
+      "quoi": "PV de la Monture",
+      "guide": "5 500",
+      "donnees": "5 500 à tous les grades",
+      "accord": true
+    },
+    {
+      "quoi": "Bébés",
+      "guide": "sort actif « Nouveau-né » (3.7, maintenance du 13/10/2026)",
+      "donnees": "3.6 : invoqués d'office par 31047 ; sort 33348 absent",
+      "accord": false
+    },
+    {
+      "quoi": "Rayon du réveil",
+      "guide": "« à moins de 3PO » (ligne 201) / « à 3PO ou moins » (ligne 69)",
+      "donnees": "—",
+      "accord": false
+    },
+    {
+      "quoi": "Bonus de la Monture",
+      "guide": "+2 %/tour plafonné à 20 % (ligne 215-217) / « 20 % » d'emblée (ligne 252)",
+      "donnees": "—",
+      "accord": false
+    },
+    {
+      "quoi": "Groupes de la salle (MapMobs)",
+      "guide": "un seul Vénérable",
+      "donnees": "world.db : groupes avec 2 à 3 Vénérables (8047)",
+      "accord": false
+    },
+    {
+      "quoi": "Mort de la Monture = Vénérable vulnérable pour de bon",
+      "guide": "oui",
+      "donnees": "31358 pose 6484 sur le Vénérable ; 31356 (sommeil) ne se lance plus si 6484",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Le guide ne dit pas combien de monstres composent la vague 1 ni comment la taille varie avec le nombre de personnages.",
+      "consequence": "Les autres dimensions, comme Nidas, indiquent autant de monstres que de combattants ; ne pas appliquer cette formule ici sans confirmation."
+    },
+    {
+      "quoi": "Effet de la saison sur l'apparence (« les monstres changent ») et quels visuels",
+      "consequence": "world.db : Despertar change l'apparence 2926 / 2927 / 2928 selon la saison"
+    },
+    {
+      "quoi": "Ordre de jeu des monstres de vague et cases d'apparition",
+      "consequence": "reprendre la règle du Palais du roi Nidas (cases de départ, fin de timeline)"
+    },
+    {
+      "quoi": "Version 3.6 du cycle Apathique / Alerté",
+      "consequence": "le guide ne décrit que la 3.7 : en 3.6, sans le passage automatique au tour 3 ; choisir la version voulue"
+    }
+  ]
+}

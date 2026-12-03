@@ -1,0 +1,46 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1647,
+    "nom": "Leçon d'humilité"
+  },
+  "monstres": [
+    {
+      "id": 4097,
+      "role": "monstre"
+    }
+  ],
+  "combats": [
+    {
+      "id": "KRU",
+      "etape": 2267,
+      "objectifs": [
+        9850
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 2908,
+        "reponse": 25082,
+        "carte": 153879040
+      },
+      "rejoindre": "quete",
+      "source": "Étape D1b-127. Guide de la quête (base de référence 3.7) : « Défiez alors la fougueuse Osamodas » ; monstre 4097 et carte de l'objectif 9850.",
+      "vagues": {
+        "nombre": 1,
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "avec_boss": false,
+            "composition": [
+              {
+                "monstre": 4097,
+                "nombre": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

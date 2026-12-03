@@ -1,0 +1,166 @@
+{
+  "_commentaire": [
+    "Gardiens des anomalies (étape D1b-273). Une anomalie choisie au zaap (onglet 4, sous-zone) mène à l'ENTRÉE de son lieu ; le gardien attend dans la SALLE (la carte derrière le passage, ou l'entrée s'il n'y en a pas).",
+    "Mesuré (client 3.6.10.11) : les 11 lieux sont les cartes nommées de la sous-zone 916 « Anomalies temporelles » (mapsinformation.nameId) ; le gardien de chaque lieu vient des succès du client « <lieu> : Vaincre <gardien> » (5720-5770, 8919 « Ingloriom : Vaincre Qilby » ; Ingloriom = les deux cartes sans nom 196085776 et 196086800) ; les passages entrée -> salle viennent de InteractiveTeleports.",
+    "Mesuré (capture) : l'anomalie 609 mène à 196085762, l'atelier de Noximilien (défis 772-774 du monstre 5781).",
+    "SUPPOSÉ (aucune donnée) : le lien des 15 autres anomalies vers un lieu (réparti à tour de rôle), le grade des gardiens (0), la composition des Chronomorphes et leur place (l'entrée d'un lieu qui a une salle), le délai de retour.",
+    "Fabriqué par developpement/D1b-273-…/essais/fabriquer_gardiens.py ; se règle à la main ensuite (un redémarrage le relit)."
+  ],
+  "actif": true,
+  "grade_gardien": 0,
+  "retour_s": 60,
+  "chronomorphes": {
+    "actif": true,
+    "monstres": [
+      5887,
+      5888,
+      5889
+    ],
+    "grade": 0,
+    "_ou": "sur l'entrée des lieux qui ont une salle à part (5 lieux)"
+  },
+  "champion_groupe": {
+    "actif": true,
+    "gardien": 5662,
+    "monstres": [
+      5887,
+      5888,
+      5889,
+      5887
+    ],
+    "grade": 0,
+    "_source": "SUPPOSÉ (web, étape D1b-274b) : le Champion de l'Aurore Pourpre se bat avec 4 Chronomorphes (le web en compte 5 versions ; le client 3.6 n'en a que 3 communs, 5887-5889, et 6777 qui est celui d'Entropix : le 4e est un second 5887). Leurs règles (invulnérables, frappés par élément, vulnérables un tour) sont celles de leurs sorts du client (11957, 11959-11962, 11998, 12000). actif = false : le Champion revient seul."
+  },
+  "groupes_gardiens": {
+    "5663": {
+      "actif": true,
+      "monstres": [
+        5887,
+        5888,
+        5889,
+        5887
+      ],
+      "grade": 0,
+      "_source": "SUPPOSÉ (web, étape D1b-275e) : Julith, gardienne de Brâkmar, se bat avec 4 Chronomorphes (deux du même type). Client 3.6 : sa Barrière quadramentaire (sort de comportement 11966) donne les états d'élément 956-959 par trois lignes 2792 au masque « m » (un monstre allié) ; un joueur qui tue un Chronomorphe prend son état et frappe Julith dans cet élément. Aucun groupe de monstres du client (MapMobs) ne la contient. actif = false : Julith revient seule (imbattable)."
+    }
+  },
+  "lieux": [
+    {
+      "cle": "atelier-noximilien",
+      "nom": "Atelier de Noximilien",
+      "gardien": 5781,
+      "entree": 196085762,
+      "salle": 196086786,
+      "succes": 5755,
+      "_salle": "passage 196085762 -> 196086786 (InteractiveTeleports)"
+    },
+    {
+      "cle": "caverne-aguabrial",
+      "nom": "Caverne d'Aguabrial",
+      "gardien": 5755,
+      "entree": 196083712,
+      "salle": 196084736,
+      "succes": 5766,
+      "_salle": "passage 196083712 -> 196084736 (InteractiveTeleports)"
+    },
+    {
+      "cle": "aurore-pourpre",
+      "nom": "Aurore Pourpre",
+      "gardien": 5662,
+      "entree": 196083714,
+      "salle": 196083714,
+      "succes": 5725,
+      "_salle": "pas de passage vers 196084738 : le gardien attend à l'entrée"
+    },
+    {
+      "cle": "palais-de-bonta",
+      "nom": "Palais de Bonta",
+      "gardien": 5688,
+      "entree": 196083716,
+      "salle": 196084740,
+      "succes": 5750,
+      "_salle": "passage 196083716 -> 196084740 (InteractiveTeleports)"
+    },
+    {
+      "cle": "village-des-flaqueux",
+      "nom": "Village des Flaqueux",
+      "gardien": 5687,
+      "entree": 196083718,
+      "salle": 196083718,
+      "succes": 5760,
+      "_salle": "pas de passage vers 196084742 : le gardien attend à l'entrée"
+    },
+    {
+      "cle": "tour-minerale",
+      "nom": "Tour minérale",
+      "gardien": 5684,
+      "entree": 196083720,
+      "salle": 196084744,
+      "succes": 5720,
+      "_salle": "passage 196083720 -> 196084744 (InteractiveTeleports)"
+    },
+    {
+      "cle": "brakmar",
+      "nom": "Brâkmar",
+      "gardien": 5663,
+      "entree": 196085760,
+      "salle": 196085760,
+      "succes": 5740,
+      "_salle": "pas de passage vers 196086784 : le gardien attend à l'entrée"
+    },
+    {
+      "cle": "abysses-du-temps",
+      "nom": "Abysses du temps",
+      "gardien": 5673,
+      "entree": 196085764,
+      "salle": 196085764,
+      "succes": 5735,
+      "_salle": "pas de passage vers 196086788 : le gardien attend à l'entrée"
+    },
+    {
+      "cle": "marche-de-kelba",
+      "nom": "Marché de Kelba",
+      "gardien": 5682,
+      "entree": 196085766,
+      "salle": 196085766,
+      "succes": 5730,
+      "_salle": "pas de passage vers 196086790 : le gardien attend à l'entrée"
+    },
+    {
+      "cle": "horloge-de-xelor",
+      "nom": "Horloge de Xélor",
+      "gardien": 5683,
+      "entree": 196085768,
+      "salle": 196085768,
+      "succes": 5745,
+      "_salle": "pas de passage vers 196086792 : le gardien attend à l'entrée"
+    },
+    {
+      "cle": "ingloriom",
+      "nom": "Ingloriom",
+      "gardien": 8131,
+      "entree": 196085776,
+      "salle": 196086800,
+      "succes": 8919,
+      "_salle": "passage 196085776 -> 196086800 (InteractiveTeleports)"
+    }
+  ],
+  "anomalies": {
+    "455": "caverne-aguabrial",
+    "609": "atelier-noximilien",
+    "622": "aurore-pourpre",
+    "485": "palais-de-bonta",
+    "7": "village-des-flaqueux",
+    "314": "tour-minerale",
+    "804": "brakmar",
+    "817": "abysses-du-temps",
+    "824": "marche-de-kelba",
+    "833": "horloge-de-xelor",
+    "522": "ingloriom",
+    "917": "atelier-noximilien",
+    "949": "caverne-aguabrial",
+    "1011": "aurore-pourpre",
+    "1028": "palais-de-bonta",
+    "1030": "village-des-flaqueux"
+  }
+}

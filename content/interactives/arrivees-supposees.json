@@ -1,0 +1,993 @@
+{
+  "_comment": [
+    "Etape D1b-233w. Les lignes supplements du graphe du client (D1b-256) a arrivee supposee (assumedLanding)",
+    "qui posaient le joueur dans une partie de la carte d'arrivee sans aucune sortie (ni porte, ni passage au",
+    "sol, ni case de changement de carte du client). Fabrique par",
+    "developpement/D1b-233-etapes-bloquees/essais/arrivees/mesurer.py (ecrire) ; ne pas modifier a la main sans",
+    "relancer la mesure. Cle : map, element (-1 au sol), cell, toMap. famille : a = ancienne donnee du repo,",
+    "b = a cote du passage de retour, c = supposee (case libre la plus proche du centre dans la partie avec sortie).",
+    "sansSortie : lignes laissees, la carte d'arrivee n'a de sortie nulle part (rien a choisir)."
+  ],
+  "arrivees": [
+    {
+      "map": 34340864,
+      "element": 503930,
+      "cell": 132,
+      "toMap": 34341122,
+      "toCell": 496,
+      "avant": 282,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 482 (élément 503816 (supplements oneWay)) vers 34340864 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34340864,
+      "element": 503932,
+      "cell": 294,
+      "toMap": 34472960,
+      "toCell": 529,
+      "avant": 338,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 516 (élément 503920 (supplements oneWay)) vers 34340864 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34340864,
+      "element": 503934,
+      "cell": 389,
+      "toMap": 34341888,
+      "toCell": 423,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 408 (élément 503898 (supplements oneWay)) vers 34340864 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341122,
+      "element": 503812,
+      "cell": 366,
+      "toMap": 34473218,
+      "toCell": 376,
+      "avant": 239,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 362 (élément 503806 (supplements oneWay)) vers 34341122 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341122,
+      "element": 503814,
+      "cell": 417,
+      "toMap": 34342146,
+      "toCell": 394,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 379 (élément 503906 (supplements oneWay)) vers 34341122 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341122,
+      "element": 503816,
+      "cell": 482,
+      "toMap": 34340864,
+      "toCell": 147,
+      "avant": 253,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 132 (élément 503930 (supplements oneWay)) vers 34341122 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341124,
+      "element": 503883,
+      "cell": 130,
+      "toMap": 34341126,
+      "toCell": 496,
+      "avant": 295,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 482 (élément 503954 (supplements oneWay)) vers 34341124 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341124,
+      "element": 503884,
+      "cell": 310,
+      "toMap": 34473220,
+      "toCell": 278,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 292 (élément 503827 (supplements oneWay)) vers 34341124 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341124,
+      "element": 503887,
+      "cell": 333,
+      "toMap": 34342148,
+      "toCell": 337,
+      "avant": 267,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 322 (élément 503938 (supplements oneWay)) vers 34341124 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341124,
+      "element": 503888,
+      "cell": 452,
+      "toMap": 34341122,
+      "toCell": 206,
+      "avant": 282,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 206 (élément 503810 (supplements oneWay)) vers 34341124 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341126,
+      "element": 503950,
+      "cell": 130,
+      "toMap": 34341128,
+      "toCell": 524,
+      "avant": 295,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 510 (élément 503894 (supplements oneWay)) vers 34341126 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341126,
+      "element": 503952,
+      "cell": 380,
+      "toMap": 34473222,
+      "toCell": 472,
+      "avant": 253,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 459 (élément 503946 (supplements oneWay)) vers 34341126 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341126,
+      "element": 505739,
+      "cell": 489,
+      "toMap": 34342150,
+      "toCell": 393,
+      "avant": 266,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 378 (élément 503822 (supplements oneWay)) vers 34341126 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341128,
+      "element": 503890,
+      "cell": 347,
+      "toMap": 34342152,
+      "toCell": 406,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 392 (élément 503958 (supplements oneWay)) vers 34341128 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341128,
+      "element": 503892,
+      "cell": 394,
+      "toMap": 34473224,
+      "toCell": 458,
+      "avant": 266,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 444 (élément 503842 (supplements oneWay)) vers 34341128 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341128,
+      "element": 503894,
+      "cell": 510,
+      "toMap": 34341126,
+      "toCell": 144,
+      "avant": 295,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 130 (élément 503950 (supplements oneWay)) vers 34341128 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341888,
+      "element": 503896,
+      "cell": 162,
+      "toMap": 34342146,
+      "toCell": 469,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 455 (élément 503908 (supplements oneWay)) vers 34341888 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34341888,
+      "element": 503898,
+      "cell": 408,
+      "toMap": 34340864,
+      "toCell": 403,
+      "avant": 253,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 389 (élément 503934 (supplements oneWay)) vers 34341888 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342146,
+      "element": 503904,
+      "cell": 163,
+      "toMap": 34342148,
+      "toCell": 453,
+      "avant": 267,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 438 (élément 503940 (supplements oneWay)) vers 34342146 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342146,
+      "element": 503906,
+      "cell": 379,
+      "toMap": 34341122,
+      "toCell": 431,
+      "avant": 282,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 417 (élément 503814 (supplements oneWay)) vers 34342146 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342146,
+      "element": 503908,
+      "cell": 455,
+      "toMap": 34341888,
+      "toCell": 177,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 162 (élément 503896 (supplements oneWay)) vers 34342146 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342148,
+      "element": 503936,
+      "cell": 174,
+      "toMap": 34342150,
+      "toCell": 375,
+      "avant": 266,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 361 (élément 503820 (supplements oneWay)) vers 34342148 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342148,
+      "element": 503940,
+      "cell": 438,
+      "toMap": 34342146,
+      "toCell": 178,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 163 (élément 503904 (supplements oneWay)) vers 34342148 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342150,
+      "element": 503818,
+      "cell": 202,
+      "toMap": 34342152,
+      "toCell": 501,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 488 (élément 503960 (supplements oneWay)) vers 34342150 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342150,
+      "element": 503820,
+      "cell": 361,
+      "toMap": 34342148,
+      "toCell": 187,
+      "avant": 267,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 174 (élément 503936 (supplements oneWay)) vers 34342150 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342150,
+      "element": 503822,
+      "cell": 378,
+      "toMap": 34341126,
+      "toCell": 502,
+      "avant": 295,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 489 (élément 505739 (supplements oneWay)) vers 34342150 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342152,
+      "element": 503958,
+      "cell": 392,
+      "toMap": 34341128,
+      "toCell": 361,
+      "avant": 295,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 347 (élément 503890 (supplements oneWay)) vers 34342152 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34342152,
+      "element": 503960,
+      "cell": 488,
+      "toMap": 34342150,
+      "toCell": 215,
+      "avant": 266,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 202 (élément 503818 (supplements oneWay)) vers 34342152 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34472960,
+      "element": 503916,
+      "cell": 148,
+      "toMap": 34473218,
+      "toCell": 455,
+      "avant": 239,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 440 (élément 503808 (supplements oneWay)) vers 34472960 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34472960,
+      "element": 503918,
+      "cell": 449,
+      "toMap": 34473984,
+      "toCell": 472,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 459 (élément 503838 (supplements oneWay)) vers 34472960 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34472960,
+      "element": 503920,
+      "cell": 516,
+      "toMap": 34340864,
+      "toCell": 309,
+      "avant": 253,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 294 (élément 503932 (supplements oneWay)) vers 34472960 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473218,
+      "element": 503802,
+      "cell": 132,
+      "toMap": 34473220,
+      "toCell": 482,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 467 (élément 503830 (supplements oneWay)) vers 34473218 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473218,
+      "element": 503804,
+      "cell": 324,
+      "toMap": 34474242,
+      "toCell": 361,
+      "avant": 283,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 348 (élément 503848 (supplements oneWay)) vers 34473218 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473218,
+      "element": 503806,
+      "cell": 362,
+      "toMap": 34341122,
+      "toCell": 379,
+      "avant": 282,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 366 (élément 503812 (supplements oneWay)) vers 34473218 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473218,
+      "element": 503808,
+      "cell": 440,
+      "toMap": 34472960,
+      "toCell": 162,
+      "avant": 338,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 148 (élément 503916 (supplements oneWay)) vers 34473218 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473220,
+      "element": 503824,
+      "cell": 188,
+      "toMap": 34473222,
+      "toCell": 551,
+      "avant": 253,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 537 (élément 503948 (supplements oneWay)) vers 34473220 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473220,
+      "element": 503828,
+      "cell": 366,
+      "toMap": 34474244,
+      "toCell": 347,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 333 (élément 503796 (supplements oneWay)) vers 34473220 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473220,
+      "element": 503830,
+      "cell": 467,
+      "toMap": 34473218,
+      "toCell": 147,
+      "avant": 239,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 132 (élément 503802 (supplements oneWay)) vers 34473220 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473222,
+      "element": 503942,
+      "cell": 134,
+      "toMap": 34473224,
+      "toCell": 523,
+      "avant": 266,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 509 (élément 503844 (supplements oneWay)) vers 34473222 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473222,
+      "element": 503944,
+      "cell": 421,
+      "toMap": 34474246,
+      "toCell": 418,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 404 (élément 503858 (supplements oneWay)) vers 34473222 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473222,
+      "element": 503946,
+      "cell": 459,
+      "toMap": 34341126,
+      "toCell": 394,
+      "avant": 295,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 380 (élément 503952 (supplements oneWay)) vers 34473222 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473222,
+      "element": 503948,
+      "cell": 537,
+      "toMap": 34473220,
+      "toCell": 202,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 188 (élément 503824 (supplements oneWay)) vers 34473222 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473224,
+      "element": 503842,
+      "cell": 444,
+      "toMap": 34341128,
+      "toCell": 408,
+      "avant": 295,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 394 (élément 503892 (supplements oneWay)) vers 34473224 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473224,
+      "element": 503844,
+      "cell": 509,
+      "toMap": 34473222,
+      "toCell": 149,
+      "avant": 253,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 134 (élément 503942 (supplements oneWay)) vers 34473224 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473984,
+      "element": 503834,
+      "cell": 121,
+      "toMap": 34474242,
+      "toCell": 496,
+      "avant": 283,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 482 (élément 503852 (supplements oneWay)) vers 34473984 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473984,
+      "element": 503836,
+      "cell": 422,
+      "toMap": 34475008,
+      "toCell": 459,
+      "avant": 323,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 445 (élément 503902 (supplements oneWay)) vers 34473984 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34473984,
+      "element": 503838,
+      "cell": 459,
+      "toMap": 34472960,
+      "toCell": 463,
+      "avant": 338,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 449 (élément 503918 (supplements oneWay)) vers 34473984 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474242,
+      "element": 503846,
+      "cell": 179,
+      "toMap": 34474244,
+      "toCell": 496,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 482 (élément 503800 (supplements oneWay)) vers 34474242 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474242,
+      "element": 503848,
+      "cell": 348,
+      "toMap": 34473218,
+      "toCell": 339,
+      "avant": 239,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 324 (élément 503804 (supplements oneWay)) vers 34474242 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474242,
+      "element": 503850,
+      "cell": 366,
+      "toMap": 34475266,
+      "toCell": 348,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 333 (élément 503864 (supplements oneWay)) vers 34474242 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474242,
+      "element": 503852,
+      "cell": 482,
+      "toMap": 34473984,
+      "toCell": 135,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 121 (élément 503834 (supplements oneWay)) vers 34474242 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474244,
+      "element": 503794,
+      "cell": 161,
+      "toMap": 34474246,
+      "toCell": 553,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 539 (élément 503860 (supplements oneWay)) vers 34474244 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474244,
+      "element": 503796,
+      "cell": 333,
+      "toMap": 34473220,
+      "toCell": 380,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 366 (élément 503828 (supplements oneWay)) vers 34474244 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474244,
+      "element": 503798,
+      "cell": 380,
+      "toMap": 34475268,
+      "toCell": 389,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 376 (élément 503870 (supplements oneWay)) vers 34474244 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474244,
+      "element": 503800,
+      "cell": 482,
+      "toMap": 34474242,
+      "toCell": 193,
+      "avant": 283,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 179 (élément 503846 (supplements oneWay)) vers 34474244 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474246,
+      "element": 503858,
+      "cell": 404,
+      "toMap": 34473222,
+      "toCell": 435,
+      "avant": 253,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 421 (élément 503944 (supplements oneWay)) vers 34474246 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474246,
+      "element": 503860,
+      "cell": 539,
+      "toMap": 34474244,
+      "toCell": 176,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 161 (élément 503794 (supplements oneWay)) vers 34474246 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474248,
+      "element": 503912,
+      "cell": 403,
+      "toMap": 34473224,
+      "toCell": 407,
+      "avant": 266,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 393 (élément 503840 (supplements oneWay)) vers 34474248 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34474248,
+      "element": 503914,
+      "cell": 524,
+      "toMap": 34474246,
+      "toCell": 147,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 132 (élément 503854 (supplements oneWay)) vers 34474248 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475008,
+      "element": 503900,
+      "cell": 206,
+      "toMap": 34475266,
+      "toCell": 496,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 482 (élément 503866 (supplements oneWay)) vers 34475008 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475008,
+      "element": 503902,
+      "cell": 445,
+      "toMap": 34473984,
+      "toCell": 436,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 422 (élément 503836 (supplements oneWay)) vers 34475008 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475266,
+      "element": 503863,
+      "cell": 133,
+      "toMap": 34475268,
+      "toCell": 408,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 394 (élément 503872 (supplements oneWay)) vers 34475266 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475266,
+      "element": 503864,
+      "cell": 333,
+      "toMap": 34474242,
+      "toCell": 380,
+      "avant": 283,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 366 (élément 503850 (supplements oneWay)) vers 34475266 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475266,
+      "element": 503866,
+      "cell": 482,
+      "toMap": 34475008,
+      "toCell": 220,
+      "avant": 323,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 206 (élément 503900 (supplements oneWay)) vers 34475266 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475268,
+      "element": 503870,
+      "cell": 376,
+      "toMap": 34474244,
+      "toCell": 395,
+      "avant": 281,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 380 (élément 503798 (supplements oneWay)) vers 34475268 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475268,
+      "element": 503872,
+      "cell": 394,
+      "toMap": 34475266,
+      "toCell": 120,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 133 (élément 503863 (supplements oneWay)) vers 34475268 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475270,
+      "element": 503926,
+      "cell": 390,
+      "toMap": 34474246,
+      "toCell": 393,
+      "avant": 294,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 379 (élément 503856 (supplements oneWay)) vers 34475270 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 34475270,
+      "element": 503928,
+      "cell": 437,
+      "toMap": 34475268,
+      "toCell": 189,
+      "avant": 309,
+      "famille": "b",
+      "_why": "à côté du passage de retour : à côté du retour porte case 175 (élément 503868 (supplements oneWay)) vers 34475270 ; ligne à sens unique (passages.sens_unique)"
+    },
+    {
+      "map": 165412864,
+      "element": 508991,
+      "cell": 347,
+      "toMap": 165413888,
+      "toCell": 368,
+      "avant": 266,
+      "famille": "c",
+      "_why": "supposée : supposé : case libre la plus proche du centre dans la partie du graphe du client (1 sorties : porte 450→122161667)"
+    }
+  ],
+  "sansSortie": [
+    {
+      "map": 113772033,
+      "element": 484886,
+      "cell": 259,
+      "toMap": 162267136,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484886,
+      "cell": 259,
+      "toMap": 162268160,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484886,
+      "cell": 259,
+      "toMap": 162267138,
+      "toCell": 281,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484886,
+      "cell": 259,
+      "toMap": 162268162,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484886,
+      "cell": 259,
+      "toMap": 162267140,
+      "toCell": 253,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484886,
+      "cell": 259,
+      "toMap": 162268164,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484887,
+      "cell": 317,
+      "toMap": 162269184,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484887,
+      "cell": 317,
+      "toMap": 162270208,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484887,
+      "cell": 317,
+      "toMap": 162269186,
+      "toCell": 281,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484887,
+      "cell": 317,
+      "toMap": 162270210,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484887,
+      "cell": 317,
+      "toMap": 162269188,
+      "toCell": 253,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484887,
+      "cell": 317,
+      "toMap": 162270212,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484888,
+      "cell": 375,
+      "toMap": 162271232,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484888,
+      "cell": 375,
+      "toMap": 162272256,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484888,
+      "cell": 375,
+      "toMap": 162271234,
+      "toCell": 281,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484888,
+      "cell": 375,
+      "toMap": 162272258,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484888,
+      "cell": 375,
+      "toMap": 162271236,
+      "toCell": 253,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 113772033,
+      "element": 484888,
+      "cell": 375,
+      "toMap": 162272260,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 131729408,
+      "element": 539194,
+      "cell": 443,
+      "toMap": 130155011,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 139723266,
+      "element": 509156,
+      "cell": 400,
+      "toMap": 126615554,
+      "toCell": 266,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 143395329,
+      "element": -1,
+      "cell": 465,
+      "toMap": 143396353,
+      "toCell": 450,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 144442626,
+      "element": 487836,
+      "cell": 250,
+      "toMap": 130025985,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 144442628,
+      "element": 487835,
+      "cell": 373,
+      "toMap": 130025985,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 144443392,
+      "element": 486862,
+      "cell": 192,
+      "toMap": 130025985,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 147853312,
+      "element": 488205,
+      "cell": 339,
+      "toMap": 149164034,
+      "toCell": 284,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 147853824,
+      "element": 507449,
+      "cell": 272,
+      "toMap": 149946372,
+      "toCell": 325,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 154141187,
+      "element": 490845,
+      "cell": 188,
+      "toMap": 154142209,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 161353732,
+      "element": 539198,
+      "cell": 356,
+      "toMap": 130155011,
+      "toCell": 309,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 172755457,
+      "element": -1,
+      "cell": 421,
+      "toMap": 179179786,
+      "toCell": 267,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 175115268,
+      "element": 509650,
+      "cell": 318,
+      "toMap": 175114244,
+      "toCell": 367,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 178783244,
+      "element": 510497,
+      "cell": 474,
+      "toMap": 173015560,
+      "toCell": 253,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 183763980,
+      "element": 518153,
+      "cell": 226,
+      "toMap": 204211202,
+      "toCell": 294,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 201327619,
+      "element": 518073,
+      "cell": 442,
+      "toMap": 202642432,
+      "toCell": 280,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 211288068,
+      "element": 520781,
+      "cell": 328,
+      "toMap": 211292164,
+      "toCell": 239,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 219940354,
+      "element": -1,
+      "cell": 185,
+      "toMap": 219939848,
+      "toCell": 253,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    },
+    {
+      "map": 222565384,
+      "element": 534450,
+      "cell": 141,
+      "toMap": 222566404,
+      "toCell": 453,
+      "_why": "aucune partie de la carte d'arrivée n'a de sortie (porte, passage au sol, bord du client) : arrivée laissée ; sens unique"
+    }
+  ]
+}

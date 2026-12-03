@@ -1,0 +1,413 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 81,
+  "id_world_db": 81,
+  "nom": "Ring du Capitaine Ekarlatte",
+  "nom_world_db": "Ring del Capitán Eskarlata (es)",
+  "niveau": 130,
+  "boss": [
+   3753
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 136578048
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Ring du Capitaine Ekarlatte (DofusPourLesNoobs)",
+   "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/ring-du-capitaine-ekarlatte.md",
+   "remarque": "Guide exporté localement ; images non exportées. Guide 3.7, serveur 3.6.10.11.",
+   "url": "https://www.dofuspourlesnoobs.com/ring-du-capitaine-ekarlatte.html"
+  }
+ },
+ "monstres": [
+  {
+   "id": 3730,
+   "nom": "Milimaître",
+   "role": "monstre",
+   "pv": [
+    2500,
+    2500,
+    2600,
+    2700,
+    2700
+   ],
+   "sorts": [
+    4717,
+    4718,
+    4719
+   ]
+  },
+  {
+   "id": 3731,
+   "nom": "Kartouche",
+   "role": "monstre",
+   "pv": [
+    2500,
+    2500,
+    2600,
+    2700,
+    2700
+   ],
+   "sorts": [
+    4720,
+    4721,
+    4723
+   ]
+  },
+  {
+   "id": 3732,
+   "nom": "Sramouraï",
+   "role": "monstre",
+   "pv": [
+    2500,
+    2500,
+    2600,
+    2700,
+    2700
+   ],
+   "sorts": [
+    4724,
+    4725,
+    4727
+   ]
+  },
+  {
+   "id": 3733,
+   "nom": "Tromblion",
+   "role": "monstre",
+   "pv": [
+    2500,
+    2500,
+    2600,
+    2700,
+    2700
+   ],
+   "sorts": [
+    4731,
+    4732
+   ],
+   "passifs": [
+    {
+     "sort": 4730,
+     "nom": "Aislamiento (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3734,
+   "nom": "Elsoummo",
+   "role": "monstre",
+   "pv": [
+    2500,
+    2500,
+    2600,
+    2700,
+    2700
+   ],
+   "sorts": [
+    4733,
+    4734
+   ]
+  },
+  {
+   "id": 3753,
+   "nom": "Capitaine Ekarlatte",
+   "role": "boss",
+   "pv": [
+    5700,
+    6300,
+    7100,
+    7600,
+    8200
+   ],
+   "sorts": [
+    4805,
+    4806,
+    4807,
+    4808
+   ],
+   "passifs": [
+    {
+     "sort": 4804,
+     "nom": "Buche Libre (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "EKA-01",
+   "porteur": 3753,
+   "nom": "Déplacements du Capitaine",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Le Capitaine peut attirer, échanger de place et téléporter les personnages.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 59
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4806,
+     "nom": "Tourbilaule",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3753"
+    },
+    {
+     "sort": 4807,
+     "nom": "Dansorcellement",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3753"
+    },
+    {
+     "sort": 4805,
+     "nom": "Case départ",
+     "certitude": "probable",
+     "role": "sort actif du monstre 3753"
+    }
+   ]
+  },
+  {
+   "id": "EKA-02",
+   "porteur": 3733,
+   "nom": "Piège du Tromblion",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Le piège du Tromblion pousse de 2 cases.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 59
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4730,
+     "nom": "Aislamiento (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 4729,
+     "nom": "Aislamiento (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4730, grade 1, déclencheur TE, condition C"
+    },
+    {
+     "sort": 4728,
+     "nom": "Trampa Aislamiento (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4729, grade 1, déclencheur I, condition A"
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Sortie de ring (spécial)",
+   "condition": "Les alliés doivent terminer leur tour sur leur cellule de début de combat.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 55
+    },
+    {
+     "source": "G1",
+     "ligne": 57
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "PV",
+   "guide": "Aucun chiffre de PV dans le texte",
+   "donnees": "PV par grade lus dans Monsters.Grades ; comparaison impossible.",
+   "accord": null
+  },
+  {
+   "quoi": "Piège du Tromblion",
+   "guide": "Pousse de 2 cases",
+   "donnees": "4730 -> 4729 sur TE -> 4728 ; effet 5 diceNum=2",
+   "accord": true,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 59
+    }
+   ]
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte de chaque vague et multiplicité des espèces : tableau du guide non exporté (image).",
+   "consequence": "pool tiré de world.db, via DungeonRooms puis union des MapMobs de la salle, boss exclu. Même pool candidat aux cinq vagues ; présence par vague non prouvée. Ne pas prendre ces groupes pour la composition du combat."
+  },
+  {
+   "quoi": "Calendrier des vagues absent du guide.",
+   "consequence": "tours=[] ; aucun tour renseigné dans liste ; ne pas supposer les tours 6/11/16/21."
+  },
+  {
+   "quoi": "Monstres et boss : rubriques « À venir » ; IA et descriptions de sorts absentes (lignes 39,41,43,45,47,53).",
+   "consequence": "Seuls les déplacements explicités ligne 59 sont décrits comme mécaniques. Sorts et passif 4804 -> 4802 sur D inventoriés depuis world.db, effet non reconstruit."
+  },
+  {
+   "quoi": "PV réduits, invulnérabilité d'arrivée, ordre de jeu et cases de réapparition non décrits.",
+   "consequence": "Aucune règle empruntée à un autre donjon."
+  },
+  {
+   "quoi": "La ligne 59 ne nomme pas les sorts de déplacement du Capitaine.",
+   "consequence": "Liens 4806 attraction (effet 6), 4807 échange (effet 8), 4805 retour/déplacement (1106,784) : ce dernier rapprochement reste probable."
+  },
+  {
+   "quoi": "Invulnérabilité des vagues à l’arrivée non indiquée",
+   "consequence": "Le guide ne dit pas si les nouvelles vagues sont invulnérables ; les autres dimensions décrivent un tour de protection. Aucune protection ajoutée sans preuve propre à ce guide."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  },
+  {
+   "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+   "consequence": "Les autres dimensions : souvent tous les 5 tours ; ce calendrier ne vaut pas preuve ici. Tours conservés : []."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [],
+  "taille": "Vague 1 : boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; autant de monstres que de combattants à chaque vague.",
+  "liste": [
+   {
+    "numero": 1,
+    "avec_boss": true,
+    "pool": [
+     3730,
+     3731,
+     3732,
+     3733,
+     3734
+    ]
+   },
+   {
+    "numero": 2,
+    "avec_boss": false,
+    "pool": [
+     3730,
+     3731,
+     3732,
+     3733,
+     3734
+    ]
+   },
+   {
+    "numero": 3,
+    "avec_boss": false,
+    "pool": [
+     3730,
+     3731,
+     3732,
+     3733,
+     3734
+    ]
+   },
+   {
+    "numero": 4,
+    "avec_boss": false,
+    "pool": [
+     3730,
+     3731,
+     3732,
+     3733,
+     3734
+    ]
+   },
+   {
+    "numero": 5,
+    "avec_boss": false,
+    "pool": [
+     3730,
+     3731,
+     3732,
+     3733,
+     3734
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "EKA-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [],
+     "detail": "Calendrier absent du texte ; image ou timeline."
+    },
+    "effet": "Le combat comporte cinq vagues ; leur calendrier n’est pas écrit dans le texte du guide.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": []
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 49
+     }
+    ]
+   },
+   {
+    "id": "EKA-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 49
+     }
+    ]
+   },
+   {
+    "id": "EKA-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 49
+     },
+     {
+      "source": "G1",
+      "ligne": 49
+     }
+    ]
+   }
+  ]
+ }
+}

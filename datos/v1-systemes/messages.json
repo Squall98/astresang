@@ -1,0 +1,3793 @@
+{
+ "_lisez_moi": "Messages réseau des systèmes V1 (étape D1b-271), lus dans le client 3.6.10.11 par REA et la carte du client. Numéros de champs : ceux du client (constantes protobuf), qui font foi sur protocolo_3.6.10.10.proto (écart signalé). Document lisible : docs/opcodes-v1-systemes.md.",
+ "fabrique": {
+  "par": "developpement/D1b-271-…/essais/outils/fabriquer_doc.py",
+  "le": "2026-11-30"
+ },
+ "systemes": {
+  "montures": "Montures, étable et enclos (Ride, Paddock)",
+  "classe": "Changement de classe et relooking (effets 850-852, 854)",
+  "alterations": "Altérations (lzn, lzq et voisins)",
+  "anomalies": "Anomalies temporelles",
+  "agression": "Agression JcJ d'alignement",
+  "arene": "Arène (Kolizéum), ligues, classements, abandon",
+  "guilde": "Missions de guilde et activité de la semaine",
+  "compagnons": "Compagnons"
+ },
+ "messages": [
+  {
+   "code": "hqx",
+   "systeme": "montures",
+   "nom": "GetStableRidesRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Ouverture de la fenêtre d'élevage : demande le contenu de l'étable.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnib",
+     "type": "bool",
+     "detail": "",
+     "sens": "booléen (vrai à l'ouverture ; sens exact non lu)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.baxd (0x1855770)",
+    "eqa.fad (0x1856150)",
+    "eqa.gly (0x18561e0)"
+   ],
+   "ecrans": [
+    "Breeding.BreedingUi..ctor → `dfv`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "huz",
+   "systeme": "montures",
+   "nom": "GetStableRidesResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse : les montures de l'étable (ou une erreur).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnux",
+     "type": "huw (oneof)",
+     "detail": "énuméré huw",
+     "sens": "code d'erreur (énuméré huw)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnuz",
+     "type": "hux (oneof)",
+     "detail": "hux { 1: dict<string, hqu> }",
+     "sens": "les montures de l'étable (hux : dictionnaire id texte → Ride)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxx (0x185e060)",
+    "eqc.cnj (0x185f700)",
+    "eqc.mmy (0x18698c0)"
+   ],
+   "ecrans": [
+    "`cdi` → Breeding.BreedingUi.OnStableRideList"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "1": "huw",
+    "2": "bool"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hrl",
+   "systeme": "montures",
+   "nom": "PaddockOpenRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Choix d'un enclos dans la fenêtre des enclos.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnjj",
+     "type": "hrj (oneof)",
+     "detail": "hrj vide",
+     "sens": "repère vide (hrj) : l'enclos courant"
+    },
+    {
+     "n": 2,
+     "propriete": "fnjk",
+     "type": "int (oneof)",
+     "detail": "",
+     "sens": "rang de l'enclos choisi dans la liste"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawy (0x1854da0)",
+    "eqa.cdt (0x1855b80)",
+    "eqa.cgi (0x1855c30)"
+   ],
+   "ecrans": [
+    "Breeding.PaddockUi.OnPaddockSelected → `dgi`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hrc",
+   "systeme": "montures",
+   "nom": "PaddockOpenResponse",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Réponse à l'ouverture d'un enclos : état et contenu de l'enclos (fenêtre « enclos ouvert »).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnin",
+     "type": "hqz (oneof)",
+     "detail": "énuméré hqz",
+     "sens": "code d'erreur (énuméré hqz)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnip",
+     "type": "hra (oneof)",
+     "detail": "hra { 1: hqi, 2: hta }",
+     "sens": "résultat (hra : état hqi + contenu hta)"
+    },
+    {
+     "n": 3,
+     "propriete": "fnik",
+     "type": "int",
+     "detail": "",
+     "sens": "entier (id de l'enclos, supposé)"
+    },
+    {
+     "n": 4,
+     "propriete": "fnim",
+     "type": "hra",
+     "detail": "hra { 1: hqi, 2: hta }",
+     "sens": "contenu (hra)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxs (0x185c1a0)",
+    "eqc.dxp (0x1860570)",
+    "eqc.hjk (0x18648a0)"
+   ],
+   "ecrans": [
+    "`ceh` → Breeding.BreedingUi.OnOpenedPaddockInfo",
+    "`ceh` → Breeding.PaddockUi.OnOpenedPaddockInfo"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "3": "int",
+    "4": "bool",
+    "1": "hra",
+    "2": "hqz"
+   },
+   "note": "hql envoie le même événement d'écran (ceh) : l'un des deux est la réponse, l'autre un envoi du serveur (ouverture depuis la carte).",
+   "avertissement": ""
+  },
+  {
+   "code": "hql",
+   "systeme": "montures",
+   "nom": "(enclos ouvert depuis la carte)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Ouverture d'un enclos avec l'étable : état, contenu de l'enclos et montures de l'étable (remplit les deux listes de la fenêtre).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fngb",
+     "type": "hqj",
+     "detail": "énuméré hqj",
+     "sens": "état (énuméré hqj)"
+    },
+    {
+     "n": 2,
+     "propriete": "fngc",
+     "type": "hta",
+     "detail": "hta { 1: liste<htz>, 2: liste<hqf>, 3: dict<string, hqu> }",
+     "sens": "contenu de l'enclos (hta)"
+    },
+    {
+     "n": 3,
+     "propriete": "fngd",
+     "type": "dict<string, hqu>",
+     "detail": "hqu { 1: int, 2: liste<lng>, 3: int, 4: bool, 5: string, 6: liste<hqr>, 7: bool, 8: liste<hqe>, 9: hqs, 10: bool, 11: int, 12: int }",
+     "sens": "montures de l'étable (id texte → Ride)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxn (0x185aeb0)",
+    "eqc.hl (0x1864ca0)",
+    "eqc.iqk (0x18663d0)"
+   ],
+   "ecrans": [
+    "`cdi` → Breeding.BreedingUi.OnStableRideList",
+    "`ceh` → Breeding.BreedingUi.OnOpenedPaddockInfo",
+    "`ceh` → Breeding.PaddockUi.OnOpenedPaddockInfo"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hue",
+   "systeme": "montures",
+   "nom": "PaddockAccessibilityRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Ouverture de la fenêtre des enclos : demande les enclos accessibles.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnsq",
+     "type": "huc",
+     "detail": "huc { 1: bool, 2: string }",
+     "sens": "filtre (huc : booléen + texte)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawz (0x1854e50)"
+   ],
+   "ecrans": [
+    "Breeding.PaddockUi.OnEnable → `dgf`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hus",
+   "systeme": "montures",
+   "nom": "PaddockAccessibilityResponse",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Réponse : quels enclos sont accessibles.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnug",
+     "type": "dict<int, bool>",
+     "detail": "",
+     "sens": "id d'enclos → accessible oui/non"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxt (0x185c5a0)",
+    "eqc.eho (0x18610b0)",
+    "eqc.lix (0x1868b00)",
+    "emc.ndc (0x176e290)"
+   ],
+   "ecrans": [
+    "`cef` → Breeding.PaddockUi.OnAccessiblePaddocks"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsy",
+   "systeme": "montures",
+   "nom": "PaddockAccessibilityUpdateEvent",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Mise à jour des enclos accessibles (et de leurs informations).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnos",
+     "type": "dict<int, bool>",
+     "detail": "",
+     "sens": "id → accessible"
+    },
+    {
+     "n": 2,
+     "propriete": "fnot",
+     "type": "hsw",
+     "detail": "hsw { 1: long, 2: long, 3: long, 4: long, 5: string, 6: string }",
+     "sens": "informations (hsw : 4 entiers longs, 2 textes)"
+    },
+    {
+     "n": 3,
+     "propriete": "fnou",
+     "type": "dict<int, bool>",
+     "detail": "",
+     "sens": "id → booléen"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxl (0x185ab20)",
+    "eqc.bsa (0x185efc0)",
+    "eqc.ebv (0x1860970)"
+   ],
+   "ecrans": [
+    "`ceg` → Breeding.PaddockUi.OnAccessiblePaddocksUpdate"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hqq",
+   "systeme": "montures",
+   "nom": "PaddockCloseRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Fermeture de la fenêtre des enclos (vide).",
+   "champs": [],
+   "gestionnaires_client": [
+    "eqa.bawx (0x1854d20)"
+   ],
+   "ecrans": [
+    "Breeding.PaddockUi.OnDisable → `dgg`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsz",
+   "systeme": "montures",
+   "nom": "PaddockStateUpdateEvent",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Changement d'état de l'enclos ouvert.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnoy",
+     "type": "hqi",
+     "detail": "énuméré hqi",
+     "sens": "état (énuméré hqi)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxm (0x185ae10)",
+    "eqc.fdj (0x1862e50)",
+    "eqc.hat (0x1864510)"
+   ],
+   "ecrans": [
+    "`cel` → Breeding.PaddockUi.OnPaddockStateUpdate"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hua",
+   "systeme": "montures",
+   "nom": "PaddockInformationUpdateEvent",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Mise à jour du contenu de l'enclos (jauges, montures) ; rafraîchit aussi la fenêtre de remplissage des jauges.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnsb",
+     "type": "hta",
+     "detail": "hta { 1: liste<htz>, 2: liste<hqf>, 3: dict<string, hqu> }",
+     "sens": "contenu (hta : jauges htz, jauges actives, montures)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnsc",
+     "type": "long",
+     "detail": "",
+     "sens": "entier long (date, supposé)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxr (0x185be20)",
+    "eqc.flp (0x1862ef0)",
+    "eqc.got (0x1863d30)"
+   ],
+   "ecrans": [
+    "`cek` → Breeding.PaddockGaugeFillUi.OnPaddockInfoUpdate",
+    "`cek` → Breeding.PaddockUi.OnPaddockInfoUpdateEvent"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "Candidat possible pour RideRefreshEvent (attesté, non placé).",
+   "avertissement": ""
+  },
+  {
+   "code": "hun",
+   "systeme": "montures",
+   "nom": "ActivatePaddockGaugeRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Clic sur une jauge pas encore active : l'activer (PaddockUi.OnGaugeClicked, branche « absente de la liste active », lu par REA).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnto",
+     "type": "hqf",
+     "detail": "énuméré hqf",
+     "sens": "jauge (énuméré hqf)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.baww (0x1854c00)",
+    "eqa.lxp (0x1857250)",
+    "eqa.lxs (0x1857370)"
+   ],
+   "ecrans": [
+    "Breeding.PaddockUi.OnGaugeClicked → `dgj`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "htr",
+   "systeme": "montures",
+   "nom": "ActivatePaddockGaugeResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse : jauge activée.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnqu",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 2,
+     "propriete": "fnqw",
+     "type": "htp (oneof)",
+     "detail": "htp { 1: liste<hqf> }",
+     "sens": "jauges actives (htp) [oneof]"
+    },
+    {
+     "n": 3,
+     "propriete": "fnqx",
+     "type": "htn (oneof)",
+     "detail": "énuméré htn",
+     "sens": "code d'erreur [oneof]"
+    },
+    {
+     "n": 4,
+     "propriete": "fnqv",
+     "type": "hto",
+     "detail": "hto { 1: long, 2: liste<bool>, 3: long, 4: bool, 5: string, 6: bool, 7: liste<long> }",
+     "sens": "informations (hto)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxq (0x185bab0)"
+   ],
+   "ecrans": [
+    "`cem` → Breeding.PaddockUi.OnEnabledGauge"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hqw",
+   "systeme": "montures",
+   "nom": "DeactivatePaddockGaugeRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Clic sur une jauge active : la désactiver (branche « déjà dans la liste active »).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnhx",
+     "type": "hqf",
+     "detail": "énuméré hqf",
+     "sens": "jauge (énuméré hqf)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawv (0x1854ae0)",
+    "eqa.ekj (0x1855f60)",
+    "eqa.hhz (0x1856270)"
+   ],
+   "ecrans": [
+    "Breeding.PaddockUi.OnGaugeClicked → `dgk`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsh",
+   "systeme": "montures",
+   "nom": "DeactivatePaddockGaugeResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse : jauge désactivée.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnmn",
+     "type": "hsf",
+     "detail": "énuméré hsf",
+     "sens": "résultat (hsf)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxp (0x185b9a0)",
+    "eqc.brw (0x185eeb0)",
+    "eqc.dpx (0x1860350)"
+   ],
+   "ecrans": [
+    "`cen` → Breeding.PaddockUi.OnDisabledGauge"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "htl",
+   "systeme": "montures",
+   "nom": "SimulatePaddockGaugeBoostRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Fenêtre de remplissage : simule l'effet des objets posés sur les jauges.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnpy",
+     "type": "dict<int, int>",
+     "detail": "",
+     "sens": "uid d'objet → quantité"
+    },
+    {
+     "n": 2,
+     "propriete": "fnpz",
+     "type": "htj",
+     "detail": "énuméré htj",
+     "sens": "repère (htj)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawo (0x1853f20)"
+   ],
+   "ecrans": [
+    "Breeding.PaddockGaugeFillUi.OnPaddockInfoUpdate → `dfx`",
+    "Breeding.PaddockGaugeFillUi.SendSimulationRequest → `dfx`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hum",
+   "systeme": "montures",
+   "nom": "SimulatePaddockGaugeBoostResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse : valeurs simulées des jauges.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnth",
+     "type": "huj (oneof)",
+     "detail": "énuméré huj",
+     "sens": "code d'erreur [oneof]"
+    },
+    {
+     "n": 2,
+     "propriete": "fntg",
+     "type": "bool",
+     "detail": "",
+     "sens": "booléen"
+    },
+    {
+     "n": 3,
+     "propriete": "fntj",
+     "type": "huk (oneof)",
+     "detail": "huk { 1: dict<int, int>, 2: liste<htz> }",
+     "sens": "valeurs simulées (huk : jauge → valeur, jauges) [oneof]"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxe (0x1858150)",
+    "eqc.bcx (0x185e470)",
+    "eqc.mn (0x1869c20)"
+   ],
+   "ecrans": [
+    "`cej` → Breeding.PaddockGaugeFillUi.OnPaddockGaugesSimulationValues"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "2": "bool",
+    "1": "huj",
+    "3": "bool"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hub",
+   "systeme": "montures",
+   "nom": "ApplyPaddockGaugeBoostRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Applique des objets d'élevage aux jauges (bouton « Appliquer », double clic ou glisser d'un objet).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnsg",
+     "type": "dict<int, int>",
+     "detail": "",
+     "sens": "uid d'objet → quantité"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawp (0x18541b0)",
+    "eqa.lou (0x1856d80)"
+   ],
+   "ecrans": [
+    "Breeding.PaddockGaugeFillUi.OnApply → `dfw`",
+    "Breeding.PaddockUi.<>c__DisplayClass34_0.<DragAndDropReceived>b__0 → `dfw`",
+    "Breeding.PaddockUi.DragAndDropReceived → `dfw`",
+    "Inventory.Behaviours.BreedingBehavior.<>c__DisplayClass14_0.<DoubleClickGridItem>b__0 → `dfw`",
+    "Inventory.Behaviours.BreedingBehavior.DoubleClickGridItem → `dfw`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "htf",
+   "systeme": "montures",
+   "nom": "ApplyPaddockGaugeBoostResponse",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Nouvelles valeurs des jauges de l'enclos (après application).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnpn",
+     "type": "htc (oneof)",
+     "detail": "énuméré htc",
+     "sens": "code d'erreur [oneof]"
+    },
+    {
+     "n": 2,
+     "propriete": "fnpp",
+     "type": "htd (oneof)",
+     "detail": "htd { 1: liste<htz>, 2: dict<int, int> }",
+     "sens": "valeurs (htd : jauges, jauge → valeur) [oneof]"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxf (0x1858450)",
+    "eqc.jxk (0x18676a0)"
+   ],
+   "ecrans": [
+    "`cei` → Breeding.PaddockGaugeFillUi.OnPaddockGaugesValuesUpdate",
+    "`cei` → Breeding.PaddockUi.OnPaddockGaugesValuesUpdate"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "1": "htc",
+    "2": "bool"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hse",
+   "systeme": "montures",
+   "nom": "AddRidesFromItemRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Met en étable/enclos des montures depuis l'inventaire (certificats).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnmh",
+     "type": "liste<int>",
+     "detail": "",
+     "sens": "uid des objets"
+    },
+    {
+     "n": 2,
+     "propriete": "fnmi",
+     "type": "hsc",
+     "detail": "hsc vide",
+     "sens": "repère vide (hsc)"
+    },
+    {
+     "n": 3,
+     "propriete": "fnmj",
+     "type": "hqh",
+     "detail": "énuméré hqh",
+     "sens": "destination (énuméré hqh : étable, enclos…)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.baxb (0x18551d0)",
+    "eqa.kma (0x1856930)",
+    "eqa.lwa (0x1856fd0)"
+   ],
+   "ecrans": [
+    "Inventory.Behaviours.BreedingBehavior.DoubleClickGridItem → `dfz`",
+    "Inventory.Uis.BreedingStorageUi.<>c__DisplayClass3_0.<FillContextMenu>b__0 → `dfz`",
+    "Inventory.Uis.BreedingStorageUi.<>c__DisplayClass3_0.<FillContextMenu>b__1 → `dfz`",
+    "Inventory.Uis.BreedingStorageUi.<>c__DisplayClass3_1.<FillContextMenu>b__3 → `dfz`",
+    "Inventory.Uis.BreedingStorageUi.<>c__DisplayClass3_1.<FillContextMenu>b__4 → `dfz`",
+    "Inventory.Uis.BreedingStorageUi.<>c__DisplayClass3_1.<FillContextMenu>b__5 → `dfz`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hty",
+   "systeme": "montures",
+   "nom": "AddRidesFromItemResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse : montures ajoutées.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnrr",
+     "type": "dict<int, htw>",
+     "detail": "htw { 1: hqu, 2: string }",
+     "sens": "uid d'objet → (Ride + id texte)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnrs",
+     "type": "dict<int, htv>",
+     "detail": "énuméré htv",
+     "sens": "uid d'objet → erreur"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxw (0x185d9d0)",
+    "eqc.bgt (0x185e770)",
+    "eqc.ipr (0x1865d40)"
+   ],
+   "ecrans": [
+    "`ced` → Breeding.BreedingUi.OnRidesAddedWrapper"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsn",
+   "systeme": "montures",
+   "nom": "GetRidesAsItemRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Renvoie des montures dans l'inventaire (en certificats).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnne",
+     "type": "hqh",
+     "detail": "énuméré hqh",
+     "sens": "origine (énuméré hqh)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnnf",
+     "type": "liste<string>",
+     "detail": "",
+     "sens": "id des montures"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.baxa (0x1854ed0)",
+    "eqa.hpp (0x1856390)"
+   ],
+   "ecrans": [
+    "Breeding.BreedingUi.<>c__DisplayClass152_0.<InitContextMenuStable>b__1 → `dge`",
+    "Breeding.BreedingUi.<>c__DisplayClass152_0.<InitContextMenuStable>b__3 → `dge`",
+    "Breeding.BreedingUi.<>c__DisplayClass152_0.<InitContextMenuStable>b__5 → `dge`",
+    "Breeding.PaddockUi.<>c__DisplayClass44_0.<InitContextMenuPaddock>b__1 → `dge`",
+    "Breeding.PaddockUi.<>c__DisplayClass44_0.<InitContextMenuPaddock>b__3 → `dge`",
+    "Breeding.PaddockUi.<>c__DisplayClass44_0.<InitContextMenuPaddock>b__5 → `dge`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hti",
+   "systeme": "montures",
+   "nom": "GetRidesAsItemResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse : montures retirées (passées en objets).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnpu",
+     "type": "dict<string, htg>",
+     "detail": "énuméré htg",
+     "sens": "id de monture → résultat"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxu (0x185c890)",
+    "eqc.evv (0x18613a0)",
+    "eqc.fcs (0x1862600)"
+   ],
+   "ecrans": [
+    "`cee` → Breeding.BreedingUi.OnRideRemoved"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "huh",
+   "systeme": "montures",
+   "nom": "MoveRidesRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Déplace des montures entre étable, enclos et monture portée (glisser, double clic, menus).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnsu",
+     "type": "liste<string>",
+     "detail": "",
+     "sens": "id des montures"
+    },
+    {
+     "n": 2,
+     "propriete": "fnsv",
+     "type": "hqh",
+     "detail": "énuméré hqh",
+     "sens": "origine (hqh)"
+    },
+    {
+     "n": 3,
+     "propriete": "fnsw",
+     "type": "huf",
+     "detail": "énuméré huf",
+     "sens": "destination (huf)"
+    },
+    {
+     "n": 4,
+     "propriete": "fnsx",
+     "type": "string",
+     "detail": "",
+     "sens": "texte"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.baxc (0x1855450)"
+   ],
+   "ecrans": [
+    "Breeding.BreedingUi.<>c__DisplayClass152_0.<InitContextMenuStable>b__0 → `dga`",
+    "Breeding.BreedingUi.<>c__DisplayClass152_0.<InitContextMenuStable>b__2 → `dga`",
+    "Breeding.BreedingUi.<>c__DisplayClass152_0.<InitContextMenuStable>b__4 → `dga`",
+    "Breeding.PaddockUi.<>c__DisplayClass44_0.<InitContextMenuPaddock>b__0 → `dga`",
+    "Breeding.PaddockUi.<>c__DisplayClass44_0.<InitContextMenuPaddock>b__2 → `dga`",
+    "Breeding.PaddockUi.<>c__DisplayClass44_0.<InitContextMenuPaddock>b__4 → `dga`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hur",
+   "systeme": "montures",
+   "nom": "MoveRidesResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse : montures déplacées (ajout/retrait dans les listes).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnub",
+     "type": "hup",
+     "detail": "hup { 1: bool, 2: bool, 3: liste<int>, 4: long, 5: long }",
+     "sens": "résumé (hup : 2 booléens, liste d'entiers, 2 longs)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnuc",
+     "type": "dict<string, huo>",
+     "detail": "énuméré huo",
+     "sens": "id de monture → résultat"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxv (0x185d0e0)",
+    "eqc.dnn (0x185fa60)",
+    "eqc.ktv (0x1868210)"
+   ],
+   "ecrans": [
+    "`cec` → Breeding.BreedingUi.OnRideAdded",
+    "`cee` → Breeding.BreedingUi.OnRideRemoved"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hut",
+   "systeme": "montures",
+   "nom": "RideRenameRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Renomme une monture.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnuk",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la monture"
+    },
+    {
+     "n": 2,
+     "propriete": "fnul",
+     "type": "hqh",
+     "detail": "énuméré hqh",
+     "sens": "emplacement (hqh)"
+    },
+    {
+     "n": 3,
+     "propriete": "fnum",
+     "type": "string",
+     "detail": "",
+     "sens": "nouveau nom"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawr (0x18545d0)"
+   ],
+   "ecrans": [
+    "Breeding.RideRenameUi.Validate → `dfy`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hqp",
+   "systeme": "montures",
+   "nom": "RideRenameResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Réponse au renommage.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fngk",
+     "type": "hqn",
+     "detail": "énuméré hqn",
+     "sens": "résultat (hqn)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxh (0x1858cb0)"
+   ],
+   "ecrans": [
+    "`ceo` → Breeding.BreedingUi.OnRideRenamed",
+    "`ceo` → Breeding.RideRenameUi.OnRideRenamed",
+    "`ceo` → Components.Tooltips.Builder.RideTooltipBuilder.OnMountRenamed"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hqv",
+   "systeme": "montures",
+   "nom": "CloneRidesRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Clonage : deux montures choisies dans la fenêtre de clonage.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnhs",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la 1re monture"
+    },
+    {
+     "n": 2,
+     "propriete": "fnht",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la 2e monture"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.baws (0x1854790)",
+    "eqa.blo (0x1855800)",
+    "eqa.dpc (0x1855db0)"
+   ],
+   "ecrans": [
+    "Breeding.CloningUi.OnValidate → `dgb`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsm",
+   "systeme": "montures",
+   "nom": "CloneRidesResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Résultat du clonage (nouvelle monture).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnmx",
+     "type": "hsk (oneof)",
+     "detail": "hsk { 1: hqu, 2: string }",
+     "sens": "nouvelle monture (hsk : Ride + id) [oneof]"
+    },
+    {
+     "n": 2,
+     "propriete": "fnmw",
+     "type": "hsj",
+     "detail": "énuméré hsj",
+     "sens": "résultat"
+    },
+    {
+     "n": 3,
+     "propriete": "fnmy",
+     "type": "hsj (oneof)",
+     "detail": "énuméré hsj",
+     "sens": "code d'erreur [oneof]"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxi (0x1858f80)",
+    "eqc.kcc (0x1867b60)",
+    "eqc.mfw (0x1868df0)"
+   ],
+   "ecrans": [
+    "`cea` → Breeding.BreedingUi.OnCloningRideResult",
+    "`cea` → Breeding.CloningUi.OnCloningRideResult",
+    "`cea` → Breeding.CloningUi.UpdateResultData"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsv",
+   "systeme": "montures",
+   "nom": "ExtractRidesRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Extraction (bouton « tout extraire ») des montures choisies.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnoa",
+     "type": "liste<string>",
+     "detail": "",
+     "sens": "id des montures"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawq (0x1854400)",
+    "eqa.bno (0x18559b0)",
+    "eqa.lff (0x1856bb0)"
+   ],
+   "ecrans": [
+    "Breeding.ExtractionUi.OnExtractAll → `dgh`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hrh",
+   "systeme": "montures",
+   "nom": "ExtractRidesResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Résultat de l'extraction.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fniz",
+     "type": "hrf (oneof)",
+     "detail": "hrf { 1: dict<int, int>, 2: liste<string> }",
+     "sens": "objets obtenus (hrf : objet → quantité, id traités) [oneof]"
+    },
+    {
+     "n": 2,
+     "propriete": "fnja",
+     "type": "hre (oneof)",
+     "detail": "énuméré hre",
+     "sens": "code d'erreur [oneof]"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxg (0x18588a0)",
+    "eqc.clu (0x185f2b0)",
+    "eqc.ehn (0x1860c60)"
+   ],
+   "ecrans": [
+    "`ceq` → Breeding.BreedingUi.OnExtractedRideResult",
+    "`ceq` → Breeding.ExtractionUi.OnExtractedRideResult"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "htu",
+   "systeme": "montures",
+   "nom": "BreedRideRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Accouplement validé (fenêtre d'accouplement).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnrd",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la 1re monture"
+    },
+    {
+     "n": 2,
+     "propriete": "fnre",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 3,
+     "propriete": "fnrg",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la 2e monture"
+    },
+    {
+     "n": 4,
+     "propriete": "fnrh",
+     "type": "hts",
+     "detail": "énuméré hts",
+     "sens": "option (hts)"
+    },
+    {
+     "n": 5,
+     "propriete": "fnri",
+     "type": "string",
+     "detail": "",
+     "sens": "texte"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawt (0x1854940)",
+    "eqa.cqz (0x1855ce0)",
+    "eqa.ewz (0x1856080)"
+   ],
+   "ecrans": [
+    "Breeding.MatingUi.ValidateBreeding → `dgd`"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "1": "string",
+    "2": "int",
+    "3": "bool",
+    "4": "string",
+    "5": "hts"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsu",
+   "systeme": "montures",
+   "nom": "BreedRideResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Résultat de l'accouplement (petits, parents).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnnt",
+     "type": "hsp (oneof)",
+     "detail": "énuméré hsp",
+     "sens": "code d'erreur [oneof]"
+    },
+    {
+     "n": 2,
+     "propriete": "fnnv",
+     "type": "hss (oneof)",
+     "detail": "hss { 1: int, 2: dict<string, hqu>, 3: long, 4: bool, 5: dict<string, hqu>, 6: hsq }",
+     "sens": "résultat (hss) [oneof]"
+    },
+    {
+     "n": 3,
+     "propriete": "fnns",
+     "type": "hss",
+     "detail": "hss { 1: int, 2: dict<string, hqu>, 3: long, 4: bool, 5: dict<string, hqu>, 6: hsq }",
+     "sens": "résultat (hss : nombre, petits, longs, parents)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxj (0x1859630)",
+    "eqc.faq (0x1861bf0)",
+    "eqc.gmp (0x1863270)"
+   ],
+   "ecrans": [
+    "`cdz` → Breeding.BreedingUi.OnBreedRideResult",
+    "`cdz` → Breeding.MatingUi.AnimateOpening",
+    "`cdz` → Breeding.MatingUi.OnBreedRideResult",
+    "`cdz` → Breeding.MatingUi.UpdateResultData"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "3": "hss",
+    "1": "hsp",
+    "2": "bool"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsa",
+   "systeme": "montures",
+   "nom": "BreedRideSimulationRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Accouplement en préparation : demande les probabilités.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnlr",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la 1re monture"
+    },
+    {
+     "n": 2,
+     "propriete": "fnls",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la 2e monture"
+    },
+    {
+     "n": 3,
+     "propriete": "fnlt",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 4,
+     "propriete": "fnlv",
+     "type": "string",
+     "detail": "",
+     "sens": "texte"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqa.bawu (0x1854a10)",
+    "eqa.htj (0x1856690)"
+   ],
+   "ecrans": [
+    "Breeding.MatingUi.UpdateMatingState → `dgc`"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "1": "string",
+    "2": "string",
+    "3": "int",
+    "4": "bool"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hrz",
+   "systeme": "montures",
+   "nom": "BreedRideSimulationResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Probabilités de l'accouplement (aperçu, potions de capacité).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnlk",
+     "type": "hrq (oneof)",
+     "detail": "hrq { 1: hrx, 2: liste<hrt>, 3: liste<hrt>, 4: int, 5: liste<hru>, 6: hro, 7: bool, 8: int }",
+     "sens": "aperçu (hrq) [oneof]"
+    },
+    {
+     "n": 2,
+     "propriete": "fnlj",
+     "type": "hrn",
+     "detail": "énuméré hrn",
+     "sens": "énuméré"
+    },
+    {
+     "n": 3,
+     "propriete": "fnll",
+     "type": "hrn (oneof)",
+     "detail": "énuméré hrn",
+     "sens": "code d'erreur [oneof]"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxk (0x1859ff0)",
+    "eqc.ov (0x186bac0)"
+   ],
+   "ecrans": [
+    "`cdy` → Breeding.MatingUi.OnBreedRideProbability",
+    "`cdy` → Breeding.MatingUi.UpdateAbilityPotionPreviewData",
+    "`cdy` → Breeding.MatingUi.UpdateBasePreviewData",
+    "`cdy` → Breeding.MatingUi.UpdatePreviewData"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hsb",
+   "systeme": "montures",
+   "nom": "(non nommé)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Deux entiers gardés par le service des montures, sans fenêtre au bout (sens non lu).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnlz",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 2,
+     "propriete": "fnma",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqc.baxy (0x185e3c0)",
+    "eqc.bpr (0x185ee00)",
+    "eqc.goa (0x1863c80)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hqu",
+   "systeme": "montures",
+   "nom": "Ride",
+   "statut_nom": "attesté",
+   "sens_reseau": "donnée",
+   "role": "Une monture (lue par mk.md, REA).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnhc",
+     "type": "int",
+     "detail": "",
+     "sens": "entier gardé en entier long (niveau ou n°, supposé)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnhd",
+     "type": "liste<lng>",
+     "detail": "lng { 1: string (oneof), 2: lmv (oneof), 3: long (oneof), 4: int (oneof), 5: lmw (oneof), 6: lmx (oneof), 7: lnb (oneof), 8: lne (oneof), 9: int (oneof), 10: lmy (oneof), 11: int }",
+     "sens": "effets (lng)"
+    },
+    {
+     "n": 3,
+     "propriete": "fnhe",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 4,
+     "propriete": "fnhf",
+     "type": "bool",
+     "detail": "",
+     "sens": "booléen, inversé en énuméré par le client (sexe, supposé)"
+    },
+    {
+     "n": 5,
+     "propriete": "fnhg",
+     "type": "string",
+     "detail": "",
+     "sens": "nom"
+    },
+    {
+     "n": 6,
+     "propriete": "fnhi",
+     "type": "liste<hqr>",
+     "detail": "hqr { 1: int, 2: liste<int>, 3: hqg }",
+     "sens": "jauges : liste de (valeur, liste d'entiers, type de jauge hqg)"
+    },
+    {
+     "n": 7,
+     "propriete": "fnhj",
+     "type": "bool",
+     "detail": "",
+     "sens": "booléen"
+    },
+    {
+     "n": 8,
+     "propriete": "fnhk",
+     "type": "liste<hqe>",
+     "detail": "énuméré hqe",
+     "sens": "capacités (énuméré hqe)"
+    },
+    {
+     "n": 9,
+     "propriete": "fnhl",
+     "type": "hqs",
+     "detail": "hqs { 1: int, 2: int }",
+     "sens": "deux entiers (hqs)"
+    },
+    {
+     "n": 10,
+     "propriete": "fnhm",
+     "type": "bool",
+     "detail": "",
+     "sens": "booléen (inversé par le client)"
+    },
+    {
+     "n": 11,
+     "propriete": "fnhn",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 12,
+     "propriete": "fnho",
+     "type": "int",
+     "detail": "",
+     "sens": "id du modèle de monture (table rides du client : nom affiché)"
+    }
+   ],
+   "gestionnaires_client": [
+    "mk.md (0x294d2d0)",
+    "mk.ojy (0x2950170)",
+    "mk.osn (0x2951080)",
+    "hsm.hsl.hsk.bsax (0xcc40e0)",
+    "hsu.hst.hss..cctor (0xcc6140)",
+    "hty.htx.htw.bskd (0xcd3140)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": {
+    "1": "int",
+    "2": "repeated<lng>",
+    "3": "int",
+    "4": "bool",
+    "5": "string",
+    "6": "bool",
+    "7": "repeated<hqr>",
+    "8": "bool",
+    "9": "repeated<hqe>",
+    "10": "hqs",
+    "11": "bool",
+    "12": "int"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hta",
+   "systeme": "montures",
+   "nom": "(contenu d'un enclos)",
+   "statut_nom": "déduit",
+   "sens_reseau": "donnée",
+   "role": "Jauges, jauges actives et montures d'un enclos.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnpc",
+     "type": "liste<htz>",
+     "detail": "htz { 1: hqf, 2: int }",
+     "sens": "jauges (htz : jauge, valeur)"
+    },
+    {
+     "n": 2,
+     "propriete": "fnpd",
+     "type": "liste<hqf>",
+     "detail": "énuméré hqf",
+     "sens": "jauges actives"
+    },
+    {
+     "n": 3,
+     "propriete": "fnpe",
+     "type": "dict<string, hqu>",
+     "detail": "hqu { 1: int, 2: liste<lng>, 3: int, 4: bool, 5: string, 6: liste<hqr>, 7: bool, 8: liste<hqe>, 9: hqs, 10: bool, 11: int, 12: int }",
+     "sens": "montures (id texte → Ride)"
+    }
+   ],
+   "gestionnaires_client": [
+    "hrc.hrb.hra.brsg (0xbf8e10)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "kkz",
+   "systeme": "classe",
+   "nom": "ClientUIOpenedEvent",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Ouvre une fenêtre du client selon un type. Type 4 : changement de classe (fenêtre de création en mode modification, champ obligatoire 1, facultatif 6) ; type 3 : relooking (obligatoire 2, facultatifs 4, 5, 3) ; 0 à 2 et 5 : autres fenêtres (lu par REA : eqq.bbez puis fqb.bhsc).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fyai",
+     "type": "kkx",
+     "detail": "énuméré kkx",
+     "sens": "type de fenêtre (énuméré kkx : 0-5)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eqq.bbez (0x186f500)"
+   ],
+   "ecrans": [
+    "`bzb` → Inventory.Uis.ItemListUi.OnClosePlayerInventory",
+    "`bzb` → Inventory.Uis.PlayerInventory.AppearanceUI.OnClosePlayerInventory",
+    "`bzb` → Inventory.Uis.StorableItemGrid.OnClosePlayerInventory",
+    "`bzb` → Inventory.Uis.StorableItemList.OnClosePlayerInventory"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lwe",
+   "systeme": "classe",
+   "nom": "CharacterRequestChangeBreed (CharacterBreedChangeRequest)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Validation de la fenêtre de changement de classe (liste des champs à changer contenant 1). Lu par REA : fqb.bhqx.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdly",
+     "type": "int",
+     "detail": "",
+     "sens": "nouvelle classe"
+    },
+    {
+     "n": 2,
+     "propriete": "gdlz",
+     "type": "int",
+     "detail": "",
+     "sens": "tête calculée par le client pour (classe, sexe) (ejt.ytm)"
+    },
+    {
+     "n": 3,
+     "propriete": "gdma",
+     "type": "lba",
+     "detail": "énuméré lba",
+     "sens": "sexe (lba)"
+    },
+    {
+     "n": 4,
+     "propriete": "gdmb",
+     "type": "int",
+     "detail": "",
+     "sens": "id de tête/cosmétique choisi"
+    },
+    {
+     "n": 5,
+     "propriete": "gdmc",
+     "type": "string",
+     "detail": "",
+     "sens": "nom"
+    },
+    {
+     "n": 6,
+     "propriete": "gdmd",
+     "type": "liste<int>",
+     "detail": "",
+     "sens": "couleurs"
+    }
+   ],
+   "gestionnaires_client": [
+    "fqb.bhqx (0x1c8aa80)",
+    "fqb.juv (0x1c922e0)"
+   ],
+   "ecrans": [
+    "Auth.CharacterCreation.CreateCharacter → `des`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lvq",
+   "systeme": "classe",
+   "nom": "CharacterRemodelingRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Validation du relooking (liste contenant 2, sans 1) : apparence sans changer de classe.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdiw",
+     "type": "int",
+     "detail": "",
+     "sens": "id de tête/cosmétique choisi"
+    },
+    {
+     "n": 2,
+     "propriete": "gdix",
+     "type": "liste<int>",
+     "detail": "",
+     "sens": "couleurs"
+    },
+    {
+     "n": 3,
+     "propriete": "gdiy",
+     "type": "string",
+     "detail": "",
+     "sens": "nom"
+    },
+    {
+     "n": 4,
+     "propriete": "gdiz",
+     "type": "lba",
+     "detail": "énuméré lba",
+     "sens": "sexe (lba)"
+    },
+    {
+     "n": 5,
+     "propriete": "gdja",
+     "type": "int",
+     "detail": "",
+     "sens": "tête calculée pour (classe, sexe)"
+    }
+   ],
+   "gestionnaires_client": [
+    "fqb.bhqx (0x1c8aa80)",
+    "fqb.juv (0x1c922e0)"
+   ],
+   "ecrans": [
+    "Auth.CharacterCreation.CreateCharacter → `des`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lwd",
+   "systeme": "classe",
+   "nom": "CharacterRemodelingResultEvent",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Résultat de la modification (même écran que la création : CharacterCreation.OnCharacterCreationResult).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdlt",
+     "type": "kuu",
+     "detail": "énuméré kuu",
+     "sens": "résultat (énuméré kuu, 0 = réussi supposé)"
+    },
+    {
+     "n": 2,
+     "propriete": "gdlu",
+     "type": "string",
+     "detail": "",
+     "sens": "texte"
+    }
+   ],
+   "gestionnaires_client": [
+    "fqb.bhqu (0x1c8a2a0)",
+    "fqb.bhsi (0x1c8da00)",
+    "fqb.ccz (0x1c8f490)"
+   ],
+   "ecrans": [
+    "`bb` → GroupSearch.Lobbies.LobbyPlayerInfo..ctor",
+    "`bb` → GroupSearch.Lobbies.LobbyWrapper..ctor",
+    "`bir` → CharacterSheet.UICharacterSheet.OnAppearanceUpdated",
+    "`bir` → Spell.SpellBaseUi.RefreshTabName",
+    "`cgo` → Auth.CharacterCreation.OnCharacterCreationResult",
+    "`cuf` → Party.PartyMemberHookHandler.OnEntityInfoModified"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lvv",
+   "systeme": "classe",
+   "nom": "(personnage modifié)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Mise à jour du personnage après modification (sexe, apparence…) ; met à jour la fiche des membres de groupe.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdjv",
+     "type": "lba",
+     "detail": "énuméré lba",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gdjw",
+     "type": "lhg",
+     "detail": "lhg { 1: liste<int>, 2: int, 3: int, 4: lhe, 5: liste<int>, 6: liste<int>, 7: liste<lcm> }",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "gdjx",
+     "type": "lvt",
+     "detail": "lvt { 1: bool, 2: dict<int, string> }",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "gdjy",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 5,
+     "propriete": "gdjz",
+     "type": "lba",
+     "detail": "énuméré lba",
+     "sens": ""
+    },
+    {
+     "n": 6,
+     "propriete": "gdka",
+     "type": "string",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fqb.bhqw (0x1c8a8b0)"
+   ],
+   "ecrans": [
+    "`bb` → GroupSearch.Lobbies.LobbyPlayerInfo..ctor",
+    "`bb` → GroupSearch.Lobbies.LobbyWrapper..ctor",
+    "`cuf` → Party.PartyMemberHookHandler.OnEntityInfoModified"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lwb",
+   "systeme": "classe",
+   "nom": "(personnage modifié, apparence)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Mise à jour du nom, sexe, classe et apparence (rafraîchit l'apparence et la fiche).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdlh",
+     "type": "string",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gdli",
+     "type": "lba",
+     "detail": "énuméré lba",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "gdlj",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "gdlk",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 5,
+     "propriete": "gdll",
+     "type": "lhg",
+     "detail": "lhg { 1: liste<int>, 2: int, 3: int, 4: lhe, 5: liste<int>, 6: liste<int>, 7: liste<lcm> }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fqb.bhqv (0x1c8a640)"
+   ],
+   "ecrans": [
+    "`bb` → GroupSearch.Lobbies.LobbyPlayerInfo..ctor",
+    "`bb` → GroupSearch.Lobbies.LobbyWrapper..ctor",
+    "`bzq` → Inventory.Uis.PlayerInventory.AppearanceUI.RefreshTabs",
+    "`bzq` → Inventory.Uis.PlayerInventory.EquipmentUi.OnCosmeticAdded",
+    "`cuf` → Party.PartyMemberHookHandler.OnEntityInfoModified"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lzn",
+   "systeme": "alterations",
+   "nom": "(liste complète des altérations)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Remplace la liste des altérations du personnage (eex.egj, REA) : chaque altération est rangée par id, marquée « vue » si son id est dans les options du joueur, puis la fenêtre est prévenue.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdzq",
+     "type": "dict<string, long>",
+     "detail": "",
+     "sens": "dictionnaire texte → entier long : JAMAIS lu par le client 3.6.10.11"
+    },
+    {
+     "n": 2,
+     "propriete": "gdzr",
+     "type": "liste<lzv>",
+     "detail": "lzv { 1: long, 2: long, 3: liste<lng>, 4: lzt, 5: long }",
+     "sens": "les altérations (Alteration)"
+    }
+   ],
+   "gestionnaires_client": [
+    "eex.egj (0x164ace0)",
+    "eex.mkd (0x164d120)",
+    "eex.mur (0x164d590)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lzs",
+   "systeme": "alterations",
+   "nom": "AlterationAddedEvent",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Une altération ajoutée (eex.cuh, REA : seul le champ 1 est lu).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "geai",
+     "type": "lzv",
+     "detail": "lzv { 1: long, 2: long, 3: liste<lng>, 4: lzt, 5: long }",
+     "sens": "l'altération (Alteration)"
+    },
+    {
+     "n": 2,
+     "propriete": "geaj",
+     "type": "lzq",
+     "detail": "lzq { 1: int, 2: liste<long> }",
+     "sens": "lzq : jamais lu par le client"
+    },
+    {
+     "n": 3,
+     "propriete": "geak",
+     "type": "dict<bool, int>",
+     "detail": "",
+     "sens": "dictionnaire booléen → entier : jamais lu"
+    }
+   ],
+   "gestionnaires_client": [
+    "eex.cuh (0x164ab20)",
+    "eex.hvq (0x164c040)",
+    "eex.ma (0x164cf60)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lzq",
+   "systeme": "alterations",
+   "nom": "(complément d'ajout, sous-message de lzs)",
+   "statut_nom": "déduit",
+   "sens_reseau": "donnée",
+   "role": "Sous-message de lzs (lzs.f2), pas un message à part. Aucune fonction du client ne le lit (seul son code protobuf le touche) : le serveur peut le laisser vide.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gead",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 2,
+     "propriete": "geae",
+     "type": "liste<long>",
+     "detail": "",
+     "sens": "liste d'entiers longs"
+    }
+   ],
+   "gestionnaires_client": [],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lzo",
+   "systeme": "alterations",
+   "nom": "(altération retirée)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Retrait d'une altération (déjà employé par le serveur : IconeMalus).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdzv",
+     "type": "lzv",
+     "detail": "lzv { 1: long, 2: long, 3: liste<lng>, 4: lzt, 5: long }",
+     "sens": "l'altération"
+    }
+   ],
+   "gestionnaires_client": [
+    "eex.xcy (0x164edf0)"
+   ],
+   "ecrans": [
+    "`bce` → Components.Tooltips.Builder.AlterationTooltipBuilder.OnAlterationRemoved",
+    "`bce` → Social.Guild.GuildShopUi.OnAlterationRemoved"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lzp",
+   "systeme": "alterations",
+   "nom": "(liste des altérations)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Liste des altérations (déjà employé par le serveur).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdzz",
+     "type": "liste<lzv>",
+     "detail": "lzv { 1: long, 2: long, 3: liste<lng>, 4: lzt, 5: long }",
+     "sens": "les altérations"
+    }
+   ],
+   "gestionnaires_client": [
+    "eex.jua (0x164c760)",
+    "eex.luv (0x164cb20)",
+    "eex.xda (0x164f2c0)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lzv",
+   "systeme": "alterations",
+   "nom": "Alteration",
+   "statut_nom": "attesté",
+   "sens_reseau": "donnée",
+   "role": "Une altération.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "geao",
+     "type": "long",
+     "detail": "",
+     "sens": "entier long (id, supposé)"
+    },
+    {
+     "n": 2,
+     "propriete": "geap",
+     "type": "long",
+     "detail": "",
+     "sens": "entier long"
+    },
+    {
+     "n": 3,
+     "propriete": "geaq",
+     "type": "liste<lng>",
+     "detail": "lng { 1: string (oneof), 2: lmv (oneof), 3: long (oneof), 4: int (oneof), 5: lmw (oneof), 6: lmx (oneof), 7: lnb (oneof), 8: lne (oneof), 9: int (oneof), 10: lmy (oneof), 11: int }",
+     "sens": "effets (lng)"
+    },
+    {
+     "n": 4,
+     "propriete": "gear",
+     "type": "lzt",
+     "detail": "énuméré lzt",
+     "sens": "type de durée (énuméré lzt, 6 valeurs)"
+    },
+    {
+     "n": 5,
+     "propriete": "geas",
+     "type": "long",
+     "detail": "",
+     "sens": "entier long (échéance, supposé)"
+    }
+   ],
+   "gestionnaires_client": [],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lzi",
+   "systeme": "anomalies",
+   "nom": "AnomalySubareaInformationEvent",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "État d'une anomalie dans une sous-zone : le client crée l'événement cmm et MapInfoUI.OnAnomalyState l'affiche (ehl.xww, REA).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdyy",
+     "type": "int",
+     "detail": "",
+     "sens": "sous-zone (tronquée en 16 bits)"
+    },
+    {
+     "n": 2,
+     "propriete": "gdyz",
+     "type": "bool",
+     "detail": "",
+     "sens": "anomalie ouverte oui/non"
+    },
+    {
+     "n": 3,
+     "propriete": "gdza",
+     "type": "long",
+     "detail": "",
+     "sens": "entier long (date, supposée : fin ou ouverture)"
+    }
+   ],
+   "gestionnaires_client": [
+    "ehl.xww (0x16caad0)",
+    "fka.bfxr (0x1b8d700)"
+   ],
+   "ecrans": [
+    "`cmm` → GameUICore.MapInfoUI.OnAnomalyState"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "hph",
+   "systeme": "agression",
+   "nom": "PlayerFightRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Attaquer un joueur ou le défier (menu du joueur : OnAttack et OnFightChallenge). Pour une agression, le client vérifie d'abord la cible (clé d'entité 0x42) et peut demander une confirmation (eoy.bang, REA).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fnbz",
+     "type": "long",
+     "detail": "",
+     "sens": "id du joueur visé"
+    },
+    {
+     "n": 2,
+     "propriete": "fnca",
+     "type": "bool",
+     "detail": "",
+     "sens": "vrai = défi amical, faux = agression"
+    },
+    {
+     "n": 3,
+     "propriete": "fncb",
+     "type": "int",
+     "detail": "",
+     "sens": "entier de l'action : 146 et 106 dans deux captures pour le même couple (ChallengeDuelHandler) ; case de la cible, supposé"
+    }
+   ],
+   "gestionnaires_client": [
+    "eoy.bang (0x1818eb0)"
+   ],
+   "ecrans": [
+    "Components.ContextMenu.ContextMenuFactory.PlayerMenuMaker.OnAttack → `dkp`",
+    "Components.ContextMenu.ContextMenuFactory.PlayerMenuMaker.OnFightChallenge → `dkp`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "Le serveur gère déjà hph comme un défi (ChallengeDuelHandler, f2=1 dans les captures) et ignore f2 : une agression (f2=0) deviendrait aujourd'hui une proposition de duel. À traiter par le lot AL1.",
+   "avertissement": ""
+  },
+  {
+   "code": "lux",
+   "systeme": "arene",
+   "nom": "ArenaStateRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Ouverture des onglets Kolizéum, classement ou spectateur (vide).",
+   "champs": [],
+   "gestionnaires_client": [
+    "fff.bdyw (0x1a202d0)",
+    "fff.ccu (0x1a22700)",
+    "fff.csk (0x1a23160)"
+   ],
+   "ecrans": [
+    "Ladder.KoliLadderTabUI.OnEnable → `ddn`",
+    "Party.PvpArenaFightsUi.OnEnable → `ddn`",
+    "Roleplay.SpectatorUi.OnEnable → `ddn`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "ltd",
+   "systeme": "arene",
+   "nom": "ArenaStateResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Modes d'arène et leur état (OnArenaStateModeUpdate).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gczw",
+     "type": "liste<ltb>",
+     "detail": "ltb { 1: lsg, 2: lsz, 3: bool }",
+     "sens": "liste (ltb)"
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdzb (0x1a21170)",
+    "fff.clk (0x1a227c0)",
+    "fff.hja (0x1a250d0)"
+   ],
+   "ecrans": [
+    "`ciz` → Ladder.KoliLadderTabUI.OnArenaStateModeUpdate",
+    "`ciz` → Party.PvpArenaWindowHookHandler.OnArenaStateModeUpdated",
+    "`ciz` → Roleplay.SpectatorUi.OnArenaStateModeUpdate"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "Déjà envoyé par le serveur en réponse à lux (KoliseoHandler.SendModesAsync, Answer = racine 3) : confirme ArenaStateRequest → ArenaStateResponse.",
+   "avertissement": ""
+  },
+  {
+   "code": "lsm",
+   "systeme": "arene",
+   "nom": "(inscription en arène)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Bouton « Chercher un combat » : inscription au mode choisi.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gcxp",
+     "type": "lsg",
+     "detail": "énuméré lsg",
+     "sens": "mode d'arène (énuméré lsg : 1c1, 2c2, 3c3 supposé)"
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdyt (0x1a20010)",
+    "fff.dvs (0x1a23220)",
+    "fff.gzq (0x1a24ea0)"
+   ],
+   "ecrans": [
+    "Party.PvpArenaFightsUi.OnSearchFight → `ddl`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "Déjà géré par le serveur (KoliseoHandler, « s'inscrire en groupe »).",
+   "avertissement": ""
+  },
+  {
+   "code": "lsi",
+   "systeme": "arene",
+   "nom": "(réponse à une proposition)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Autre envoi de PvpArenaFightsUi.OnSearchFight (un entier long) ; le serveur ne le gère pas (sens à départager : désinscription ou recherche ciblée).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gcxc",
+     "type": "long",
+     "detail": "",
+     "sens": "entier long"
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdyu (0x1a20110)",
+    "fff.bqq (0x1a22450)",
+    "gie.bkii (0x1dfe2a0)"
+   ],
+   "ecrans": [
+    "Party.PvpArenaFightsUi.OnSearchFight → `ddm`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lsx",
+   "systeme": "arene",
+   "nom": "ArenaRegistrationStatusEvent",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "État d'inscription (fenêtre d'arène, groupe, recherche de donjon).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gcyt",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gcyu",
+     "type": "lsv",
+     "detail": "énuméré lsv",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "gcyv",
+     "type": "lsu",
+     "detail": "énuméré lsu",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "gcyw",
+     "type": "lsg",
+     "detail": "énuméré lsg",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdyy (0x1a209b0)"
+   ],
+   "ecrans": [
+    "`ciw` → Core.Services.UI.MainMenu.BannerMenu.bguj",
+    "`ciw` → GroupSearch.DungeonMatchmaking.DungeonMatchmaking.OnDungeonMatchmakingBannedUpdate",
+    "`ciw` → Party.PartyMemberHookHandler.OnArenaRegistrationStatusUpdate",
+    "`ciw` → Party.PvpArenaWindowHookHandler.OnArenaRegistrationStatusUpdate"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lsh",
+   "systeme": "arene",
+   "nom": "(proposition de combat)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Un combat est trouvé : proposition à accepter (OnArenaFightProposition).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gcww",
+     "type": "int",
+     "detail": "",
+     "sens": "entier"
+    },
+    {
+     "n": 2,
+     "propriete": "gcwx",
+     "type": "int",
+     "detail": "",
+     "sens": "entier (délai, supposé)"
+    },
+    {
+     "n": 3,
+     "propriete": "gcwy",
+     "type": "liste<long>",
+     "detail": "",
+     "sens": "id des combattants"
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdyz (0x1a20b10)",
+    "fff.crt (0x1a22c30)",
+    "fff.fbb (0x1a23ac0)"
+   ],
+   "ecrans": [
+    "`ciy` → Party.PvpArenaWindowHookHandler.OnArenaFightProposition"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "luy",
+   "systeme": "arene",
+   "nom": "(réponse à un combat trouvé)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Réponse du joueur à la proposition de combat (déjà gérée par le serveur : « répondre à un combat trouvé »).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdgl",
+     "type": "dict<string, string>",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gdgm",
+     "type": "bool",
+     "detail": "",
+     "sens": "accepte oui/non (supposé)"
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdyv (0x1a201f0)",
+    "gie.bkii (0x1dfe2a0)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "ltk",
+   "systeme": "arene",
+   "nom": "ArenaFighterStatusEvent",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "État d'un combattant inscrit (accepté, refusé…).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdap",
+     "type": "long",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gdaq",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "gdar",
+     "type": "lti",
+     "detail": "énuméré lti",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "gdas",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 5,
+     "propriete": "gdat",
+     "type": "long",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdzc (0x1a215e0)",
+    "fff.fjp (0x1a24300)",
+    "fff.jkf (0x1a26200)"
+   ],
+   "ecrans": [
+    "`ciw` → Core.Services.UI.MainMenu.BannerMenu.bguj",
+    "`ciw` → GroupSearch.DungeonMatchmaking.DungeonMatchmaking.OnDungeonMatchmakingBannedUpdate",
+    "`ciw` → Party.PartyMemberHookHandler.OnArenaRegistrationStatusUpdate",
+    "`ciw` → Party.PvpArenaWindowHookHandler.OnArenaRegistrationStatusUpdate",
+    "`cjb` → Party.PartyMemberHookHandler.OnArenaFighterStatusUpdate",
+    "`cjb` → Party.PvpArenaWindowHookHandler.OnArenaFighterStatusUpdate"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "Déjà poussé par le serveur (KoliseoHandler). L'étiquette « TitleListMessage » de Protocol/NetworkMessage.cs pour Ltk est fausse.",
+   "avertissement": ""
+  },
+  {
+   "code": "lty",
+   "systeme": "arene",
+   "nom": "ArenaUpdatePlayerInformationEvent",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Classement, ligue et victoires du joueur (OnArenaUpdateRank, UpdateUILeague, UpdateUIVictories). Déjà repéré par l'essai REA du 25/10.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gddd",
+     "type": "liste<ltw>",
+     "detail": "ltw { 1: lsg, 2: int, 3: int, 4: int, 5: int, 6: int, 7: int, 8: ltu, 9: ltr, 10: int }",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gdde",
+     "type": "string",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "gddf",
+     "type": "liste<ltw>",
+     "detail": "ltw { 1: lsg, 2: int, 3: int, 4: int, 5: int, 6: int, 7: int, 8: ltu, 9: ltr, 10: int }",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "gddg",
+     "type": "ltq",
+     "detail": "ltq { 1: liste<long>, 2: string, 3: bool, 4: string, 5: bool, 6: bool, 7: dict<string, string>, 8: long }",
+     "sens": ""
+    },
+    {
+     "n": 5,
+     "propriete": "gddh",
+     "type": "ltp",
+     "detail": "énuméré ltp",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fff.bdzd (0x1a21960)",
+    "fff.fbg (0x1a23ff0)",
+    "fff.jxi (0x1a269f0)"
+   ],
+   "ecrans": [
+    "`cja` → Core.Services.UI.MainMenu.BannerMenu.bgul",
+    "`cja` → Party.PvpArenaWindowHookHandler.OnArenaUpdateRank",
+    "`oa` → Party.PvpArenaFightsUi.UpdateUILeague",
+    "`oa` → Party.PvpArenaFightsUi.UpdateUIVictories"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "luw",
+   "systeme": "arene",
+   "nom": "SurrenderInfoResponse",
+   "statut_nom": "attesté",
+   "sens_reseau": "S→C",
+   "role": "Informations de la fenêtre d'abandon (vote refusé, abandon refusé).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdgb",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gdgc",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "gdgd",
+     "type": "lui",
+     "detail": "lui { 1: lue (oneof), 2: lud (oneof), 3: luf (oneof), 4: lua, 5: lug (oneof) }",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "gdge",
+     "type": "luu",
+     "detail": "luu { 1: lun (oneof), 2: lus (oneof), 3: luq (oneof), 4: lur (oneof), 5: luk (oneof) }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "flv.bgjw (0x1c23ac0)",
+    "flv.ert (0x1c240a0)",
+    "flv.lhf (0x1c24440)"
+   ],
+   "ecrans": [
+    "`gu` → Party.SurrenderPopupUi.InitSurrenderRefusedTooltip",
+    "`gu` → Party.SurrenderPopupUi.InitSurrenderVoteRefusedTooltip",
+    "`gu` → Party.SurrenderPopupUi.SetupUi"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "lsp",
+   "systeme": "arene",
+   "nom": "SurrenderVoteCastRequest",
+   "statut_nom": "probable",
+   "sens_reseau": "C→S",
+   "role": "Vote d'abandon (service du combat d'arène, booléen du vote).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gcxt",
+     "type": "lsn",
+     "detail": "énuméré lsn",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gcxu",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "flu.bgju (0x1c23390)",
+    "flu.lqe (0x1c234f0)",
+    "flu.ndx (0x1c235c0)"
+   ],
+   "ecrans": [],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "ltf",
+   "systeme": "arene",
+   "nom": "(demande d'abandon)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Bouton « quitter » du combat (EndTurnWidgetUI.OnLeaveClicked).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdad",
+     "type": "bool",
+     "detail": "",
+     "sens": "booléen"
+    }
+   ],
+   "gestionnaires_client": [
+    "flu.bgjt (0x1c23300)",
+    "flu.dij (0x1c23460)"
+   ],
+   "ecrans": [
+    "Fight.EndTurnWidgetUI.OnLeaveClicked → `dak`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "ltm",
+   "systeme": "arene",
+   "nom": "(abandon possible)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Débloque le bouton d'abandon (OnUnlockSurrender).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "gdbb",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "gdbc",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "gdbd",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "gdbe",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "flv.bgjv (0x1c23a00)",
+    "flv.cvn (0x1c23fe0)",
+    "flv.lad (0x1c24380)"
+   ],
+   "ecrans": [
+    "`bpc` → Fight.EndTurnWidgetUI.OnUnlockSurrender"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "iqu",
+   "systeme": "arene",
+   "nom": "(demande de classement Kolizéum)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Recherche dans le classement Kolizéum (KoliLadderTabUI.SendAskLadderSearch).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fqtj",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fqtl",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "fqtn",
+     "type": "lsg",
+     "detail": "énuméré lsg",
+     "sens": "mode d'arène (énuméré lsg, le même que lsm) : prouve le lien avec le Kolizéum"
+    },
+    {
+     "n": 4,
+     "propriete": "fqto",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "egd.xkp (0x166ddc0)"
+   ],
+   "ecrans": [
+    "Ladder.KoliLadderTabUI.SendAskLadderSearch → `cbp`"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "1": "int",
+    "2": "bool",
+    "3": "int",
+    "4": "bool"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "iqt",
+   "systeme": "arene",
+   "nom": "(lignes de classement)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Lignes de classement (iqx : id, rang, …) pour les onglets de classement, dont le Kolizéum.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fqtf",
+     "type": "liste<iqx>",
+     "detail": "iqx { 1: long, 2: int, 3: ipx, 4: int, 5: int, 6: int }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "egf.eai (0x1670810)",
+    "egf.xlh (0x16793f0)"
+   ],
+   "ecrans": [
+    "`cbv` → Ladder.BaseLadderTabUI`1.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.BasePointsLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.ExperienceLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.InfiniteDreamLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.KoliLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.RaidLadderTabUI.OnViewedLadderListDetailsUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "irc",
+   "systeme": "arene",
+   "nom": "(lignes de classement, deux listes)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Deux listes de lignes ird (deux ids longs + ipx) pour les onglets de classement ; pas propre au Kolizéum (à confirmer).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fqvj",
+     "type": "liste<ird>",
+     "detail": "ird { 1: long, 2: long, 3: ipx }",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fqvk",
+     "type": "liste<ird>",
+     "detail": "ird { 1: long, 2: long, 3: ipx }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "egf.box (0x1670510)",
+    "egf.hux (0x1672e70)",
+    "egf.kff (0x1673830)"
+   ],
+   "ecrans": [
+    "`cbv` → Ladder.BaseLadderTabUI`1.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.BasePointsLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.ExperienceLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.InfiniteDreamLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.KoliLadderTabUI.OnViewedLadderListDetailsUpdated",
+    "`cbv` → Ladder.RaidLadderTabUI.OnViewedLadderListDetailsUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jfv",
+   "systeme": "guilde",
+   "nom": "GuildMissionViewStartListeningRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Ouverture de l'onglet Missions : s'abonner aux mises à jour (1er des 4 envois de GuildMissions.OnEnable, REA).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftdz",
+     "type": "jft",
+     "detail": "jft { 1: int, 2: long, 3: liste<long>, 4: bool }",
+     "sens": "filtre de vue (jft : entier, long, liste de longs, booléen)"
+    }
+   ],
+   "gestionnaires_client": [
+    "ffr.befi (0x1a673d0)",
+    "ffr.btx (0x1a68b30)",
+    "ffr.jof (0x1a6c370)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissions.OnEnable → `dmh`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jfw",
+   "systeme": "guilde",
+   "nom": "GuildMissionViewStopListeningRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Fermeture de l'onglet Missions : se désabonner.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fted",
+     "type": "bool",
+     "detail": "",
+     "sens": "booléen"
+    }
+   ],
+   "gestionnaires_client": [
+    "ffr.befj (0x1a674a0)",
+    "ffr.hbj (0x1a6b3b0)",
+    "ffr.vx (0x1a6eb20)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissions.OnDisable → `dmi`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jfp",
+   "systeme": "guilde",
+   "nom": "GuildWeeklyRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Ouverture de la guilde ou des Missions : demande l'activité de la semaine (vide).",
+   "champs": [],
+   "gestionnaires_client": [
+    "ffr.bbu (0x1a65160)",
+    "ffr.befk (0x1a67570)",
+    "ffr.den (0x1a691c0)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissions.OnEnable → `dnw`",
+    "Social.Guild.GuildUI.OnEnable → `dnw`",
+    "UnityEngine.TextCore.Text.TextSettings.InitializeFontReferenceLookup → `dnw`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jeu",
+   "systeme": "guilde",
+   "nom": "GuildMissionPoolRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Ouverture des Missions : 3e envoi, vide (réserve de missions, supposé).",
+   "champs": [],
+   "gestionnaires_client": [
+    "ffr.befn (0x1a67810)",
+    "ffr.cap (0x1a68c00)",
+    "ffr.eul (0x1a6a470)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissions.OnEnable → `dme`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jga",
+   "systeme": "guilde",
+   "nom": "(demande à l'ouverture des Missions)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Ouverture des Missions : 4e envoi, vide (sens non établi).",
+   "champs": [],
+   "gestionnaires_client": [
+    "ffr.beft (0x1a67ee0)",
+    "ffr.bk (0x1a68850)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissions.OnEnable → `dma`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jeq",
+   "systeme": "guilde",
+   "nom": "GuildMissionRerollRequest",
+   "statut_nom": "attesté",
+   "sens_reseau": "C→S",
+   "role": "Relancer (remplacer) une mission.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fszw",
+     "type": "jeo",
+     "detail": "jeo { 1: liste<string>, 2: dict<bool, string>, 3: bool, 4: long, 5: int, 6: liste<int>, 7: long, 8: int, 9: string }",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fszx",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la mission"
+    }
+   ],
+   "gestionnaires_client": [
+    "ffr.befo (0x1a678e0)",
+    "ffr.lga (0x1a6d200)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissionCard.<UpdateRerollButtonState>b__41_1 → `dmf`",
+    "Social.Guild.GuildMissionCard.OnRerollMission → `dmf`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jej",
+   "systeme": "guilde",
+   "nom": "GuildMissionSubscribeUpdateRequest",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "S'inscrire à une mission ou s'en retirer.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fsyi",
+     "type": "bool",
+     "detail": "",
+     "sens": "inscrire oui/non"
+    },
+    {
+     "n": 2,
+     "propriete": "fsyj",
+     "type": "string",
+     "detail": "",
+     "sens": "id de la mission"
+    }
+   ],
+   "gestionnaires_client": [
+    "ffr.befp (0x1a679e0)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissionCard.OnSubscribeMission → `dmg`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jdx",
+   "systeme": "guilde",
+   "nom": "GuildMission",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Une mission mise à jour (carte de mission : objectif, inscrits).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fswi",
+     "type": "string",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fswj",
+     "type": "liste<jdv>",
+     "detail": "jdv { 1: bool, 2: string, 3: int, 4: string, 5: int, 6: bool, 7: lba, 8: long }",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "fswk",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "fswl",
+     "type": "jdu",
+     "detail": "jdu { 1: jds (oneof), 2: jdp (oneof), 3: jdm (oneof), 4: int }",
+     "sens": ""
+    },
+    {
+     "n": 5,
+     "propriete": "fswm",
+     "type": "string",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.beii (0x1a3a270)",
+    "jk.ecs (0x259e1f0)",
+    "jk.jdo (0x259eb80)",
+    "jdk.jdj.jdh.cceo (0x9095f0)",
+    "jed.jec.jea.ccjr (0x913c70)"
+   ],
+   "ecrans": [
+    "`buw` → Social.Guild.GuildMissions.OnGuildMissionUpdated",
+    "`jh` → Social.Guild.GuildMissionCard.<Init>b__28_0",
+    "`jh` → Social.Guild.GuildMissionSubscribersUi.CompareSubscribers",
+    "`jq` → Social.Guild.GuildMissionCard.Init",
+    "`jq` → Social.Guild.GuildMissionCard.UpdateObjective",
+    "`jq` → Social.Guild.GuildMissionCard.UpdateSubscribersCount"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jdb",
+   "systeme": "guilde",
+   "nom": "(réserve et semaine)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Met à jour l'activité de la semaine et la réserve de missions.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fstx",
+     "type": "jcz (oneof)",
+     "detail": "jcz vide",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fsty",
+     "type": "jcy (oneof)",
+     "detail": "jcy { 1: jgs, 2: jfl, 3: jdf, 4: string }",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "fstw",
+     "type": "liste<int>",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.beid (0x1a39330)"
+   ],
+   "ecrans": [
+    "`buu` → Social.Guild.GuildMissions.OnGuildWeeklyUpdated",
+    "`buu` → Social.Guild.GuildUI.OnGuildWeeklyUpdated",
+    "`buv` → Social.Guild.GuildMissions.OnGuildMissionPoolUpdated",
+    "`jn` → Components.Tooltips.Builder.GuildActivityTokenTooltipBuilder..ctor"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jei",
+   "systeme": "guilde",
+   "nom": "GuildMissionPoolResponse",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Réserve de missions (OnGuildMissionPoolUpdated).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fsyc",
+     "type": "jef (oneof)",
+     "detail": "jef { 1: jdf }",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fsyb",
+     "type": "liste<bool>",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "fsyd",
+     "type": "jeg (oneof)",
+     "detail": "jeg vide",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.behy (0x1a383d0)",
+    "fft.ijy (0x1a44750)",
+    "fft.nsp (0x1a49ad0)"
+   ],
+   "ecrans": [
+    "`buv` → Social.Guild.GuildMissions.OnGuildMissionPoolUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "jem fait la même chose : l'un est la réponse, l'autre GuildMissionUpdatePoolEvent, GuildMissionRerollResponse ou GuildMissionGeneratePoolResponse.",
+   "avertissement": ""
+  },
+  {
+   "code": "jem",
+   "systeme": "guilde",
+   "nom": "GuildMissionUpdatePoolEvent",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Réserve de missions mise à jour (OnGuildMissionPoolUpdated).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fsyz",
+     "type": "liste<long>",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fsza",
+     "type": "jdf",
+     "detail": "jdf { 1: jdd, 2: liste<jdx>, 3: int, 4: liste<jdx> }",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "fszb",
+     "type": "jek",
+     "detail": "jek { 1: liste<int>, 2: dict<bool, string>, 3: int, 4: string, 5: string, 6: long, 7: int, 8: dict<string, bool> }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.bco (0x1a30d30)",
+    "fft.behz (0x1a389a0)",
+    "fft.cbv (0x1a3dc80)"
+   ],
+   "ecrans": [
+    "`buv` → Social.Guild.GuildMissions.OnGuildMissionPoolUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jex",
+   "systeme": "guilde",
+   "nom": "(semaine de guilde)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Activité de la semaine (OnGuildWeeklyUpdated).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftap",
+     "type": "jfl",
+     "detail": "jfl { 1: int, 2: int, 3: int, 4: int, 5: int }",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftaq",
+     "type": "jfl",
+     "detail": "jfl { 1: int, 2: int, 3: int, 4: int, 5: int }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.behv (0x1a380f0)",
+    "fft.mvh (0x1a493e0)",
+    "fft.ts (0x1a4b960)"
+   ],
+   "ecrans": [
+    "`buu` → Social.Guild.GuildMissions.OnGuildWeeklyUpdated",
+    "`buu` → Social.Guild.GuildUI.OnGuildWeeklyUpdated",
+    "`jn` → Components.Tooltips.Builder.GuildActivityTokenTooltipBuilder..ctor"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jff",
+   "systeme": "guilde",
+   "nom": "GuildWeeklyResponse",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Activité de la semaine (OnGuildWeeklyUpdated) ; jfk et jex vont au même écran.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftbm",
+     "type": "jfd (oneof)",
+     "detail": "jfd vide",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftbn",
+     "type": "jfb (oneof)",
+     "detail": "jfb { 1: jfl }",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "ftbo",
+     "type": "jfc (oneof)",
+     "detail": "jfc vide",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.behu (0x1a37fd0)",
+    "fft.bpo (0x1a3d420)",
+    "fft.fwg (0x1a42c10)"
+   ],
+   "ecrans": [
+    "`buu` → Social.Guild.GuildMissions.OnGuildWeeklyUpdated",
+    "`buu` → Social.Guild.GuildUI.OnGuildWeeklyUpdated",
+    "`jn` → Components.Tooltips.Builder.GuildActivityTokenTooltipBuilder..ctor"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "Le serveur répond déjà jff à jfp (GuildHandler.BenefitsAsync), d'après les captures : appariement jfp → jff confirmé. Il l'envoie en racine 1 (Push) ; si c'est bien une Response, la racine 3 avec l'id de la demande serait plus juste (à vérifier sur capture).",
+   "avertissement": ""
+  },
+  {
+   "code": "jfk",
+   "systeme": "guilde",
+   "nom": "(semaine de guilde)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Activité de la semaine (OnGuildWeeklyUpdated).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftca",
+     "type": "jfh (oneof)",
+     "detail": "jfh { 1: jfl }",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftcb",
+     "type": "jfi (oneof)",
+     "detail": "jfi vide",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.behx (0x1a382d0)",
+    "fft.itw (0x1a450f0)",
+    "fft.tz (0x1a4ba50)"
+   ],
+   "ecrans": [
+    "`buu` → Social.Guild.GuildMissions.OnGuildWeeklyUpdated",
+    "`buu` → Social.Guild.GuildUI.OnGuildWeeklyUpdated",
+    "`jn` → Components.Tooltips.Builder.GuildActivityTokenTooltipBuilder..ctor"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jey",
+   "systeme": "guilde",
+   "nom": "(palier de la semaine suivante)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Enregistre le palier (GuildMissionTierOption.OnSaveTier).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftau",
+     "type": "int",
+     "detail": "",
+     "sens": "palier"
+    }
+   ],
+   "gestionnaires_client": [
+    "ffr.befl (0x1a67640)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissionTierOption.OnSaveTier → `dnu`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jez",
+   "systeme": "guilde",
+   "nom": "GuildUpdateNextWeeklyResponse",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Date de remise à zéro de la semaine (OnGuildWeeklyResetDateUpdated).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftay",
+     "type": "string",
+     "detail": "",
+     "sens": "date (texte)"
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.behw (0x1a381e0)",
+    "fft.dfi (0x1a3ea80)",
+    "fft.iot (0x1a44df0)"
+   ],
+   "ecrans": [
+    "`buy` → Social.Guild.GuildMissionRanksAndCategoriesOption.OnGuildWeeklyResetDateUpdated",
+    "`buy` → Social.Guild.GuildMissionTierOption.OnGuildWeeklyResetDateUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jew",
+   "systeme": "guilde",
+   "nom": "(demande de configuration)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Ouverture des options de missions (rangs, catégories, palier).",
+   "champs": [],
+   "gestionnaires_client": [
+    "ffr.befm (0x1a67740)",
+    "ffr.mcn (0x1a6da40)",
+    "fgb.ruq (0x1a76490)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissionRanksAndCategoriesOption.OnEnable → `dnv`",
+    "Social.Guild.GuildMissionTierOption.OnEnable → `dnv`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jgr",
+   "systeme": "guilde",
+   "nom": "(demande à l'ouverture des options)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Ouverture des options rangs/catégories (vide).",
+   "champs": [],
+   "gestionnaires_client": [
+    "ffr.befr (0x1a67cd0)",
+    "ffr.kfp (0x1a6c780)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissionRanksAndCategoriesOption.OnEnable → `dmb`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jgl",
+   "systeme": "guilde",
+   "nom": "GuildMissionConfigurationResponse",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Configuration des missions (OnGuildMissionConfigurationUpdated).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftfp",
+     "type": "jgj (oneof)",
+     "detail": "jgj vide",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftfq",
+     "type": "jgi (oneof)",
+     "detail": "jgi { 1: jgs }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.beif (0x1a39ab0)",
+    "fft.bhg (0x1a3c2f0)",
+    "fft.gwa (0x1a43a20)"
+   ],
+   "ecrans": [
+    "`bux` → Social.Guild.GuildMissionRanksAndCategoriesOption.OnGuildMissionConfigurationUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jgq",
+   "systeme": "guilde",
+   "nom": "GuildMissionConfigurationUpdateResponse",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Configuration après enregistrement (même écran).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftgd",
+     "type": "jgo (oneof)",
+     "detail": "jgo vide",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftgc",
+     "type": "jgo",
+     "detail": "jgo vide",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "ftge",
+     "type": "jgn (oneof)",
+     "detail": "jgn { 1: jgs }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.beie (0x1a399e0)",
+    "fft.hnd (0x1a44180)",
+    "fft.ixn (0x1a451f0)"
+   ],
+   "ecrans": [
+    "`bux` → Social.Guild.GuildMissionRanksAndCategoriesOption.OnGuildMissionConfigurationUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jgg",
+   "systeme": "guilde",
+   "nom": "GuildMissionConfigurationUpdateRequest",
+   "statut_nom": "probable",
+   "sens_reseau": "C→S",
+   "role": "Enregistrement des rangs et catégories (OnSave).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftfd",
+     "type": "jgs",
+     "detail": "jgs { 1: liste<int>, 2: liste<int> }",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftfe",
+     "type": "jge",
+     "detail": "énuméré jge",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "ffr.befs (0x1a67d60)",
+    "ffr.hkh (0x1a6b530)",
+    "ffr.hyt (0x1a6b8e0)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissionRanksAndCategoriesOption.OnSave → `dmc`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jet",
+   "systeme": "guilde",
+   "nom": "(enregistrement des options)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Second envoi du même OnSave (entiers + la même liste jgs).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftab",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftac",
+     "type": "jer",
+     "detail": "énuméré jer",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "ftad",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "ftae",
+     "type": "jgs",
+     "detail": "jgs { 1: liste<int>, 2: liste<int> }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "ffr.befq (0x1a67af0)",
+    "ffr.ese (0x1a6a1e0)",
+    "ffr.ftd (0x1a6aa90)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildMissionRanksAndCategoriesOption.OnSave → `dmd`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jfy",
+   "systeme": "guilde",
+   "nom": "(réclamer les récompenses de la semaine)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Bouton de la fenêtre des récompenses de la semaine (vide).",
+   "champs": [],
+   "gestionnaires_client": [
+    "ffr.befu (0x1a67fb0)"
+   ],
+   "ecrans": [
+    "Social.Guild.GuildWeeklyActivityRewardsUi.<BindUiElements>b__13_0 → `dlz`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jfz",
+   "systeme": "guilde",
+   "nom": "GuildWeeklyRewardsAvailableEvent",
+   "statut_nom": "probable",
+   "sens_reseau": "S→C",
+   "role": "Récompenses de la semaine disponibles (OnWeeklyRewardsUpdated).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftel",
+     "type": "jgb",
+     "detail": "jgb { 1: int, 2: liste<lfo> }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.beij (0x1a3a500)",
+    "fft.gvx (0x1a43960)",
+    "fft.obv (0x1a4a1e0)"
+   ],
+   "ecrans": [
+    "`bvh` → Social.Guild.GuildMissions.OnWeeklyRewardsUpdated",
+    "`bvh` → Social.Guild.GuildWeeklyActivityRewardsUi.OnWeeklyRewardsUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jgc",
+   "systeme": "guilde",
+   "nom": "(récompenses de la semaine)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Récompenses de la semaine (même écran que jfz, avec une liste d'ids).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "ftex",
+     "type": "liste<long>",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "ftey",
+     "type": "jgb",
+     "detail": "jgb { 1: int, 2: liste<lfo> }",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fft.beik (0x1a3a5c0)"
+   ],
+   "ecrans": [
+    "`bvh` → Social.Guild.GuildMissions.OnWeeklyRewardsUpdated",
+    "`bvh` → Social.Guild.GuildWeeklyActivityRewardsUi.OnWeeklyRewardsUpdated"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "ino",
+   "systeme": "compagnons",
+   "nom": "(compagnon d'un membre du groupe)",
+   "statut_nom": "déduit",
+   "sens_reseau": "S→C",
+   "role": "Mise à jour d'un compagnon dans le groupe (PartyMemberHookHandler.OnPartyCompanionMemberUpdate).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fqgt",
+     "type": "long",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fqgu",
+     "type": "lnk",
+     "detail": "lnk { 1: int, 2: int, 3: int, 4: int, 5: string, 6: int }",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "fqgv",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 4,
+     "propriete": "fqgx",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "ffl.bebs (0x19fca60)",
+    "ffl.lyw (0x1a0f3d0)"
+   ],
+   "ecrans": [
+    "`cfh` → GroupSearch.DungeonMatchmaking.DungeonMatchmaking.OnPartyJoin",
+    "`cfh` → InfiniteDream.InfiniteDreamBestiary.<OnEnable>b__33_0",
+    "`cfh` → Party.PartyDisplayWindowHookHandler.OnPartyMemberUpdate",
+    "`cfh` → Party.PvpArenaWindowHookHandler.OnPartyMemberUpdate",
+    "`cfh` → Social.Guild.Raids.RaidTrackingUI.OnPartyJoin",
+    "`cfi` → Party.PartyMemberHookHandler.OnPartyCompanionMemberUpdate"
+   ],
+   "ecart_proto_3_6_10_10": {
+    "1": "long",
+    "2": "lnk",
+    "3": "int",
+    "4": "bool"
+   },
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "ili",
+   "systeme": "compagnons",
+   "nom": "(exclure du groupe)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Menu d'un compagnon : exclure (CompanionMenuMaker.KickPlayer) ; message du groupe, commun aux joueurs.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fpzv",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fpzw",
+     "type": "long",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "ffd.bdyc (0x1a19ed0)",
+    "ffd.lpk (0x1a1e370)",
+    "fgr.fgp.bepj (0x1af08b0)"
+   ],
+   "ecrans": [
+    "Components.ContextMenu.ContextMenuFactory.CompanionMenuMaker.KickPlayer → `ddw`",
+    "Components.ContextMenu.ContextMenuFactory.PlayerMenuMaker.OnKickPlayer → `ddw`",
+    "Social.Guild.Raids.PartyRaidParticipant.InviteOrKick → `ddw`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "inq",
+   "systeme": "compagnons",
+   "nom": "(annuler une invitation)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Menu d'un compagnon : annuler l'invitation (message du groupe).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fqhf",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fqhg",
+     "type": "long",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 3,
+     "propriete": "fqhh",
+     "type": "bool",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "ffd.bdyb (0x1a19e20)",
+    "ffd.dfe (0x1a1bda0)",
+    "ffd.hmr (0x1a1ce00)"
+   ],
+   "ecrans": [
+    "Components.ContextMenu.ContextMenuFactory.CompanionMenuMaker.CancelPartyInvitation → `dds`",
+    "Components.ContextMenu.ContextMenuFactory.PlayerMenuMaker.OnCancelPartyInvitation → `dds`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "jzy",
+   "systeme": "compagnons",
+   "nom": "(échanger les places)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Menu d'un compagnon en préparation de combat : échanger les places (déjà connu du serveur : placement).",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fwho",
+     "type": "long",
+     "detail": "",
+     "sens": ""
+    },
+    {
+     "n": 2,
+     "propriete": "fwhp",
+     "type": "int",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "fju.bfuw (0x1b796d0)",
+    "fju.dhj (0x1b79ce0)",
+    "fju.gmh (0x1b7a050)"
+   ],
+   "ecrans": [
+    "Com.Ankama.HaapiAnkama.Api.LegalsApi.LegalMentionAsync → `czz`",
+    "Components.ContextMenu.ContextMenuFactory.CompanionMenuMaker.OnSwitchPlaces → `czz`",
+    "Components.ContextMenu.ContextMenuFactory.FighterAllyMenuMaker.OnSwitchPlaces → `czz`",
+    "Components.ContextMenu.ContextMenuFactory.PlayerMenuMaker.OnSwitchPlaces → `czz`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  },
+  {
+   "code": "kmw",
+   "systeme": "compagnons",
+   "nom": "(exclure du combat)",
+   "statut_nom": "déduit",
+   "sens_reseau": "C→S",
+   "role": "Menu d'un compagnon : OnKick.",
+   "champs": [
+    {
+     "n": 1,
+     "propriete": "fyga",
+     "type": "long",
+     "detail": "",
+     "sens": ""
+    }
+   ],
+   "gestionnaires_client": [
+    "eae.urp (0x1591df0)",
+    "fju.bfva (0x1b79990)",
+    "fju.cqq (0x1b79c30)"
+   ],
+   "ecrans": [
+    "Components.ContextMenu.ContextMenuFactory.CompanionMenuMaker.OnKick → `czv`",
+    "Components.ContextMenu.ContextMenuFactory.PlayerMenuMaker.OnKick → `czv`",
+    "Components.Hyperlink.HyperlinkShowAlliance.OnHyperlinkLeftClick → `ewz`",
+    "Components.Hyperlink.HyperlinkShowGuild.OnHyperlinkLeftClick → `ewz`",
+    "Core.Features.Fight.FightStates.State.FightState.bmhl → `fdz`",
+    "Core.Features.Fight.Spells.Buffs.Accumulated.BuffAggregate.blyr → `fdz`"
+   ],
+   "ecart_proto_3_6_10_10": null,
+   "note": "",
+   "avertissement": ""
+  }
+ ]
+}

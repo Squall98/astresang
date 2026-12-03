@@ -1,0 +1,266 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2195,
+    "nom": "Voir le Dark Vlad et mourir... ou pas",
+    "niveau": 40
+  },
+  "sources": {
+    "G1": {
+      "titre": "Voir le Dark Vlad et mourir... ou pas (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/voir-le-dark-vlad-et-mourir-ou-pas.md",
+      "url": "https://www.dofuspourlesnoobs.com/voir-le-dark-vlad-et-mourir-ou-pas.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6209,
+      "nom": "Chafer décati",
+      "role": "monstre",
+      "pv": [
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "sorts": [
+        5854
+      ]
+    },
+    {
+      "id": 6210,
+      "nom": "Archer décati",
+      "role": "monstre",
+      "pv": [
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "sorts": [
+        468,
+        469,
+        3772
+      ]
+    },
+    {
+      "id": 6211,
+      "nom": "Assassin décati",
+      "role": "monstre",
+      "pv": [
+        360,
+        360,
+        360,
+        360,
+        360
+      ],
+      "sorts": [
+        309,
+        5854,
+        8275
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "VLA-C1",
+      "nom": "Chafers du Dark Vlad",
+      "etape": 2851,
+      "objectifs": [
+        16306
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 51
+          }
+        ],
+        "pnj": 673,
+        "reponse": 53097,
+        "position": "[-5,17]",
+        "carte": 221249538
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [
+          1,
+          4,
+          9,
+          14
+        ],
+        "taille": "2 monstres par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6209
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 55
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6209,
+                "nom": "Chafer décati",
+                "nombre": 2
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6210,
+              6209
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 56
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6210,
+                "nom": "Archer décati",
+                "nombre": 1
+              },
+              {
+                "monstre": 6209,
+                "nom": "Chafer décati",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6211,
+              6209
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 57
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6211,
+                "nom": "Assassin décati",
+                "nombre": 1
+              },
+              {
+                "monstre": 6209,
+                "nom": "Chafer décati",
+                "nombre": 1
+              }
+            ],
+            "tour": 9,
+            "dans_tours": 5
+          },
+          {
+            "numero": 4,
+            "pool": [
+              6211,
+              6210
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 58
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6211,
+                "nom": "Assassin décati",
+                "nombre": 1
+              },
+              {
+                "monstre": 6210,
+                "nom": "Archer décati",
+                "nombre": 1
+              }
+            ],
+            "tour": 14,
+            "dans_tours": 5
+          }
+        ],
+        "regles": [
+          {
+            "id": "VLA-C1-V1",
+            "porteur": null,
+            "nom": "Quatre vagues",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Quatre vagues de deux chafers, délais successifs de 3, 5 et 5 tours.",
+            "parametres": {
+              "nombre_vagues": 4,
+              "monstres_par_vague": 2,
+              "tours": [
+                1,
+                4,
+                9,
+                14
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 55
+              },
+              {
+                "source": "G1",
+                "ligne": 56
+              },
+              {
+                "source": "G1",
+                "ligne": 57
+              },
+              {
+                "source": "G1",
+                "ligne": 58
+              }
+            ]
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 53
+        }
+      ],
+      "objectif_texte": "Affronter les chafers invoqués par le Iop sombre"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "dans 3 tours, dans 5 tours, dans 5 tours",
+      "fiche": "Tours 1, 4, 9, 14 ; délais ajoutés au tour de la vague précédente",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Avance si vague vidée et placements exacts non précisés. Calendrier relatif à confirmer en jeu."
+    },
+    {
+      "quoi": "Les blocs de sorts suivent les compositions mais leurs en-têtes sont absents ; attribution aux monstres non effectuée."
+    }
+  ]
+}

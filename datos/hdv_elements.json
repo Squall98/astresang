@@ -1,0 +1,327 @@
+{
+ "_commentaire": [
+  "Les hotels de vente du monde, element par element (etape D1b-129, INV-259).",
+  "Source : client 3.6.10.11. HintsDataRoot donne la famille de l'HDV de chaque carte ; l'element est celui dont le dessin est un panneau d'HDV.",
+  "preuve « marqueur » : seul panneau de la carte du marqueur ; « marqueur+enseigne » : deux panneaux en bord de carte, departages par l'enseigne ;",
+  "« interieur » : marqueur pose sur la porte, panneau dans l'interieur de memes coordonnees.",
+  "Le dessin seul ne suffit pas : a Brakmar cinq familles partagent le dessin 306023. Cette table passe avant le type mesure par dessin.",
+  "type : 313 ressources, 314 equipements, 315 consommables, 318 runes, 319 creatures, 320 ames, 381 cosmetiques."
+ ],
+ "elements": [
+  {
+   "element": 515219,
+   "gfx": 63456,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [191102976]
+  },
+  {
+   "element": 515220,
+   "gfx": 63454,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [191104004]
+  },
+  {
+   "element": 515221,
+   "gfx": 63455,
+   "type": 314,
+   "preuve": "marqueur",
+   "cartes": [191106052]
+  },
+  {
+   "element": 515278,
+   "gfx": 63472,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [54172456]
+  },
+  {
+   "element": 515279,
+   "gfx": 63474,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [54173481]
+  },
+  {
+   "element": 515280,
+   "gfx": 63473,
+   "type": 314,
+   "preuve": "marqueur",
+   "cartes": [54172968, 54173480]
+  },
+  {
+   "element": 515281,
+   "gfx": 63492,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [90707714, 90707715]
+  },
+  {
+   "element": 515282,
+   "gfx": 63494,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [95424516]
+  },
+  {
+   "element": 515283,
+   "gfx": 63493,
+   "type": 314,
+   "preuve": "marqueur",
+   "cartes": [90702848, 90702849]
+  },
+  {
+   "element": 515297,
+   "gfx": 63484,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [154641, 155153]
+  },
+  {
+   "element": 515298,
+   "gfx": 63482,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [154643, 155155]
+  },
+  {
+   "element": 515299,
+   "gfx": 63483,
+   "type": 314,
+   "preuve": "marqueur",
+   "cartes": [154132, 154644]
+  },
+  {
+   "element": 515300,
+   "gfx": 63477,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [73400322, 73400834]
+  },
+  {
+   "element": 515301,
+   "gfx": 63479,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [73400321, 73400833]
+  },
+  {
+   "element": 515302,
+   "gfx": 63478,
+   "type": 314,
+   "preuve": "marqueur",
+   "cartes": [73400320, 73531904]
+  },
+  {
+   "element": 515303,
+   "gfx": 63528,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [153879299, 153879811]
+  },
+  {
+   "element": 519795,
+   "gfx": 66617,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [206307843, 206308355]
+  },
+  {
+   "element": 519824,
+   "gfx": 66557,
+   "type": 314,
+   "preuve": "marqueur+enseigne",
+   "cartes": [206307330, 206438914]
+  },
+  {
+   "element": 519826,
+   "gfx": 66612,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [206308354, 206308866]
+  },
+  {
+   "element": 520442,
+   "gfx": 67181,
+   "type": 318,
+   "preuve": "marqueur",
+   "cartes": [206439426]
+  },
+  {
+   "element": 520518,
+   "gfx": 67192,
+   "type": 318,
+   "preuve": "marqueur",
+   "cartes": [90703617]
+  },
+  {
+   "element": 520565,
+   "gfx": 259584,
+   "type": 318,
+   "preuve": "marqueur",
+   "cartes": [54530067]
+  },
+  {
+   "element": 522691,
+   "gfx": 69398,
+   "type": 314,
+   "preuve": "marqueur",
+   "cartes": [212600325, 212600837]
+  },
+  {
+   "element": 522692,
+   "gfx": 260018,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [212600839]
+  },
+  {
+   "element": 522693,
+   "gfx": 69396,
+   "type": 318,
+   "preuve": "marqueur",
+   "cartes": [212601859]
+  },
+  {
+   "element": 522694,
+   "gfx": 69399,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [212601350]
+  },
+  {
+   "element": 522695,
+   "gfx": 69397,
+   "type": 319,
+   "preuve": "marqueur",
+   "cartes": [212601345, 212601857]
+  },
+  {
+   "element": 522696,
+   "gfx": 69400,
+   "type": 320,
+   "preuve": "marqueur",
+   "cartes": [220200961]
+  },
+  {
+   "element": 523705,
+   "gfx": 304640,
+   "type": 381,
+   "preuve": "interieur",
+   "cartes": [214697994]
+  },
+  {
+   "element": 523752,
+   "gfx": 70438,
+   "type": 381,
+   "preuve": "interieur",
+   "cartes": [217064452]
+  },
+  {
+   "element": 523902,
+   "gfx": 304467,
+   "type": 320,
+   "preuve": "marqueur",
+   "cartes": [219677441]
+  },
+  {
+   "element": 535580,
+   "gfx": 306023,
+   "type": 313,
+   "preuve": "marqueur",
+   "cartes": [212861952, 212862209, 212862464, 212862721]
+  },
+  {
+   "element": 535621,
+   "gfx": 306023,
+   "type": 314,
+   "preuve": "marqueur",
+   "cartes": [212860930]
+  },
+  {
+   "element": 535623,
+   "gfx": 306023,
+   "type": 315,
+   "preuve": "marqueur",
+   "cartes": [212863491, 212864003]
+  },
+  {
+   "element": 535624,
+   "gfx": 306023,
+   "type": 318,
+   "preuve": "marqueur",
+   "cartes": [212861957]
+  },
+  {
+   "element": 535625,
+   "gfx": 306023,
+   "type": 319,
+   "preuve": "marqueur",
+   "cartes": [212862469]
+  },
+  {
+   "element": 537303,
+   "gfx": 3063406,
+   "type": 381,
+   "preuve": "interieur",
+   "cartes": [192417794]
+  },
+  {
+   "element": 538514,
+   "gfx": 74989,
+   "type": 319,
+   "preuve": "marqueur",
+   "cartes": [90704643, 90705155]
+  },
+  {
+   "element": 538515,
+   "gfx": 74988,
+   "type": 381,
+   "preuve": "interieur",
+   "cartes": [91750927]
+  },
+  {
+   "element": 538583,
+   "gfx": 74990,
+   "type": 319,
+   "preuve": "marqueur",
+   "cartes": [54170402, 54170914]
+  },
+  {
+   "element": 538587,
+   "gfx": 63033,
+   "type": 381,
+   "preuve": "interieur",
+   "cartes": [54658069]
+  },
+  {
+   "element": 538695,
+   "gfx": 74994,
+   "type": 319,
+   "preuve": "marqueur+enseigne",
+   "cartes": [206307330, 206438914]
+  },
+  {
+   "element": 538710,
+   "gfx": 63033,
+   "type": 319,
+   "preuve": "marqueur",
+   "cartes": [188744199, 188744711]
+  },
+  {
+   "element": 538724,
+   "gfx": 74994,
+   "type": 381,
+   "preuve": "interieur",
+   "cartes": [207625216]
+  },
+  {
+   "element": 540827,
+   "gfx": 132000,
+   "type": 319,
+   "preuve": "marqueur",
+   "cartes": [73532416, 73532928]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "_note": "Phrases de la banque (Astresang, étapes D1b-14 et D1b-71). {0} : le prix d'ouverture en kamas. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "ouverture.pas_assez": "Ouvrir votre coffre coûte {0} kamas et vous n'en avez pas assez."
+  },
+  "es": {
+    "ouverture.pas_assez": "Abrir tu cofre cuesta {0} kamas y no tienes bastantes."
+  },
+  "en": {
+    "ouverture.pas_assez": "Opening your bank costs {0} kamas and you do not have enough."
+  }
+}

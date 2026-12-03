@@ -1,0 +1,7 @@
+// Zéro sortie : les seuls hôtes Internet que le serveur peut contacter en HTTP.
+// Cette machine (127.0.0.1, ::1, localhost) passe toujours. Tout autre hôte est refusé avant toute connexion
+// (journal « [Sorties] »). « *.domaine » autorise un domaine entier.
+// Livraison : liste vide, aucun Discord ni service en ligne. Pour brancher le vôtre, ajoutez par ex. "discord.com".
+{
+  "autorises": []
+}

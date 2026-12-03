@@ -1,0 +1,974 @@
+{
+  "format": "meca-donjon/0.1",
+  "donjon": {
+    "id_donjon": 76,
+    "id_world_db": 76,
+    "nom": "Palais du roi Nidas",
+    "nom_world_db": "Palacio del Rey Nidas",
+    "niveau": 200,
+    "sous_zone": 825,
+    "entree": [
+      -5,
+      -5
+    ],
+    "boss": [
+      3648
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+      {
+        "position": 0,
+        "map": 129500160
+      }
+    ]
+  },
+  "sources": {
+    "G1": {
+      "titre": "Palais du roi Nidas (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/donjons/palais-du-roi-nidas.md",
+      "url": "https://www.dofuspourlesnoobs.com/palais-du-roi-nidas.html",
+      "remarque": "images non exportées : en-têtes des monstres, tableau des vagues, icônes des modificateurs"
+    }
+  },
+  "monstres": [
+    {
+      "id": 3648,
+      "nom": "Roi Nidas",
+      "role": "boss",
+      "pv": [
+        15000,
+        17000,
+        19000,
+        20000,
+        22000,
+        22000
+      ],
+      "sorts": [
+        4488,
+        4491,
+        4494,
+        4490
+      ],
+      "ia": {
+        "type": "agressive",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 112
+          }
+        ]
+      }
+    },
+    {
+      "id": 3649,
+      "nom": "Boubourse",
+      "role": "objet_de_combat",
+      "pv": [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ],
+      "sorts": [],
+      "passif": {
+        "sort": 4484,
+        "nom": "Bolsazo (es)",
+        "role": "à la mort (X) lance 4512 Cambio de Campo, qui réinvoque une Boubourse (3650 ou 3649) selon le camp",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 3650,
+      "nom": "Boubourse",
+      "role": "objet_de_combat",
+      "pv": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "sorts": [],
+      "passif": {
+        "sort": 4482,
+        "nom": "Bolsazo (es)",
+        "role": "Lourd, Insoignable ; au début de chaque tour (TB) lance 4481 Cadeau Empoisonné ; seuil géré par 4604",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 3653,
+      "nom": "Kamasterisk",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6200,
+        6300,
+        6500,
+        6600
+      ],
+      "sorts": [
+        4515,
+        4516
+      ],
+      "ia": {
+        "type": "agressive",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 79
+          }
+        ]
+      },
+      "passif": {
+        "sort": 4514,
+        "nom": "Portutatiz (es)",
+        "role": "au début du tour (TB) lance 4513 : Partoutatice",
+        "source": "grades[].startingSpellId"
+      }
+    },
+    {
+      "id": 3654,
+      "nom": "Barbétoal",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6200,
+        6300,
+        6500,
+        6600
+      ],
+      "sorts": [
+        4517,
+        4518
+      ],
+      "ia": {
+        "type": "agressive",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 71
+          }
+        ]
+      }
+    },
+    {
+      "id": 3655,
+      "nom": "Lévitrof",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6200,
+        6300,
+        6500,
+        6600
+      ],
+      "sorts": [
+        4521,
+        4522
+      ],
+      "ia": {
+        "type": "fuyarde",
+        "detail": "recule s'il est bloqué",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 86
+          }
+        ]
+      }
+    },
+    {
+      "id": 3656,
+      "nom": "Paspartou",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6200,
+        6300,
+        6500,
+        6600
+      ],
+      "sorts": [
+        4524,
+        4525,
+        4527
+      ],
+      "ia": {
+        "type": "fuyarde",
+        "detail": "ne joue pas s'il est taclé (sorts à 2 PO minimum)",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 94
+          },
+          {
+            "source": "G1",
+            "ligne": 96
+          }
+        ]
+      }
+    },
+    {
+      "id": 3657,
+      "nom": "Piloztère",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6200,
+        6300,
+        6500,
+        6600
+      ],
+      "sorts": [
+        4530,
+        4531
+      ],
+      "ia": {
+        "type": "agressive",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 102
+          }
+        ]
+      },
+      "passif": {
+        "sort": 4529,
+        "nom": "Austeridad (es)",
+        "role": "sur dégâts subis (D) lance 4528 : Austérité",
+        "source": "grades[].startingSpellId"
+      }
+    }
+  ],
+  "vagues": {
+    "nombre": 5,
+    "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+    ],
+    "taille": "1 monstre par combattant ; la vague 1 compte le boss (boss + 3 monstres à 4 joueurs)",
+    "reapparition": "sur les cases de départ des monstres ; les nouveaux jouent en fin de timeline",
+    "liste": [
+      {
+        "numero": 1,
+        "tour": 1,
+        "pv_pourcent": 100,
+        "avec_boss": true,
+        "pool": [
+          3653,
+          3654,
+          3655,
+          3656,
+          3657
+        ]
+      },
+      {
+        "numero": 2,
+        "tour": 6,
+        "pv_pourcent": 75,
+        "pool": [
+          3653,
+          3654,
+          3655,
+          3656,
+          3657
+        ]
+      },
+      {
+        "numero": 3,
+        "tour": 11,
+        "pv_pourcent": 75,
+        "pool": [
+          3653,
+          3654,
+          3655,
+          3656,
+          3657
+        ]
+      },
+      {
+        "numero": 4,
+        "tour": 16,
+        "pv_pourcent": 75,
+        "pool": [
+          3653,
+          3654,
+          3655,
+          3656,
+          3657
+        ]
+      },
+      {
+        "numero": 5,
+        "tour": 21,
+        "pv_pourcent": 75,
+        "pool": [
+          3653,
+          3654,
+          3655,
+          3656,
+          3657
+        ]
+      }
+    ],
+    "regles": [
+      {
+        "id": "NID-V1",
+        "porteur": null,
+        "nom": "Calendrier des vagues",
+        "declencheur": {
+          "type": "tour_global",
+          "tours": [
+            1,
+            6,
+            11,
+            16,
+            21
+          ],
+          "tous_les": 5,
+          "a_partir_du_tour": 1
+        },
+        "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 131
+          }
+        ],
+        "parametres": {
+          "nombre_vagues": 5,
+          "tours": [
+            1,
+            6,
+            11,
+            16,
+            21
+          ],
+          "intervalle_tours": 5
+        }
+      },
+      {
+        "id": "NID-V2",
+        "porteur": null,
+        "nom": "Vague suivante en avance",
+        "declencheur": {
+          "type": "vague_videe"
+        },
+        "effet": "Si tous les monstres d'une vague meurent avant l'échéance, la vague suivante arrive tout de suite.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 51
+          }
+        ],
+        "parametres": {
+          "avance_si_vague_videe": true
+        }
+      },
+      {
+        "id": "NID-V3",
+        "porteur": null,
+        "nom": "Taille des vagues et place du boss",
+        "declencheur": {
+          "type": "debut_combat"
+        },
+        "effet": "Vague 1 : le boss + (combattants - 1) monstres ; vagues suivantes : autant de monstres que de combattants.",
+        "parametres": {
+          "monstres_par_vague": "nombre de combattants",
+          "boss_vague": 1
+        },
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 51
+          },
+          {
+            "source": "G1",
+            "ligne": 51
+          }
+        ]
+      },
+      {
+        "id": "NID-V4",
+        "porteur": null,
+        "nom": "Invulnérabilité à l'arrivée",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "arrivée d'une vague (vagues 2 à 5)"
+        },
+        "effet": "Les monstres d'une nouvelle vague sont invulnérables jusqu'à la fin de leur premier tour.",
+        "etats": [
+          {
+            "id": 56,
+            "nom": "Invulnérable"
+          }
+        ],
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 131
+          },
+          {
+            "source": "G1",
+            "ligne": 51
+          }
+        ],
+        "parametres": {
+          "invulnerable_a_l_arrivee": true
+        }
+      },
+      {
+        "id": "NID-V5",
+        "porteur": null,
+        "nom": "PV réduits dès la vague 2",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "vagues 2 à 5"
+        },
+        "effet": "Les monstres des vagues 2 à 5 ont 25 % de PV en moins (6 600 → 4 950).",
+        "parametres": {
+          "pv_pourcent_des_vague": {
+            "a_partir_de": 2,
+            "pv_pourcent": 75
+          }
+        },
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 131
+          }
+        ]
+      },
+      {
+        "id": "NID-V6",
+        "porteur": null,
+        "nom": "Placement et ordre de jeu des vagues",
+        "declencheur": {
+          "type": "tour_global",
+          "detail": "Arrivée d’une nouvelle vague."
+        },
+        "effet": "Les vagues apparaissent sur les cases de départ des monstres ; s'il reste des monstres, les nouveaux jouent en fin de timeline.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 129
+          },
+          {
+            "source": "G1",
+            "ligne": 129
+          }
+        ],
+        "parametres": {}
+      }
+    ]
+  },
+  "mecaniques": [
+    {
+      "id": "NID-01",
+      "porteur": 3648,
+      "nom": "Confusion → état Zizanie",
+      "declencheur": {
+        "type": "sort_lance",
+        "sort": 4490
+      },
+      "effet": "500 air en cercle 2 + état Zizanie ; au tour suivant du Nidas, chaque personnage sous Zizanie frappe autour de lui (cercle 2) et retire 2 tours d'effets aux cibles touchées.",
+      "etats": [
+        {
+          "id": null,
+          "nom": "Zizanie"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 4489,
+          "nom": "Cizaña (es)",
+          "role": "sous-sort de Confusion : dégâts air en cercle 2 + durée des effets -2",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Ne laisser aucun allié à 2 PO d'un personnage sous Zizanie au tour suivant du Nidas.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 108
+        },
+        {
+          "source": "G1",
+          "ligne": 114
+        }
+      ]
+    },
+    {
+      "id": "NID-02",
+      "porteur": 3648,
+      "nom": "Mon Précieux (échange avec la Boubourse)",
+      "declencheur": {
+        "type": "tour_global",
+        "a_partir_du_tour": 3,
+        "tous_les": 2,
+        "detail": "relance 2 tours, délai initial"
+      },
+      "effet": "Le Nidas échange sa place avec la Boubourse jusqu'à 10 PO sans ligne de vue.",
+      "world_db": [
+        {
+          "sort": 4494,
+          "nom": "Mon précieux",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 110
+        }
+      ]
+    },
+    {
+      "id": "NID-03",
+      "porteur": 3648,
+      "nom": "Attrape-mutin : délai initial",
+      "declencheur": {
+        "type": "tour_global",
+        "a_partir_du_tour": 2
+      },
+      "effet": "Attire de 6 cases et échange de position ; utilisable à partir du 2e tour du Nidas.",
+      "world_db": [
+        {
+          "sort": 4491,
+          "nom": "Attrape-Mutin",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 107
+        }
+      ]
+    },
+    {
+      "id": "NID-04",
+      "porteur": 3649,
+      "nom": "Boubourse : placement et initiative",
+      "declencheur": {
+        "type": "debut_combat"
+      },
+      "effet": "La Boubourse commence au contact du Roi Nidas ; ce n'est pas une invocation et elle joue en dernier.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 117
+        },
+        {
+          "source": "G1",
+          "ligne": 118
+        }
+      ]
+    },
+    {
+      "id": "NID-05",
+      "porteur": 3649,
+      "nom": "Boubourse : changement de camp",
+      "declencheur": {
+        "type": "seuil_pv",
+        "seuil": "1 PV"
+      },
+      "effet": "À 1 PV, la Boubourse passe dans le camp des joueurs pour 2 tours, puis revient au contact du Roi Nidas dans le camp adverse.",
+      "parametres": {
+        "duree_tours": 2
+      },
+      "world_db": [
+        {
+          "sort": 4484,
+          "nom": "Bolsazo (es)",
+          "role": "passif de la Boubourse 3649 : à la mort (X) lance 4512",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 4512,
+          "nom": "Cambio de Campo (es)",
+          "role": "lance 4478 / 4479 / 4480 (Robo de Bobolsa) : réinvoque la Boubourse 3650 ou 3649",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 4604,
+          "nom": "Comprobación de Bolsa (es)",
+          "role": "passif de 3650 : seuil (TR4604), Invulnérable, états 7001 / 7002 en cycle : probablement les 2 tours",
+          "certitude": "probable"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 119
+        },
+        {
+          "source": "G1",
+          "ligne": 120
+        }
+      ]
+    },
+    {
+      "id": "NID-06",
+      "porteur": 3649,
+      "nom": "Boubourse : Cadeau Empoisonné",
+      "declencheur": {
+        "type": "debut_tour_porteur",
+        "code_world_db": "TB",
+        "detail": "à chaque début de tour de la Boubourse (donnée world.db, le guide ne le dit pas)"
+      },
+      "effet": "Camp ennemi : +200 puissance et +30 % critique aux monstres, +300 puissance et +50 % critique au Nidas. Camp allié : 500 de bouclier aux alliés (hors invocations), -2 tours d'effets sur la bourse, tue les invocations au contact de la cible.",
+      "world_db": [
+        {
+          "sort": 4482,
+          "nom": "Bolsazo (es)",
+          "role": "passif de la Boubourse 3650 : au début de chaque tour (TB) lance 4481",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 4481,
+          "nom": "Regalo Envenenado (es)",
+          "role": "mêmes valeurs que le guide : 200/300 puissance, 30/50 % critique (cible F3648 = Roi Nidas), 500 bouclier, -2 tours d'effets, tue l'invocation",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 122
+        },
+        {
+          "source": "G1",
+          "ligne": 124
+        }
+      ]
+    },
+    {
+      "id": "NID-07",
+      "porteur": 3653,
+      "nom": "Kamasterisk : Partoutatice (passif)",
+      "declencheur": {
+        "type": "debut_tour_porteur",
+        "code_world_db": "TB"
+      },
+      "effet": "Au début de son tour : état Pesanteur 1 tour aux cibles à 4 PO ou moins ; les cibles en ligne (4 PO) sont attirées vers lui.",
+      "etats": [
+        {
+          "id": 7,
+          "nom": "Pesanteur"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 4514,
+          "nom": "Portutatiz (es)",
+          "role": "passif de départ du Kamasterisk (startingSpellId) : au début du tour (effet 793, TB) lance 4513",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 4513,
+          "nom": "Portutatiz (es)",
+          "role": "attire de 3 cases (zone 4) + Pesanteur 1 tour",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Rester hors des lignes à 4 PO du Kamasterisk au début de son tour.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 77
+        },
+        {
+          "source": "G1",
+          "ligne": 77
+        }
+      ]
+    },
+    {
+      "id": "NID-08",
+      "porteur": 3653,
+      "nom": "Kamasterisk : Clignotement (comportement)",
+      "declencheur": {
+        "type": "sort_lance",
+        "sort": 4515
+      },
+      "effet": "Téléportation à 3 PO puis frappe air en cercle 2 ; ne le lance plus s'il a déjà utilisé des PM (règle d'IA).",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 76
+        }
+      ]
+    },
+    {
+      "id": "NID-09",
+      "porteur": 3654,
+      "nom": "Barbétoal : Barbe à trucs cumulative",
+      "declencheur": {
+        "type": "sort_lance",
+        "sort": 4517
+      },
+      "effet": "Chaque lancer augmente de 15 les dommages de base du sort (≈ +150 en pratique).",
+      "parametres": {
+        "bonus_par_lancer": 15
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 68
+        }
+      ]
+    },
+    {
+      "id": "NID-10",
+      "porteur": 3654,
+      "nom": "Barbétoal : Super saillant",
+      "declencheur": {
+        "type": "tour_global",
+        "a_partir_du_tour": 3,
+        "tous_les": 2,
+        "detail": "3e tour du monstre, puis tous les 2 tours"
+      },
+      "effet": "Au tour suivant le lancer : +2 PM, +300 puissance, état Intaclable 1 tour.",
+      "etats": [
+        {
+          "id": 96,
+          "nom": "Intaclable"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 4518,
+          "nom": "Super saillant",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 69
+        }
+      ]
+    },
+    {
+      "id": "NID-11",
+      "porteur": 3655,
+      "nom": "Lévitrof : Reflets placides (mort différée)",
+      "declencheur": {
+        "type": "sort_lance",
+        "sort": 4521
+      },
+      "effet": "La cible doit frapper le Lévitrof avant le prochain tour du Lévitrof, sinon elle meurt à son tour. Le premier qui le frappe (dégâts directs, pas les poisons) échange sa place avec lui ; l'état ne part que si c'est la cible. L'état part aussi à la mort du Lévitrof.",
+      "world_db": [
+        {
+          "sort": 4521,
+          "nom": "Reflets Placides",
+          "role": "tue la cible ; sur dégâts subis (D) lance 4520",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 4520,
+          "nom": "Reflejos Plácidos (es)",
+          "role": "échange de place + retire les effets de 4521",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Tuer le Lévitrof avant son tour, ou le faire frapper en premier par le personnage ciblé.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 84
+        },
+        {
+          "source": "G1",
+          "ligne": 84
+        },
+        {
+          "source": "G1",
+          "ligne": 84
+        }
+      ]
+    },
+    {
+      "id": "NID-12",
+      "porteur": 3656,
+      "nom": "Paspartou : Clémence (invulnérabilité)",
+      "declencheur": {
+        "type": "sort_lance",
+        "sort": 4524
+      },
+      "effet": "400 eau ; les entités au contact de la cible deviennent invulnérables 1 tour. world.db : l'état 56 va aux ALLIÉS du lanceur (les monstres), ce que le guide dit avec « uniquement ennemies » (ennemies des joueurs).",
+      "etats": [
+        {
+          "id": 56,
+          "nom": "Invulnérable"
+        }
+      ],
+      "world_db": [
+        {
+          "sort": 4524,
+          "nom": "Clémence",
+          "role": "état 56, cible 'a' (alliés du lanceur), durée 1",
+          "certitude": "sûr"
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 90
+        }
+      ]
+    },
+    {
+      "id": "NID-13",
+      "porteur": 3657,
+      "nom": "Piloztère : Austérité (passif)",
+      "declencheur": {
+        "type": "subit_degats",
+        "code_world_db": "D"
+      },
+      "effet": "Quand il est frappé, donne 1 000 de bouclier pour 1 tour à tout ce qui est entre 1 et 2 PO (alliés comme ennemis). Pas de bouclier après sa mort.",
+      "world_db": [
+        {
+          "sort": 4529,
+          "nom": "Austeridad (es)",
+          "role": "passif de départ du Piloztère (startingSpellId) : sur dégâts subis (D) lance 4528",
+          "certitude": "sûr"
+        },
+        {
+          "sort": 4528,
+          "nom": "Austeridad (es)",
+          "role": "1 000 de bouclier, cercle 2, 1 tour",
+          "certitude": "sûr"
+        }
+      ],
+      "comment_jouer": "Éviter les sorts de zone, le focus seul ; on peut l'achever en zone.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 98
+        },
+        {
+          "source": "G1",
+          "ligne": 102
+        }
+      ]
+    },
+    {
+      "id": "NID-14",
+      "porteur": null,
+      "nom": "Modificateurs de la dimension",
+      "declencheur": {
+        "type": "permanent"
+      },
+      "effet": "10 modificateurs par dimension ; le modificateur change quand le donjon niveau 200 de la zone (le Roi Nidas) est terminé. La liste n'est pas dans l'export.",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 55
+        },
+        {
+          "source": "G1",
+          "ligne": 55
+        }
+      ]
+    }
+  ],
+  "succes": [
+    {
+      "nom": "Premier",
+      "condition": "Roi Nidas achevé en premier",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 143
+        }
+      ]
+    },
+    {
+      "nom": "Statue",
+      "condition": "finir chaque tour sur sa case de départ",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 154
+        }
+      ]
+    },
+    {
+      "nom": "Pingrerie (spécial)",
+      "condition": "frapper uniquement en ligne ou en diagonale de sa cible",
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 159
+        }
+      ]
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "PV du Roi Nidas",
+      "guide": "15 000 à 22 000 selon le nombre de personnages",
+      "donnees": "grades 1→6 : 15 000 → 22 000",
+      "accord": true
+    },
+    {
+      "quoi": "PV des monstres (vague 1)",
+      "guide": "6 600",
+      "donnees": "grades 1→5 : 6 000 → 6 600 (le guide donne le grade max)",
+      "accord": true
+    },
+    {
+      "quoi": "Cadeau Empoisonné",
+      "guide": "200/300 puissance, 30/50 % critique, 500 bouclier",
+      "donnees": "sort 4481 : mêmes valeurs",
+      "accord": true
+    },
+    {
+      "quoi": "Zizanie",
+      "guide": "retire 2 tours d'effets, cercle 2",
+      "donnees": "sort 4489 : effet 1075 « durée des effets -2 », zone cercle 2",
+      "accord": true
+    },
+    {
+      "quoi": "Partoutatice",
+      "guide": "attire « au corps à corps »",
+      "donnees": "sort 4513 : attire de 3 cases",
+      "accord": false
+    },
+    {
+      "quoi": "Fréquence de Cadeau Empoisonné",
+      "guide": "non dite",
+      "donnees": "passif 4482 de la Boubourse 3650 : à chaque début de tour (TB)",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Quels monstres composent chaque vague (tirage ? ordre fixe ?)",
+      "consequence": "le tableau récapitulatif du guide est une image non exportée ; à défaut, tirage dans le pool"
+    },
+    {
+      "quoi": "Liste et effets des 10 modificateurs de dimension",
+      "consequence": "icônes non exportées"
+    },
+    {
+      "quoi": "Ce que fait Mon Précieux quand la Boubourse est dans le camp des joueurs",
+      "consequence": "à tester en jeu officiel ou laisser tel quel"
+    },
+    {
+      "quoi": "Identifiant de l'état Zizanie",
+      "consequence": "le sous-sort 4489 ne pose pas d'état : la « Zizanie » est un effet différé, à coder (déclencheur = tour suivant du Nidas)"
+    },
+    {
+      "quoi": "Taille des vagues à plus de 4 joueurs au-delà de la vague 1",
+      "consequence": "« même nombre que de combattants » : on suppose que les invocations ne comptent pas"
+    }
+  ]
+}

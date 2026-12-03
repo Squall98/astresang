@@ -1,0 +1,39 @@
+{
+  "_note": "Phrases du chat de l'appel du groupe devant un donjon (Astresang, étape D1b-56). {0} = qui appelle (ou le membre), {1} = le donjon, {2} = les secondes. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "proposition": "{0} te propose de venir devant l'entrée de « {1} ». Tape .venir oui pour y aller (ou .venir non), dans les {2} secondes.",
+    "propositions_envoyees": "Proposition envoyée à {0} membre(s) de ton groupe : chacun a {1} secondes pour accepter (.venir oui).",
+    "personne": "Personne de ton groupe ne peut venir pour l'instant (en combat, déjà ici, d'un niveau trop bas ou appelé il y a moins de 5 minutes).",
+    "accepte_appelant": "{0} accepte et arrive devant l'entrée.",
+    "refuse_appelant": "{0} ne vient pas.",
+    "arrive": "Te voici devant l'entrée de « {0} ». Ta clef, ton trousseau ou ta reprise t'y font entrer.",
+    "refuse": "Tu restes où tu es.",
+    "aucune": "Aucune proposition de ton groupe en attente (elle dure {0} secondes).",
+    "occupe": "Tu ne peux pas venir maintenant (combat, songe ou niveau trop bas) : la proposition est perdue.",
+    "echec": "La téléportation devant l'entrée a échoué."
+  },
+  "es": {
+    "proposition": "{0} te propone venir a la entrada de «{1}». Escribe .venir oui para ir (o .venir non), en {2} segundos.",
+    "propositions_envoyees": "Propuesta enviada a {0} miembro(s) de tu grupo: cada uno tiene {1} segundos para aceptar (.venir oui).",
+    "personne": "Nadie de tu grupo puede venir por ahora (en combate, ya aquí, sin el nivel o llamado hace menos de 5 minutos).",
+    "accepte_appelant": "{0} acepta y llega a la entrada.",
+    "refuse_appelant": "{0} no viene.",
+    "arrive": "Estás en la entrada de «{0}». Tu llave, tu manojo o tu progreso te dejan entrar.",
+    "refuse": "Te quedas donde estás.",
+    "aucune": "No hay ninguna propuesta de tu grupo pendiente (dura {0} segundos).",
+    "occupe": "No puedes ir ahora (combate, sueño o nivel insuficiente): la propuesta se pierde.",
+    "echec": "El teletransporte a la entrada ha fallado."
+  },
+  "en": {
+    "proposition": "{0} invites you to the entrance of \"{1}\". Type .venir oui to go (or .venir non), within {2} seconds.",
+    "propositions_envoyees": "Invitation sent to {0} member(s) of your party: each has {1} seconds to accept (.venir oui).",
+    "personne": "Nobody in your party can come right now (in a fight, already here, level too low or called less than 5 minutes ago).",
+    "accepte_appelant": "{0} accepts and arrives at the entrance.",
+    "refuse_appelant": "{0} is not coming.",
+    "arrive": "You are at the entrance of \"{0}\". Your key, your keyring or your saved room lets you in.",
+    "refuse": "You stay where you are.",
+    "aucune": "No pending invitation from your party (it lasts {0} seconds).",
+    "occupe": "You cannot come now (fight, dream or level too low): the invitation is lost.",
+    "echec": "The teleport to the entrance failed."
+  }
+}

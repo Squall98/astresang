@@ -1,0 +1,549 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2160,
+    "nom": "Une bien étrange prophétie",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Une bien étrange prophétie (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/une-bien-etrange-prophetie.md",
+      "url": "https://www.dofuspourlesnoobs.com/une-bien-etrange-prophetie.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6634,
+      "nom": "Bakazako en parade",
+      "role": "monstre",
+      "pv": [
+        4400,
+        4400,
+        4400,
+        4400,
+        4400
+      ],
+      "sorts": [
+        17328,
+        17331,
+        17332,
+        17333
+      ]
+    },
+    {
+      "id": 6633,
+      "nom": "Tsume-bozu en parade",
+      "role": "monstre",
+      "pv": [
+        4400,
+        4400,
+        4400,
+        4400,
+        4400
+      ],
+      "sorts": [
+        17352,
+        17353,
+        17355,
+        17356
+      ]
+    },
+    {
+      "id": 6632,
+      "nom": "Onigori en parade",
+      "role": "monstre",
+      "pv": [
+        4400,
+        4400,
+        4400,
+        4400,
+        4400
+      ],
+      "sorts": [
+        17379,
+        17380,
+        17382,
+        17383
+      ]
+    },
+    {
+      "id": 6536,
+      "nom": "Yokomainu",
+      "role": "monstre",
+      "pv": [
+        4100,
+        4100,
+        4100,
+        4100,
+        4100
+      ],
+      "sorts": [
+        20020,
+        20021,
+        20024
+      ]
+    },
+    {
+      "id": 6733,
+      "nom": "Yokomainu",
+      "role": "monstre",
+      "pv": [
+        4100,
+        4100,
+        4100,
+        4100,
+        4100
+      ],
+      "sorts": [
+        20027,
+        20028,
+        20029
+      ]
+    },
+    {
+      "id": 6626,
+      "nom": "Hyakune",
+      "role": "boss",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        20041,
+        20042,
+        20043,
+        20044
+      ]
+    },
+    {
+      "id": 6625,
+      "nom": "Oeil de Hyakune",
+      "role": "invocation",
+      "pv": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "sorts": [
+        20046,
+        20047,
+        20048
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "PRO-C1",
+      "nom": "Protéger les peintres de la parade",
+      "etape": 2816,
+      "objectifs": [
+        18112
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 147
+          },
+          {
+            "source": "G1",
+            "ligne": 149
+          },
+          {
+            "source": "G1",
+            "ligne": 151
+          }
+        ],
+        "pnj": 5998,
+        "carte": 207225345
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          6,
+          11
+        ],
+        "taille": "3, puis 2, puis 1 monstre",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6634,
+              6633,
+              6632
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 156
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6634,
+                "nom": "Bakazako en parade",
+                "nombre": 1
+              },
+              {
+                "monstre": 6633,
+                "nom": "Tsume-bozu en parade",
+                "nombre": 1
+              },
+              {
+                "monstre": 6632,
+                "nom": "Onigori en parade",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6536,
+              6733
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 157
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6536,
+                "nom": "Yokomainu",
+                "nombre": 1
+              },
+              {
+                "monstre": 6733,
+                "nom": "Yokomainu",
+                "nombre": 1
+              }
+            ],
+            "tour": 6,
+            "dans_tours": 5
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6626
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 158
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6626,
+                "nom": "Hyakune",
+                "nombre": 1
+              }
+            ],
+            "tour": 11,
+            "dans_tours": 5
+          }
+        ],
+        "regles": [
+          {
+            "id": "PRO-C1-V1",
+            "porteur": null,
+            "nom": "Calendrier des trois vagues",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Vagues 2 et 3 cinq tours après la précédente.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "intervalle_tours": 5,
+              "tours": [
+                1,
+                6,
+                11
+              ],
+              "boss_vague": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 156
+              },
+              {
+                "source": "G1",
+                "ligne": 157
+              },
+              {
+                "source": "G1",
+                "ligne": 158
+              }
+            ]
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [
+        {
+          "id": "PRO-C1-M1",
+          "porteur": 6536,
+          "nom": "Partage de dommages",
+          "declencheur": {
+            "type": "debut_combat"
+          },
+          "effet": "Le Yokomainu A-Gyō partage les dommages subis entre tous les monstres présents.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 162
+            },
+            {
+              "source": "G1",
+              "ligne": 186
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20019,
+              "nom": "Jinnai Yokomainu (es)",
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "PRO-C1-M2",
+          "porteur": 6536,
+          "nom": "Combo A-Gyō",
+          "declencheur": {
+            "type": "sort_lance",
+            "sort": 20020
+          },
+          "effet": "A-Gyô : Frappe du 450 dans l’élément eau. Si la cible a l’état Un-Gyô il frappe une ligne de plus de 60% des PV restants de la cible dans l’élément neutre. Met l’état A-Gyô pour 1 tour (rond croissant blanc à gauche). Boost tous ses alliés de 3PM pour 1 tour. S’il a pu taper avec sa seconde ligne neutre, il retire tous les états A-Gyô et Un-Gyô. Se lance uniquement en ligne de 4 à 6PO (lançable 1 fois par tour).",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 189
+            }
+          ],
+          "etats": [
+            {
+              "id": 2387,
+              "nom": "A-Gyō"
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20020,
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "PRO-C1-M3",
+          "porteur": 6733,
+          "nom": "Combo Un-Gyō",
+          "declencheur": {
+            "type": "sort_lance",
+            "sort": 20027
+          },
+          "effet": "Un-Gyô : Frappe du 600 dans l’élément terre. Si la cible a l’état A-Gyô il frappe une ligne de plus de 60% des PV restants de la cible dans l’élément neutre. Met l’état Un-Gyô pour 1 tour (rond croissant blanc à droite). Boost tous ses alliés de 3PO pour 1 tour. S’il a pu taper avec sa seconde ligne neutre, il retire tous les états A-Gyô et Un-Gyô. Se lance uniquement en mêlée (lançable 1 fois par tour).",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 194
+            }
+          ],
+          "etats": [
+            {
+              "id": 2388,
+              "nom": "Un-Gyō"
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20027,
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "PRO-C1-M4",
+          "porteur": 6626,
+          "nom": "Invulnérabilité permanente de Hyakune",
+          "declencheur": {
+            "type": "debut_combat"
+          },
+          "effet": "Hyakune reste invulnérable ; il faut infliger des dommages indirects via ses invocations.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 165
+            },
+            {
+              "source": "G1",
+              "ligne": 196
+            }
+          ],
+          "etats": [
+            {
+              "id": 56,
+              "nom": "Invulnérable"
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20040,
+              "nom": "Sienohos (es)",
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "PRO-C1-M5",
+          "porteur": 6626,
+          "nom": "Yeux de Hyakune",
+          "declencheur": {
+            "type": "tour_global",
+            "detail": "Chaque tour selon le guide, moment précis non donné."
+          },
+          "effet": "Chaque tour, invoque trois yeux de 100 PV ; chaque œil vivant donne 10% de dommages finaux et 2 PO cumulables à Hyakune.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 167
+            },
+            {
+              "source": "G1",
+              "ligne": 197
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20041,
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "PRO-C1-M6",
+          "porteur": 6625,
+          "nom": "Croissance des yeux",
+          "declencheur": {
+            "type": "tour_global"
+          },
+          "effet": "Chaque œil gagne 200 PV par tour, infini et cumulable.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 169
+            }
+          ]
+        },
+        {
+          "id": "PRO-C1-M7",
+          "porteur": 6625,
+          "nom": "Mort des yeux",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "Tuer un œil inflige à Hyakune des dommages dépendant des PV retirés à cet œil ; faible rendement possible sans boost de PV.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 171
+            },
+            {
+              "source": "G1",
+              "ligne": 172
+            },
+            {
+              "source": "G1",
+              "ligne": 173
+            },
+            {
+              "source": "G1",
+              "ligne": 176
+            },
+            {
+              "source": "G1",
+              "ligne": 178
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 20045,
+              "certitude": "sûr"
+            },
+            {
+              "sort": 20040,
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "PRO-C1-M8",
+          "porteur": 6626,
+          "nom": "Regard de braise",
+          "declencheur": {
+            "type": "sort_lance",
+            "sort": 20044
+          },
+          "effet": "Dégâts feu autour de chaque œil, cercle de rayon 4 ; relance de 3 tours.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 198
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 153
+        }
+      ],
+      "objectif_texte": "Protéger les peintres durant leur travail"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "Vagues 2 et 3 dans 5 tours",
+      "fiche": "1, 6, 11 : délais relatifs à la vague précédente",
+      "accord": true
+    },
+    {
+      "quoi": "Deux Yokomainu distincts",
+      "donnees": "6536 : A-Gyō 20020 et passif 20019 ; 6733 : Un-Gyō 20027",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Réponse exacte de lancement non citée ; 61021 chez Maba Kadabra concorde avec la situation mais n'est pas retenue sans citation."
+    },
+    {
+      "quoi": "Les peintres sont protégés dans le récit mais leur présence comme entités alliées dans le combat n’est pas établie par le texte."
+    },
+    {
+      "quoi": "Placements, avance si vague vidée et formule exacte des dommages transmis par les yeux non donnés."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "_note": "Phrases dites au joueur quand un objet débloque un thème de havre-sac, un visage, un corps ou une pose (Astresang, étape D1b-177). {0} : l'identifiant débloqué. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "theme": "Nouveau thème de havre-sac débloqué ({0}).",
+    "visage": "Nouveau visage débloqué ({0}).",
+    "corps": "Nouveau corps débloqué ({0}).",
+    "pose": "Nouvelle pose débloquée ({0}).",
+    "autre": "Apparence débloquée ({0})."
+  },
+  "es": {
+    "theme": "Nuevo tema de merkasako desbloqueado ({0}).",
+    "visage": "Nueva cara desbloqueada ({0}).",
+    "corps": "Nuevo cuerpo desbloqueado ({0}).",
+    "pose": "Nueva pose desbloqueada ({0}).",
+    "autre": "Apariencia desbloqueada ({0})."
+  },
+  "en": {
+    "theme": "New haven bag theme unlocked ({0}).",
+    "visage": "New face unlocked ({0}).",
+    "corps": "New body unlocked ({0}).",
+    "pose": "New pose unlocked ({0}).",
+    "autre": "Appearance unlocked ({0})."
+  }
+}

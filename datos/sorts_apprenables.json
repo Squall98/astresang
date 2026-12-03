@@ -1,0 +1,122 @@
+{
+  "_comment": [
+    "Les sorts qu'un PNJ apprend (étape D1a-53). Un sort appris vaut pour le personnage, sa vie durant, à tout niveau.",
+    "sort = id du sort ; pnj + reponse = la réponse qui l'apprend (l'arbre est dans content/npcs/dialogues.json) ;",
+    "niveau = niveau minimum ; cout = objets pris une seule fois, ceux qui manquent cachent la réponse.",
+    "Sources : developpement/D1a-53-sorts-appris-aupres-d-un-pnj/BILAN.md. Redémarrer le serveur après un changement."
+  ],
+  "sorts": [
+    {
+      "sort": 413,
+      "nom": "Capture d'âmes",
+      "pnj": 5817,
+      "reponse": 55352,
+      "niveau": 0,
+      "cout": []
+    },
+    {
+      "sort": 16740,
+      "nom": "Révérence",
+      "pnj": 5716,
+      "reponse": 54090,
+      "niveau": 0,
+      "cout": []
+    },
+    {
+      "sort": 17295,
+      "nom": "Lanterne des Spiritueurs",
+      "pnj": 5837,
+      "reponse": 55534,
+      "niveau": 0,
+      "cout": [
+        {
+          "objet": 7384,
+          "quantite": 4
+        }
+      ]
+    },
+    {
+      "sort": 9348,
+      "nom": "Nécronyx",
+      "pnj": 4208,
+      "reponse": 36252,
+      "niveau": 180,
+      "cout": [
+        {
+          "objet": 17995,
+          "quantite": 5
+        },
+        {
+          "objet": 17992,
+          "quantite": 5
+        },
+        {
+          "objet": 17994,
+          "quantite": 5
+        },
+        {
+          "objet": 17991,
+          "quantite": 5
+        },
+        {
+          "objet": 17993,
+          "quantite": 5
+        },
+        {
+          "objet": 17988,
+          "quantite": 3
+        },
+        {
+          "objet": 15691,
+          "quantite": 3
+        },
+        {
+          "objet": 15414,
+          "quantite": 2
+        }
+      ]
+    },
+    {
+      "sort": 364,
+      "nom": "Boomerang Perfide",
+      "pnj": 763,
+      "reponse": 78070,
+      "niveau": 100,
+      "cout": [
+        { "objet": 8064, "quantite": 10 },
+        { "objet": 8075, "quantite": 10 },
+        { "objet": 8076, "quantite": 10 },
+        { "objet": 8077, "quantite": 10 }
+      ]
+    },
+    {
+      "sort": 366,
+      "nom": "Marteau de Moon",
+      "pnj": 160,
+      "reponse": 494,
+      "niveau": 80,
+      "cout": []
+    },
+    {
+      "sort": 373,
+      "nom": "Invocation de Chaferfu",
+      "pnj": 6459,
+      "reponse": 65565,
+      "niveau": 20,
+      "cout": []
+    },
+    {
+      "sort": 367,
+      "nom": "Cawotte Savouweuse",
+      "pnj": 146,
+      "reponse": 398,
+      "niveau": 20,
+      "cout": [
+        {
+          "objet": 361,
+          "quantite": 100
+        }
+      ]
+    }
+  ]
+}

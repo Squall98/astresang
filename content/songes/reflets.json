@@ -1,0 +1,9 @@
+{
+  "_comment": [
+    "Reflets oniriques (objet 32079) versés au sac par chaque salle de combat gagnée d'un Songe infini, par intensité",
+    "(1-3 Rêve, 4-7 Paradoxe, 8-10 Cauchemar). Étape D1b-284. Valeurs SUPPOSÉES : le client 3.6 ne les porte pas ;",
+    "le guide du jeu 3.3 dit seulement que les salles font tomber des reflets à toutes les intensités.",
+    "Lu une fois au premier versement (DreamHandler.ReflectionsOf) ; une intensité absente prend la valeur de repli du code."
+  ],
+  "par_intensite": { "1": 2, "2": 3, "3": 4, "4": 6, "5": 7, "6": 8, "7": 10, "8": 12, "9": 14, "10": 16 }
+}

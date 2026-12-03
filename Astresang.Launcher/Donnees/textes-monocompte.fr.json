@@ -1,0 +1,9 @@
+{
+  "_note": "Phrases du launcher quand le serveur refuse un deuxième compte en jeu (étape DL-13). {0} : le code d'appareil de ce PC (celui d'Options, « Copier mon code d'appareil »).",
+  "monocompte": {
+    "pc": "Un autre compte est déjà en jeu sur ce PC : un seul compte à la fois par PC. Pour jouer à plusieurs à la maison, il faut un PC chacun et déclarer ton foyer au staff. Code de ce PC : {0} (Options, « Copier mon code d'appareil »).",
+    "pcSansCode": "Un autre compte est déjà en jeu sur ce PC : un seul compte à la fois par PC. Pour jouer à plusieurs à la maison, il faut un PC chacun et déclarer ton foyer au staff (Options, « Copier mon code d'appareil »).",
+    "ip": "Un autre compte joue déjà depuis ta connexion internet. Vous êtes plusieurs à la maison, chacun sur son PC ? Déclarez votre foyer : donne au staff le code d'appareil de chaque PC. Code de ce PC : {0} (Options, « Copier mon code d'appareil »).",
+    "ipSansCode": "Un autre compte joue déjà depuis ta connexion internet. Vous êtes plusieurs à la maison, chacun sur son PC ? Déclarez votre foyer au staff avec le code d'appareil de chaque PC (Options, « Copier mon code d'appareil »)."
+  }
+}

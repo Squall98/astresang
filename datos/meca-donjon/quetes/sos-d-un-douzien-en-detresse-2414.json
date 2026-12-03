@@ -1,0 +1,732 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2414,
+    "nom": "SOS d'un Douzien en détresse",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "SOS d'un Douzien en détresse (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/sos-d-un-douzien-en-detresse.md",
+      "url": "https://www.dofuspourlesnoobs.com/sos-d-un-douzien-en-detresse.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6693,
+      "nom": "Bwariok Pillard",
+      "role": "monstre",
+      "pv": [
+        7500,
+        7600,
+        7800,
+        8000,
+        8200,
+        8200
+      ],
+      "sorts": [
+        19791,
+        19788,
+        19789,
+        19790
+      ]
+    },
+    {
+      "id": 6694,
+      "nom": "Krâradia Saccageuse",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5600,
+        5800,
+        5900,
+        6000,
+        6000
+      ],
+      "sorts": [
+        19791,
+        19771,
+        19775,
+        19776
+      ]
+    },
+    {
+      "id": 6696,
+      "nom": "Belilith Infernale",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6200,
+        6300,
+        6500,
+        6600,
+        6600
+      ],
+      "sorts": [
+        19791,
+        19781,
+        19784,
+        19787
+      ]
+    },
+    {
+      "id": 6697,
+      "nom": "Porkzebuth Brigand",
+      "role": "monstre",
+      "pv": [
+        6500,
+        6600,
+        6800,
+        7000,
+        7100,
+        7100
+      ],
+      "sorts": [
+        19791,
+        19816,
+        19817,
+        19818
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "SOS-C1",
+      "nom": "Défense du village des Kanigs",
+      "etape": 3072,
+      "objectifs": [
+        18190
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6240,
+        "carte": 126095642, "carte_pourquoi": "D1b-235 lot 15 : carte de la position du guide (seule carte du serveur à ces coordonnées) ; le PNJ y est posé pour qui a l'étape (Quests.WaveNpcsFor). Supposé. [3,-55] Dents de Pierre.",
+        "reponse": 61025,
+        "reponse_texte": "Attaquer les pilleurs.",
+        "position": "[3,-55]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 31
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          4,
+          8
+        ],
+        "taille": "8, 8, 8 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6693,
+              6694,
+              6696,
+              6697
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 35
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 2
+              },
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 2
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 2
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 2
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6693,
+              6694,
+              6696,
+              6697
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 36
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 3
+              },
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 3
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 1
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6697,
+              6693,
+              6696,
+              6694
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 37
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 3
+              },
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 2
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 2
+              },
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 1
+              }
+            ],
+            "tour": 8,
+            "dans_tours": 4
+          }
+        ],
+        "regles": [
+          {
+            "id": "SOS-V1",
+            "porteur": null,
+            "nom": "Trois vagues de pilleurs",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Compositions exactes du guide, sans correction d'effectif.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 35
+              },
+              {
+                "source": "G1",
+                "ligne": 36
+              },
+              {
+                "source": "G1",
+                "ligne": 37
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": [
+                8,
+                8,
+                8
+              ],
+              "tours": [
+                1,
+                4,
+                8
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 33
+        },
+        {
+          "source": "G1",
+          "ligne": 67
+        }
+      ],
+      "issue": "La quête se termine après la victoire dans les trois combats.",
+      "objectif_texte": "Empêcher le pillage du village des Kanigs"
+    },
+    {
+      "id": "SOS-C2",
+      "nom": "Défense de l'îlot de Waldo",
+      "etape": 3072,
+      "objectifs": [
+        18191
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6241,
+        "carte": 99617026, "carte_pourquoi": "D1b-235 lot 15 : [28,-12] Îlot de Waldo, trois cartes à ces coordonnées : 99617026, l'extérieur (les 1066… sont des intérieurs de l'île, comme les portes de la quête 841). Supposé.",
+        "reponse": 61023,
+        "reponse_texte": "Attaquer les pilleurs.",
+        "position": "[28,-12]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 42
+          },
+          {
+            "source": "G1",
+            "ligne": 46
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          4,
+          8
+        ],
+        "taille": "8, 8, 8 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6694,
+              6696,
+              6697,
+              6693
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 50
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 3
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 3
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 1
+              },
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6696,
+              6697,
+              6693,
+              6694
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 51
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 3
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 2
+              },
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 2
+              },
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6694,
+              6697,
+              6696,
+              6693
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 52
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 3
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 3
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 1
+              },
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 1
+              }
+            ],
+            "tour": 8,
+            "dans_tours": 4
+          }
+        ],
+        "regles": [
+          {
+            "id": "SOS-V2",
+            "porteur": null,
+            "nom": "Trois vagues de pilleurs",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Compositions exactes du guide, sans correction d'effectif.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 50
+              },
+              {
+                "source": "G1",
+                "ligne": 51
+              },
+              {
+                "source": "G1",
+                "ligne": 52
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": [
+                8,
+                8,
+                8
+              ],
+              "tours": [
+                1,
+                4,
+                8
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 48
+        },
+        {
+          "source": "G1",
+          "ligne": 67
+        }
+      ],
+      "issue": "La quête se termine après la victoire dans les trois combats.",
+      "objectif_texte": "Empêcher le pillage de l'îlot de Waldo"
+    },
+    {
+      "id": "SOS-C3",
+      "nom": "Défense de Saharach",
+      "etape": 3072,
+      "objectifs": [
+        18192
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6241,
+        "carte": 173277185, "carte_pourquoi": "D1b-235 lot 15 : carte de la position du guide (seule carte du serveur à ces coordonnées) ; le PNJ y est posé pour qui a l'étape (Quests.WaveNpcsFor). Supposé. [13,-59] Dunes des ossements.",
+        "reponse": 61023,
+        "reponse_texte": "Attaquer les pilleurs.",
+        "position": "[13,-59]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 57
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          4,
+          8
+        ],
+        "taille": "8, 9, 8 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6694,
+              6693,
+              6697,
+              6696
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 61
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 3
+              },
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 2
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 2
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6693,
+              6696,
+              6694,
+              6697
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 62
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 3
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 3
+              },
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 2
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6693,
+              6694,
+              6696,
+              6697
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 63
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6693,
+                "nom": "Bwariok Pillard",
+                "nombre": 3
+              },
+              {
+                "monstre": 6694,
+                "nom": "Krâradia Saccageuse",
+                "nombre": 2
+              },
+              {
+                "monstre": 6696,
+                "nom": "Belilith Infernale",
+                "nombre": 2
+              },
+              {
+                "monstre": 6697,
+                "nom": "Porkzebuth Brigand",
+                "nombre": 1
+              }
+            ],
+            "tour": 8,
+            "dans_tours": 4
+          }
+        ],
+        "regles": [
+          {
+            "id": "SOS-V3",
+            "porteur": null,
+            "nom": "Trois vagues de pilleurs",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Compositions exactes du guide, sans correction d'effectif.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 61
+              },
+              {
+                "source": "G1",
+                "ligne": 62
+              },
+              {
+                "source": "G1",
+                "ligne": 63
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": [
+                8,
+                9,
+                8
+              ],
+              "tours": [
+                1,
+                4,
+                8
+              ]
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 59
+        },
+        {
+          "source": "G1",
+          "ligne": 67
+        }
+      ],
+      "issue": "La quête se termine après la victoire dans les trois combats.",
+      "objectif_texte": "Empêcher le pillage de Saharach"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier des trois combats",
+      "guide": "dans 3 tours puis dans 4 tours",
+      "fiche": "Lecture relative à la précédente : tours 1, 4, 8 ; à confirmer en jeu.",
+      "accord": true
+    },
+    {
+      "quoi": "Effectif vague 2 de Saharach",
+      "guide": "3 + 3 + 2 + 1 = 9, ligne 62",
+      "fiche": "9 monstres conservés ; toutes les autres vagues du guide en totalisent 8.",
+      "accord": false,
+      "note": "Anomalie interne du guide ; ne pas ramener arbitrairement l'effectif à 8."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Cartes",
+      "detail": "Les trois objectifs du catalogue n'ont aucune carte ; coordonnées du guide conservées sans identifiant de carte déduit."
+    },
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Non précisée."
+    },
+    {
+      "quoi": "Sorts",
+      "detail": "Le guide renvoie au Rituel de Kabahal ; aucune mécanique copiée de ce donjon, hors sources de la mission."
+    }
+  ]
+}

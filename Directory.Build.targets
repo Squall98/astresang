@@ -1,0 +1,7 @@
+<Project>
+  <!-- Coupe la télémétrie de build d'Avalonia (Avalonia.BuildServices) : sans réseau, elle plante et ouvre une fenêtre d'erreur. -->
+  <PropertyGroup>
+    <UsedAvaloniaProducts></UsedAvaloniaProducts>
+  </PropertyGroup>
+  <Target Name="AvaloniaStats" />
+</Project>

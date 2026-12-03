@@ -1,0 +1,23 @@
+{
+  "_note": "Phrases de l'empreinte du PC (Astresang, étape DL-09) : notes sur la fiche du compte, alertes du staff, refus d'une machine virtuelle. {0}, {1}… : les valeurs (nom du PC, code d'appareil, compte, nombres). Une langue manquante prend le français ; une clé manquante prend le texte de repli du code. Le launcher met sa propre phrase sur le motif « machine-virtuelle ».",
+  "fr": {
+    "note.auteur": "Empreinte du PC",
+    "note.nouveau_pc": "Joue aussi sur un autre PC : « {0} », code d'appareil {1}. Rien de bloquant.",
+    "note.piece": "PC « {0} » reconnu malgré un changement ({1}), code d'appareil {2}. Rien de bloquant.",
+    "note.vm": "Connexion depuis une machine virtuelle ({0}), code d'appareil {1}.",
+    "alerte.vm": "Machine virtuelle repérée au launcher ({0}), depuis {1}.",
+    "alerte.changements": "Le compte {0} a utilisé {1} PC différents en {2} min : à vérifier (rien n'est bloqué).",
+    "alerte.succession": "{0} comptes se succèdent sur le même PC en {1} h ({2}) : à vérifier (rien n'est bloqué).",
+    "joueur.vm": "Le jeu ne se lance pas depuis une machine virtuelle : lancez-le depuis votre PC.",
+    "element.carteMere": "carte mère",
+    "element.processeur": "processeur",
+    "element.disque": "disque",
+    "element.installation": "installation du système"
+  },
+  "es": {
+    "joueur.vm": "El juego no se inicia desde una máquina virtual: ejecútalo desde tu PC."
+  },
+  "en": {
+    "joueur.vm": "The game can't be launched from a virtual machine: launch it from your own PC."
+  }
+}

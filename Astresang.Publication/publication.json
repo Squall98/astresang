@@ -1,0 +1,36 @@
+{
+  "_lisez_moi": "Réglages de l'outil de publication (DL-03). Le code garde une valeur de repli pour chacun.",
+  "paquets": ["client", "hd", "4k", "chargeur", "mod", "launcher", "serveur"],
+  "adresses": [],
+  "_relais": "Lot L01 : le serveur de jeu porté par la liste signée (adresse sans port, empreintes SHA-256 de sa clé en base64). Vide : celui de la publication d'avant reste. Aussi en ligne de commande : publier --relais <adresse> --empreinte <e> ; --adresse <url> pour le dépôt.",
+  "relais": { "adresse": "", "empreintes": [] },
+  "coffre": {
+    "secret_noms": "anonymat-noms"
+  },
+  "anonymat": {
+    "reglages_a_chercher": "outils/anonymat/reglages.json",
+    "ajouter_nom_utilisateur": true,
+    "ajouter_dossier_utilisateur": true,
+    "longueur_min_nom": 3,
+    "extensions_refusees": [".pdb", ".kdbx", ".pfx", ".p12", ".pem", ".key"],
+    "extensions_pe": [".dll", ".exe"],
+    "extensions_png": [".png"],
+    "extensions_jpeg": [".jpg", ".jpeg"],
+    "nom_pdb_neutre": "astresang.pdb",
+    "refuser_pdb_embarque": true,
+    "taille_morceau_octets": 8388608,
+    "_paquets_intacts": "DL-11 : paquets de tiers (client de référence, MelonLoader) publiés octet pour octet, contrôlés sans retouche",
+    "paquets_intacts": ["client", "hd", "4k", "chargeur"]
+  },
+  "signature": {
+    "iterations_pbkdf2": 600000,
+    "mot_de_passe_min": 16
+  },
+  "manifeste": {
+    "tolerance_futur_minutes": 10,
+    "longueur_max_chemin": 240
+  },
+  "servir": {
+    "port": 18400
+  }
+}

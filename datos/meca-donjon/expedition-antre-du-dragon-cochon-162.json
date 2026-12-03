@@ -1,0 +1,1374 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 162,
+  "id_world_db": 162,
+  "nom": "Expédition - Antre du Dragon Cochon",
+  "nom_world_db": "Expedición - Antro del Dragocerdo (es)",
+  "niveau": 200,
+  "boss": [
+   7863
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 239608845
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Expédition - Antre du Dragon Cochon (DofusPourLesNoobs)",
+   "fichier": "D:\\IA-et-outils\\Sites-Dofus\\base\\guides\\donjons\\antre-du-dragon-cochon.md",
+   "remarque": "Seule la section Expédition (lignes 109 à 224) est utilisée. Pas de mécanique du donjon normal."
+  }
+ },
+ "monstres": [
+  {
+   "id": 7860,
+   "nom": "Gorgouille Gloutonne",
+   "nom_world_db": "Marranárgola glotona (es)",
+   "role": "monstre",
+   "pv": [
+    8200,
+    9000,
+    9800,
+    11000,
+    12000
+   ],
+   "sorts": [
+    29655,
+    29656,
+    29657,
+    29650
+   ],
+   "passifs": [
+    {
+     "sort": 29637,
+     "grade": 1,
+     "nom": "Marranárgola (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 7861,
+   "nom": "Gorgouille Boueuse",
+   "nom_world_db": "Marranárgola fangosa (es)",
+   "role": "monstre",
+   "pv": [
+    9900,
+    10000,
+    11000,
+    12000,
+    13000
+   ],
+   "sorts": [
+    29674,
+    29677,
+    29681,
+    29650
+   ],
+   "passifs": [
+    {
+     "sort": 29637,
+     "grade": 1,
+     "nom": "Marranárgola (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 7862,
+   "nom": "Gorgouille Paresseuse",
+   "nom_world_db": "Marranárgola perezosa (es)",
+   "role": "monstre",
+   "pv": [
+    13000,
+    14000,
+    15000,
+    16000,
+    17000
+   ],
+   "sorts": [
+    29682,
+    29690,
+    29692,
+    29650
+   ],
+   "passifs": [
+    {
+     "sort": 29637,
+     "grade": 1,
+     "nom": "Marranárgola (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 7863,
+   "nom": "Dragon Cochon",
+   "nom_world_db": "Dragocerdo (es)",
+   "role": "boss",
+   "pv": [
+    57000,
+    72000,
+    86000,
+    100000,
+    120000
+   ],
+   "sorts": [
+    29705,
+    29710,
+    29707,
+    29708,
+    29709,
+    29706
+   ],
+   "passifs": [
+    {
+     "sort": 29885,
+     "grade": 1,
+     "nom": "Marranárgola (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  },
+  {
+   "id": 7866,
+   "nom": "Don Dorgan",
+   "nom_world_db": "Don dórgano (es)",
+   "role": "monstre",
+   "pv": [
+    18000,
+    19000,
+    21000,
+    22000,
+    24000
+   ],
+   "sorts": [
+    29712,
+    29714,
+    29715
+   ]
+  },
+  {
+   "id": 7867,
+   "nom": "Don Duss Ang",
+   "nom_world_db": "Don dessangre (es)",
+   "role": "monstre",
+   "pv": [
+    16000,
+    17000,
+    19000,
+    20000,
+    21000
+   ],
+   "sorts": [
+    29718,
+    29717,
+    29716
+   ]
+  },
+  {
+   "id": 7868,
+   "nom": "Porsalu",
+   "nom_world_db": "Cerdo serrano (es)",
+   "role": "monstre",
+   "pv": [
+    14000,
+    15000,
+    17000,
+    18000,
+    19000
+   ],
+   "sorts": [
+    29719,
+    29720,
+    29721
+   ]
+  },
+  {
+   "id": 7869,
+   "nom": "Cochon de Farle",
+   "nom_world_db": "Cerdo de Farle (es)",
+   "role": "invocation",
+   "pv": [
+    8200,
+    9000,
+    9800,
+    11000,
+    12000
+   ],
+   "sorts": [
+    29724,
+    29725
+   ],
+   "passifs": [
+    {
+     "sort": 29722,
+     "grade": 1,
+     "nom": "Farlechoncho (es)",
+     "source": "grades[].startingSpellId"
+    }
+   ]
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "DCO-1",
+   "porteur": 7861,
+   "nom": "Bonus de Gorgouille Boueuse",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Boueuse : Elle gagne 20% de résistance (infini) et 4 000 de bouclier tous les 3 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 125
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29637,
+     "nom": "Marranárgola (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 29646,
+     "nom": "Máscara de Barro (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-2",
+   "porteur": 7862,
+   "nom": "Bonus de Gorgouille Paresseuse",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Paresseuse : Elle gagne 500 résistances de poussée (infini) et 75% de résistances distance (infini). Elle se soigne également de 10% de ses PV maximum tous les 2 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 126
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29637,
+     "nom": "Marranárgola (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 29649,
+     "nom": "Pereza (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-3",
+   "porteur": 7860,
+   "nom": "Bonus de Gorgouille Gloutonne",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Gloutonne : Elle gagne 200% de vitalité et 100% de dommages finaux (infini).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 127
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29637,
+     "nom": "Marranárgola (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 29645,
+     "nom": "Glotonería (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-4",
+   "porteur": 7861,
+   "nom": "Transmission à la mort : Gorgouille Boueuse",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X"
+   },
+   "effet": "À chaque mort : +1 PA, +1 PM et +2 PO, plus le bonus propre : Boueuse : 20% de résistance (infini) et 4 000 de bouclier tous les 3 tours.. Les invocations des joueurs reçoivent les bonus.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 133
+    },
+    {
+     "source": "G1",
+     "ligne": 134
+    },
+    {
+     "source": "G1",
+     "ligne": 138
+    },
+    {
+     "source": "G1",
+     "ligne": 140
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29646,
+     "nom": "Máscara de Barro (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-5",
+   "porteur": 7862,
+   "nom": "Transmission à la mort : Gorgouille Paresseuse",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X"
+   },
+   "effet": "À chaque mort : +1 PA, +1 PM et +2 PO, plus le bonus propre : Paresseuse : 500 résistances de poussée (infini) et soin de 10% des PV maximum tous les 2 tours.. Les invocations des joueurs reçoivent les bonus.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 133
+    },
+    {
+     "source": "G1",
+     "ligne": 135
+    },
+    {
+     "source": "G1",
+     "ligne": 138
+    },
+    {
+     "source": "G1",
+     "ligne": 140
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29649,
+     "nom": "Pereza (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-6",
+   "porteur": 7860,
+   "nom": "Transmission à la mort : Gorgouille Gloutonne",
+   "declencheur": {
+    "type": "mort",
+    "code_world_db": "X"
+   },
+   "effet": "À chaque mort : +1 PA, +1 PM et +2 PO, plus le bonus propre : Gloutonne : 200% de vitalité et 200% de dommages finaux (infini).. Les invocations des joueurs reçoivent les bonus.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 133
+    },
+    {
+     "source": "G1",
+     "ligne": 136
+    },
+    {
+     "source": "G1",
+     "ligne": 138
+    },
+    {
+     "source": "G1",
+     "ligne": 140
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29645,
+     "nom": "Glotonería (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-7",
+   "porteur": null,
+   "nom": "Bonus répétés lors d’une invocation (bug du guide)",
+   "declencheur": {
+    "type": "autre",
+    "code_world_db": "CI"
+   },
+   "effet": "Après une Gorgouille tuée, invoquer redonne sans limite PA/PM/PO selon le guide ; observation décrite comme bug, à conserver comme écart à décider.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 142
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29645,
+     "nom": "Glotonería (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 29646,
+     "nom": "Máscara de Barro (es)",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 29649,
+     "nom": "Pereza (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-8",
+   "porteur": 7860,
+   "nom": "Cochon de Farle à chaque fin de tour",
+   "declencheur": {
+    "type": "fin_tour_porteur"
+   },
+   "effet": "Invoque un Cochon de Farle au contact à chaque fin de tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 129
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29650,
+     "nom": "Invasion de Farle",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-9",
+   "porteur": 7861,
+   "nom": "Cochon de Farle à chaque fin de tour",
+   "declencheur": {
+    "type": "fin_tour_porteur"
+   },
+   "effet": "Invoque un Cochon de Farle au contact à chaque fin de tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 129
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29650,
+     "nom": "Invasion de Farle",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-10",
+   "porteur": 7862,
+   "nom": "Cochon de Farle à chaque fin de tour",
+   "declencheur": {
+    "type": "fin_tour_porteur"
+   },
+   "effet": "Invoque un Cochon de Farle au contact à chaque fin de tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 129
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29650,
+     "nom": "Invasion de Farle",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-11",
+   "porteur": 7863,
+   "nom": "Écrasement Handicapant",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Écrasement Handicapant : Réduit les résistances de 30% pendant un tour de tous les personnages et invocations sur le terrain puis leur Inflige 2200 de dégâts terre. Tous les monstres alliés gagnent 500% de leur niveau en bouclier pour 3 tours. (relance de 2 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 170
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29705,
+     "nom": "Écrasement Handicapant",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-12",
+   "porteur": 7863,
+   "nom": "Croutage",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Croutage : Inflige 1 000 de dégâts terre, repousse la cible de 16 cases et lui applique l’état pesanteur pendant 2 tours. Se lance uniquement en mêlée. (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 172
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29707,
+     "nom": "Croutage",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-13",
+   "porteur": 7863,
+   "nom": "Étourderie Mortelle",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Étourderie Mortelle : Inflige 750 de dégâts air et 750 de dégâts terre et applique l’état « Étourderie Mortelle » à la cible pendant 3 tours. Au bout de 2 tours, la cible meurt et est remplacé par un Cochon de Farle. Se lance uniquement en mêlée. (relance de 2 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 174
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29706,
+     "nom": "Étourderie Mortelle",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 5469,
+     "nom": "Étourderie Mortelle (état sans nom public)"
+    }
+   ]
+  },
+  {
+   "id": "DCO-14",
+   "porteur": 7863,
+   "nom": "Porkorosouffle",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Porkorosouffle : Applique 10% d’érosion pendant 2 tours et inflige 1200 de dégâts feu dans une zone cône de taille 4. Applique également un poison aux personnages dans la zone qui inflige 750 de dégâts feu pendant 2 tours. Se lance uniquement en ligne jusqu’à 3PO sans ligne de vue. (lançable 1 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 176
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29709,
+     "nom": "Porkorossoufle",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-15",
+   "porteur": 7863,
+   "nom": "Cochonnerie",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Cochonnerie : Inflige 900 de dégâts eau à la cible et pose un glyphe en zone cercle de taille 3 autour d’elle qui applique l’état insoignable aux personnages et invocations qui sont dedans. De plus, ce glyphe inflige 1400 de dégâts eau aux personnages et invocations qui commencent leur tour dedans. Se lance jusqu’à 5PO sans ligne de vue. (relance de 2 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 178
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29710,
+     "nom": "Cochonnerie",
+     "certitude": "sûr"
+    },
+    {
+     "sort": 29711,
+     "nom": "Marranada (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-16",
+   "porteur": 7861,
+   "nom": "Oshi-Zumô",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Oshi-Zumô : Inflige 200 de dégâts eau. Pour chaque utilisation, les dommages de base du sort augmentent de 40 pour le reste du combat (cumulable 4 fois). Se lance uniquement en mêlée. (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 182
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29677,
+     "nom": "Oshi-Zumô",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-17",
+   "porteur": 7861,
+   "nom": "Yotsu-Zûmo",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Yotsu-Zûmo : Téléporte la cible symétriquement par rapport à la Gorgouille et lui inflige 850 de dégâts air. Se lance jusqu’à 3PO sans ligne de vue. (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 184
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29681,
+     "nom": "Yotsu-Zûmo",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-18",
+   "porteur": 7860,
+   "nom": "Oshi-Zumô",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Oshi-Zumô : Inflige 800 de dégâts eau en vol de vie dans une zone carré de taille 2 autour de la Gorgouille. (lançable 1 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 188
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29656,
+     "nom": "Oshi-Zumô",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-19",
+   "porteur": 7860,
+   "nom": "Yotsu-Zûmo",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Yotsu-Zûmo : Inflige 500 de dégâts feu et vole 1PM à la cible pour un tour. La Gorgouille gagne 20 de fuite pour un tour et se soigne de 5% de ses PV maximum. Se lance jusqu’à 8PO sans ligne de vue. (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 190
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29657,
+     "nom": "Yotsu-Zûmo",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-20",
+   "porteur": 7862,
+   "nom": "Oshi-Zumô",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Oshi-Zumô : Inflige 600 de dégâts terre et retire 2PM à la cible pour 2 tours. Se lance de 2 à 10PO (modifiable) sans ligne de vue. (lançable 1 fois par cible, 3 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 194
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29690,
+     "nom": "Oshi-Zumô",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-21",
+   "porteur": 7862,
+   "nom": "Yotsu-Zûmo",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Yotsu-Zûmo : Inflige 1100 de dégâts air et repousse de 10 cases dans une zone croix de taille 1 autour de la Gorgouille. (lançable 1 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 196
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29692,
+     "nom": "Yotsu-Zûmo",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-22",
+   "porteur": 7869,
+   "nom": "Morfale (passif)",
+   "declencheur": {
+    "type": "debut_tour_porteur",
+    "detail": "Déclenchement décrit par le guide, en désaccord avec le passif serveur."
+   },
+   "effet": "Morfale (passif) : Le Cochon de Farle gagne 5% de vitalité (infini) à chaque début de tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 200
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29722,
+     "nom": "Farlechoncho (es)",
+     "certitude": "probable",
+     "role": "Passif de 7869 identifié ; son déclencheur X ne correspond pas au début de tour du guide."
+    }
+   ]
+  },
+  {
+   "id": "DCO-23",
+   "porteur": 7869,
+   "nom": "Suçotement Porcin",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Suçotement Porcin : Inflige 750 de dégâts feu et soigne tous ses alliés de 2% de leurs PV maximum. Se lance jusqu’à 2PO. (lançable 1 fois par cible, 3 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 202
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29724,
+     "nom": "Suçotement Porcin",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-24",
+   "porteur": 7869,
+   "nom": "Parasite de Farle",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Parasite de Farle : Le Cochon de Farle se suicide pour appliquer au personnage ciblé au tour suivant 40% d’érosion pendant 2 tours et lui infliger 50% de ses PV en dommages terre. Se lance uniquement en mêlée. (lançable uniquement à partir de son 4ème tour de jeu)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 204
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29725,
+     "nom": "Parasite de Farle",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-25",
+   "porteur": 7866,
+   "nom": "Rejet",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Rejet : Inflige 1200 de dégâts feu à la cible et invoque un Cochon de Farle. Se lance jusqu’à 8PO sans ligne de vue. (relance de 2 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 208
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29715,
+     "nom": "Rejet",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-26",
+   "porteur": 7866,
+   "nom": "Menottage",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Menottage : Inflige 1200 de dégâts terre à la cible et lui applique l’état « Menottage » pour un tour qui lui retire 5PM au début de son tour pour un tour. Se lance uniquement en mêlée. (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 210
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29712,
+     "nom": "Menottage",
+     "certitude": "sûr"
+    }
+   ],
+   "etats": [
+    {
+     "id": 5470,
+     "nom": "Menottage (état sans nom public)"
+    }
+   ]
+  },
+  {
+   "id": "DCO-27",
+   "porteur": 7866,
+   "nom": "Charge Sanguinaire",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Charge Sanguinaire : Inflige 900 de dégâts air à la cible. Le Don Dorgan s’attire sur la cible de 5 cases, gagne 30 de tacle et 25% de critique pour 2 tours. Se lance uniquement en ligne jusqu’à 6PO. (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 212
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29714,
+     "nom": "Charge Sanguinaire",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-28",
+   "porteur": 7867,
+   "nom": "Tire-Bouffon",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tire-Bouffon : Inflige 1000 de dégâts eau en vol de vie à la cible et l’attire de 2 cases. Se lance uniquement en ligne de 2 à 5PO. (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 216
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29717,
+     "nom": "Tire-Bouffon",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-29",
+   "porteur": 7867,
+   "nom": "Vampirisation Porcine",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Vampirisation Porcine : Inflige 850 de dégâts feu en vol de vie et retire 4PO pour un tour dans une zone croix de taille 1. Se lance de 2 à 10PO. (lançable 1 fois par cible, 3 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 218
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29716,
+     "nom": "Vampirisation Porcine",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-30",
+   "porteur": 7868,
+   "nom": "Flèche Douloureuse",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Flèche Douloureuse : Inflige 1100 de dégâts eau à la cible et lui applique l’état « Flèche Douloureuse » qui inflige 350 de dégâts eau au début de son prochain tour. Se lance jusqu’à 10PO (modifiable) sans ligne de vue. (lançable 1 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 222
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29720,
+     "nom": "Flèche Douloureuse",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-31",
+   "porteur": 7868,
+   "nom": "Flèche Renifleuse",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Flèche Renifleuse : Inflige 900 de dégâts air et attire la cible de 4 cases. Se lance jusqu’à 15PO (modifiable). (lançable 1 fois par cible, 2 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 224
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29719,
+     "nom": "Flèche Renifleuse",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-32",
+   "porteur": 7863,
+   "nom": "Grointimidation",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Grointimidation : Donne 4PM (6 en critique), 400 puissance (600 en critique) et 40 de tacle (60 en critique) pour un tour à l’allié ciblé. Se lance jusqu’à 10PO sans ligne de vue. (lançable 1 fois par tour)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 168
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29708,
+     "nom": "Grointimidation",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-33",
+   "porteur": 7867,
+   "nom": "Perfusion",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Perfusion : Donne 20% de sa vie aux monstres alliés dans une zone carré de taille 2 et leur donne 3PM pour un tour. Se lance de 2 à 3PO. (relance de 2 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 214
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29718,
+     "nom": "Perfusion",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "DCO-34",
+   "porteur": 7868,
+   "nom": "Exhalation Porcine",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Exhalation Porcine : Donne 4PO et 80 dommages pour 2 tours au Porsalu et à ses alliés dans une zone carré de taille 2 autour de lui (non débuffable). (relance de 4 tours)",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 220
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 29721,
+     "nom": "Exhalation Porcine",
+     "certitude": "sûr"
+    }
+   ]
+  }
+ ],
+ "succes": [],
+ "controles": [
+  {
+   "quoi": "Boss et pool",
+   "guide": "Dragon Cochon en vague 2 ; trois Gorgouilles en vague 1.",
+   "donnees": {
+    "Dungeons.Bosses": [],
+    "MapMobs": [
+     7860,
+     7861,
+     7862,
+     7863,
+     7866,
+     7867,
+     7868
+    ]
+   },
+   "accord": false,
+   "detail": "Bosses vide ; les identifiants sont recoupés par les noms français, sorts et groupes de la salle."
+  },
+  {
+   "quoi": "PV de la Gloutonne",
+   "guide": "25 000 à 36 000 (146), +200 % vitalité (127).",
+   "donnees": "PV bruts de 7860 : 8 200 à 12 000 ; avec +200 % : 24 600 à 36 000.",
+   "accord": true,
+   "detail": "Borne basse arrondie dans le guide."
+  },
+  {
+   "quoi": "PV par grade",
+   "guide": "Pas de chiffres exacts pour les autres monstres.",
+   "donnees": {
+    "7860": [
+     8200,
+     9000,
+     9800,
+     11000,
+     12000
+    ],
+    "7861": [
+     9900,
+     10000,
+     11000,
+     12000,
+     13000
+    ],
+    "7862": [
+     13000,
+     14000,
+     15000,
+     16000,
+     17000
+    ],
+    "7863": [
+     57000,
+     72000,
+     86000,
+     100000,
+     120000
+    ],
+    "7866": [
+     18000,
+     19000,
+     21000,
+     22000,
+     24000
+    ],
+    "7867": [
+     16000,
+     17000,
+     19000,
+     20000,
+     21000
+    ],
+    "7868": [
+     14000,
+     15000,
+     17000,
+     18000,
+     19000
+    ],
+    "7869": [
+     8200,
+     9000,
+     9800,
+     11000,
+     12000
+    ]
+   },
+   "accord": null
+  },
+  {
+   "quoi": "Paresseuse : résistance poussée transmise aux invocations",
+   "guide": "500 résistance poussée, invocations reçoivent les bonus (135,138).",
+   "donnees": "29649 grade 3 : 500 ; grade 4 (CI) : 20 sur les invocations.",
+   "accord": false
+  },
+  {
+   "quoi": "Récurrence Boueuse/Paresseuse",
+   "guide": "Bouclier tous les 3 tours ; soin tous les 2 tours.",
+   "donnees": "29646 grade 5 et 29649 grade 5 se relancent eux-mêmes ; durée/délai à vérifier dans le moteur.",
+   "accord": null
+  },
+  {
+   "quoi": "Passif Morfale",
+   "guide": "+5 % vitalité à chaque début de tour (200).",
+   "donnees": "29722 grade 1 déclenche 29722 grade 2 à la mort (X) ; grade 2 : effet 1078=5 sur a,A. Aucun TB observé.",
+   "accord": false
+  },
+  {
+   "quoi": "Parasite de Farle",
+   "guide": "131 tous les personnages, 204 une cible au tour suivant.",
+   "donnees": "29725 à analyser pour arbitrage ; aucune règle du donjon normal reprise.",
+   "accord": false
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Taille de vague 2 et composition exacte",
+   "consequence": "Pool des accompagnateurs tiré de world.db : 7866/7867/7868. Les trois Gorgouilles sont affectées à vague 1 par les lignes 119/124-127 ; 7869 reste une invocation, pas un membre de vague inventé."
+  },
+  {
+   "quoi": "Portée exacte de la réduction de PV ligne 150",
+   "consequence": "Le texte dit « quand une vague apparaît » ; appliqué explicitement seulement à vague 2 dans les données, arrivée initiale non tranchée."
+  },
+  {
+   "quoi": "Parasite de Farle : cibles",
+   "consequence": "Ligne 131 : tous les personnages ; ligne 204 : personnage ciblé au tour suivant. Contradiction non tranchée."
+  },
+  {
+   "quoi": "En-têtes des groupes de sorts des Gorgouilles",
+   "consequence": "Absents du Markdown ; attribution par les identifiants et effets de world.db : Boueuse 29677, Gloutonne 29656, Paresseuse 29690."
+  },
+  {
+   "quoi": "Succès expédition",
+   "consequence": "Aucun succès propre à cette section ; le succès du donjon normal (105) est exclu."
+  },
+  {
+   "quoi": "Sort Lourde Coopération des Gorgouilles",
+   "consequence": "Présent côté serveur, non expliqué dans la section expédition ; aucun effet inventé."
+  },
+  {
+   "quoi": "Passif initial des Gorgouilles",
+   "consequence": "29637 grade 2 contient effet 141 sur C après retrait des bonus sur les alliés ; comportement réel du moteur à contrôler, pas déduit du guide."
+  }
+ ],
+ "vagues": {
+  "nombre": 2,
+  "tours": [
+   1,
+   10
+  ],
+  "taille": "Vague 1 : exactement trois Gorgouilles. Vague 2 : Dragon Cochon et monstres de la zone, nombre non précisé.",
+  "liste": [
+   {
+    "numero": 1,
+    "tour": 1,
+    "avec_boss": false,
+    "pool": [
+     7860,
+     7861,
+     7862
+    ],
+    "composition": [
+     {
+      "monstre": 7860,
+      "nombre": 1
+     },
+     {
+      "monstre": 7861,
+      "nombre": 1
+     },
+     {
+      "monstre": 7862,
+      "nombre": 1
+     }
+    ],
+    "pv_pourcent": 100
+   },
+   {
+    "numero": 2,
+    "tour": 10,
+    "avec_boss": true,
+    "pool": [
+     7866,
+     7867,
+     7868
+    ],
+    "pv_pourcent": 75
+   }
+  ],
+  "regles": [
+   {
+    "id": "DCO-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      10
+     ]
+    },
+    "effet": "Le combat comporte deux vagues ; la deuxième arrive au tour 10.",
+    "parametres": {
+     "nombre_vagues": 2,
+     "tours": [
+      1,
+      10
+     ]
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 118
+     },
+     {
+      "source": "G1",
+      "ligne": 122
+     }
+    ]
+   },
+   {
+    "id": "DCO-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "La deuxième vague arrive dès la mort de la dernière Gorgouille si le tour 10 n’est pas encore atteint.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 116
+     }
+    ]
+   },
+   {
+    "id": "DCO-V3",
+    "porteur": null,
+    "nom": "Composition et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient trois Gorgouilles. Le Dragon Cochon arrive dans la deuxième avec des monstres de la zone.",
+    "parametres": {
+     "monstres_par_vague": "vague 1 : 3 Gorgouilles ; vague 2 : Dragon Cochon et monstres de zone, nombre non précisé",
+     "boss_vague": 2
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 119
+     },
+     {
+      "source": "G1",
+      "ligne": 120
+     }
+    ]
+   },
+   {
+    "id": "DCO-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Les ennemis de la nouvelle vague sont invulnérables jusqu’à la fin de leur premier tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 150
+     }
+    ]
+   },
+   {
+    "id": "DCO-V5",
+    "porteur": null,
+    "nom": "PV réduits de la vague suivante",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée de la deuxième vague ; la première est le groupe initial."
+    },
+    "effet": "La vague arrivante après les Gorgouilles possède 25 % de PV en moins.",
+    "parametres": {
+     "pv_pourcent_des_vague": {
+      "a_partir_de": 2,
+      "pv_pourcent": 75
+     }
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 150
+     }
+    ]
+   },
+   {
+    "id": "DCO-V6",
+    "porteur": null,
+    "nom": "Victoire après la dernière vague",
+    "declencheur": {
+     "type": "vague_videe",
+     "detail": "Dernière vague."
+    },
+    "effet": "Le combat est gagné lorsque le dernier monstre de la deuxième vague est éliminé.",
+    "parametres": {},
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 116
+     }
+    ]
+   }
+  ]
+ }
+}

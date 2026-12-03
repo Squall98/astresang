@@ -1,0 +1,6 @@
+{
+  "_note": "Correctif DL-14 après la recette DL-17 : le code PIN tapé dans la fenêtre de suppression d'un personnage. Le client y rend une empreinte : hachage(forme remplie avec {0} = numéro du personnage et {1} = la réponse tapée), en hexadécimal (ecw.vtn). La forme exacte est une chaîne chiffrée du client : les formes sont essayées dans l'ordre, la première qui colle est retenue pour la suite. chiffres_max : PIN plus long non cherché (10 puissance chiffres empreintes à calculer). Lu par Comptes/Pin/EmpreinteSuppression.cs (repli dans le code).",
+  "hachage": "md5",
+  "formes": [ "{0}~{1}", "{1}", "{0}{1}" ],
+  "chiffres_max": 7
+}

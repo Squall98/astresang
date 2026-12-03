@@ -1,0 +1,387 @@
+{
+  "_comentario": [
+    "Las tiendas que cobran en un objeto en vez de en kamas. Escrito a MANO: esto es contenido de",
+    "Astresang y no sale de ninguna captura, asi que no lo toca ningun generador. El catalogo normal,",
+    "npc_shops.json, si lo rehace tools/extraer_tiendas.py, y por eso esto va aparte.",
+    "",
+    "La clave de cada tienda es el id de PLANTILLA del vendedor, el mismo que usa npc_shops.json.",
+    "'moneda' es el id del objeto que hace de moneda: 20440 es la Astresang Coin.",
+    "",
+    "El precio se busca en tres sitios y gana el mas concreto:",
+    "   'precios'        por objeto,  {gid: fichas}",
+    "   'preciosPorTipo' por tipo,    {tipo: fichas}",
+    "   'precio'         para toda la tienda",
+    "Lo que no este en ninguno vale 1 ficha, que es TokenShops.DefaultPrice.",
+    "",
+    "Esto solo cambia CON QUE se paga, nunca QUE se vende: el catalogo sigue saliendo de",
+    "npc_shops.json y solo se puede comprar lo que este en el.",
+    "",
+    "Los cinco vendedores de apariencia estan juntos en el mapa 88212759, el del zaap del pueblo",
+    "de Amakna. Entre los cinco venden 1.848 prendas, y por eso el precio va por TIPO y no por",
+    "objeto: son nueve numeros en vez de 1.848 lineas.",
+    "",
+    "Los tipos, con lo que hay de cada uno en el catalogo del juego:",
+    "   246 sombreros (464)   247 capas (357)       248 escudos (524)    251 armas (194)",
+    "   249 mascotas (242)    250 mascoturas (151)  324 monturas (121)",
+    "   300 alas (44)         113 objetos vivientes (61)",
+    "",
+    "CALIBRADO. Un combate deja entre 16 y 40 Astresang Coin, asi que:",
+    "   1.000 fichas  ~   40 combates   la ropa corriente",
+    "   2.000         ~   80            armas",
+    "  10.000         ~  400            alas y objetos vivientes",
+    "  15.000         ~  600            mascotas",
+    "  50.000         ~ 2.000           mascoturas",
+    " 100.000         ~ 4.000           monturas, que es lo mas caro del servidor",
+    "Un conjunto entero -sombrero, capa, escudo y arma- sale por 5.000, unos 200 combates."
+  ],
+  "tiendas": {
+    "7562": {
+      "_quien": "Sombreros de apariencia, 444 prendas",
+      "moneda": 20440,
+      "preciosPorTipo": {
+        "246": 1000,
+        "113": 10000
+      },
+      "precio": 1000
+    },
+    "7565": {
+      "_quien": "Capas de apariencia, 348 prendas",
+      "moneda": 20440,
+      "preciosPorTipo": {
+        "247": 1000,
+        "300": 10000,
+        "113": 10000
+      },
+      "precio": 1000
+    },
+    "7564": {
+      "_quien": "Escudos de apariencia, 444 prendas",
+      "moneda": 20440,
+      "preciosPorTipo": {
+        "248": 1000,
+        "113": 10000
+      },
+      "precio": 1000
+    },
+    "7563": {
+      "_quien": "Armas de apariencia, 184 prendas",
+      "moneda": 20440,
+      "preciosPorTipo": {
+        "251": 2000
+      },
+      "precio": 2000
+    },
+    "7566": {
+      "_quien": "Arreos, mascotas y monturas de apariencia, 428 prendas",
+      "moneda": 20440,
+      "preciosPorTipo": {
+        "249": 15000,
+        "250": 50000,
+        "324": 100000
+      },
+      "precio": 50000
+    },
+    "3816": {
+      "_quien": "Peltifera (D1b-140, monnaie sûr)",
+      "moneda": 31434,
+      "precios": {
+        "12737": 3,
+        "12738": 6,
+        "29444": 12,
+        "12740": 24
+      },
+      "precio": 24
+    },
+    "2346": {
+      "_quien": "Mollie (D1b-140, monnaie sûr)",
+      "moneda": 32387,
+      "precios": {
+        "15233": 5,
+        "15232": 10,
+        "15231": 15,
+        "15234": 20,
+        "32403": 10,
+        "32434": 10
+      },
+      "precio": 20
+    },
+    "2666": {
+      "_quien": "Collecteur Sup (D1b-140, monnaie sûr)",
+      "moneda": 15206,
+      "precios": {
+        "15978": 500,
+        "7707": 500
+      },
+      "precio": 500
+    },
+    "2350": {
+      "_quien": "Collectrice Megisthe (D1b-140, monnaie sûr)",
+      "moneda": 15206,
+      "precios": {
+        "15254": 500,
+        "15249": 500,
+        "15243": 750
+      },
+      "precio": 750
+    },
+    "7738": {
+      "_quien": "Collectrice Tramsandy (D1b-140, monnaie sûr)",
+      "moneda": 15206,
+      "precios": {
+        "31584": 1,
+        "31653": 2,
+        "31852": 300,
+        "31850": 300,
+        "31862": 500,
+        "31886": 750
+      },
+      "precio": 750
+    },
+    "2349": {
+      "_quien": "Collecteur Hystik (D1b-140, monnaie sûr)",
+      "moneda": 15206,
+      "precios": {
+        "17523": 2,
+        "31885": 500,
+        "15214": 100,
+        "15209": 300,
+        "15211": 500
+      },
+      "precio": 500
+    },
+    "2002": {
+      "_quien": "Ness Gessé (D1b-140, monnaie sûr)",
+      "moneda": 11196,
+      "precios": {
+        "20963": 6,
+        "34376": 1
+      },
+      "precio": 6
+    },
+    "1230": {
+      "_quien": "Bob l'Enutrof (D1b-140, monnaie sûr)",
+      "moneda": 26870,
+      "precios": {
+        "28235": 100
+      },
+      "precio": 100
+    },
+    "2487": {
+      "_quien": "Éner Brelloq (D1b-140, monnaie sûr)",
+      "moneda": 32378,
+      "precios": {
+        "15394": 5,
+        "15395": 5,
+        "15396": 5,
+        "15397": 5,
+        "15398": 5
+      },
+      "precio": 5
+    },
+    "3253": {
+      "_quien": "Pinke Tada (D1b-140, monnaie sûr)",
+      "moneda": 17863,
+      "precios": {
+        "17864": 5,
+        "28294": 1,
+        "17867": 20,
+        "17868": 20,
+        "17869": 20,
+        "17870": 20
+      },
+      "precio": 20
+    },
+    "7590": {
+      "_quien": "Mage Dédo (D1b-140, monnaie sûr)",
+      "moneda": 30853,
+      "precios": {
+        "30850": 1,
+        "30851": 1,
+        "30552": 1,
+        "30848": 1,
+        "30551": 1,
+        "30847": 1,
+        "30849": 1
+      },
+      "precio": 1
+    },
+    "6670": {
+      "_quien": "Jykel (D1b-140, monnaie sûr)",
+      "moneda": 26264,
+      "precios": {
+        "26280": 3
+      },
+      "precio": 3
+    },
+    "1999": {
+      "_quien": "Baron d'Ouillard (D1b-140, monnaie sûr)",
+      "moneda": 13052,
+      "precios": {
+        "683": 20,
+        "686": 20,
+        "798": 20,
+        "802": 20,
+        "806": 20,
+        "809": 20,
+        "795": 60,
+        "815": 60,
+        "799": 60,
+        "803": 60,
+        "807": 60,
+        "811": 60,
+        "796": 140,
+        "816": 140,
+        "800": 140,
+        "804": 140,
+        "808": 140,
+        "812": 140,
+        "797": 340,
+        "817": 340,
+        "801": 340,
+        "805": 340,
+        "810": 340,
+        "814": 340,
+        "15271": 200,
+        "11366": 5000,
+        "10856": 5000
+      },
+      "precio": 5000
+    },
+    "1281": {
+      "_quien": "Baka Laïve (D1b-140, monnaie sûr)",
+      "moneda": 13052,
+      "precios": {
+        "683": 20,
+        "686": 20,
+        "798": 20,
+        "802": 20,
+        "806": 20,
+        "809": 20,
+        "795": 60,
+        "815": 60,
+        "799": 60,
+        "803": 60,
+        "807": 60,
+        "811": 60,
+        "796": 140,
+        "816": 140,
+        "800": 140,
+        "804": 140,
+        "808": 140,
+        "812": 140,
+        "797": 340,
+        "817": 340,
+        "801": 340,
+        "805": 340,
+        "810": 340,
+        "814": 340,
+        "15271": 200,
+        "11366": 5000,
+        "10856": 5000
+      },
+      "precio": 5000
+    },
+    "1378": {
+      "_quien": "Lesson (D1b-140, monnaie sûr)",
+      "moneda": 13052,
+      "precios": {
+        "683": 20,
+        "686": 20,
+        "798": 20,
+        "802": 20,
+        "806": 20,
+        "809": 20,
+        "795": 60,
+        "815": 60,
+        "799": 60,
+        "803": 60,
+        "807": 60,
+        "811": 60,
+        "796": 140,
+        "816": 140,
+        "800": 140,
+        "804": 140,
+        "808": 140,
+        "812": 140,
+        "797": 340,
+        "817": 340,
+        "801": 340,
+        "805": 340,
+        "810": 340,
+        "814": 340,
+        "15271": 200,
+        "11366": 5000,
+        "10856": 5000
+      },
+      "precio": 5000
+    },
+    "3605": {
+      "_quien": "Tokie Walker (D1b-140, monnaie sûr)",
+      "moneda": 13052,
+      "precios": {
+        "683": 20,
+        "686": 20,
+        "798": 20,
+        "802": 20,
+        "806": 20,
+        "809": 20,
+        "795": 60,
+        "815": 60,
+        "799": 60,
+        "803": 60,
+        "807": 60,
+        "811": 60,
+        "796": 140,
+        "816": 140,
+        "800": 140,
+        "804": 140,
+        "808": 140,
+        "812": 140,
+        "797": 340,
+        "817": 340,
+        "801": 340,
+        "805": 340,
+        "810": 340,
+        "814": 340,
+        "15271": 200,
+        "11366": 5000,
+        "10856": 5000
+      },
+      "precio": 5000
+    },
+    "2358": {
+      "_quien": "Krosmoglob du Colonel (D1b-140, monnaie sûr)",
+      "moneda": 13052,
+      "precios": {
+        "683": 20,
+        "686": 20,
+        "798": 20,
+        "802": 20,
+        "806": 20,
+        "809": 20,
+        "795": 60,
+        "815": 60,
+        "799": 60,
+        "803": 60,
+        "807": 60,
+        "811": 60,
+        "796": 140,
+        "816": 140,
+        "800": 140,
+        "804": 140,
+        "808": 140,
+        "812": 140,
+        "797": 340,
+        "817": 340,
+        "801": 340,
+        "805": 340,
+        "810": 340,
+        "814": 340,
+        "15271": 200,
+        "11366": 5000,
+        "10856": 5000
+      },
+      "precio": 5000
+    }
+  }
+}

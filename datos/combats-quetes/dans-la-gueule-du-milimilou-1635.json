@@ -1,0 +1,46 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1635,
+    "nom": "Dans la gueule du Milimilou"
+  },
+  "monstres": [
+    {
+      "id": 4102,
+      "role": "monstre"
+    }
+  ],
+  "combats": [
+    {
+      "id": "MIL",
+      "etape": 2255,
+      "objectifs": [
+        9785
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 2911,
+        "reponse": 25002,
+        "carte": 152836096
+      },
+      "rejoindre": "quete",
+      "source": "Étape D1b-127. Guide de la quête (base de référence 3.7) : « Parlez alors au Milimilou afin de l'attaquer » ; le combat s'effectue seul.",
+      "vagues": {
+        "nombre": 1,
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "avec_boss": false,
+            "composition": [
+              {
+                "monstre": 4102,
+                "nombre": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

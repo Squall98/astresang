@@ -1,0 +1,213 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1590,
+    "nom": "Déchirures temporelles",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Déchirures temporelles (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/deacutechirures-temporelles.md",
+      "url": "https://www.dofuspourlesnoobs.com/deacutechirures-temporelles.html"
+    }
+  },
+  "monstres": [],
+  "combats": [
+    {
+      "id": "DTP-C1",
+      "nom": "Renvoyer les créatures d'autre-temps",
+      "etape": 2210,
+      "objectifs": [
+        9141
+      ],
+      "lancement": {
+        "type": "pnj",
+        "carte": 144967680,
+        "position": "[5,6]",
+        "detail": "Parler à la créature d'autre-temps ; quatre PNJ homonymes 2727 à 2730, variante non déterminée.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 67
+          },
+          {
+            "source": "G1",
+            "ligne": 71
+          }
+        ],
+        "pnj": 2727,
+        "reponse": 23102,
+        "reponse_texte": "Affaiblir les créatures avant de les renvoyer de force.",
+        "carte_pourquoi": "D1b-235 lot 17, supposé : créature d'autre-temps : quatre PNJ homonymes 2727-2730, le premier pris (réponse 23102) ; vagues de quatre « Créatures d'antan » de niveau 200 (monstres 8293-8304 du client, « monstres modifiés de niveau 200 » d'après un guide de fans), délais comme les autres combats à vagues de quête (tours 1, 3, 6)."
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          6
+        ],
+        "taille": "Non précisée",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              8293,
+              8294,
+              8295,
+              8296
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 73
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8293,
+                "nombre": 1
+              },
+              {
+                "monstre": 8294,
+                "nombre": 1
+              },
+              {
+                "monstre": 8295,
+                "nombre": 1
+              },
+              {
+                "monstre": 8296,
+                "nombre": 1
+              }
+            ],
+            "tour": 1,
+            "pourquoi": "D1b-235 lot 17, supposé : composition"
+          },
+          {
+            "numero": 2,
+            "pool": [
+              8297,
+              8298,
+              8299,
+              8300
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 73
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8297,
+                "nombre": 1
+              },
+              {
+                "monstre": 8298,
+                "nombre": 1
+              },
+              {
+                "monstre": 8299,
+                "nombre": 1
+              },
+              {
+                "monstre": 8300,
+                "nombre": 1
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2,
+            "pourquoi": "D1b-235 lot 17, supposé : composition"
+          },
+          {
+            "numero": 3,
+            "pool": [
+              8301,
+              8302,
+              8303,
+              8304
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 73
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8301,
+                "nombre": 1
+              },
+              {
+                "monstre": 8302,
+                "nombre": 1
+              },
+              {
+                "monstre": 8303,
+                "nombre": 1
+              },
+              {
+                "monstre": 8304,
+                "nombre": 1
+              }
+            ],
+            "tour": 6,
+            "dans_tours": 3,
+            "pourquoi": "D1b-235 lot 17, supposé : composition"
+          }
+        ],
+        "regles": [
+          {
+            "id": "DTP-V1",
+            "porteur": null,
+            "nom": "Trois vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Le combat comprend trois vagues.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 71
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 71
+        },
+        {
+          "source": "G1",
+          "ligne": 25
+        }
+      ],
+      "objectif_texte": "Renvoyer les créatures d'autre-temps à leur époque"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [],
+  "non_dit": [
+    {
+      "quoi": "Composition et taille des trois vagues",
+      "detail": "Images non exportées après la ligne 73 ; aucun nom ni effectif dans le texte."
+    },
+    {
+      "quoi": "Calendrier et avance des vagues",
+      "detail": "Le guide dit seulement « arrivent très vite », sans tours ni règle d'avance."
+    },
+    {
+      "quoi": "PNJ et réponse de lancement",
+      "detail": "Quatre PNJ Créature d'autre-temps (2727–2730) : le texte ne distingue pas la variante et ne cite pas de réponse."
+    }
+  ]
+}

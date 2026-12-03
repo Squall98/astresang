@@ -1,0 +1,46 @@
+{
+ "_commentaire": [
+  "Étape D1b-236 : salles officielles de donjon (DungeonData du client) hors du parcours linéaire (variantes, « bis », seconde série), relevées par le balayage des cartes D1b-256 (groupe perdue-donjon).",
+  "Cartes « intérieures » : sans cette liste, le veto des maisons et boutiques (MobSpawnManager) leur retirait leurs groupes de MapMobs.",
+  "Seulement les salles de combat (relevé D1b-236, essais\u0007nnexes\\entrees.json) : les 4 salles thématiques du Kolosso et les 4 salles royales du Clos des Blops. Entrées, sorties, sas, Sous-sol et Plateau restent sans monstres.",
+  "apres_victoire : la carte où mène une victoire dans la salle (salles royales du Clos des Blops -> Sixième salle, la sortie, où Bibiblop propose « Sortir du donjon »)."
+ ],
+ "salles": [
+  {
+   "carte": 61998082,
+   "donjon": 60
+  },
+  {
+   "carte": 61998084,
+   "donjon": 60
+  },
+  {
+   "carte": 61998338,
+   "donjon": 60
+  },
+  {
+   "carte": 61998340,
+   "donjon": 60
+  },
+  {
+   "carte": 166985730,
+   "donjon": 11,
+   "apres_victoire": 166989826
+  },
+  {
+   "carte": 166986754,
+   "donjon": 11,
+   "apres_victoire": 166989826
+  },
+  {
+   "carte": 166987778,
+   "donjon": 11,
+   "apres_victoire": 166989826
+  },
+  {
+   "carte": 166988802,
+   "donjon": 11,
+   "apres_victoire": 166989826
+  }
+ ]
+}

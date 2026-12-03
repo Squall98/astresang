@@ -1,0 +1,19 @@
+{
+  "fonctions": [
+    { "id": "hdv", "nom": "Hôtel de vente", "aide": "Acheter, vendre et retirer des offres à l'HDV.", "roles": ["HDV :"], "message": "L'hôtel de vente est fermé pour l'instant." },
+    { "id": "echange", "nom": "Échanges entre joueurs", "aide": "La fenêtre d'échange entre deux joueurs.", "roles": ["échange :"], "message": "Les échanges entre joueurs sont coupés pour l'instant." },
+    { "id": "banque", "nom": "Banque", "aide": "Déposer et retirer à la banque du compte.", "roles": ["banque :"], "message": "La banque est fermée pour l'instant." },
+    { "id": "coffre_guilde", "nom": "Coffre de guilde", "aide": "Déposer et retirer au coffre de guilde.", "roles": ["coffre de guilde :"], "message": "Le coffre de guilde est fermé pour l'instant." },
+    { "id": "recherche_donjon", "nom": "Recherche de donjon", "aide": "La recherche automatique de groupe pour un donjon.", "roles": ["recherche de donjon :"], "message": "La recherche de donjon est coupée pour l'instant." },
+    { "id": "percepteurs", "nom": "Percepteurs", "aide": "Poser et gérer les percepteurs de guilde.", "roles": ["percepteur :"], "message": "Les percepteurs sont coupés pour l'instant." },
+    { "id": "vente_pnj", "nom": "Vente aux marchands PNJ", "aide": "Vendre des objets aux marchands.", "roles": ["PNJ marchand :"], "message": "Les marchands n'achètent plus pour l'instant." },
+    { "id": "achat_pnj", "nom": "Achat aux marchands PNJ", "aide": "Acheter aux boutiques des PNJ.", "roles": ["achat PNJ :"], "message": "Les marchands ne vendent plus pour l'instant." },
+    { "id": "kolizeum", "nom": "Kolizéum", "aide": "S'inscrire au Kolizéum et accepter un combat.", "roles": ["kolizéum :"], "message": "Le Kolizéum est fermé pour l'instant." },
+    { "id": "defis_joueurs", "nom": "Défis entre joueurs", "aide": "Lancer ou accepter un défi.", "roles": ["défi :"], "message": "Les défis entre joueurs sont coupés pour l'instant." },
+    { "id": "ateliers", "nom": "Ateliers et commandes d'artisan", "aide": "Fabriquer, forgemager, briser et passer commande à un artisan.", "roles": ["atelier :"], "message": "Les ateliers sont fermés pour l'instant." },
+    { "id": "zaaps", "nom": "Voyages en zaap", "aide": "Choisir une destination dans la fenêtre des zaaps et des zaapis.", "roles": ["zaap :"], "message": "Les zaaps sont fermés pour l'instant." },
+    { "id": "songes", "nom": "Songes infinis", "aide": "Aller au Plan astral et commencer un songe.", "roles": ["songes :"], "message": "Les Songes infinis sont fermés pour l'instant." },
+    { "id": "havre_sac", "nom": "Havre-sac", "aide": "Entrer dans son havre-sac.", "roles": ["havre-sac :"], "message": "Les havre-sacs sont fermés pour l'instant." },
+    { "id": "boutique_guilde", "nom": "Boutique de guilde", "aide": "Acheter et activer un oracle, contribuer à la guilde.", "roles": ["boutique de guilde :"], "message": "La boutique de guilde est fermée pour l'instant." }
+  ]
+}

@@ -1,0 +1,832 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 77,
+  "id_world_db": 77,
+  "nom": "Fabrique de Malléfisk",
+  "nom_world_db": "Fábrica de Malefíscof (es)",
+  "niveau": 100,
+  "boss": [
+   3652
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 130286592
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Fabrique de Malléfisk (DofusPourLesNoobs)",
+   "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/tutoriels/fabrique-mallefisk.md",
+   "remarque": "Guide exporté localement ; images non exportées. Guide 3.7, serveur 3.6.10.11.",
+   "url": "https://www.dofuspourlesnoobs.com/fabrique-mallefisk.html"
+  }
+ },
+ "monstres": [
+  {
+   "id": 3652,
+   "nom": "Malléfisk",
+   "role": "boss",
+   "pv": [
+    3700,
+    4100,
+    4600,
+    5000,
+    5300
+   ],
+   "sorts": [
+    4506,
+    4507,
+    4508
+   ],
+   "passifs": [
+    {
+     "sort": 4505,
+     "nom": "Txoyazo (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3663,
+   "nom": "Boursoin",
+   "role": "monstre",
+   "pv": [
+    1600,
+    1600,
+    1700,
+    1700,
+    1800
+   ],
+   "sorts": [
+    4558,
+    4559,
+    4561
+   ]
+  },
+  {
+   "id": 3664,
+   "nom": "Mimikado",
+   "role": "monstre",
+   "pv": [
+    1600,
+    1600,
+    1700,
+    1700,
+    1800
+   ],
+   "sorts": [
+    4562,
+    4563,
+    4564
+   ]
+  },
+  {
+   "id": 3665,
+   "nom": "Trésantène",
+   "role": "monstre",
+   "pv": [
+    1600,
+    1600,
+    1700,
+    1700,
+    1800
+   ],
+   "sorts": [
+    4565,
+    4566,
+    4567
+   ]
+  },
+  {
+   "id": 3666,
+   "nom": "Berserkoffre",
+   "role": "monstre",
+   "pv": [
+    1600,
+    1600,
+    1700,
+    1700,
+    1800
+   ],
+   "sorts": [
+    4568,
+    4569,
+    4570
+   ]
+  },
+  {
+   "id": 3667,
+   "nom": "Précieux",
+   "role": "monstre",
+   "pv": [
+    1600,
+    1600,
+    1700,
+    1700,
+    1800
+   ],
+   "sorts": [
+    4571,
+    4572,
+    4573
+   ]
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "MAL-01",
+   "porteur": 3666,
+   "nom": "Fouetreinte ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Fouetreinte : Frappe environ 200 au CàC dans l'élément terre tout en retirant 4 PA esquivables.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 38
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4570,
+     "nom": "Fouetreinte",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3666"
+    }
+   ]
+  },
+  {
+   "id": "MAL-02",
+   "porteur": 3666,
+   "nom": "Langeur ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Langeur : Frappe environ 100 dans l'élément chance à distance et en zone de 2 PO.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 39
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4569,
+     "nom": "Langueur",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3666"
+    }
+   ]
+  },
+  {
+   "id": "MAL-03",
+   "porteur": 3666,
+   "nom": "Saut de Joie ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Saut de Joie : Coopère l'un de vos alliés et rend le Berserkoffre invulnérable pour 1 tour (désenvoutable). Ce sort se relance tous les 3 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 40
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4568,
+     "nom": "Saut de Joie",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3666"
+    }
+   ]
+  },
+  {
+   "id": "MAL-04",
+   "porteur": 3663,
+   "nom": "Pondération ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pondération : Frappe environ 100 dans l'élément chance à distance et en zone.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 42
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4559,
+     "nom": "Pondération",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3663"
+    }
+   ]
+  },
+  {
+   "id": "MAL-05",
+   "porteur": 3663,
+   "nom": "Renflouage ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Renflouage : Soin ses alliés.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 43
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4558,
+     "nom": "Renflouage",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3663"
+    }
+   ]
+  },
+  {
+   "id": "MAL-06",
+   "porteur": 3663,
+   "nom": "Tact ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tact : Lance l'effet \"Tique\" qui soin tout ce qui se trouve à une distance de deux cases du monstre du double de ce que vous le frappez.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 44
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4561,
+     "nom": "Tact",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3663"
+    },
+    {
+     "sort": 4560,
+     "nom": "Tica (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4561, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "MAL-07",
+   "porteur": 3664,
+   "nom": "Mimirage ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Mimirage : Frappe environ 100 dans l'élément terre à distance dans une zone de 3 PO et vole 3 PO pour une durée de 2 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 46
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4564,
+     "nom": "Mimirage",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3664"
+    }
+   ]
+  },
+  {
+   "id": "MAL-08",
+   "porteur": 3664,
+   "nom": "Mimissile ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Mimissile : Vol environ 100 de vitalité dans l'élément agilité, pousse de deux cases et retire 3 PM pour 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 47
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4562,
+     "nom": "Mimissile",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3664"
+    }
+   ]
+  },
+  {
+   "id": "MAL-09",
+   "porteur": 3664,
+   "nom": "Pou ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pou : Se lance à distance et en ligne et premet de repousser de deux cases tout en mettant un malus de 100 puissance pour un tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 48
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4563,
+     "nom": "Pou",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3664"
+    }
+   ]
+  },
+  {
+   "id": "MAL-10",
+   "porteur": 3667,
+   "nom": "Morsurprise ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Morsurprise : Frappe dans les 100 dans l'élément neutre.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 50
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4571,
+     "nom": "Morsurprise",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3667"
+    }
+   ]
+  },
+  {
+   "id": "MAL-11",
+   "porteur": 3667,
+   "nom": "Bondulations ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bondulations : Frappe environ 100 dans l'élément agilité en zone de 2 PO et repousse de deux cases.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 51
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4573,
+     "nom": "Bondulations",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3667"
+    }
+   ]
+  },
+  {
+   "id": "MAL-12",
+   "porteur": 3667,
+   "nom": "Haleine de Coffre ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Haleine de Coffre : Frappe environ du 150 dans l'élément agilité sur une zone de 3 cases en ligne ou en diagonales.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 52
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4572,
+     "nom": "Haleine de Coffre",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3667"
+    }
+   ]
+  },
+  {
+   "id": "MAL-13",
+   "porteur": 3665,
+   "nom": "Éruption ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Éruption : Frappe environ 100 dans l'élément feu au CàC et met 20% d'érosion à la cible pour 2 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 54
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4567,
+     "nom": "Éruption",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3665"
+    }
+   ]
+  },
+  {
+   "id": "MAL-14",
+   "porteur": 3665,
+   "nom": "Déferlante ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Déferlante : Frappe environ 100 dans l'élément neutre et vole 50 en force pour 2 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 55
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4565,
+     "nom": "Déferlante",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3665"
+    }
+   ]
+  },
+  {
+   "id": "MAL-15",
+   "porteur": 3665,
+   "nom": "Décompression ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Décompression : Se lance au tour 2 puis tous les tours. Il permet de se boost de 100 puissance et 1 PM pour le tour suivant.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 56
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4566,
+     "nom": "Décompression",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3665"
+    }
+   ]
+  },
+  {
+   "id": "MAL-16",
+   "porteur": 3652,
+   "nom": "Ka Dabor ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Ka Dabor : Frappe dans l'élément agilité environ du 150 tout en retirant 2 PM.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 71
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4506,
+     "nom": "Ka Dabor",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3652"
+    }
+   ]
+  },
+  {
+   "id": "MAL-17",
+   "porteur": 3652,
+   "nom": "Chté Hu ! ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Chté Hu ! : Coopère en frappant environ 100 dans l'élément chance.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 72
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4507,
+     "nom": "Chté Hu !",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3652"
+    }
+   ]
+  },
+  {
+   "id": "MAL-18",
+   "porteur": 3652,
+   "nom": "Ofranor / Intérêts",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Ofranor : Déclenche l'effet \"Intérêts\". Ce sort se lance dès le début du combat et dure jusqu’à la mort de Malléfisk (non désenvoutable). L'effet permet de faire gagner à Malléfisk et à son attaquant 100 de puissance infini, de plus lorsque Malléfisk est la moitié de sa vitalité maximale, alors il gagne 500 PB par ligne de dommages reçus.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 70
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4505,
+     "nom": "Txoyazo (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 4504,
+     "nom": "Intereses (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4505, grade 1, déclencheur D, condition a,A"
+    }
+   ]
+  },
+  {
+   "id": "MAL-19",
+   "porteur": 3652,
+   "nom": "Boucliers dissipables",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Les boucliers gagnés par Malléfisk peuvent être retirés par désenvoûtement.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 74
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Échapper au fisk (spécial)",
+   "condition": "Éliminer Malléfisk en dernier, après les cinq vagues.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 76
+    },
+    {
+     "source": "G1",
+     "ligne": 78
+    },
+    {
+     "source": "G1",
+     "ligne": 80
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Décompression",
+   "guide": "Tour 2 puis tous les tours",
+   "donnees": "4566 : InitialCooldown=1, MinCastInterval=3 ; bonus +100 puissance/+1 PM déclenchés sur D",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 56
+    }
+   ]
+  },
+  {
+   "quoi": "Intérêts",
+   "guide": "100 puissance infinie aux deux ; 500 PB à 50 %",
+   "donnees": "4505 -> 4504 sur D : +100 puissance durée -1 aux deux ; 500 PB durée 1 cible C,V50",
+   "accord": true,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 70
+    }
+   ]
+  },
+  {
+   "quoi": "PV par grade",
+   "guide": "Aucun PV chiffré dans le texte exporté",
+   "donnees": "Valeurs de Monsters.Grades reportées dans monstres[].pv ; pas de comparaison possible.",
+   "accord": null
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte de chaque vague et multiplicité des espèces : tableau du guide non exporté (image).",
+   "consequence": "pool tiré de world.db, via DungeonRooms puis union des MapMobs de la salle, boss exclu. Même pool candidat aux cinq vagues ; présence par vague non prouvée. Ne pas prendre ces groupes pour la composition du combat."
+  },
+  {
+   "quoi": "PV réduits, invulnérabilité à l'arrivée, cases de réapparition et ordre des nouvelles vagues non précisés.",
+   "consequence": "Aucune règle importée d'un autre donjon."
+  },
+  {
+   "quoi": "Sort actif 4508 Nonoube Noharnak présent en 3.6 mais non décrit dans le guide.",
+   "consequence": "Effet non inventé ; emploi à vérifier par Claude."
+  },
+  {
+   "quoi": "Le guide nomme Ofranor ; le passif 4505 est nommé Txoyazo (es).",
+   "consequence": "Lien établi par startingSpellId et sous-sort 4504 Intérêts ; nom du guide conservé."
+  },
+  {
+   "quoi": "Invulnérabilité des vagues à l’arrivée non indiquée",
+   "consequence": "Le guide ne dit pas si les nouvelles vagues sont invulnérables ; les autres dimensions décrivent un tour de protection. Aucune protection ajoutée sans preuve propre à ce guide."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [
+   1,
+   6,
+   11,
+   16,
+   21
+  ],
+  "taille": "Vague 1 : boss +3 à 4 personnages, +1 par personnage supplémentaire ; chaque vague : autant de monstres que de combattants.",
+  "liste": [
+   {
+    "numero": 1,
+    "tour": 1,
+    "avec_boss": true,
+    "pool": [
+     3663,
+     3664,
+     3665,
+     3666,
+     3667
+    ]
+   },
+   {
+    "numero": 2,
+    "tour": 6,
+    "avec_boss": false,
+    "pool": [
+     3663,
+     3664,
+     3665,
+     3666,
+     3667
+    ]
+   },
+   {
+    "numero": 3,
+    "tour": 11,
+    "avec_boss": false,
+    "pool": [
+     3663,
+     3664,
+     3665,
+     3666,
+     3667
+    ]
+   },
+   {
+    "numero": 4,
+    "tour": 16,
+    "avec_boss": false,
+    "pool": [
+     3663,
+     3664,
+     3665,
+     3666,
+     3667
+    ]
+   },
+   {
+    "numero": 5,
+    "tour": 21,
+    "avec_boss": false,
+    "pool": [
+     3663,
+     3664,
+     3665,
+     3666,
+     3667
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "MAL-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "tous_les": 5,
+     "a_partir_du_tour": 1
+    },
+    "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "intervalle_tours": 5
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 58
+     },
+     {
+      "source": "G1",
+      "ligne": 63
+     },
+     {
+      "source": "G1",
+      "ligne": 64
+     },
+     {
+      "source": "G1",
+      "ligne": 65
+     },
+     {
+      "source": "G1",
+      "ligne": 66
+     },
+     {
+      "source": "G1",
+      "ligne": 62
+     }
+    ]
+   },
+   {
+    "id": "MAL-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 58
+     }
+    ]
+   },
+   {
+    "id": "MAL-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 58
+     },
+     {
+      "source": "G1",
+      "ligne": 58
+     }
+    ]
+   }
+  ]
+ }
+}

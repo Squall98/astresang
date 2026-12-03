@@ -1,0 +1,18 @@
+ip-mobiles.json : réseaux des opérateurs mobiles français (Orange, SFR, Bouygues Telecom, Free Mobile).
+
+Source : base de données RIPE NCC (objets inetnum / inet6num publiés par les opérateurs eux-mêmes :
+netname « Internet-OM » / descr « Orange Mobile », « SFR-MOBILE », descr « Bouygues Telecom Division Mobile »
+et « BOUYGTEL-ISP-WIRELESS », allocations « FR-FREEMOBILE » et « MOBILE-USERS-BLOCK »), relevé le 19/11/2026
+par la recherche plein texte publique https://apps.db.ripe.net (lecture seule, gratuite).
+
+Licence : RIPE Database Terms and Conditions
+https://www.ripe.net/manage-ips-and-asns/db/support/documentation/terms
+Accès ouvert et gratuit. Usage permis : coordination entre opérateurs de réseaux et traitement des abus
+(article 3) ; seul un extrait non substantiel est repris ici (environ 130 blocs), sans redistribution de la
+base, sans usage publicitaire (articles 4.4 et 4.5).
+
+Limites connues : les plages mobiles d'Orange sont peu décrites dans la base RIPE (petits blocs seulement) ;
+les blocs « fixe et mobile » mélangés, les dorsales et les serveurs des opérateurs ne sont pas repris.
+Le réglage « bannissements.ip_mobiles » du panel ajoute des blocs ; le seuil de PC par IP reste actif.
+Pour refaire la liste : developpement/DP-43-.../essais/ip-mobiles/ (recherche_ripe.py, recherche2.py,
+recherche3.py, fabriquer.py).

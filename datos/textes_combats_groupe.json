@@ -1,0 +1,45 @@
+{
+  "_note": "Phrases du chat des combats à plusieurs (Astresang, étape D1a-62). {0} = le nom du personnage. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "rejoint": "{0} rejoint le combat.",
+    "quitte": "{0} a quitté le combat.",
+    "rejoindre_coupe": "Rejoindre un combat est désactivé sur ce serveur.",
+    "rejoindre_trop_tard": "Ce combat a déjà commencé : impossible de le rejoindre.",
+    "rejoindre_autre_carte": "Ce combat n'est pas sur ta carte.",
+    "rejoindre_occupe": "Tu es déjà en combat.",
+    "rejoindre_camp": "Tu ne peux rejoindre que le camp des joueurs.",
+    "rejoindre_complet": "Ce combat est complet.",
+    "rejoindre_ferme": "Ce combat est fermé.",
+    "rejoindre_groupe": "Ce combat est réservé au groupe de son chef.",
+    "rejoindre_quete": "Ce combat est réservé à ceux qui ont la quête.",
+    "rejoindre_expedition": "Il te faut un contrat valide pour cette salle."
+  },
+  "es": {
+    "rejoint": "{0} se une al combate.",
+    "quitte": "{0} ha abandonado el combate.",
+    "rejoindre_coupe": "Unirse a un combate está desactivado en este servidor.",
+    "rejoindre_trop_tard": "Este combate ya ha empezado: no puedes unirte.",
+    "rejoindre_autre_carte": "Este combate no está en tu mapa.",
+    "rejoindre_occupe": "Ya estás en un combate.",
+    "rejoindre_camp": "Solo puedes unirte al bando de los jugadores.",
+    "rejoindre_complet": "Este combate está completo.",
+    "rejoindre_ferme": "Este combate está cerrado.",
+    "rejoindre_groupe": "Este combate está reservado al grupo de su jefe.",
+    "rejoindre_quete": "Este combate está reservado a quienes tienen la misión.",
+    "rejoindre_expedition": "Necesitas un contrato válido para esta sala."
+  },
+  "en": {
+    "rejoint": "{0} joins the fight.",
+    "quitte": "{0} has left the fight.",
+    "rejoindre_coupe": "Joining fights is disabled on this server.",
+    "rejoindre_trop_tard": "This fight has already started: you cannot join it.",
+    "rejoindre_autre_carte": "This fight is not on your map.",
+    "rejoindre_occupe": "You are already in a fight.",
+    "rejoindre_camp": "You can only join the players' team.",
+    "rejoindre_complet": "This fight is full.",
+    "rejoindre_ferme": "This fight is closed.",
+    "rejoindre_groupe": "This fight is restricted to its leader's party.",
+    "rejoindre_quete": "This fight is restricted to those on the quest.",
+    "rejoindre_expedition": "You need a valid contract for this room."
+  }
+}

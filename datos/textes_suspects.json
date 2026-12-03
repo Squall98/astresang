@@ -1,0 +1,24 @@
+{
+  "_note": "Phrases des comptes suspects (Astresang, étape DP-26) : une ligne par critère du score (les « logs » du badge) l'alerte du staff au rouge, et les raisons des comptes liés (lien.*). {0}, {1}… : les valeurs (comptes, nombres, dates). Une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "couleur.vert": "vert",
+    "couleur.orange": "orange",
+    "couleur.rouge": "rouge",
+    "critere.empreinte": "Même PC que : {0}.",
+    "critere.ip": "Même IP (hors 4G et hors IP locales) que : {0}.",
+    "critere.alternees": "Connexions qui se relaient sur la même IP avec : {0} ({1} relais de moins de {2} min).",
+    "critere.vpn": "{0} connexion(s) depuis un VPN ou un hébergeur (dernière : {1}).",
+    "critere.deuxieme_compte": "{0} tentative(s) d'un deuxième compte sur le même PC (dernière : {1}).",
+    "critere.commun": "Groupe ou combat en commun avec : {0}.",
+    "critere.echanges": "Échanges avec : {0}.",
+    "compte": "{1} (n° {0})",
+    "fois": "{0} × {1}",
+    "alerte.rouge": "🔴 Compte suspect au rouge : {0}, {1} points (seuil {2}). {3} À vérifier dans le panel, page « Comptes suspects ». Rien n'est fait tout seul.",
+    "lien.pc": "même PC",
+    "lien.foyer": "même foyer déclaré",
+    "lien.staff": "compte joueur et compte staff",
+    "lien.ip": "même IP (hors 4G)",
+    "lien.echanges": "échanges",
+    "lien.combats": "combats en commun"
+  }
+}

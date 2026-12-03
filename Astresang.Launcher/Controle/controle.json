@@ -1,0 +1,44 @@
+{
+  "_lisez_moi": "Contrôle des fichiers du jeu (étape DL-12, décisions B6, S8.13, S8.22). Embarqué dans l'exe ; un controle.json à côté de l'exe remplace clé par clé. Le launcher ne regarde que le jeu et son dossier, jamais le reste du PC.",
+  "actif": true,
+  "routes": {
+    "listes": "v1/controle/listes",
+    "mods": "v1/controle/mods",
+    "signal": "v1/controle/signal"
+  },
+  "etat": {
+    "dossier": "%LOCALAPPDATA%\\Astresang\\controle"
+  },
+  "mods": {
+    "dossiers": [ "Mods", "Plugins" ],
+    "extension": ".dll",
+    "par_verification": 100
+  },
+  "signaux": {
+    "fichiers_par_signal": 20
+  },
+  "interdits": {
+    "actif": true,
+    "fichiers_max": 200000,
+    "extensions_empreinte": [ ".dll", ".exe", ".ct" ],
+    "taille_max_empreinte_mo": 256
+  },
+  "fichiers": {
+    "actif": true,
+    "reparer": true,
+    "_relire_toujours": "Lot L01 (INV-154) : relus à chaque lancement même si taille et dates n'ont pas bougé (code et données du jeu, environ 0,6 Go). Les autres sont relus dès que le système de fichiers dit qu'ils ont changé.",
+    "relire_toujours": [ "**/*.dll", "**/*.exe", "Dofus_Data/il2cpp_data/**", "Dofus_Data/StreamingAssets/Content/Data/**" ],
+    "fils_de_lecture": 8
+  },
+  "modules": {
+    "actif": true,
+    "premier_releve_secondes": 20,
+    "releves": 3,
+    "entre_releves_secondes": 120,
+    "_signaler_inconnus": "Lot L01 (INV-363) : allumé, les 282 modules d'un vrai jeu sont tous dans les listes signées. Ne juge jamais sans liste signée.",
+    "signaler_inconnus_du_dossier": true,
+    "_paquets_requis": "Sans ces paquets dans la liste signée, elle est incomplète : aucune DLL du dossier n'est jugée.",
+    "paquets_requis": [ "client", "chargeur" ],
+    "dossiers_ignores": [ "MelonLoader/Dependencies/Il2CppAssemblyGenerator/Cpp2IL/cpp2il_out" ]
+  }
+}

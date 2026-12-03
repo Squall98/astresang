@@ -1,0 +1,13 @@
+{
+  "_commentaires": [
+    "Les autels du Temple des Guildes qui ouvrent l'éditeur de création de guilde (étape D1b-194).",
+    "480310 (carte 106169344) : celui de la capture de fondation « Astresang » ; aucune porte du client 3.6.10.11 ne mène à cette carte.",
+    "509854 (carte 106168320) : le même livre (dessin 39731), sur la carte du temple où un joueur arrive par la porte de 185863169. Sans lui, le joueur ne peut pas créer de guilde.",
+    "Supposition notée : l'officiel 3.6.10.11 a déplacé l'autel sur 106168320 (même dessin) ; à retirer ici si une capture montre un autre élément."
+  ],
+  "competence": 184,
+  "autels": [
+    { "carte": 106169344, "element": 480310 },
+    { "carte": 106168320, "element": 509854 }
+  ]
+}

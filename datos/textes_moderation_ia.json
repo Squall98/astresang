@@ -1,0 +1,6 @@
+{
+  "fr": {
+    "levee.restriction_ambigue": "Compte {0} : restriction {2} de source {1} à vérifier dans l’historique avant de réessayer la levée.",
+    "levee.restriction_indisponible": "La vérification des restrictions est indisponible. Réessayez la levée."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "fin_combat": {
+    "fr": "Kolizéum {3} contre {3} : ta cote passe de {0} à {1} ({2}).",
+    "en": "Kolizeum {3} vs {3}: your rating goes from {0} to {1} ({2}).",
+    "es": "Koliseo {3} contra {3}: tu puntuación pasa de {0} a {1} ({2})."
+  },
+  "titre": {
+    "fr": "Classement du Kolizéum, {0} :",
+    "en": "Kolizeum ranking, {0}:",
+    "es": "Clasificación del Koliseo, {0}:"
+  },
+  "ligne": {
+    "fr": "{0} contre {0} : cote {1}, {2}, rang {3}, {4} victoire(s), {5} défaite(s), meilleure cote {6}.",
+    "en": "{0} vs {0}: rating {1}, {2}, rank {3}, {4} win(s), {5} loss(es), best rating {6}.",
+    "es": "{0} contra {0}: puntuación {1}, {2}, puesto {3}, {4} victoria(s), {5} derrota(s), mejor puntuación {6}."
+  },
+  "aucune": {
+    "fr": "Aucun combat de Kolizéum cette saison.",
+    "en": "No Kolizeum fight this season.",
+    "es": "Ningún combate de Koliseo esta temporada."
+  },
+  "indisponible": {
+    "fr": "Le classement du Kolizéum n'est pas disponible.",
+    "en": "The Kolizeum ranking is not available.",
+    "es": "La clasificación del Koliseo no está disponible."
+  },
+  "recompense": {
+    "fr": "Fin de la saison {0} du Kolizéum : meilleure ligue {1}, {2} Kolizetons mis dans ton sac.",
+    "en": "End of Kolizeum season {0}: best league {1}, {2} Kolizetons put in your bag.",
+    "es": "Fin de la temporada {0} del Koliseo: mejor liga {1}, {2} Kolichas en tu bolsa."
+  },
+  "fin_saison": {
+    "fr": "{0} close : {1} récompense(s) écrite(s), {2} remise(s). Nouvelle saison : {3}.",
+    "en": "{0} closed: {1} reward(s) written, {2} given. New season: {3}.",
+    "es": "{0} cerrada: {1} recompensa(s) escrita(s), {2} entregada(s). Nueva temporada: {3}."
+  }
+}

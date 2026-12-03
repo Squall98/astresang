@@ -1,0 +1,1153 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 85,
+  "id_world_db": 85,
+  "nom": "Mégalithe de Fraktale",
+  "nom_world_db": "Megalito de Fraktal (es)",
+  "niveau": 120,
+  "boss": [
+   3852
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 143138823
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Mégalithe de Fraktale (DofusPourLesNoobs)",
+   "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/meacutegalithe-de-fraktale.md",
+   "remarque": "Guide exporté localement ; images non exportées. Guide 3.7, serveur 3.6.10.11.",
+   "url": "https://www.dofuspourlesnoobs.com/meacutegalithe-de-fraktale.html"
+  }
+ },
+ "monstres": [
+  {
+   "id": 3852,
+   "nom": "Fraktale",
+   "role": "boss",
+   "pv": [
+    5000,
+    5500,
+    6200,
+    6700,
+    7200,
+    7200
+   ],
+   "sorts": [
+    5127,
+    5124,
+    5126
+   ],
+   "passifs": [
+    {
+     "sort": 5112,
+     "nom": "Fragmentación (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3854,
+   "nom": "Gromorso",
+   "role": "monstre",
+   "pv": [
+    2100,
+    2200,
+    2300,
+    2300,
+    2400,
+    2400
+   ],
+   "sorts": [
+    5053,
+    5054,
+    5055
+   ],
+   "passifs": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3855,
+   "nom": "Farfacette",
+   "role": "monstre",
+   "pv": [
+    2100,
+    2200,
+    2300,
+    2300,
+    2400,
+    2400
+   ],
+   "sorts": [
+    5056,
+    5057,
+    5059
+   ],
+   "passifs": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3856,
+   "nom": "Brikablak",
+   "role": "monstre",
+   "pv": [
+    2100,
+    2200,
+    2300,
+    2300,
+    2400,
+    2400
+   ],
+   "sorts": [
+    5087,
+    5088,
+    5090
+   ],
+   "passifs": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3857,
+   "nom": "Éklatleth",
+   "role": "monstre",
+   "pv": [
+    2100,
+    2200,
+    2300,
+    2300,
+    2400,
+    2400
+   ],
+   "sorts": [
+    5092,
+    5093,
+    5094
+   ],
+   "passifs": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3858,
+   "nom": "Segmantid",
+   "role": "monstre",
+   "pv": [
+    2100,
+    2200,
+    2300,
+    2300,
+    2400
+   ],
+   "sorts": [
+    5095,
+    5096,
+    5098
+   ],
+   "passifs": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3853,
+   "nom": "Auroraire",
+   "role": "invocation",
+   "pv": [
+    2400,
+    2400,
+    2400,
+    2400,
+    2400,
+    2400
+   ],
+   "sorts": [],
+   "passifs": [
+    {
+     "sort": 5111,
+     "nom": "Hora del Tiempo (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "FRA-01",
+   "porteur": 3856,
+   "nom": "Assurance ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Assurance : Déclenché 2 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 40
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5090,
+     "nom": "Assurance",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3856"
+    },
+    {
+     "sort": 5089,
+     "nom": "Seguridad (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5090, grade 1, déclencheur MPA, condition a"
+    }
+   ]
+  },
+  {
+   "id": "FRA-02",
+   "porteur": 3856,
+   "nom": "Pluixel ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pluixel : Frappe environ 100 neutre en zone proche du monstre.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 41
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5088,
+     "nom": "Pluixel",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3856"
+    }
+   ]
+  },
+  {
+   "id": "FRA-03",
+   "porteur": 3856,
+   "nom": "Attaque surprise ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Attaque surprise : Frappe 150 dans l'élément eau et lance sur la cible \"Soigne sur attaque (2tours)\" qui fait que toute personne qui frappera ce personnage (ennemis comme allié) se verra soigner.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 42
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5087,
+     "nom": "Attaque surprise",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3856"
+    }
+   ]
+  },
+  {
+   "id": "FRA-04",
+   "porteur": 3857,
+   "nom": "Bulle agrippante ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bulle agrippante : Si un allié frappe en ligne ce monstre il se verra reculer et le monstre avancer vers lui (durée 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 45
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5092,
+     "nom": "Bulle agrippante",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3857"
+    },
+    {
+     "sort": 5091,
+     "nom": "Burbuja Aprisionadora (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5092, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "FRA-05",
+   "porteur": 3857,
+   "nom": "Secoust ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Secoust : Pousse de 4 cases.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 46
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5094,
+     "nom": "Secoust",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3857"
+    }
+   ]
+  },
+  {
+   "id": "FRA-06",
+   "porteur": 3857,
+   "nom": "Eklatlatête ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Eklatlatête : Pousse de 6 cases.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 47
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5093,
+     "nom": "Éklatlatête",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3857"
+    }
+   ]
+  },
+  {
+   "id": "FRA-07",
+   "porteur": 3855,
+   "nom": "Farce cachée ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Farce cachée : Dommages réduits de 10 (1 tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 50
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5059,
+     "nom": "Farce cachée",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3855"
+    },
+    {
+     "sort": 5058,
+     "nom": "Trasgula (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5059, grade 1, déclencheur DM, condition C"
+    }
+   ]
+  },
+  {
+   "id": "FRA-08",
+   "porteur": 3855,
+   "nom": "Tornadhésive ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tornadhésive : Vol environ 30 PV terre et 2 PM esquivables.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 51
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5056,
+     "nom": "Tornadhésive",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3855"
+    }
+   ]
+  },
+  {
+   "id": "FRA-09",
+   "porteur": 3855,
+   "nom": "Cercle de lumière ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Cercle de lumière : Frappe en zone d'environ 100 dans l'élément feu et inflige à la cible \"Dommages subis x150% (1 tour)\".",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 52
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5057,
+     "nom": "Cercle de lumière",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3855"
+    }
+   ]
+  },
+  {
+   "id": "FRA-10",
+   "porteur": 3854,
+   "nom": "Échauffement songeur ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Échauffement songeur : État indéplaçable pour 1 tour puis +2 PM dans 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 55
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5055,
+     "nom": "Echauffement songeur",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3854"
+    }
+   ]
+  },
+  {
+   "id": "FRA-11",
+   "porteur": 3854,
+   "nom": "Transmission instantanée ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Transmission instantanée : Copére la cible à une distance de 2 PO maximum tout en la frappant de 130 dans l'élément agilité.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 56
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5054,
+     "nom": "Transmission instantanée",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3854"
+    }
+   ]
+  },
+  {
+   "id": "FRA-12",
+   "porteur": 3854,
+   "nom": "Massassine ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Massassine : Tue la cible au CàC.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 57
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5053,
+     "nom": "Massassine",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3854"
+    }
+   ]
+  },
+  {
+   "id": "FRA-13",
+   "porteur": 3858,
+   "nom": "Feu usé ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Feu usé : Frappe environ 60 dans l'élément intelligence.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 60
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5096,
+     "nom": "Feu usé",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3858"
+    }
+   ]
+  },
+  {
+   "id": "FRA-14",
+   "porteur": 3858,
+   "nom": "Segmentation ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Segmentation : Frappe environ 100 dans l'élément agilité et met 20% d'érosion à la cible pour 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 61
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5095,
+     "nom": "Segmentation",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3858"
+    }
+   ]
+  },
+  {
+   "id": "FRA-15",
+   "porteur": 3856,
+   "nom": "Fragmentation",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Fragmentation : Lancé au tout début du combat. Dommages subis x70% (infini). (Renvoi dommages dans une zone de 2 PO autour du monstre même sur ses alliés) Rappel : Quand on inflige des dégâts à un Xelomorphe, il renvoie une partie des dommages dans une zone cercle de taille 2 autour de lui. Il faut donc qu'aucun ennemi ne se trouve à 2PO ou moins autour du monstre que vous tapez.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 39
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 5051,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5112, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "FRA-16",
+   "porteur": 3857,
+   "nom": "Fragmentation",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Fragmentation : Lancé au tout début du combat. Dommages subis  x70% (infini). (Renvoi dommages dans une zone de 2 PO autour du monstre  même sur ses alliés) Rappel : Quand on inflige des dégâts à un Xelomorphe, il renvoie une partie des dommages dans une zone cercle de taille 2 autour de lui. Il faut donc qu'aucun ennemi ne se trouve à 2PO ou moins autour du monstre que vous tapez.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 44
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 5051,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5112, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "FRA-17",
+   "porteur": 3855,
+   "nom": "Fragmentation",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Fragmentation : Lancé au tout début du combat. Dommages subis  x70% (infini). (Renvoi dommages dans une zone de 2 PO autour du monstre  même sur ses alliés) Rappel : Quand on inflige des dégâts à un Xelomorphe, il renvoie une partie des dommages dans une zone cercle de taille 2 autour de lui. Il faut donc qu'aucun ennemi ne se trouve à 2PO ou moins autour du monstre que vous tapez.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 49
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 5051,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5112, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "FRA-18",
+   "porteur": 3854,
+   "nom": "Fragmentation",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Fragmentation : Lancé au tout début du combat. Dommages subis  x70% (infini). (Renvoi dommages dans une zone de 2 PO autour du monstre  même sur ses alliés) Rappel : Quand on inflige des dégâts à un Xelomorphe, il renvoie une partie des dommages dans une zone cercle de taille 2 autour de lui. Il faut donc qu'aucun ennemi ne se trouve à 2PO ou moins autour du monstre que vous tapez.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 54
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 5051,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5112, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "FRA-19",
+   "porteur": 3858,
+   "nom": "Fragmentation",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Fragmentation : Lancé au tout début du combat. Dommages subis  x70% (infini). (Renvoi dommages dans une zone de 2 PO autour du monstre  même sur ses alliés) Rappel : Quand on inflige des dégâts à un Xelomorphe, il renvoie une partie des dommages dans une zone cercle de taille 2 autour de lui. Il faut donc qu'aucun ennemi ne se trouve à 2PO ou moins autour du monstre que vous tapez.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 59
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5052,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 5051,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5112, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "FRA-20",
+   "porteur": 3852,
+   "nom": "Invocation de l'Auroraire",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Au premier tour du jeu Fraktale va venir invoquer une Auroraire sur la cellule représentant le I de l'horloge.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 80
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5112,
+     "nom": "Fragmentación (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    }
+   ],
+   "invoque": 3853
+  },
+  {
+   "id": "FRA-21",
+   "porteur": 3853,
+   "nom": "Sens horaire : dégâts normaux",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Si l'Auroraire avance dans le sens horaire sur le cadran que forme le sol, alors vous pourrez frapper et faire des dommage sur tous les monstres du combat.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 83
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5107,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5108, grade 1, déclencheur I, condition a,A,F3852,V50"
+    }
+   ]
+  },
+  {
+   "id": "FRA-22",
+   "porteur": 3853,
+   "nom": "Sens antihoraire : dégâts convertis en soins",
+   "declencheur": {
+    "type": "autre"
+   },
+   "effet": "Si l'Auroraire recule, c'est à dire si elle va dans le sens Trigo (anti-horaire) alors vos sorts de frappe effectuerons des soins sur les ennemis mais aussi sur les alliés.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 84
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5109,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5108, grade 1, déclencheur I, condition a,A,F3852,v50"
+    }
+   ]
+  },
+  {
+   "id": "FRA-23",
+   "porteur": 3853,
+   "nom": "Choix du sens selon PV et distance de Fraktale",
+   "declencheur": {
+    "type": "debut_tour_cible",
+    "code_world_db": "TB"
+   },
+   "effet": "À chaque début de tour de chaque joueur : Fraktale au-dessus de 50 % PV : horaire si distance >4 PO, antihoraire si ≤4 PO. Sous 50 % : inverse.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 87
+    },
+    {
+     "source": "G1",
+     "ligne": 88
+    },
+    {
+     "source": "G1",
+     "ligne": 90
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 5111,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 5110,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5111, grade 1, déclencheur TB, condition L"
+    },
+    {
+     "sort": 5108,
+     "nom": "Hora del Tiempo (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5110, grade 1, déclencheur I, condition C"
+    },
+    {
+     "sort": 5107,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5108, grade 1, déclencheur I, condition a,A,F3852,V50"
+    },
+    {
+     "sort": 5109,
+     "nom": "Desajuste Horario (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 5108, grade 1, déclencheur I, condition a,A,F3852,v50"
+    }
+   ],
+   "parametres": {
+    "distance_limite_po": 4,
+    "seuil_pv_pourcent": 50
+   },
+   "etats": [
+    {
+     "id": 221,
+     "nom": "Première heure"
+    },
+    {
+     "id": 222,
+     "nom": "Deuxième heure"
+    },
+    {
+     "id": 223,
+     "nom": "Troisième heure"
+    },
+    {
+     "id": 224,
+     "nom": "Quatrième heure"
+    },
+    {
+     "id": 225,
+     "nom": "Cinquième heure"
+    },
+    {
+     "id": 226,
+     "nom": "Sixième heure"
+    },
+    {
+     "id": 227,
+     "nom": "Septième heure"
+    },
+    {
+     "id": 228,
+     "nom": "Huitième heure"
+    },
+    {
+     "id": 229,
+     "nom": "Neuvième heure"
+    },
+    {
+     "id": 230,
+     "nom": "Dixième heure"
+    },
+    {
+     "id": 231,
+     "nom": "Onzième heure"
+    },
+    {
+     "id": 232,
+     "nom": "Douzième heure"
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "L'heure tourne (spécial)",
+   "condition": "Les ennemis ne doivent pas infliger de dommages aux autres ennemis ; attention au renvoi de Fragmentation.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 92
+    },
+    {
+     "source": "G1",
+     "ligne": 94
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Fragmentation",
+   "guide": "Dommages subis x70 %, renvoi cercle 2",
+   "donnees": "5052 : effet 1163 diceNum=70 sur D ; 5051 effet 1123 diceNum=50 en zone cercle 1–2",
+   "accord": true,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 39
+    },
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ]
+  },
+  {
+   "quoi": "PV",
+   "guide": "Pas de PV chiffrés dans le texte",
+   "donnees": "Monsters.Grades reporté par grade ; aucune comparaison numérique possible.",
+   "accord": null
+  },
+  {
+   "quoi": "Début Auroraire",
+   "guide": "Tour 1 sur la cellule I",
+   "donnees": "5112 grade 1 : invocation 3853 sur cellule 283 ; 5111 pose l'état Douzième heure puis TB -> 5110 -> 5108 -> décalage ; correspondance case I non vérifiée.",
+   "accord": null,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 80
+    }
+   ]
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte de chaque vague et multiplicité des espèces : tableau du guide non exporté (image).",
+   "consequence": "pool tiré de world.db, via DungeonRooms puis union des MapMobs de la salle, boss exclu. Même pool candidat aux cinq vagues ; présence par vague non prouvée. Ne pas prendre ces groupes pour la composition du combat."
+  },
+  {
+   "quoi": "Cas exactement à 50 % PV : ni « plus de » ni « moins de » ne le couvre.",
+   "consequence": "5108 utilise F3852,V50 / v50 ; interprétation stricte à confirmer dans le moteur 3.6."
+  },
+  {
+   "quoi": "Guide : Assurance seulement « Déclenché 2 tours ».",
+   "consequence": "Pas d'effet ou déclencheur inventé ; arbre 5090 -> 5089 sur MPA, à relire."
+  },
+  {
+   "quoi": "Boss : sorts « à l'étude et à venir » (ligne 75). Segmantid : Anti-soin 5098 présent en base mais non décrit.",
+   "consequence": "Inventaire des sorts conservé, sans mécanique de guide inventée."
+  },
+  {
+   "quoi": "Invulnérabilité à l'arrivée des vagues, réduction des PV, ordre de jeu et cases de réapparition non décrits.",
+   "consequence": "Aucune règle importée de Nidas."
+  },
+  {
+   "quoi": "Les titres de monstres sont des images ; attribution des paragraphes par noms de sorts dans world.db.",
+   "consequence": "Vérifier l'attribution, notamment « Éklateth » dans la recette contre Éklatleth dans les données du client."
+  },
+  {
+   "quoi": "Invulnérabilité des vagues à l’arrivée non indiquée",
+   "consequence": "Le guide ne dit pas si les nouvelles vagues sont invulnérables ; les autres dimensions décrivent un tour de protection. Aucune protection ajoutée sans preuve propre à ce guide."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [
+   1,
+   6,
+   11,
+   16,
+   21
+  ],
+  "taille": "Vague 1 : boss +3 à 4 personnages, +1 par personnage supplémentaire ; chaque vague : autant de monstres que de combattants.",
+  "liste": [
+   {
+    "numero": 1,
+    "tour": 1,
+    "avec_boss": true,
+    "pool": [
+     3854,
+     3855,
+     3856,
+     3857,
+     3858
+    ]
+   },
+   {
+    "numero": 2,
+    "tour": 6,
+    "avec_boss": false,
+    "pool": [
+     3854,
+     3855,
+     3856,
+     3857,
+     3858
+    ]
+   },
+   {
+    "numero": 3,
+    "tour": 11,
+    "avec_boss": false,
+    "pool": [
+     3854,
+     3855,
+     3856,
+     3857,
+     3858
+    ]
+   },
+   {
+    "numero": 4,
+    "tour": 16,
+    "avec_boss": false,
+    "pool": [
+     3854,
+     3855,
+     3856,
+     3857,
+     3858
+    ]
+   },
+   {
+    "numero": 5,
+    "tour": 21,
+    "avec_boss": false,
+    "pool": [
+     3854,
+     3855,
+     3856,
+     3857,
+     3858
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "FRA-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "tous_les": 5,
+     "a_partir_du_tour": 1
+    },
+    "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "intervalle_tours": 5
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 63
+     },
+     {
+      "source": "G1",
+      "ligne": 68
+     },
+     {
+      "source": "G1",
+      "ligne": 69
+     },
+     {
+      "source": "G1",
+      "ligne": 70
+     },
+     {
+      "source": "G1",
+      "ligne": 71
+     },
+     {
+      "source": "G1",
+      "ligne": 67
+     }
+    ]
+   },
+   {
+    "id": "FRA-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 63
+     }
+    ]
+   },
+   {
+    "id": "FRA-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 63
+     },
+     {
+      "source": "G1",
+      "ligne": 63
+     }
+    ]
+   }
+  ]
+ }
+}

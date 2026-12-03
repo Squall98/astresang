@@ -1,0 +1,482 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2452,
+    "nom": "Le mal qui fait bien"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Le mal qui fait bien (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/le-mal-qui-fait-bien.md",
+      "url": "https://www.dofuspourlesnoobs.com/le-mal-qui-fait-bien.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6966,
+      "nom": "Malzerbego",
+      "role": "allie",
+      "pv": [
+        3400,
+        3400,
+        3400,
+        3400,
+        3400
+      ],
+      "sorts": [
+        21451,
+        21458,
+        21460
+      ]
+    },
+    {
+      "id": 6967,
+      "nom": "Malzerb oppressant",
+      "role": "monstre",
+      "pv": [
+        3100,
+        3100,
+        3100,
+        3100,
+        3100
+      ],
+      "sorts": [
+        21451,
+        21458,
+        21460
+      ]
+    },
+    {
+      "id": 6968,
+      "nom": "Maltrio persécuteur",
+      "role": "monstre",
+      "pv": [
+        3600,
+        3600,
+        3600,
+        3600,
+        3600
+      ],
+      "sorts": [
+        21463,
+        21464,
+        21482
+      ]
+    },
+    {
+      "id": 6969,
+      "nom": "Malépik tyrannique",
+      "role": "monstre",
+      "pv": [
+        3400,
+        3400,
+        3400,
+        3400,
+        3400
+      ],
+      "sorts": [
+        21499,
+        21501,
+        21503
+      ]
+    },
+    {
+      "id": 6970,
+      "nom": "Malalfa harceleur",
+      "role": "monstre",
+      "pv": [
+        4100,
+        4100,
+        4100,
+        4100,
+        4100
+      ],
+      "sorts": [
+        21506,
+        21508,
+        21510
+      ]
+    },
+    {
+      "id": 6974,
+      "nom": "Malterego de Malzerb oppressant",
+      "role": "invocation",
+      "pv": [
+        2100,
+        2100,
+        2100,
+        2100,
+        2100
+      ],
+      "sorts": [
+        21523,
+        21526
+      ]
+    },
+    {
+      "id": 6975,
+      "nom": "Malterego de Maltrio persécuteur",
+      "role": "invocation",
+      "pv": [
+        2400,
+        2400,
+        2400,
+        2400,
+        2400
+      ],
+      "sorts": [
+        21536,
+        21537
+      ]
+    },
+    {
+      "id": 6976,
+      "nom": "Malterego de Malépik tyrannique",
+      "role": "invocation",
+      "pv": [
+        2200,
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "sorts": [
+        21538,
+        21539
+      ]
+    },
+    {
+      "id": 6977,
+      "nom": "Malterego de Malalfa harceleur",
+      "role": "invocation",
+      "pv": [
+        2700,
+        2700,
+        2700,
+        2700,
+        2700
+      ],
+      "sorts": [
+        21541,
+        21542
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "MAL-C1",
+      "nom": "La sortie du dédale",
+      "etape": 3108,
+      "objectifs": [
+        18590
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6738,
+        "carte": 220987399,
+        "position": "[-5,20]",
+        "detail": "Parler au Maltrio persécuteur à la sortie.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 84
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "allies": [
+        {
+          "monstre": 6966,
+          "nom": "Malzerbego",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 84
+            },
+            {
+              "source": "G1",
+              "ligne": 92
+            }
+          ]
+        }
+      ],
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          4,
+          9
+        ],
+        "taille": "8 Malters par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              6970,
+              6969,
+              6968,
+              6967
+            ],
+            "composition": [
+              {
+                "monstre": 6970,
+                "nom": "Malalfa harceleur",
+                "nombre": 2
+              },
+              {
+                "monstre": 6969,
+                "nom": "Malépik tyrannique",
+                "nombre": 2
+              },
+              {
+                "monstre": 6968,
+                "nom": "Maltrio persécuteur",
+                "nombre": 2
+              },
+              {
+                "monstre": 6967,
+                "nom": "Malzerb oppressant",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 88
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 4,
+            "dans_tours": 3,
+            "pool": [
+              6970,
+              6969,
+              6968,
+              6967
+            ],
+            "composition": [
+              {
+                "monstre": 6970,
+                "nom": "Malalfa harceleur",
+                "nombre": 3
+              },
+              {
+                "monstre": 6969,
+                "nom": "Malépik tyrannique",
+                "nombre": 1
+              },
+              {
+                "monstre": 6968,
+                "nom": "Maltrio persécuteur",
+                "nombre": 3
+              },
+              {
+                "monstre": 6967,
+                "nom": "Malzerb oppressant",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 89
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 9,
+            "dans_tours": 5,
+            "pool": [
+              6970,
+              6969,
+              6968,
+              6967
+            ],
+            "composition": [
+              {
+                "monstre": 6970,
+                "nom": "Malalfa harceleur",
+                "nombre": 1
+              },
+              {
+                "monstre": 6969,
+                "nom": "Malépik tyrannique",
+                "nombre": 3
+              },
+              {
+                "monstre": 6968,
+                "nom": "Maltrio persécuteur",
+                "nombre": 1
+              },
+              {
+                "monstre": 6967,
+                "nom": "Malzerb oppressant",
+                "nombre": 3
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 90
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "MAL-V1",
+            "porteur": null,
+            "nom": "Trois vagues de huit Malters",
+            "declencheur": {
+              "type": "tour_global",
+              "tours": [
+                1,
+                4,
+                9
+              ]
+            },
+            "effet": "Trois vagues ; délais de trois puis cinq tours.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                4,
+                9
+              ],
+              "monstres_par_vague": 8
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 88
+              },
+              {
+                "source": "G1",
+                "ligne": 89
+              },
+              {
+                "source": "G1",
+                "ligne": 90
+              }
+            ]
+          }
+        ]
+      },
+      "mecaniques": [
+        {
+          "id": "MAL-M1",
+          "porteur": null,
+          "nom": "Appel du Malterego",
+          "declencheur": {
+            "type": "debut_tour_porteur",
+            "code_world_db": "TB",
+            "detail": "Début du tour d'un Malter ennemi"
+          },
+          "effet": "Le Malter devient invisible et invoque une copie aux sorts différents, avec moins de PV et 40% de résistances en moins.",
+          "world_db": [
+            {
+              "sort": 21445,
+              "nom": "Llamada de Malterego (es)",
+              "certitude": "sûr",
+              "role": "Passif des quatre Malters ; 21446 sur TB."
+            },
+            {
+              "sort": 21466,
+              "nom": "Invisibilidad Malter (es)",
+              "certitude": "sûr"
+            },
+            {
+              "sort": 21476,
+              "nom": "Llamada de Malterego (es)",
+              "certitude": "sûr",
+              "role": "Invocations par grade, dont 6974 à 6977."
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 94
+            }
+          ]
+        },
+        {
+          "id": "MAL-M2",
+          "porteur": null,
+          "nom": "Mort de la copie",
+          "declencheur": {
+            "type": "mort",
+            "detail": "Mort du Malterego"
+          },
+          "effet": "Le Malter initial redevient visible et perd 40% de résistances.",
+          "world_db": [
+            {
+              "sort": 21477,
+              "nom": "[!] Appel du Malterego (es)",
+              "certitude": "sûr",
+              "role": "Sous-sort sur X."
+            },
+            {
+              "sort": 21475,
+              "nom": "Malter Debilitado (es)",
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 94
+            }
+          ]
+        },
+        {
+          "id": "MAL-M3",
+          "porteur": 6966,
+          "nom": "Mort de Malzerbego autorisée",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "Le combat continue malgré la mort de Malzerbego.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 92
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 86
+        }
+      ],
+      "objectif_texte": "Permettre à Edgar Hé de sortir du dédale en s'alliant à Malzerbego"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "Dans 3 tours puis dans 5 tours.",
+      "fiche": "Lecture relative : 1, 4, 9.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Réponse de lancement",
+      "detail": "Le guide ne cite aucune réponse ; PNJ 6738 retrouvé, sans affecter une réponse non citée."
+    },
+    {
+      "quoi": "Contrôle de Malzerbego",
+      "detail": "Non indiqué."
+    },
+    {
+      "quoi": "Anticipation et PV exacts des copies",
+      "detail": "Ni règle de vague vidée ni ratio de réduction de PV donné."
+    }
+  ]
+}

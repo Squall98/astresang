@@ -1,0 +1,79 @@
+{
+  // Textes des mises à jour (étape DL-08), par clé. Un fichier du même nom à côté de l'exe les remplace clé par clé.
+  // {0}, {1} : les valeurs remplies par le launcher. Une phrase par phase et par motif (jamais le détail technique).
+  "maj": {
+    "titre": "Mises à jour",
+    "reparer": "Réparer les fichiers",
+    "annuler": "Annuler",
+    // Lot L01 : le panneau des Options.
+    "explication": "« Réparer » relit chaque fichier du jeu et remet ceux qui ont changé. Tes réglages et tes captures restent.",
+    "decors": "Installer les décors choisis",
+    "fin": {
+      "rien": "Tous les fichiers sont bons.",
+      "repare": "Réparé : {0} fichier(s) remis.",
+      "decors": "Les décors choisis sont installés.",
+      "absents": "Pas encore publié : {0}."
+    },
+    "phase": {
+      "Liste": "Recherche des mises à jour…",
+      "Verification": "Vérification des fichiers… {0} %",
+      "Telechargement": "Téléchargement… {0} sur {1} ({2} %)",
+      "Nettoyage": "Rangement des anciens fichiers…",
+      "Fini": "Le jeu est à jour."
+    },
+    "issue": {
+      "a-jour": "Le jeu est à jour.",
+      "relancer": "Le launcher s'est mis à jour : il redémarre.",
+      "non-configuree": "Les mises à jour ne sont pas encore ouvertes.",
+      "hors-ligne": "Impossible de joindre les mises à jour : le jeu se lance avec les fichiers présents.",
+      "panne": "Mise à jour en panne, l'équipe est prévenue. Réessaie plus tard."
+    },
+    "motif": {
+      "non-configuree": "Les mises à jour ne sont pas encore ouvertes.",
+      "adresse-interdite": "Adresse de téléchargement refusée.",
+      "injoignable": "Le serveur des mises à jour ne répond pas.",
+      "liste": "La liste des fichiers est refusée (signature ou contenu).",
+      "paquet-absent": "Ce paquet n'est pas encore publié.",
+      "jeu-ouvert": "Ferme le jeu avant la mise à jour.",
+      "place": "Pas assez de place : il faut {0} de libre ({1} aujourd'hui).",
+      "telechargement": "Le téléchargement a échoué : il reprendra là où il s'est arrêté.",
+      "empreinte": "Un fichier reçu est abîmé : il sera redemandé.",
+      "disque": "Impossible d'écrire sur le disque.",
+      "bascule": "La mise à jour du launcher n'a pas pu s'appliquer : l'ancienne version reste.",
+      "version-minimale": "Le serveur demande une version plus récente que celle installée : la mise à jour est en panne. Préviens l'équipe.",
+      "jeu-introuvable": "Le jeu est introuvable : choisis Dofus.exe, ou clique Jouer pour le télécharger.",
+      "aucun-pack": "Choisis d'abord la qualité HD ou 4K.",
+      "annule": "Annulé : ce qui est déjà téléchargé servira la prochaine fois."
+    },
+    // DL-08b : le fichier et la cause d'une panne de téléchargement. {0} : le fichier, {1} : la cause ci-dessous,
+    // {2} : « (et N autres) » s'il en manque d'autres, sinon rien.
+    "echec": {
+      "fichier": "Fichier {0} : {1}{2}.",
+      "autres": " (et {0} autre(s))"
+    },
+    // DL-08b : une phrase par cause d'un essai raté ({0} : le code HTTP, pour « http »).
+    "cause": {
+      "connexion-refusee": "le serveur des mises à jour a refusé la connexion",
+      "coupure": "la connexion a été coupée",
+      "delai": "le serveur des mises à jour ne répond plus",
+      "http": "le serveur des mises à jour a refusé ce fichier (code {0})",
+      "empreinte": "le fichier reçu est abîmé",
+      "incomplet": "le fichier est arrivé incomplet",
+      "fichier-verrouille": "le fichier est ouvert par un autre programme (antivirus ?)",
+      "disque-plein": "le disque est plein",
+      "acces": "le dossier du jeu refuse l'écriture",
+      "autre": "erreur inattendue"
+    },
+    // DL-08b : journal du launcher (pas pour le joueur). {0} fichier, {1} cause, {2} essai, {3} passe, {4} détail technique.
+    "journal": {
+      "echec": "[Launcher] Téléchargement raté : {0} (cause {1}, essai {2}, passe {3}) : {4}",
+      "panne": "[Launcher] Mise à jour en panne : {0} fichier(s) manquant(s) : {1}"
+    },
+    "unites": {
+      "o": "{0} o",
+      "ko": "{0:0} Ko",
+      "mo": "{0:0.0} Mo",
+      "go": "{0:0.00} Go"
+    }
+  }
+}

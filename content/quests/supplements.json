@@ -1,0 +1,660 @@
+{
+ "_comment": [
+  "Étape D1b-127. Ce que le catalogue ne dit pas d'objectifs que le moteur ferme déjà lui-même.",
+  "objectives.json reste réservé au texte libre : une ligne ici n'ajoute aucune façon de finir un objectif,",
+  "sauf « maps », qui donne sa carte à un « Découvrir la carte » que le catalogue laisse sans carte.",
+  "onStart : mis dans le sac quand la quête commence ; onHandover : rendu par le PNJ quand « Ramener » est rempli.",
+  "moves (D1b-235, lot 14) : quand l'objectif est fait, le jeu emmène le personnage sur cette carte et cette case (prison de 1595).",
+  "Chaque ligne dit sa source. Aucune carte ni aucun objet sans source."
+ ],
+ "onStart": [
+  {
+   "quest": 1637,
+   "gives": [
+    {
+     "item": 16517,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-127. Anta confie la recette (20977) ; l'objet 16517 porte l'effet 30 (objectif 9805) et l'effet 620 (document 437)."
+  },
+  {
+   "quest": 2512,
+   "gives": [
+    {
+     "item": 30832,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-127. Berb Nhin : « pour cette mission je vais te donner un couteau » (57167), réponse « Prendre le couteau de chasse et se mettre au travail » (77774) ; guide : « 1 x Couteau de chasse de Berb Nhin » (objet 30832). Sans lui, pas de Viande Intangible (critère des butins), donc pas de Bouillon de Chair (19260)."
+  }
+ ],
+ "onHandover": [
+  {
+   "objective": 9809,
+   "gives": [
+    {
+     "item": 16509,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-127. «Chose promise, chose due ! Voilà un pot de confiture maison» (Pipelette, 20986), que 9810 fait montrer à Anta."
+  },
+  {
+   "objective": 5247,
+   "gives": [
+    {
+     "item": 12794,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-127. Anta échange la Plume Chimérique contre la Ficelle de Vigne (réponse 25234, guide), que 5248 demande."
+  },
+  {
+   "objective": 5248,
+   "gives": [
+    {
+     "item": 12795,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-127. Nina coud la Culotte en feuille (20997, guide), que 5249 demande."
+  },
+  {
+   "objective": 15194,
+   "gives": [
+    {
+     "item": 21900,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-235 (lot 12). Quête 2097 : Rodak le Pagneul (3869) rend la pierre blanche en fin de son cauchemar (guide : « Il vous donne la pierre blanche ») ; les quatre Pierres de cauchemar 21900-21903 sont demandées par 15204 et 15205, aucune autre source au serveur. Laquelle des quatre ids est la blanche : supposé (ordre des ids). Source : guide cauchemars-premonitoires.md."
+  },
+  {
+   "objective": 15197,
+   "gives": [
+    {
+     "item": 21901,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-235 (lot 12). Quête 2097 : Valdi Vivargent (4644) rend la pierre rouge en fin de son cauchemar (guide : « Il vous donne la pierre rouge ») ; les quatre Pierres de cauchemar 21900-21903 sont demandées par 15204 et 15205, aucune autre source au serveur. Laquelle des quatre ids est la rouge : supposé (ordre des ids). Source : guide cauchemars-premonitoires.md."
+  },
+  {
+   "objective": 15200,
+   "gives": [
+    {
+     "item": 21902,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-235 (lot 12). Quête 2097 : Iz-To (3704) rend la pierre noire en fin de son cauchemar (guide : « Il vous donne la pierre noire ») ; les quatre Pierres de cauchemar 21900-21903 sont demandées par 15204 et 15205, aucune autre source au serveur. Laquelle des quatre ids est la noire : supposé (ordre des ids). Source : guide cauchemars-premonitoires.md."
+  },
+  {
+   "objective": 15203,
+   "gives": [
+    {
+     "item": 21903,
+     "count": 1
+    }
+   ],
+   "why": "Étape D1b-235 (lot 12). Quête 2097 : Silouate (3449) rend la pierre souillée en fin de son cauchemar (guide : « Il vous donne la pierre souillée ») ; les quatre Pierres de cauchemar 21900-21903 sont demandées par 15204 et 15205, aucune autre source au serveur. Laquelle des quatre ids est la souillée : supposé (ordre des ids). Source : guide cauchemars-premonitoires.md."
+  }
+ ],
+ "maps": [
+  {
+   "objective": 9856,
+   "map": 153356288,
+   "why": "Étape D1b-127. «Découvrir la carte : Tombeau de Percy Klop», sans carte au catalogue : 153356288, celle de 9859 «Fouiller la tombe»."
+  },
+  {
+   "objective": 102,
+   "map": 106698244,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Laboratoire Wabbit. Le guide dit d entrer dans les souterrains depuis [24,-7] et de suivre le chemin jusqu à la salle du Wabbit GM ; l objectif suivant (vaincre le Wabbit GM) est en [25,-8], et la seule carte Souterrains des Wabbits en [25,-8] est 106698244, où sont posés les groupes de Wabbit GM (monstre 182). Source : guide wogew-l-hewmite.md."
+  },
+  {
+   "objective": 1511,
+   "map": 150214660,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Trouver le colonel Lyeno. Le guide fait traverser les cartes à trous de la mine en [-4,-12] puis avancer vers la carte de droite où l on parle au Colonel Lyeno ; le PNJ 333 Colonel Lyeno est posé sur 150214660 et l objectif suivant (Aller voir Lyeno) a cette carte. Source : guide lyeno-abraknyde-malgreacute-lui.md."
+  },
+  {
+   "objective": 9750,
+   "map": 217064456,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Maison d Heticili Ufot. Le guide dit d entrer dans la maison en [-34,-55] et d y parler à Heticili Ufot ; le PNJ 369 Heticili Ufot est posé sur 217064456 [-34,-55], carte de l objectif suivant. Source : guide des-combats-pas-tregraves-leacutegaux.md."
+  },
+  {
+   "objective": 9753,
+   "map": 172235270,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Inspecter les remparts est de Brâkmar. Le guide dit de se rendre en [-19,35] en Bordure de Brâkmar et d y attaquer les archers ; 172235270 [-19,35] Bordure de Brâkmar est aussi la carte de l objectif suivant (Évaluer les défenses des remparts). Source : guide mission-de-reconnaissance-au-cimetiegravere.md."
+  },
+  {
+   "objective": 488,
+   "map": 68420098,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Le territoire du requiem. Le guide dit qu il suffit de visiter la carte juste au-dessus du lancement, en [8,-5] ; seule carte à ces coordonnées : 68420098 Port de Madrestam. Source : guide les-dents-de-la-megravere-verumacha.md."
+  },
+  {
+   "objective": 518,
+   "map": 75629314,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : La paillote de Gemfé Labelle. Le guide dit que la planque de Gemfé Labelle est le Palais des Lacs en [-21,-5] ; 75629314 est la seule carte extérieure en [-21,-5] (Lacs enchantés), celle où ramène la sortie du palais (85464065, élément 537906). Source : guide la-belle-ermite.md."
+  },
+  {
+   "objective": 639,
+   "map": 84935177,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : La cabane secrète. Le guide dit d aller en [-12,8] et d entrer dans la maison en pain d épice où l on parle à Paindep ; la porte de 73402375 (élément 461199) mène à 84935177, carte où le PNJ 4563 Paindep est posé (objectif suivant). Source : guide ca-est-frugal-une-fois.md."
+  },
+  {
+   "objective": 666,
+   "map": 104860165,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Distillerie Bwork. Le guide dit d aller en [-6,6], d entrer dans la grotte et d aller tout droit jusqu au grand alambic ; l entrée de la grotte sur la carte extérieure 104071168 (élément 478898) mène à 104860165, première carte de la grotte. Source : guide pinta-gone-veut-se-remplir-de-biegravere-bwork.md."
+  },
+  {
+   "objective": 734,
+   "map": 104861185,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : La tanière de Bworkcine. Le guide dit d aller en [-3,11] au village des Bworks et d entrer dans la hutte où l on parle à Bworkcine (objectif suivant en [-3,11]) ; la hutte de 104072709 (élément 478512) mène à 104861185, seule carte intérieure en [-3,11]. Source : guide gobmichet-vibre-pour-gobrose.md."
+  },
+  {
+   "objective": 828,
+   "map": 82314240,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Vérifiez si vos déductions sont correctes. Le guide dit d aller devant le Temple Roublard en [10,16] (il suffit de visiter la carte) ; 82314240 [10,16] Cimetière est la carte extérieure devant le temple, où est posé Seth Zérauséro (objectif 5460 de la même étape). Source : guide le-guide-du-roublard.md."
+  },
+  {
+   "objective": 2620,
+   "map": 217058304,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Là où les femmes sont de charmante compagnie. Le guide dit que c est la Taverne de la Bagrutte en [-29,-59] ; 217058304 porte le nom Bagrutte Inn dans MapPositions, on y entre par la porte de 212601857 (élément 522085), et c est la carte de l objectif suivant (interroger les habitués). Source : guide triple-x.md."
+  },
+  {
+   "objective": 2629,
+   "map": 104072449,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Campement des Gobelins. Le guide dit de commencer par découvrir l entrée du Campement des Gobelins en [-4,5] ; seule carte à ces coordonnées : 104072449 Campement des Gobelins. Source : guide opeacuteration-commando.md."
+  },
+  {
+   "objective": 1054,
+   "map": 139462660,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Repaire des bandits. Dans la même étape, le guide dit de se rendre en [-17,-41] pour parler aux Bandits des plaines ; seule carte à ces coordonnées : 139462660 Pics de Cania, qui est aussi la carte de l objectif voisin 2904 (Interroger les bandits des plaines). Source : guide plaine-de-chats.md."
+  },
+  {
+   "objective": 1068,
+   "map": 217059336,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Maison de Xarthan. Le guide dit d entrer dans la maison en [-33,-53] en crochetant la porte, puis de monter à l étage fouiller la commode ; l étage est 217060360 (carte de l objectif suivant), et la pièce d entrée qui y monte (élément 521686) et ressort sur la rue 212599815 (élément 522141) est 217059336. Source : guide flagrant-delire.md."
+  },
+  {
+   "objective": 2796,
+   "map": 214433792,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Repaire des voleurs. Le guide dit d aller en [-27,34], d entrer dans le repaire des voleurs (porte en bas au centre) puis de monter au premier étage parler au Chef des voleurs (posé sur 214434816) ; la pièce d entrée intérieure en [-27,34], qui ressort sur la rue 219546624 (élément 523105) et monte à 214434816 (élément 523108), est 214433792. Source : guide quand-y-en-a-marre-de-brakmar.md."
+  },
+  {
+   "objective": 2692,
+   "map": 217062408,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Planque pour les espions. Le guide dit d aller en [-30,-59], d entrer dans la maison et de monter à l étage ligoter Highlambert (étage 217063432, carte de l objectif suivant) ; la porte de la rue 212601345 (élément 522191) mène à 217062408, pièce d entrée de la maison. Source : guide mon-nom-est-poison.md."
+  },
+  {
+   "objective": 2708,
+   "map": 30673925,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Cache du territoire des Porcos. Client : la même étape demande de trouver le forgeron travaillant pour Bonta puis d aller voir Nara en [1,32] ; le PNJ 972 Nara est posé sur 30673925 [1,32] Territoire souterrain des Porcos (le guide de La panoplie du milicien place aussi le forgeron Nara dans la mine en [1,32]). Source : client."
+  },
+  {
+   "objective": 1097,
+   "map": 165151759,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Convoi d armes. Le guide dit de se rendre en [-14,-20] pour attaquer le convoi en parlant au Chef du convoi ; 165151759 [-14,-20] Massif de Cania est la carte extérieure à ces coordonnées et celle de l objectif suivant (récupérer le butin). Source : guide agrave-la-maniegravere-des-bracirckmariens.md."
+  },
+  {
+   "objective": 2980,
+   "map": 75499008,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Rituel d enchantement. Le guide dit de se rendre en [-17,-3] avec les quatre rôles pour enchanter la poupée ; seule carte à ces coordonnées : 75499008 Lacs enchantés, qui est aussi la carte de l objectif suivant (Accomplir le rituel d enchantement). Source : guide ambition-ambigue.md."
+  },
+  {
+   "objective": 1140,
+   "map": 171967507,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Emplacement de l espion. Le guide dit d aller en [-25,13] rencontrer l Espion en fuite ; seule carte à ces coordonnées : 171967507 Route des Roulottes, où le PNJ 981 Espion en fuite est posé (objectif de l étape suivante). Source : guide a-la-poursuite-d-octolliard-rouge.md."
+  },
+  {
+   "objective": 1147,
+   "map": 157812736,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Entrée du passage souterrain. Le guide dit d aller en [32,4] et de cliquer derrière le tronc pour descendre par le passage secret ; sur 156501762 [32,4] l élément 490963 mène à 157812736, carte intérieure du Chemin du Crâne en [32,4], première carte du passage. Source : guide une-corne-edfrit-sans-sel.md."
+  },
+  {
+   "objective": 10290,
+   "map": 157812736,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Entrée du passage souterrain. Le guide dit de se rendre en [32,4] et de cliquer derrière le tronc d arbre pour emprunter le passage secret ; sur 156501762 [32,4] l élément 490963 mène à 157812736, carte intérieure du Chemin du Crâne en [32,4], première carte du passage. Source : guide affrontement.md."
+  },
+  {
+   "objective": 1161,
+   "map": 164103171,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Emplacement de l espion blessé. Le guide dit d aller retrouver l espion blessé en [-27,-31] et de lui parler ; seule carte à ces coordonnées : 164103171 Routes Rocailleuses. Source : guide les-documents-avant-tout.md."
+  },
+  {
+   "objective": 1229,
+   "map": 216269312,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Repaire de Gnerah. Le guide dit de descendre dans les égouts par la bouche en [-29,-58] et de suivre le chemin jusqu en [-31,-54] où l on parle à Gnerah ; la seule carte des égouts (Canaux méphitiques) en [-31,-54] est 216269312. Source : guide sram-d-egoutant.md."
+  },
+  {
+   "objective": 3057,
+   "map": 99090951,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Repaire de Chacharlatan. Le guide dit d aller en [3,17], de cliquer l étoile cachée pour la carte secrète, d entrer dans la maison et de monter au premier étage parler au Chacharlatan ; la carte secrète 99095053 (porte élément 474866) mène à 99090951, rez-de-chaussée de la maison, qui monte à 99091975 (carte de l objectif suivant). Source : guide sram-d-egoutant.md."
+  },
+  {
+   "objective": 3085,
+   "map": 213911560,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Salle de la caisse. Le guide dit d entrer dans la tour des ordres en [-34,-58], de descendre les escaliers puis d accéder à la carte secrète près du pilier de droite où l on parle à la Caisse Mystérieuse ; le PNJ 3055 Caisse Mystérieuse est posé sur 213911560, carte des deux objectifs suivants. Source : guide vol-du-temps.md."
+  },
+  {
+   "objective": 3029,
+   "map": 214433798,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Planque des contrebandiers. Client : les objectifs suivants de la même étape (Vaincre les contrebandiers pour accéder à l entrepôt, Incendier la planque) ont la carte 214433798 [-28,33] L Enclume ; c est la pièce d entrée de la planque, où mène la porte de la rue 212860928 (élément 523142), et d où l on passe à l entrepôt 214434822. Source : client."
+  },
+  {
+   "objective": 10269,
+   "map": 216795141,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Machine des encapuchonnés. Le guide dit d entrer dans les égouts de Brâkmar en [-21,36] et d aller en [-22,36] parler au Moine Occulte devant la machine ; le PNJ 3044 Moine occulte est posé sur 216795141 [-22,36] Entrailles de Brâkmar (objectif suivant). Source : guide si-j-avais-un-marteau.md."
+  },
+  {
+   "objective": 10271,
+   "map": 216400644,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Machine cassée. Le guide dit d entrer dans les égouts de Bonta en [-32,-58] et d aller en [-32,-56] cliquer la chaîne à côté de la machine ; 216400644 [-32,-56] est la carte de l objectif suivant (Récupérer du fluide dans la machine cassée). Source : guide si-j-avais-un-marteau.md."
+  },
+  {
+   "objective": 1284,
+   "map": 171443717,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Esprit de Lumière dans le Cimetière des Torturés. Le guide dit de se rendre en [-14,40] et d y parler à l Esprit de Lumière ; le PNJ 993 Esprit de Lumière est posé sur 171443717 [-14,40] Cimetière des Torturés (objectif suivant). Source : guide esprit-es-tu-la.md."
+  },
+  {
+   "objective": 1587,
+   "map": 212864003,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Rendez-vous des opposants. Le guide dit d aller en [-22,36] où Boris et ses acolytes se réunissent ; 212864003 [-22,36] (extérieur) est la carte de l objectif suivant (Faire taire les opposants). Source : guide opposition-aux-opposants.md."
+  },
+  {
+   "objective": 4316,
+   "map": 54171475,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Traces de Richard Cutier. Le guide dit de se rendre en [-75,-83] dans la Crevasse Perge pour retrouver ses traces et d y cliquer la grille ; la carte extérieure 54171475 [-75,-83] est celle où se trouve la grille (objectif suivant Chercher un indice, lié sur cette carte). Source : guide a-qui-profite-le-boufmouth.md."
+  },
+  {
+   "objective": 4151,
+   "map": 54166852,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher une utilité au crystal dans les crocs de verre. Le guide dit de visiter les cartes [-66,-68], [-61,-67] et [-61,-68] et d y cliquer les cristaux ; la première, 54166852 [-66,-68] Crocs de verre, est la carte de l objectif suivant (résonance). Source : guide la-transe-du-crystal.md."
+  },
+  {
+   "objective": 4153,
+   "map": 54164291,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher d autres cristaux dans les crocs de verre. Le guide dit de visiter [-66,-68], [-61,-67] et [-61,-68] ; la deuxième, 54164291 [-61,-67] Crocs de verre, est la carte de l objectif suivant (résonance). Source : guide la-transe-du-crystal.md."
+  },
+  {
+   "objective": 4155,
+   "map": 54164292,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher d autres cristaux dans les crocs de verre. Le guide dit de visiter [-66,-68], [-61,-67] et [-61,-68] ; la troisième, 54164292 [-61,-68] Crocs de verre, est la carte de l objectif suivant (résonance). Source : guide la-transe-du-crystal.md."
+  },
+  {
+   "objective": 4454,
+   "map": 54166346,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Ecoulement du miel. Le guide dit que l écoulement du miel se trouve dans le Mont Torrideau en [-65,-74] ; seule carte à ces coordonnées : 54166346 Mont Torrideau. Source : guide maya-la-belle.md."
+  },
+  {
+   "objective": 4312,
+   "map": 64227328,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Carte secrète de l Hypogée de l Obsidiantre. Le guide dit d aller en [-71,-83] et de cliquer le gros rocher devant le donjon de l Obsidiantre pour entrer dans un lieu secret (combat suivant en [-71,-83]) ; sur 56890883 l élément 458468 mène à 64227328, seule autre carte intérieure en [-71,-83], de la série des cartes secrètes 64226304-64230400. Source : guide inferno.md."
+  },
+  {
+   "objective": 4313,
+   "map": 64228352,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Carte secrète de la crevasse Perge. Le guide dit d aller en [-78,-78] et de cliquer le bloc de glace pour arriver dans une salle secrète (combat suivant en [-78,-78]) ; 64228352 [-78,-78] Crevasse Perge est la carte de la série secrète 64226304-64230400 à ces coordonnées, dont la sortie (élément 504335) ramène sur 56888832. Source : guide tous-pour-un.md."
+  },
+  {
+   "objective": 4314,
+   "map": 64229376,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Carte secrète de la forêt pétrifiée. Le guide dit d aller en [-82,-72] et de passer sur le rond rouge pour accéder à une grotte secrète (objectif suivant en [-82,-72]) ; 64229376 [-82,-72] Forêt pétrifiée est la seule carte intérieure à ces coordonnées, dont les sorties (éléments 504336 et 504337) ramènent sur 60032001. Source : guide voleur-en-tout-genre.md."
+  },
+  {
+   "objective": 4315,
+   "map": 64230400,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Carte secrète des crocs de verre. Le guide dit d aller en [-65,-67] et d entrer dans la grotte cachée dans la paroi (objectif suivant en [-65,-67]) ; 64230400 [-65,-67] Crocs de verre est la seule carte intérieure à ces coordonnées, dont les sorties (éléments 504333 et 504334) ramènent sur 54166339. Source : guide le-travail-cest-la-santeacute.md."
+  },
+  {
+   "objective": 3995,
+   "map": 112460048,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Donjon du Comte Harebourg - Sortie. Pas de guide ; client : la fiche du donjon 71 (boss 3416 Comte Harebourg, objectif précédent) donne pour carte de sortie 112460048 [-59,-89] Tour de la Clepsydre (datos/dungeons.json, champ exit). Source : client."
+  },
+  {
+   "objective": 4309,
+   "map": 54165827,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher la créature dans les crocs de verre. Le guide dit que la créature se trouve dans les crocs de verre en [-64,-67] ; 54165827 [-64,-67] Crocs de verre est la carte de l objectif suivant (la vaincre). Source : guide un-remegravede-agrave-tous-les-maux.md."
+  },
+  {
+   "objective": 7875,
+   "map": 106693132,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher d autres traces du passage de l expédition. Le guide dit de poursuivre le chemin à la recherche d autres indices jusqu à la salle des Wabbits Squelettes à attaquer ; 106693132 [23,-12] est la carte des deux objectifs suivants (combat et carnet), où sont posés les Wabbits Squelettes (179). Source : guide expeacutedition-culinaire.md."
+  },
+  {
+   "objective": 7878,
+   "map": 106698248,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Campement. Le guide dit de découvrir le campement en faisant demi-tour jusqu en [22,-10] puis d y cliquer la tombe wabbit ; 106698248 [22,-10] Îlot des Tombeaux est la carte des objectifs suivants (fouiller, Betamoche posé là). Source : guide voyage-au-centre-du-wabbit.md."
+  },
+  {
+   "objective": 5395,
+   "map": 99095049,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Cachette de Zam Bono. Le guide dit d aller en [2,-1], d entrer par les escaliers de droite, et que Zam Bono est là ; le PNJ 1534 Zam Bono est posé sur 99095049 [2,-1] (intérieur), carte des deux objectifs suivants. Source : guide copains-comme-cochons.md."
+  },
+  {
+   "objective": 5412,
+   "map": 68421633,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Jetée de Madrestam. Le guide dit que Kana Suhkr se trouve sur la jetée et d aller en [11,-6] parler au gobelin Spik Izzy ; seule carte à ces coordonnées : 68421633 Port de Madrestam, où Spik Izzy est posé (objectif suivant). Source : guide lempire-de-la-jeteacutee.md."
+  },
+  {
+   "objective": 5560,
+   "map": 98568705,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Sortie de la Gélaxième Dimension. Le guide dit de faire le donjon Gelaxième Dimension pour vaincre les 4 Gelées Royales (objectifs précédents) ; MapPositions nomme 98568705 [10,28] The Jellith Dimension - Exit, seule carte de sortie de ce donjon. Source : guide geleacutee-bien-eue.md."
+  },
+  {
+   "objective": 5602,
+   "map": 99090959,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Grand Terrier d Amakna. Le guide dit d aller au Grand Terrier d Amakna en [7,16] et de cliquer la base de la statue wabbit pour descendre dans le terrier ; sur 88083719 [7,16] l élément 472853 mène à 99090959, première carte du terrier (d où la porte 475039 mène à la salle du fond 99091983). Source : guide guewwe-et-paix.md."
+  },
+  {
+   "objective": 7474,
+   "map": 109317120,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Entrepôt de pièces détachées. Le guide dit d aller dans l entrepôt en [-52,-84] et d y cliquer les caisses ; 109317120 [-52,-84] Remparts à vent est la carte de l objectif suivant (Fouiller l entrepôt des pièces détachées). Source : guide au-delagrave-du-mur.md."
+  },
+  {
+   "objective": 7482,
+   "map": 108004876,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher Jean Neige dans le bastion des froides légions. Le guide dit d aller sous les remparts en [-71,-83] parler au Stalak errant et le combattre, puis l esprit de Jean Neige apparaît ; 108004876 [-71,-83] Bastion des froides légions est la carte des deux objectifs suivants (combat, Esprit de Jean Neige posé là). Source : guide au-delagrave-du-mur.md."
+  },
+  {
+   "objective": 8149,
+   "map": 83102208,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Caveau des Nabur. Le guide dit que le caveau de la famille Nabur est dans le cimetière d Amakna en [11,16] et qu on y rencontre Una ; 83102208 [11,16] Cryptes du cimetière (porte 463936 depuis 82314752) est la carte où le PNJ 2225 Una est posé (objectif suivant). Source : guide lamour-perdu-de-nabur.md."
+  },
+  {
+   "objective": 8185,
+   "map": 153880321,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Stèles des Trois crânes. Le guide dit d aller en [3,-1] (Incarnam) pour découvrir la stèle des Trois crânes et y cliquer le crâne ; 153880321 [3,-1] Forêt d Incarnam est la seule carte de cette sous-zone à ces coordonnées et celle des objectifs suivants (Vaincre les Trois Crânes, Malo Crâne posé là). Source : guide ultime-reacuteminiscence.md."
+  },
+  {
+   "objective": 8686,
+   "map": 137366528,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Trouver l entrée de la taverne du Bourreau. Le guide dit, une fois en Srambad, d aller tout droit jusqu à la taverne en [5,2] ; la taverne est 137367552 (carte de l objectif suivant) et sa porte (élément 485393) est sur 137366528 [5,2] Ruelles des Eaux-Suaires, carte d entrée de la taverne. Source : guide lanneau-de-tot.md."
+  },
+  {
+   "objective": 8784,
+   "map": 134219778,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Partie de pêche. Le guide dit de se rendre sur la carte de pêche en [4,3] ; 134219778 [4,3] Ruelles des Eaux-Suaires (seule carte de Srambad à ces coordonnées) est la carte des objectifs suivants (Lieutenant Cormoran, El Rumo posé là). Source : guide ccedila-se-katche.md."
+  },
+  {
+   "objective": 9111,
+   "map": 145097730,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher les êtres du passé. Pas de guide ; client : l objectif suivant (Trouver un moyen de se débarrasser de Grozilla du passé) et la pose de la savonnette sur son chemin ont tous deux la carte 145097730 [2,7] Chemins d hier, où se trouve donc le premier être du passé. Source : client."
+  },
+  {
+   "objective": 9115,
+   "map": 144966914,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher les êtres du passé. Pas de guide ; client : les objectifs suivants (se débarrasser de Primeval, placer les herbes sur un arbre, l attirer, le renvoyer) ont tous la carte 144966914 [4,5] Chemins d hier, où se trouve donc le second être du passé. Source : client."
+  },
+  {
+   "objective": 9405,
+   "map": 91752961,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Taverne de Sufokia. Le guide dit de se rendre dans la taverne du Ripate en [12,24] et d y parler à Aloin Bambard ; la porte de 95422466 (élément 472525) mène à 91752961 [12,24], intérieur de la taverne et carte de l objectif suivant (informations sur Vardo). Source : guide le-disparu-de-sufokia.md."
+  },
+  {
+   "objective": 10225,
+   "map": 158078210,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Caverne du Borgne. Le guide dit d entrer dans la Caverne du Borgne avec la clef en [33,3] et d y parler au pirate Ouily le Borgne ; le PNJ 3033 Ouily le Borgne est posé sur 158078210 [33,3] Chemin du Crâne, carte des trois objectifs suivants. Source : guide sur-les-traces-des-moonies.md."
+  },
+  {
+   "objective": 10774,
+   "map": 158860803,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Entrée du caveau royal. Le guide dit de se rendre à l emplacement du caveau en [-18,-59] et de cliquer le bâtiment de droite pour entrer ; l intérieur 163840002 est déjà l objectif suivant, et la carte extérieure d où l on y entre (élément 508735) est 158860803 [-18,-59] Cimetière des Héros. Source : guide le-plateau-de-leng.md."
+  },
+  {
+   "objective": 10791,
+   "map": 178259970,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Entrée du caveau princier. Le guide dit de se rendre dans le cimetière des Torturés en [-13,39] et d entrer dans le caveau ; l intérieur 178521090 est déjà l objectif suivant, et la carte extérieure d où l on y entre (élément 510214) est 178259970 [-13,39] Cimetière des Torturés. Source : guide larakne-de-leng.md."
+  },
+  {
+   "objective": 11445,
+   "map": 164104209,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Cachette de Mégane Foux. Le guide dit de trouver Mégane Foux en [-25,-17] ; seule carte à ces coordonnées : 164104209 Routes Rocailleuses, où le PNJ 3410 Mégane Foux est posé (objectif suivant). Source : guide le-quiproquo.md."
+  },
+  {
+   "objective": 11837,
+   "map": 173938176,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Source souterraine. Le guide dit d aller en [20,-61] et d entrer dans la grotte, puis de cliquer l os dans le trou d eau ; l entrée de 173281025 (élément 509398) mène à 173938176, la grotte, où sont les éléments des deux objectifs suivants. Source : guide l-eau-douce-ou-l-eau-dure.md."
+  },
+  {
+   "objective": 12232,
+   "map": 179307009,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Tcha Chacha agressif. Le guide dit d aller en [-66,29] parler à Tcha Chacha et de le combattre ; seule carte à ces coordonnées : 179307009 Nimotopia, carte de l objectif suivant (combat). Source : guide nos-amies-les-betes.md."
+  },
+  {
+   "objective": 12234,
+   "map": 179307010,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Nord de la position de Bérénice Corny. Bérénice Corny est posée en [-66,31] et le guide dit d aller ensuite en [-66,30] trouver Noémie Souris et la combattre ; seule carte à ces coordonnées : 179307010 Nimotopia, carte de l objectif suivant (Vaincre le groupe de monstres agressifs). Source : guide nos-amies-les-betes.md."
+  },
+  {
+   "objective": 12418,
+   "map": 181403656,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Village champignon. Le guide dit d aller en [-14,34] dans le domaine et de s équiper d une Baguette Rikiki pour entrer dans le Village Miniature, où l on clique le puits et où apparaît l Avatar Champignon Surru (posé sur 181404680) ; la carte intérieure qui précède 181404680 (élément 510885) et porte la sortie (élément 510853) est 181403656, entrée du village. Source : guide champallucination.md."
+  },
+  {
+   "objective": 12429,
+   "map": 173018117,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Fournaise du volcan. Le guide dit de raviver la flamme dans la fournaise en [-24,21] en parlant à la Fournaise du Volcan ; seule carte à ces coordonnées : 173018117 Désolation de Sidimote, carte de l objectif suivant (la vaincre). Source : guide le-bapteme-du-feu.md."
+  },
+  {
+   "objective": 12431,
+   "map": 180486656,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Champignon dunepipe. Le guide dit d aller en [-14,29] et de cliquer le chariot infesté de champignons ; 180486656 [-14,29] Domaine des Fungus (extérieur) est la carte de l objectif suivant (Plonger l épée dans un champignon dunepipe). Source : guide le-bapteme-du-feu.md."
+  },
+  {
+   "objective": 12434,
+   "map": 181143552,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Repaire de Carter le Pillard. Le guide du succès (partie Passe le fungus autour de toi) dit, pour trouver le repaire de Carter le Pillard, d aller en [-12,29] dans la caverne et d y parler à Absolum ; 181143552 [-12,29] Caverne des Fungus est la carte de l objectif suivant (Aller voir Absolum). Source : guide les-spores-c-est-la-sante.md."
+  },
+  {
+   "objective": 12448,
+   "map": 171707400,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Grotte d Azrim. Le guide dit de découvrir la Grotte d Azrim en [-22,-3] (accès par [-23,-3] derrière la cascade) et d y cliquer les restes du feu de camp ; seule carte à ces coordonnées : 171707400 Hauts des Hurlements, carte de l objectif suivant (souvenir d Azrim). Source : guide dernier-contact.md."
+  },
+  {
+   "objective": 12666,
+   "map": 173018124,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Convoi de sorbets. Le guide dit d aller en [-24,28] pour trouver le convoi à attaquer ; 173018124 [-24,28] est la carte de l objectif suivant (Intercepter le convoi). Source : guide l-air-mythe.md."
+  },
+  {
+   "objective": 12973,
+   "map": 137371652,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Repaire d Euph le Nécromant. Le guide dit d aller en [4,8], de descendre par la bouche d égouts et de cliquer la caisse de bombes pour ouvrir un passage secret vers Euph le Nécromant ; le passage de 184943617 (élément 511197) mène à 137371652 [4,8] Catacombres, où le PNJ 2489 Euph est posé (objectif suivant). Source : guide a-l-ombre-des-murs.md."
+  },
+  {
+   "objective": 12985,
+   "map": 137371652,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Repaire d Euph le Nécromant. Le guide dit d aller aux catacombes de Srambad en [4,8], de descendre par la bouche d égouts, de cliquer la caisse de bombe pour ouvrir un passage puis de parler à Euph ; le passage de 184943617 (élément 511197) mène à 137371652 [4,8] Catacombres, où le PNJ 2489 Euph est posé (objectif suivant). Source : guide sur-la-route-d-erazal.md."
+  },
+  {
+   "objective": 13047,
+   "map": 184685313,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Blessure d Erazal. Le guide dit de parler au Gardien du Jour sans fin à l entrée du donjon d Ilyzaelle en [-73,-76], qui vous téléporte devant Ilyzaelle (objectif suivant) ; Ilyzaelle (PNJ 4057) est posée sur 184685313, que MapPositions nomme Ilyzaelle s Lookout - Erzal s Fissure (exit). Source : guide examen-de-passage.md."
+  },
+  {
+   "objective": 13050,
+   "map": 185074176,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Pont des Derniers Soupirs. Juste après Franchir le portail vers l Externam ; le guide dit qu une fois dans Externam on parle à Krokmor sur la carte d arrivée ; le portail 511281 de 184685313 mène à 185074176 [12,15] (MapPositions : Gates of Onekros), carte d arrivée en Externam. Source : guide le-pays-gris.md."
+  },
+  {
+   "objective": 13068,
+   "map": 111673344,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Caverne du Destin. Le guide dit d aller en [-76,-80] et de parler au Gardien du Destin pour entrer dans la caverne du destin, où l on parle aux Nordes ; 111673344 [-76,-80] est nommée Cavern of Destiny dans MapPositions et c est la carte de l objectif suivant (Parler aux Nordes). Source : guide nordalie.md."
+  },
+  {
+   "objective": 13080,
+   "map": 54170933,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Radeau de Galaethiel. Le guide dit de commencer par découvrir le radeau qui se trouve en [-74,-53] ; seule carte à ces coordonnées : 54170933 Forêt des pins perdus, carte de l objectif suivant (offrir le poisskaille au mansot). Source : guide nordalie.md."
+  },
+  {
+   "objective": 13090,
+   "map": 183241225,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Rocher des mouettes. Le guide dit qu après avoir navigué vers l ouest on arrive sur un récif où l on parle à Galaethiel puis à Maewin ; 183241225 [-87,-86] Mer Kantil porte Galaethiel et Maewin et est la carte de l objectif Parler aux deux déesses. Source : guide nordalie.md."
+  },
+  {
+   "objective": 13140,
+   "map": 178520068,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Crypte de Funestaro. Le guide dit d aller au cimetière des torturés en [-11,37] et d entrer dans la crypte en bas à droite ; la porte de 171445250 (élément 510222) mène à 178520068 [-11,37], intérieur de la crypte et carte de l objectif suivant (Fouiller la crypte). Source : guide le-mort-dans-l-ame.md."
+  },
+  {
+   "objective": 13270,
+   "map": 184813573,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Puits de pouvoir du cimetière des Héros. Le guide dit qu en [-21,-60], après l ouverture de la grille, on emprunte le passage jusqu au Captain Chafer ; les cartes précédentes de la crypte (163841024, 163843072) sont déjà les objectifs 13267-13268, et le PNJ 4130 Captain Chafer est posé sur 184813573 [-21,-60] (objectif suivant), qui ressort sur 163841024 (élément 511154). Source : guide apprentissage--gardien-du-savoir.md."
+  },
+  {
+   "objective": 13744,
+   "map": 186647556,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Épave. Le guide dit d aller en [-46,-81], d entrer dans l épave et d y cliquer la grosse caisse brisée ; l entrée de 186386946 (élément 511792) mène à 186647556 [-46,-81], intérieur de l épave et carte de l objectif suivant (Fouiller l épave). Source : guide toucher-le-fond.md."
+  },
+  {
+   "objective": 13536,
+   "map": 186386944,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chercher Clarisse emmenée au nord. Le guide dit d aller en [-46,-82] parler à Tryng pour libérer Clarisse ; seule carte à ces coordonnées : 186386944 Épaves Silencieuses, où le PNJ 4234 Tryng est posé (objectif suivant). Source : guide la-mort-de-ma-vie.md."
+  },
+  {
+   "objective": 13607,
+   "map": 173019659,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Lieu de la livraison. Le guide dit d aller sur le lieu de livraison en [-21,27] et d y parler à l Individu Discret ; 173019659 [-21,27] est la carte des deux objectifs suivants (Écouter la conversation, filature). Source : guide coeur-de-pierre.md."
+  },
+  {
+   "objective": 14576,
+   "map": 134666,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Rocher de l épée. Le guide dit d aller dans le marécage en [-7,10] pour tenter de retirer l épée Crocobur plantée dans un rocher ; 134666 [-7,10] est la carte des objectifs suivants (retirer l épée, examiner le rocher). Source : guide l-epee-du-rocher.md."
+  },
+  {
+   "objective": 14509,
+   "map": 195301388,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Environs de la porte des marais. Le guide dit d aller en [-6,3] et d y utiliser la Barbarbe de Ludrune au centre de la carte pour voir le portail Nimbos ; 195301388 [-6,3] Marécages sans fond est la carte de l objectif suivant (Dissiper l illusion qui cache la porte des marais), avant de passer la porte sur 195301386. Source : guide le-dragon-noir.md."
+  },
+  {
+   "objective": 14935,
+   "map": 88080653,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Camp des Chassouilleurs. Le guide dit de se diriger vers le coin des bouftous en [1,10] et d y parler au Ravisseur Brokouillon ; 88080653 [1,10] Coin des Bouftous est la carte des trois objectifs suivants (parler aux ravisseurs, les vaincre, délivrer Nafd). Source : guide question-d-evolution.md."
+  },
+  {
+   "objective": 15848,
+   "map": 201851137,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Entrée de la Caverne Abandonnée. Le guide dit d aller en [0,-1] parler à Reg Chanamo devant l entrée effondrée de la grotte ; 201851137 [0,-1] Désert de Misère est la carte extérieure où l on retrouve Reg (objectifs suivants), l intérieur 201851139 (Abandoned Cave) étant découvert plus tard (objectif 15855). Source : guide le-vent-se-leve.md."
+  },
+  {
+   "objective": 16025,
+   "map": 201329666,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Antre de l ermite. Le guide dit d aller en [4,2] et d y parler à l Ermite Dogabah ; le PNJ 5421 Ermite Dogabah est posé sur 201329666 [4,2] Royaume Corrompu (intérieur, entrée depuis 201328642 par l élément 517947), carte de l objectif suivant. Source : guide les-racines-du-mal.md."
+  },
+  {
+   "objective": 15015,
+   "map": 197921792,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Temple oublié d Oyukipoca. Le guide dit de prendre la barque en [-84,-15], d aller à droite et de passer l Arakne pâle qui bloque le temple abandonné ; MapPositions nomme 197921792 [-79,-11] Oyukipoca Temple, où l on entre depuis 197922050 (élément 517291) et carte de l objectif Prier dans le temple d Oyukipoca. Source : guide cauchemar-infini.md."
+  },
+  {
+   "objective": 18110,
+   "map": 207225345,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Passage de la Parade. Le guide dit d aller en [35,-46] pour trouver le passage de la parade et d y cliquer le puits ; 207225345 [35,-46] Mont des Tombeaux est la carte extérieure à ces coordonnées et celle des objectifs suivants (Assister à la parade des cent Yokai…). Source : guide une-bien-etrange-prophetie.md."
+  },
+  {
+   "objective": 16849,
+   "map": 209455112,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Sanctuaire des chachas roux. Le guide dit d aller au sanctuaire des chachas roux en [25,-34], d aller à droite et d emprunter le Shoji pour arriver dans la pièce consacrée aux chachas ; le Shoji (élément 520398 sur 209455108) mène à 209455112, carte des objectifs suivants où Nixie est posée. Source : guide si-loin-si-proches.md."
+  },
+  {
+   "objective": 16302,
+   "map": 221249538,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Clairière du Dark Vlad. Le guide dit d aller au centre du Dédale, dans la clairière du Dark Vlad en [-5,17], en montant les escaliers ; 221249538 [-5,17] (Elm Clearing dans MapPositions) est la carte de tous les objectifs suivants (conversations et combats avec le Dark Vlad). Source : guide voir-le-dark-vlad-et-mourir-ou-pas.md."
+  },
+  {
+   "objective": 17098,
+   "map": 210633733,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Lac des cygrues. Le guide dit, une fois dans les royaumes célestes, d aller en [-3,0] et d y utiliser la guirlande de mille cygrues qui se posent autour du lac ; 210633733 [-3,0] est la carte de l objectif suivant (Libérer les cygrues de papier au bord du lac). Source : guide pour-que-son-coeur-batte-comme-des-ailes.md."
+  },
+  {
+   "objective": 18127,
+   "map": 207094784,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Lieu de capture de Supahi. Le guide dit d aller sur Grobe en [38,-47] où l on retrouve Supahi ; 207094784 [38,-47] Mont des Tombeaux est la carte de l objectif suivant (Libérer Supahi). Source : guide le-dernier-rempart.md."
+  },
+  {
+   "objective": 18053,
+   "map": 205522438,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Serment du Bois. Le guide dit, pour le serment du Bois, d aller en [27,-29] parler à Inataba pour trouver l inspiration ; 205522438 [27,-29] est la carte de l objectif suivant (Trouver l inspiration pour dessiner le pandagramme) et du tracé. Source : guide par-ce-serment-s-ecrit-le-monde.md."
+  },
+  {
+   "objective": 18063,
+   "map": 205260289,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Serment du Roc. Le guide dit, pour le serment du Roc, d aller en [25,-25] et d y cliquer l empilement de pierres ; 205260289 [25,-25] est la carte des objectifs suivants (inspiration, Tanu, tracé). Source : guide par-ce-serment-s-ecrit-le-monde.md."
+  },
+  {
+   "objective": 18067,
+   "map": 204997889,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Serment de l Eau. Le guide dit, pour le serment de l Eau, d aller en [19,-24] parler à l Inspiration du calligraphe ; 204997889 [19,-24] est la carte des objectifs suivants (inspiration, tracé). Source : guide par-ce-serment-s-ecrit-le-monde.md."
+  },
+  {
+   "objective": 18071,
+   "map": 206176773,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Serment du Feu. Le guide dit, pour le serment du Feu, d aller en [16,-32] parler à l Inspiration du calligraphe ; 206176773 [16,-32] est la carte des objectifs suivants (nourrir l inspiration, tracé). Source : guide par-ce-serment-s-ecrit-le-monde.md."
+  },
+  {
+   "objective": 18075,
+   "map": 209192198,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Serment du Vent. Le guide dit, pour le serment du Vent, d aller en [21,-38] parler à l Inspiration du calligraphe (puis d y revenir pour tracer) ; 209192198 [21,-38] est la carte des objectifs suivants (suivre l inspiration, tracé). Source : guide par-ce-serment-s-ecrit-le-monde.md."
+  },
+  {
+   "objective": 18302,
+   "map": 95687171,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Chapelle royale de Féca. Le guide dit d aller au château d Amakna en [4,-6], de traverser les salles jusqu à la salle du trône puis à droite pour arriver dans la chapelle Féca ; 95687171 [4,-6] est nommée Feca s Royal Chapel dans MapPositions et c est la carte des objectifs suivants (médaillon, bélier, déesse). Source : guide entretemps-une-renaissance.md."
+  },
+  {
+   "objective": 18256,
+   "map": 214962179,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Rituel de la Dissonance. Le guide dit, pour découvrir le Rituel de la Dissonance qui permet d entrer dans le cauchemar, de se rendre en [43,-59] sur l Atoll des Possédés ; seule carte à ces coordonnées : 214962179, qui est aussi la carte de l objectif suivant (Entrer dans le cauchemar). Source : guide la-danse-de-la-dissonance.md."
+  },
+  {
+   "objective": 19028,
+   "map": 206308353,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Entrée de la Taverne Interdite. Le guide dit d aller en [21,-30] devant la taverne interdite parler au Garde ; seule carte à ces coordonnées : 206308353, nommée Forbidden Inn Doors dans MapPositions, où le Garde de la taverne interdite est posé (objectif suivant). Source : guide rien-n-est-tout-noir-ni-tout-blanc.md."
+  },
+  {
+   "objective": 19536,
+   "map": 241438721,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Plate-forme du poutch céleste. Le guide dit de changer de carte en allant sur la droite depuis la statue, où l on rencontre Ganymède et le Poutch Céleste ; la carte de droite de 241437185 est 241438721 (MapScrolls), nommée Celestial Poutch Platform dans MapPositions, où Ganymède est posé. Source : guide premiers-pas.md."
+  },
+  {
+   "objective": 19538,
+   "map": 241439745,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Enclos des bouftous célestes. Le guide dit, une fois équipé, d aller sur la carte directement à droite combattre les deux monstres (Bouftou et Tiboufton célestes, objectifs suivants) ; la carte de droite de 241438721 est 241439745 (MapScrolls), nommée Celestial Gobball Paddock dans MapPositions. Source : guide premieres-armes.md."
+  },
+  {
+   "objective": 19327,
+   "map": 235669504,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Larvzrzzbz. Le guide dit d aller en [25,28] écouter la conversation des deux Toubibz sur une larve malade ; 235669504 [25,28] est nommée Larvarzzrzbz dans MapPositions et c est la carte de l objectif suivant. Source : guide des-petites-betes-qui-font-bzzzbz.md."
+  },
+  {
+   "objective": 19329,
+   "map": 235667971,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Mztroboolododobz. Le guide dit d aller en [24,28] et d entrer par le trou du monticule pour parler aux Kabombz voyageurs ; 235667971 [24,29] (Zxkhankzbz Zzazzonbz dans MapPositions) est la carte de l objectif suivant (Échanger quelques mots avec les Kabombz voyageurs). Source : guide des-petites-betes-qui-font-bzzzbz.md."
+  },
+  {
+   "objective": 19331,
+   "map": 235668230,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Przmzzrbz ztagzbz. Le guide dit de prendre l ascenseur en [24,27] avec le premier choix pour se retrouver en [24,26] ; 235668230 [24,26] est la carte de l objectif suivant (Participer à une conversation d ascenseur). Source : guide des-petites-betes-qui-font-bzzzbz.md."
+  },
+  {
+   "objective": 19333,
+   "map": 235669769,
+   "why": "Étape D1b-235 (lot L). Découvrir la carte : Boorzzbz zozzfbz. Le guide dit de suivre le Kabombz jusqu à la bourse en [25,25] ; 235669769 [25,25] (Bzzkkbz Zxkhankzbz dans MapPositions) est la carte des objectifs suivants (anticiper le cours de la bourse, Krakhbz). Source : guide des-petites-betes-qui-font-bzzzbz.md."
+  }
+ ],
+ "moves": [
+  {
+   "objective": 9161,
+   "map": 145229569,
+   "cell": 303,
+   "why": "D1b-235 (lot 14). Quête 1595 : en reparlant à Elvis Irr (2687) après l'attaque, il vous croit ivre et vous envoie en prison ; « pour sortir de la prison, cliquez sur le squelette » (objectif 9162 sur 145229569). La cellule (9 cases autour de 303, à côté du squelette 486663 en 274) n'a ni porte ni bord : on n'y entre qu'emmené. Case supposée : le milieu de la cellule. Source : guide aujourdhui-agrave-jamais.md."
+  },
+  {
+   "objective": 9162,
+   "map": 145229569,
+   "cell": 504,
+   "why": "D1b-235 (lot 14). Quête 1595 : le squelette fait sortir de la prison ; carte de sortie supposée : la même, hors de la cellule, à la case où mène la porte de 144966658 (504). Source : guide aujourdhui-agrave-jamais.md (le lieu exact de sortie n'est pas dit)."
+  }
+ ]
+}

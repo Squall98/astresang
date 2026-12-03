@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Journal du client d'Astresang (cahier 11.3) : un mod MelonLoader à part, chargé avant les
+       autres, qui écrit UserData\Journal\ dans le client. À part de AstresangFix pour marcher même si
+       AstresangFix plante. Le dossier Noyau\ ne dépend ni de Unity ni de MelonLoader : les tests
+       (Astresang.Tests\JournalClient) le compilent tel quel. -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <RootNamespace>AstresangJournal</RootNamespace>
+    <!-- Même recherche du client que AstresangFix : -p:DofusClientDir=..., ou DOFUS_CLIENT_DIR, sinon le
+         client à côté du dépôt. -->
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And '$(DOFUS_CLIENT_DIR)' != ''">$(DOFUS_CLIENT_DIR)</DofusClientDir>
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\Jouer\Cliente 3.6.10.11')">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\Jouer\Cliente 3.6.10.11'))</DofusClientDir>
+    <DofusClientDir Condition="'$(DofusClientDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\Cliente 3.6.10.11')">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\Cliente 3.6.10.11'))</DofusClientDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Astresang.Core\Securite\MasquageJournal.cs" Link="Securite\MasquageJournal.cs" />
+    <Reference Include="$(DofusClientDir)\MelonLoader\net6\*.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(DofusClientDir)\MelonLoader\Il2CppAssemblies\*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Le mod est dans la solution : sans client à côté (machine sans le jeu), seul le noyau se
+       compile, avec un avertissement, pour que la solution compile quand même. -->
+  <PropertyGroup>
+    <ClientTrouve Condition="Exists('$(DofusClientDir)\MelonLoader\net6\MelonLoader.dll')">true</ClientTrouve>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ClientTrouve)' != 'true'">
+    <Compile Remove="JournalMod.cs" />
+  </ItemGroup>
+  <Target Name="PrevenirSansClient" BeforeTargets="Build" Condition="'$(ClientTrouve)' != 'true'">
+    <Warning Text="AstresangJournal : client introuvable ($(DofusClientDir)), seul le noyau est compilé (pas de mod). Passer -p:DofusClientDir=..." />
+  </Target>
+
+  <!-- Comme AstresangFix : la DLL se dépose dans <client>\Mods après compilation, sauf avec
+       -p:SkipModDeploy=true (atelier, simple contrôle). -->
+  <Target Name="DeposerMod" AfterTargets="Build"
+          Condition="'$(SkipModDeploy)' != 'true' And '$(ClientTrouve)' == 'true' And Exists('$(DofusClientDir)\Mods')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DofusClientDir)\Mods"
+          OverwriteReadOnlyFiles="true" />
+    <Message Text="[Deploy] AstresangJournal.dll en $(DofusClientDir)\Mods." Importance="high" />
+  </Target>
+</Project>

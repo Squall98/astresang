@@ -1,0 +1,486 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2534,
+    "nom": "Quarante rugissants",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Quarante rugissants (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/quarante-rugissants.md",
+      "url": "https://www.dofuspourlesnoobs.com/quarante-rugissants.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 8192,
+      "nom": "Commandant Rhoarim",
+      "role": "monstre",
+      "pv": [
+        6600,
+        9900,
+        8200,
+        8200,
+        8200
+      ],
+      "sorts": [
+        31583,
+        31584,
+        31585
+      ]
+    },
+    {
+      "id": 8189,
+      "nom": "Cogneuse Rhoarim",
+      "role": "monstre",
+      "pv": [
+        8200,
+        8200,
+        8200,
+        8200,
+        8200
+      ],
+      "sorts": [
+        30911,
+        30912,
+        30913
+      ]
+    },
+    {
+      "id": 8191,
+      "nom": "Guerrier Rhoarim",
+      "role": "monstre",
+      "pv": [
+        6600,
+        9900,
+        8200,
+        8200,
+        8200
+      ],
+      "sorts": [
+        31586,
+        31588,
+        31587
+      ]
+    },
+    {
+      "id": 8188,
+      "nom": "Chasseuse Rhoarim",
+      "role": "monstre",
+      "pv": [
+        7100,
+        7100,
+        7100,
+        7100,
+        7100
+      ],
+      "sorts": [
+        30907,
+        30908,
+        30909
+      ]
+    },
+    {
+      "id": 8190,
+      "nom": "Prêtresse Rhoarim",
+      "role": "monstre",
+      "pv": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "sorts": [
+        30902,
+        30903,
+        30904
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "QRU-C1",
+      "nom": "Défendre l'avant-poste des Rhoarims",
+      "etape": 3215,
+      "objectifs": [
+        19446
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 7770,
+        "reponse": 80567,
+        "reponse_texte": "Protéger l'avant-poste des vagues de Rhoarims.",
+        "carte": 234751491,
+        "position": "[1,17]",
+        "detail": "Après les dialogues avec le Capitaine Blair, parler au Commandant Rhoarim.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 30
+          },
+          {
+            "source": "G1",
+            "ligne": 32
+          },
+          {
+            "source": "G1",
+            "ligne": 34
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          5,
+          9,
+          13,
+          17
+        ],
+        "taille": "8 monstres par vague, 40 en tout",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              8192,
+              8189,
+              8191,
+              8188,
+              8190
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 38
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8192,
+                "nom": "Commandant Rhoarim",
+                "nombre": 1
+              },
+              {
+                "monstre": 8189,
+                "nom": "Cogneuse Rhoarim",
+                "nombre": 1
+              },
+              {
+                "monstre": 8191,
+                "nom": "Guerrier Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8188,
+                "nom": "Chasseuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8190,
+                "nom": "Prêtresse Rhoarim",
+                "nombre": 2
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              8189,
+              8191,
+              8188,
+              8190
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 39
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8189,
+                "nom": "Cogneuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8191,
+                "nom": "Guerrier Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8188,
+                "nom": "Chasseuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8190,
+                "nom": "Prêtresse Rhoarim",
+                "nombre": 2
+              }
+            ],
+            "tour": 5,
+            "dans_tours": 4
+          },
+          {
+            "numero": 3,
+            "pool": [
+              8189,
+              8191,
+              8188,
+              8190
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 40
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8189,
+                "nom": "Cogneuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8191,
+                "nom": "Guerrier Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8188,
+                "nom": "Chasseuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8190,
+                "nom": "Prêtresse Rhoarim",
+                "nombre": 2
+              }
+            ],
+            "tour": 9,
+            "dans_tours": 4
+          },
+          {
+            "numero": 4,
+            "pool": [
+              8189,
+              8191,
+              8188,
+              8190
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 41
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8189,
+                "nom": "Cogneuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8191,
+                "nom": "Guerrier Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8188,
+                "nom": "Chasseuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8190,
+                "nom": "Prêtresse Rhoarim",
+                "nombre": 2
+              }
+            ],
+            "tour": 13,
+            "dans_tours": 4
+          },
+          {
+            "numero": 5,
+            "pool": [
+              8189,
+              8191,
+              8188,
+              8190
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 42
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 8189,
+                "nom": "Cogneuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8191,
+                "nom": "Guerrier Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8188,
+                "nom": "Chasseuse Rhoarim",
+                "nombre": 2
+              },
+              {
+                "monstre": 8190,
+                "nom": "Prêtresse Rhoarim",
+                "nombre": 2
+              }
+            ],
+            "tour": 17,
+            "dans_tours": 4
+          }
+        ],
+        "regles": [
+          {
+            "id": "QRU-V1",
+            "porteur": null,
+            "nom": "Cinq vagues de huit Rhoarims",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "40 monstres en cinq vagues, quatre tours d'intervalle.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 36
+              },
+              {
+                "source": "G1",
+                "ligne": 39
+              },
+              {
+                "source": "G1",
+                "ligne": 40
+              },
+              {
+                "source": "G1",
+                "ligne": 41
+              },
+              {
+                "source": "G1",
+                "ligne": 42
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 5,
+              "monstres_par_vague": 8,
+              "intervalle_tours": 4,
+              "tours": [
+                1,
+                5,
+                9,
+                13,
+                17
+              ]
+            }
+          }
+        ],
+        "nombre": 5
+      },
+      "mecaniques": [
+        {
+          "id": "QRU-M1",
+          "porteur": 8192,
+          "nom": "Résistances du Commandant",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "100% dans tous les éléments ; perd 5% de résistances jusqu'à la fin du combat pour chaque monstre éliminé.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 45
+            }
+          ]
+        },
+        {
+          "id": "QRU-M2",
+          "porteur": 8192,
+          "nom": "PM du Commandant",
+          "declencheur": {
+            "type": "debut_tour_porteur"
+          },
+          "effet": "Au début de son tour, gagne 1PM pour un tour pour chaque monstre allié en vie.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 46
+            }
+          ]
+        },
+        {
+          "id": "QRU-M3",
+          "porteur": 8191,
+          "nom": "Renvoi des Guerriers",
+          "declencheur": {
+            "type": "debut_tour_porteur"
+          },
+          "effet": "À partir de leur deuxième tour de jeu, renvoi de sort jusqu'à la fin du combat, avec 50% de chance.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 47
+            }
+          ]
+        },
+        {
+          "id": "QRU-M4",
+          "porteur": null,
+          "nom": "Absence de Réaction Saisonnière",
+          "declencheur": {
+            "type": "permanent"
+          },
+          "effet": "Les autres monstres sont ceux de l'Autel de la Déchireuse, sans leur passif Réaction Saisonnière.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 48
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 36
+        }
+      ],
+      "objectif_texte": "Vaincre les vagues de Rhoarims qui attaquent l'avant-poste"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "dans 4 tours pour les vagues 2 à 5",
+      "fiche": "Lecture relative : tours 1, 5, 9, 13, 17 ; à confirmer.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Non précisée."
+    },
+    {
+      "quoi": "Lien des passifs aux sorts",
+      "detail": "L'arbre de 8192 ne donne pas de startingSpellId ; l'arbre de 8191 indique Desmoralización (es) 31589 mais cela ne prouve pas le renvoi. Aucun rattachement de nom seulement."
+    },
+    {
+      "quoi": "Autres sorts",
+      "detail": "Le renvoi à l'Autel de la Déchireuse ne décrit pas ses sorts dans ce guide ; aucune reprise de règles externes."
+    }
+  ]
+}

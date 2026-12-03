@@ -1,0 +1,1582 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 79,
+  "id_world_db": 79,
+  "nom": "Galerie du Phossile",
+  "nom_world_db": "Galería de Perfósil (es)",
+  "niveau": 150,
+  "boss": [
+   3651
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 130548736
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Galerie du Phossile (DofusPourLesNoobs)",
+   "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/donjons/galerie-du-phossile.md",
+   "remarque": "Guide exporté localement ; images non exportées. Guide 3.7, serveur 3.6.10.11.",
+   "url": "https://www.dofuspourlesnoobs.com/galerie-du-phossile.html"
+  }
+ },
+ "monstres": [
+  {
+   "id": 3651,
+   "nom": "Phossile",
+   "role": "boss",
+   "pv": [
+    8600,
+    9300,
+    10000,
+    11000,
+    12000
+   ],
+   "sorts": [
+    4493,
+    4499,
+    4500,
+    4502
+   ],
+   "passifs": [
+    {
+     "sort": 4497,
+     "nom": "Perforatroz de Gloria (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 3658,
+   "nom": "Phorrêveur",
+   "role": "monstre",
+   "pv": [
+    3100,
+    3200,
+    3300,
+    3400,
+    3400
+   ],
+   "sorts": [
+    4537,
+    4539,
+    4541
+   ]
+  },
+  {
+   "id": 3659,
+   "nom": "Métaphorreur",
+   "role": "monstre",
+   "pv": [
+    3100,
+    3200,
+    3300,
+    3400,
+    3400
+   ],
+   "sorts": [
+    4546,
+    4547,
+    4548
+   ]
+  },
+  {
+   "id": 3660,
+   "nom": "Père Phorreur",
+   "role": "monstre",
+   "pv": [
+    3100,
+    3200,
+    3300,
+    3400,
+    3400
+   ],
+   "sorts": [
+    4542,
+    4543,
+    4545
+   ]
+  },
+  {
+   "id": 3661,
+   "nom": "Phozami",
+   "role": "monstre",
+   "pv": [
+    3100,
+    3200,
+    3300,
+    3400,
+    3400
+   ],
+   "sorts": [
+    4549,
+    4550,
+    4552
+   ]
+  },
+  {
+   "id": 3662,
+   "nom": "Mère Veilleuse",
+   "role": "monstre",
+   "pv": [
+    3100,
+    3200,
+    3300,
+    3400,
+    3400
+   ],
+   "sorts": [
+    4554,
+    4556,
+    4557
+   ]
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "PHO-01",
+   "porteur": 3662,
+   "nom": "Ephort de Guerre ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Ephort de Guerre : Frappe dans les 300 dans l'élément eau et met l'état pesanteur durant 1 tour. Se lance de 2 à 7PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 69
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4557,
+     "nom": "Éphort de guerre",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3662"
+    }
+   ]
+  },
+  {
+   "id": "PHO-02",
+   "porteur": 3662,
+   "nom": "Phouille ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Phouille : S'applique l’état « Phobie » pendant 1 tour ainsi qu'à tous les alliés présents dans une zone cercle de rayon 3 autour de lui. Les monstres dans l'état « Phobie » infligent 350 de dégâts terre en vol de vie à tous les ennemis présents à leur mêlée au début de leur tour. (Relance de 2 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 70
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4556,
+     "nom": "Phouille",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3662"
+    },
+    {
+     "sort": 4555,
+     "nom": "Fobia (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4556, grade 1, déclencheur TB, condition a"
+    }
+   ]
+  },
+  {
+   "id": "PHO-03",
+   "porteur": 3662,
+   "nom": "Phormage ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Phormage : Applique un effet au monstre ciblé qui est différent selon le type de Phorreur ciblé par ce sort :Père Phorreur : Inflige 250 de dégâts feu aux ennemis dans une zone croix de taille 3 autour du Père Phorreur et les attire au contact de ce dernier. Métaphorreur : Inflige 250 de dégâts terre aux ennemis dans une zone croix de taille 3 autour du Métaphorreur et les repousse de 2 cases. Phorrêveur : Applique 300 de bouclier pendant 1 tour aux entités dans une zone cercle de rayon 2 autour du Phorrêveur. Phozami : Inflige 250 de dégâts air et retire 3PM pendant 1 tours aux ennemis présents dans un cercle de rayon 2 autour du Phozami. Mère Veilleuse : Soigne de 10% des PV maximum les entités dans une zone cercle de rayon 2 autour de la Mère Veilleuse. Ce sort se lance de 4 à 6PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 72
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4554,
+     "nom": "Phormage",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3662"
+    },
+    {
+     "sort": 4553,
+     "nom": "Morfoperforación (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4554, grade 1, déclencheur I, condition a,f3651"
+    }
+   ]
+  },
+  {
+   "id": "PHO-04",
+   "porteur": 3659,
+   "nom": "Phormol ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Phormol : Inflige 220 de dégâts eau et retire 20 de fuite pour 1 tour. Se lance uniquement en diagonale jusqu’à 2PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 86
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4548,
+     "nom": "Phormol",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3659"
+    }
+   ]
+  },
+  {
+   "id": "PHO-05",
+   "porteur": 3659,
+   "nom": "Fracturgescence ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Fracturgescence : Frappe du 200 neutre et attire de 2 cases. Se lance uniquement en ligne de 5 à 8PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 87
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4547,
+     "nom": "Fracturgescence",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3659"
+    }
+   ]
+  },
+  {
+   "id": "PHO-06",
+   "porteur": 3659,
+   "nom": "Dispersion ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Dispersion : Réduit ses dommages à distance subis et ceux de ses alliés dans une zone de 4PO autour de lui de 500 (réduction réelle d'environ 4000) pendant 1 tour. (Lançable uniquement à partir du tour 3, relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 88
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4546,
+     "nom": "Dispersion",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3659"
+    }
+   ]
+  },
+  {
+   "id": "PHO-07",
+   "porteur": 3660,
+   "nom": "Tunnellipse ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Tunnellipse : Échange de position avec un de ses alliés puis inflige 200 de dégâts feu en vol de vie aux ennemis dans une zone croix de taille 3 autoru de sa case d'arrivée et les attire de 2 cases. Se lance jusqu’à 5PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 90
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4542,
+     "nom": "Tunnellipse",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3660"
+    }
+   ]
+  },
+  {
+   "id": "PHO-08",
+   "porteur": 3660,
+   "nom": "Perphorrage ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Perphorrage : Frappe 300 dans l'élément terre en vol de vie tout en mettant un malus de 200 puissance pour 1 tour. Se lance uniquement en mêlée (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 91
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4543,
+     "nom": "Perphorrage",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3660"
+    }
+   ]
+  },
+  {
+   "id": "PHO-09",
+   "porteur": 3660,
+   "nom": "Phormation ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Phormation : Se met l'effet « Transfert » durant 2 tours, ce qui soigne de 10% les monstres dans une zone cercle de rayon 2 autour de lui quand il est attaqué en mêlée. (Relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 92
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4545,
+     "nom": "Phormation",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3660"
+    },
+    {
+     "sort": 4544,
+     "nom": "Transferencia (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4545, grade 1, déclencheur DM, condition C"
+    }
+   ]
+  },
+  {
+   "id": "PHO-10",
+   "porteur": 3658,
+   "nom": "Flaqueduc ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Flaqueduc : Frappe du 200 dans l'élément eau et pose un glyphe bleu qui donne 2 PA lorsqu'un allié ou ennemi termine son tour dessus. Se lance uniquement en ligne jusqu’à 5PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 94
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4537,
+     "nom": "Flaqueduc",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3658"
+    },
+    {
+     "sort": 4536,
+     "nom": "Charcueducto glifo (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4537, grade 1, déclencheur I, condition a,A"
+    }
+   ]
+  },
+  {
+   "id": "PHO-11",
+   "porteur": 3658,
+   "nom": "Onde répulsive ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Onde répulsive : Frappe 200 dans l'élément air et repousse de 3 cases. Il permet aussi de poser un glyphe vert qui soigne de 10% des PV maximum tous personnages finissant leur tour dessus. Se lance uniquement en ligne jusqu’à 5PO (lançable 3 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 95
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4539,
+     "nom": "Onde répulsive",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3658"
+    },
+    {
+     "sort": 4538,
+     "nom": "Onda Repulsiva glifo (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4539, grade 1, déclencheur I, condition a,A"
+    }
+   ]
+  },
+  {
+   "id": "PHO-12",
+   "porteur": 3658,
+   "nom": "Appel à l’aide ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Appel à l’aide : Attire ses alliés dans une zone cercle de rayon 3 autour de lui et pose un glyphe cercle de rayon 2 pendant 1 tour autour de lui qui réduit de 50% les dommages subis de tous les monstres présents dedans. (Relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 96
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4541,
+     "nom": "Appel à l'aide",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3658"
+    },
+    {
+     "sort": 4590,
+     "nom": "Zona de Protección (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4541, grade 1, déclencheur TE, condition a,A"
+    }
+   ]
+  },
+  {
+   "id": "PHO-13",
+   "porteur": 3661,
+   "nom": "Défense ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Défense : Frappe 400 dans l'élément neutre et pousse d'une case. Se lance uniquement en ligne jusqu’à 2PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 98
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4550,
+     "nom": "Défense",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3661"
+    }
+   ]
+  },
+  {
+   "id": "PHO-14",
+   "porteur": 3661,
+   "nom": "Phorrage ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Phorrage : Se téléporte sur la case ciblée et inflige 200 de dégâts air en zone cercle de rayon 2 autour de sa case d’arrivée. Se lance uniquement en ligne de 3 à 5PO (lançable 1 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 99
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4549,
+     "nom": "Phorrage",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3661"
+    }
+   ]
+  },
+  {
+   "id": "PHO-15",
+   "porteur": 3661,
+   "nom": "Râle ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Râle : Se met l’état Intaclable pour 1 tour et se met à lui et ses alliés à 2PO autour de lui un effet qui permet de gagner 1PM à chaque fois qu’il subit des dégâts à distance pendant 1 tour. (Relance de 3 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 100
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4552,
+     "nom": "Râle",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3661"
+    },
+    {
+     "sort": 4551,
+     "nom": "Regalo (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4552, grade 1, déclencheur DR, condition a,A"
+    }
+   ]
+  },
+  {
+   "id": "PHO-16",
+   "porteur": 3651,
+   "nom": "Épicentre ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Épicentre : Inflige 300 de dégâts eau et attire les personnages dans un rayon de 2 autour de la cible de 2 cases vers elle. Se lance uniquement en ligne jusqu’à 7PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 105
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4502,
+     "nom": "Épicentre",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3651"
+    },
+    {
+     "sort": 4501,
+     "nom": "Deslizamiento (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4502, grade 1, déclencheur I, condition a,A"
+    }
+   ]
+  },
+  {
+   "id": "PHO-17",
+   "porteur": 3651,
+   "nom": "Bain de lave ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Bain de lave : Frappe environ 450 dans l'élément feu en zone marteau et retire 2 à la durée des effets. Se lance uniquement en mêlée.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 106
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4500,
+     "nom": "Bain de lave",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3651"
+    }
+   ]
+  },
+  {
+   "id": "PHO-18",
+   "porteur": 3651,
+   "nom": "Phorce ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Phorce : Inflige 300 de dégâts neutre et frappe avec une seconde ligne du 50% des PV érodés du Phossile en dégâts neutre. Se lance jusqu’à 3PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 108
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4499,
+     "nom": "Phorce",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3651"
+    }
+   ]
+  },
+  {
+   "id": "PHO-19",
+   "porteur": 3651,
+   "nom": "Roc Phorreur ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Roc Phorreur : Inflige 300 de dégâts terre et repousse de 2 cases. Se lance uniquement en ligne et sans ligne de vue jusqu’à 5PO (lançable 2 fois par tour).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 109
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4493,
+     "nom": "Roc Phorreur",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3651"
+    }
+   ]
+  },
+  {
+   "id": "PHO-20",
+   "porteur": 3651,
+   "nom": "Abîme",
+   "declencheur": {
+    "type": "debut_tour_porteur",
+    "detail": "T5 puis T9, T13…",
+    "a_partir_du_tour": 5,
+    "tous_les": 4
+   },
+   "effet": "**En plus de ces sorts, le Phossile possède trois effets importants qu'il peut utiliser grâce à son effet principal nommé « Phorreur de Gloire » :** Abîme : Tous les 4 tours (T5/T9/T13) etc …, il OS tous les personnages dans un cercle de rayon 3 autour de lui au début de son tour. L’effet « Abîme » qui OS tous les personnages à 3PO ou moins du Phossile à partir du tour 5 puis tous les 4 tours.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 111
+    },
+    {
+     "source": "G1",
+     "ligne": 112
+    },
+    {
+     "source": "G1",
+     "ligne": 127
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4497,
+     "nom": "Perforatroz de Gloria (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 4498,
+     "nom": "Abismo (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4497, grade 1, déclencheur I, condition C"
+    }
+   ]
+  },
+  {
+   "id": "PHO-21",
+   "porteur": 3651,
+   "nom": "Glyphiphi",
+   "declencheur": {
+    "type": "autre",
+    "detail": "Poussée ou attraction d'une entité hors Phossile",
+    "code_world_db": "P|MA"
+   },
+   "effet": "Glyphiphi : À chaque fois qu'un personnage ou un monstre (hors Phossile) est poussé ou attiré, il dépose un glyphe rouge d'une case en dessous de lui. Le glyphe reste 3 tours et augmente vos dommages subis de 30% tant que vous êtes dedans.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 113
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4510,
+     "nom": "Perforatroz de Gloria (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4497, grade 1, déclencheur I, condition A"
+    },
+    {
+     "sort": 4496,
+     "nom": "Glififi (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4510, grade 1, déclencheur P|MA, condition C"
+    },
+    {
+     "sort": 4492,
+     "nom": "Glififi glifo (es)",
+     "certitude": "sûr"
+    }
+   ]
+  },
+  {
+   "id": "PHO-22",
+   "porteur": 3651,
+   "nom": "Centrage",
+   "declencheur": {
+    "type": "fin_tour_cible",
+    "detail": "Fin du tour d'un personnage",
+    "code_world_db": "TE"
+   },
+   "effet": "Centrage : Quand un personnage finit son tour, les ennemis à plus de 8PO de lui gagnent 1PM pour 1 tour (non cumulable) et gagnent 150% de leur niveau en bouclier. Les alliés du personnage dans un cercle de rayon 4 autour de lui gagnent également le bouclier. L’effet « Centrage » qui donne 1PM pour 1 tour (non cumulable) et du bouclier aux monstres à plus de 8PO du personnage qui finit son tour. En contrepartie, les alliés à 4PO ou moins de ce personnage gagnent également un bouclier.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 114
+    },
+    {
+     "source": "G1",
+     "ligne": 126
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4510,
+     "nom": "Perforatroz de Gloria (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4497, grade 1, déclencheur I, condition A"
+    },
+    {
+     "sort": 4495,
+     "nom": "Centralización (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 4510, grade 1, déclencheur TE, condition C"
+    }
+   ]
+  },
+  {
+   "id": "PHO-23",
+   "porteur": 3660,
+   "nom": "Pesanteur empêche Tunnellipse",
+   "declencheur": {
+    "type": "etat"
+   },
+   "effet": "NOTE : Attention au sort « Tunnellipse » du Père Phorreur qui lui permet d’échanger de place avec un allié jusqu’à 5PO. Vous pouvez appliquer l’état « Pesanteur » au Phossile ou au Père Phorreur afin qu’il ne puisse pas échanger de place.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 139
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 4542,
+     "nom": "Tunnellipse",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 3660"
+    }
+   ],
+   "etats": [
+    {
+     "id": 7,
+     "nom": "Pesanteur"
+    }
+   ]
+  },
+  {
+   "id": "PHO-24",
+   "porteur": null,
+   "nom": "Modificateurs de dimension",
+   "declencheur": {
+    "type": "permanent"
+   },
+   "effet": "Chaque dimension est sujette à des modificateurs, certains sont communs à toutes les dimensions, d’autres sont propre à chaque dimension. Au total il en existe dix dans chaque dimension. Ces modificateurs peuvent vous aider à réussir votre combat comme ils peuvent vous le compliquer (pour le cas de puissance cyclique par exemple). Un modificateur change uniquement lorsque vous finissez le donjon niveau 200 de la zone (ici le Roi Nidas).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 56
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Hardi",
+   "condition": "(Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d'un ennemi).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 147
+    }
+   ]
+  },
+  {
+   "nom": "Liberté",
+   "condition": "(Ne pas tenter de retirer de PM ou de PO aux adversaires pendant toute la durée du combat).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 153
+    }
+   ]
+  },
+  {
+   "nom": "Diagonale du vide (spécial)",
+   "condition": "#### Tactique pour le succès Spécial : Diagonale du vide (Les alliés ne doivent pas terminer leur tour en étant placés en diagonale d'un ennemi ou d'un allié).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 157
+    },
+    {
+     "source": "G1",
+     "ligne": 158
+    }
+   ]
+  },
+  {
+   "nom": "Duo",
+   "condition": "(Vaincre tous les monstres avec 2 personnages maximum et en moins de 30 tours).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 186
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Centrage : bouclier distant",
+   "guide": "150 % du niveau aux ennemis au-delà de 8 PO",
+   "donnees": "4495 : effet 1040, 250 PB fixes aux ennemis zone cercle 9–63 ; effet 1020, 150 % du niveau aux alliés zone 1–4",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 114
+    }
+   ]
+  },
+  {
+   "quoi": "PV par grade",
+   "guide": "Aucun PV numérique dans le texte du guide",
+   "donnees": "Monsters.Grades reporté dans monstres[].pv ; pas de recoupement numérique possible.",
+   "accord": null
+  },
+  {
+   "quoi": "Bravoure : boss absent des groupes placés",
+   "guide": "Le Phossile est présent",
+   "donnees": "Dungeons.Bosses vide ; MapMobs de la salle 239611927 ne contient pas 3651.",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 198
+    }
+   ]
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte de chaque vague et multiplicité des espèces : tableau du guide non exporté (image).",
+   "consequence": "pool tiré de world.db, via DungeonRooms puis union des MapMobs de la salle, boss exclu. Même pool candidat aux cinq vagues ; présence par vague non prouvée. Ne pas prendre ces groupes pour la composition du combat."
+  },
+  {
+   "quoi": "PV réduits, cases de réapparition et ordre d'arrivée des vagues non décrits.",
+   "consequence": "Pas de valeur empruntée à Nidas."
+  },
+  {
+   "quoi": "Modificateurs : icônes non exportées ; conditions détaillées des expéditions non exportées en dehors du texte.",
+   "consequence": "Pas d'invention de multiplicateurs de PV ou de PM."
+  },
+  {
+   "quoi": "Les passifs d'expédition ne sont pas dans l'arbre 3.6 du Phossile 3651.",
+   "consequence": "Identifiants de sorts de variantes non établis ; ne pas assimiler le passif de base à ces effets."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [
+   1,
+   6,
+   11,
+   16,
+   21
+  ],
+  "taille": "Vague 1 : boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; chaque vague : autant de monstres que de combattants.",
+  "liste": [
+   {
+    "numero": 1,
+    "tour": 1,
+    "avec_boss": true,
+    "pool": [
+     3658,
+     3659,
+     3660,
+     3661,
+     3662
+    ]
+   },
+   {
+    "numero": 2,
+    "tour": 6,
+    "avec_boss": false,
+    "pool": [
+     3658,
+     3659,
+     3660,
+     3661,
+     3662
+    ]
+   },
+   {
+    "numero": 3,
+    "tour": 11,
+    "avec_boss": false,
+    "pool": [
+     3658,
+     3659,
+     3660,
+     3661,
+     3662
+    ]
+   },
+   {
+    "numero": 4,
+    "tour": 16,
+    "avec_boss": false,
+    "pool": [
+     3658,
+     3659,
+     3660,
+     3661,
+     3662
+    ]
+   },
+   {
+    "numero": 5,
+    "tour": 21,
+    "avec_boss": false,
+    "pool": [
+     3658,
+     3659,
+     3660,
+     3661,
+     3662
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "PHO-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "tous_les": 5,
+     "a_partir_du_tour": 1
+    },
+    "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": [
+      1,
+      6,
+      11,
+      16,
+      21
+     ],
+     "intervalle_tours": 5
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     },
+     {
+      "source": "G1",
+      "ligne": 119
+     },
+     {
+      "source": "G1",
+      "ligne": 120
+     },
+     {
+      "source": "G1",
+      "ligne": 121
+     },
+     {
+      "source": "G1",
+      "ligne": 122
+     }
+    ]
+   },
+   {
+    "id": "PHO-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "PHO-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     },
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   },
+   {
+    "id": "PHO-V4",
+    "porteur": null,
+    "nom": "Invulnérabilité à l’arrivée",
+    "declencheur": {
+     "type": "tour_global",
+     "detail": "Arrivée d’une vague."
+    },
+    "effet": "Une vague arrivante est invulnérable pendant un tour.",
+    "parametres": {
+     "invulnerable_a_l_arrivee": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 52
+     }
+    ]
+   }
+  ]
+ },
+ "variantes": [
+  {
+   "donjon": {
+    "id_donjon": 175,
+    "id_world_db": 175,
+    "nom": "Expédition de l'Audace - Galerie du Phossile",
+    "nom_world_db": "Expedición de Audacia - Galería de Perfósil (es)",
+    "boss": [
+     3651
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+     {
+      "position": 0,
+      "map": 239601175
+     }
+    ]
+   },
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 5
+    },
+    {
+     "source": "G1",
+     "ligne": 194
+    }
+   ],
+   "vagues": {
+    "nombre": 5,
+    "tours": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "taille": "Vague 1 : boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; chaque vague : autant de monstres que de combattants.",
+    "liste": [
+     {
+      "numero": 1,
+      "tour": 1,
+      "avec_boss": true,
+      "pool": [
+       3658,
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 2,
+      "tour": 6,
+      "avec_boss": false,
+      "pool": [
+       3658,
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 3,
+      "tour": 11,
+      "avec_boss": false,
+      "pool": [
+       3658,
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 4,
+      "tour": 16,
+      "avec_boss": false,
+      "pool": [
+       3658,
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 5,
+      "tour": 21,
+      "avec_boss": false,
+      "pool": [
+       3658,
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     }
+    ],
+    "regles": [
+     {
+      "id": "PHO-175V1",
+      "porteur": null,
+      "nom": "Calendrier des vagues",
+      "declencheur": {
+       "type": "tour_global",
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "tous_les": 5,
+       "a_partir_du_tour": 1
+      },
+      "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+      "parametres": {
+       "nombre_vagues": 5,
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "intervalle_tours": 5
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       },
+       {
+        "source": "G1",
+        "ligne": 119
+       },
+       {
+        "source": "G1",
+        "ligne": 120
+       },
+       {
+        "source": "G1",
+        "ligne": 121
+       },
+       {
+        "source": "G1",
+        "ligne": 122
+       }
+      ]
+     },
+     {
+      "id": "PHO-175V2",
+      "porteur": null,
+      "nom": "Vague suivante en avance",
+      "declencheur": {
+       "type": "vague_videe"
+      },
+      "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+      "parametres": {
+       "avance_si_vague_videe": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "PHO-175V3",
+      "porteur": null,
+      "nom": "Taille des vagues et place du boss",
+      "declencheur": {
+       "type": "debut_combat"
+      },
+      "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+      "parametres": {
+       "monstres_par_vague": "nombre de combattants",
+       "boss_vague": 1
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       },
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "PHO-175V4",
+      "porteur": null,
+      "nom": "Invulnérabilité à l’arrivée",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Arrivée d’une vague."
+      },
+      "effet": "Une vague arrivante est invulnérable pendant un tour.",
+      "parametres": {
+       "invulnerable_a_l_arrivee": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     }
+    ],
+    "remarque": "Calendrier et taille hérités de la section commune du guide ; composition précise par vague non exportée."
+   },
+   "mecaniques": [
+    {
+     "id": "PHO-175-1",
+     "porteur": 3651,
+     "nom": "Expédition de l'Audace",
+     "declencheur": {
+      "type": "debut_tour_porteur"
+     },
+     "effet": "PV augmentés sans valeur chiffrée ; ligne de dégâts supplémentaire. Au début de son tour, le Phossile s'inflige des dégâts en % de ses PV actuels selon le nombre de monstres à sa mêlée.",
+     "preuves": [
+      {
+       "source": "G1",
+       "ligne": 194
+      }
+     ]
+    }
+   ],
+   "non_dit": [
+    {
+     "quoi": "Composition précise de chaque vague et multiplicateurs de l'expédition non chiffrés dans le texte.",
+     "consequence": "pool candidat = union MapMobs propre à l'expédition ; pas de composition fixe inférée."
+    },
+    {
+     "quoi": "Dungeons.Bosses est vide dans world.db pour cette expédition.",
+     "consequence": "Boss 3651 rattaché par le guide ; pas déduit du champ Bosses."
+    },
+    {
+     "quoi": "Réduction des PV non prouvée dans cette variante",
+     "consequence": "La section de cette expédition ne dit pas si les vagues ont des PV réduits ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction ajoutée."
+    },
+    {
+     "quoi": "Règles de base conservées pour l’expédition",
+     "consequence": "Les règles communes proviennent du combat classique du même guide ; la section expédition ne les redécrit pas toutes. Distinguer cette base conservée d’une preuve spécifique de variante."
+    }
+   ]
+  },
+  {
+   "donjon": {
+    "id_donjon": 197,
+    "id_world_db": 197,
+    "nom": "Expédition de la Bravoure - Galerie du Phossile",
+    "nom_world_db": "Expedición de Bravura - Galería de Perfósil (es)",
+    "boss": [
+     3651
+    ],
+    "type": "dimension_vagues",
+    "salles_world_db": [
+     {
+      "position": 0,
+      "map": 239611927
+     }
+    ]
+   },
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 5
+    },
+    {
+     "source": "G1",
+     "ligne": 198
+    }
+   ],
+   "vagues": {
+    "nombre": 5,
+    "tours": [
+     1,
+     6,
+     11,
+     16,
+     21
+    ],
+    "taille": "Vague 1 : boss + 3 monstres à 4 personnages, +1 par personnage supplémentaire ; chaque vague : autant de monstres que de combattants.",
+    "liste": [
+     {
+      "numero": 1,
+      "tour": 1,
+      "avec_boss": true,
+      "pool": [
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 2,
+      "tour": 6,
+      "avec_boss": false,
+      "pool": [
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 3,
+      "tour": 11,
+      "avec_boss": false,
+      "pool": [
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 4,
+      "tour": 16,
+      "avec_boss": false,
+      "pool": [
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     },
+     {
+      "numero": 5,
+      "tour": 21,
+      "avec_boss": false,
+      "pool": [
+       3659,
+       3660,
+       3661,
+       3662
+      ]
+     }
+    ],
+    "regles": [
+     {
+      "id": "PHO-197V1",
+      "porteur": null,
+      "nom": "Calendrier des vagues",
+      "declencheur": {
+       "type": "tour_global",
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "tous_les": 5,
+       "a_partir_du_tour": 1
+      },
+      "effet": "Cinq vagues arrivent aux tours 1, 6, 11, 16 et 21.",
+      "parametres": {
+       "nombre_vagues": 5,
+       "tours": [
+        1,
+        6,
+        11,
+        16,
+        21
+       ],
+       "intervalle_tours": 5
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       },
+       {
+        "source": "G1",
+        "ligne": 119
+       },
+       {
+        "source": "G1",
+        "ligne": 120
+       },
+       {
+        "source": "G1",
+        "ligne": 121
+       },
+       {
+        "source": "G1",
+        "ligne": 122
+       }
+      ]
+     },
+     {
+      "id": "PHO-197V2",
+      "porteur": null,
+      "nom": "Vague suivante en avance",
+      "declencheur": {
+       "type": "vague_videe"
+      },
+      "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+      "parametres": {
+       "avance_si_vague_videe": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "PHO-197V3",
+      "porteur": null,
+      "nom": "Taille des vagues et place du boss",
+      "declencheur": {
+       "type": "debut_combat"
+      },
+      "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+      "parametres": {
+       "monstres_par_vague": "nombre de combattants",
+       "boss_vague": 1
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       },
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "PHO-197V4",
+      "porteur": null,
+      "nom": "Invulnérabilité à l’arrivée",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Arrivée d’une vague."
+      },
+      "effet": "Une vague arrivante est invulnérable pendant un tour.",
+      "parametres": {
+       "invulnerable_a_l_arrivee": true
+      },
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 52
+       }
+      ]
+     },
+     {
+      "id": "PHO-197-V1",
+      "porteur": 3651,
+      "nom": "Retour de l'invulnérabilité à chaque vague",
+      "declencheur": {
+       "type": "tour_global",
+       "detail": "Arrivée d’une nouvelle vague ; Phossile encore vivant."
+      },
+      "effet": "Si le Phossile est encore vivant, il redevient invulnérable à chaque nouvelle vague.",
+      "preuves": [
+       {
+        "source": "G1",
+        "ligne": 198
+       }
+      ],
+      "parametres": {}
+     }
+    ],
+    "remarque": "Calendrier et taille hérités de la section commune du guide ; composition précise par vague non exportée."
+   },
+   "mecaniques": [
+    {
+     "id": "PHO-197-1",
+     "porteur": 3651,
+     "nom": "Expédition de la Bravoure",
+     "declencheur": {
+      "type": "debut_tour_porteur"
+     },
+     "effet": "Phossile invulnérable et bonus PM par monstre présent, sans valeur chiffrée. Tuer tous ses accompagnateurs : vulnérable au début de son prochain tour jusqu'à la prochaine vague ; à la vague suivante il redevient invulnérable. Abîme reste actif aux tours 5, 9, 13…",
+     "preuves": [
+      {
+       "source": "G1",
+       "ligne": 198
+      }
+     ]
+    }
+   ],
+   "non_dit": [
+    {
+     "quoi": "Composition précise de chaque vague et multiplicateurs de l'expédition non chiffrés dans le texte.",
+     "consequence": "pool candidat = union MapMobs propre à l'expédition ; pas de composition fixe inférée."
+    },
+    {
+     "quoi": "Dungeons.Bosses est vide dans world.db pour cette expédition.",
+     "consequence": "Boss 3651 rattaché par le guide ; pas déduit du champ Bosses."
+    },
+    {
+     "quoi": "Réduction des PV non prouvée dans cette variante",
+     "consequence": "La section de cette expédition ne dit pas si les vagues ont des PV réduits ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction ajoutée."
+    },
+    {
+     "quoi": "Règles de base conservées pour l’expédition",
+     "consequence": "Les règles communes proviennent du combat classique du même guide ; la section expédition ne les redécrit pas toutes. Distinguer cette base conservée d’une preuve spécifique de variante."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1892,
+    "nom": "Le crépuscule des morts-vivants",
+    "niveau": 194
+  },
+  "sources": {
+    "G1": {
+      "titre": "Le crépuscule des morts-vivants (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/le-crepuscule-des-morts-vivants.md",
+      "url": "https://www.dofuspourlesnoobs.com/le-crepuscule-des-morts-vivants.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 5049,
+      "nom": "Individu Encapuchonné",
+      "role": "monstre",
+      "pv": [
+        5200,
+        5200,
+        5200,
+        5200,
+        5200
+      ],
+      "sorts": [
+        9228,
+        9229,
+        9230
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "CMV-C1",
+      "nom": "L'Individu Encapuchonné et les morts-vivants",
+      "etape": 2532,
+      "objectifs": [
+        12872
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 4043,
+        "reponse": 34195,
+        "reponse_texte": "Se défendre.",
+        "carte": 171444742,
+        "position": "[-12,41]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 58
+          },
+          {
+            "source": "G1",
+            "ligne": 60
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "taille": "Vague 1 : 1 Individu Encapuchonné et 6 autres ; puis 5, 4 et 3 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              5049
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 67
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 5049,
+                "nom": "Individu Encapuchonné",
+                "nombre": 1
+              }
+            ],
+            "tour": 1,
+            "detail": "1 Individu Encapuchonné et 6 monstres non nommés",
+            "composition_partielle": true
+          },
+          {
+            "numero": 2,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 68
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2,
+            "detail": "5 monstres non nommés"
+          },
+          {
+            "numero": 3,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ],
+            "tour": 6,
+            "dans_tours": 3,
+            "detail": "4 monstres non nommés"
+          },
+          {
+            "numero": 4,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 70
+              }
+            ],
+            "tour": 9,
+            "dans_tours": 3,
+            "detail": "3 monstres non nommés"
+          }
+        ],
+        "regles": [
+          {
+            "id": "CMV-V1",
+            "porteur": null,
+            "nom": "Quatre vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Les effectifs des vagues sont 7, 5, 4 et 3.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 67
+              },
+              {
+                "source": "G1",
+                "ligne": 68
+              },
+              {
+                "source": "G1",
+                "ligne": 69
+              },
+              {
+                "source": "G1",
+                "ligne": 70
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 4,
+              "monstres_par_vague": [
+                7,
+                5,
+                4,
+                3
+              ]
+            }
+          },
+          {
+            "id": "CMV-V2",
+            "porteur": null,
+            "nom": "Calendrier relatif",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Vague 2 dans 2 tours ; les suivantes dans 3 tours chacune.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 68
+              },
+              {
+                "source": "G1",
+                "ligne": 69
+              },
+              {
+                "source": "G1",
+                "ligne": 70
+              }
+            ],
+            "parametres": {
+              "tours": [
+                1,
+                3,
+                6,
+                9
+              ]
+            }
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [
+        {
+          "id": "CMV-M1",
+          "porteur": 5049,
+          "nom": "Imprégnation Noire",
+          "declencheur": {
+            "type": "debut_combat"
+          },
+          "effet": "Invulnérabilité infinie de l'Individu ; renvoi de 10 dommages sur tous les monstres dès le début.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 72
+            },
+            {
+              "source": "G1",
+              "ligne": 76
+            }
+          ],
+          "etats": [
+            {
+              "id": 56,
+              "nom": "Invulnérable"
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 9226,
+              "nom": "Impregnación Negra (es)",
+              "certitude": "sûr",
+              "role": "passif de départ ; pose l'état 56"
+            }
+          ]
+        },
+        {
+          "id": "CMV-M2",
+          "porteur": 5049,
+          "nom": "Victoire sans frapper l'Individu",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "Éliminer tous les monstres de chaque vague termine automatiquement le combat sans attaquer l'Individu.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 74
+            }
+          ]
+        },
+        {
+          "id": "CMV-M3",
+          "porteur": 5049,
+          "nom": "Nécroexaltation",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Nécroexaltation : Boost en zone croix de taille 1 de 400 Puissance (600 en cc) pour 1 tour. Se lance jusqu'à 12PO sans ligne de vue (lançable 1 fois par tour).",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 78
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 9230,
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "CMV-M4",
+          "porteur": 5049,
+          "nom": "Nécrogalvanisation",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Nécrogalvanisation : Boost de 40 fuite (60 en cc) et 2PM (3 en cc) pour 1 tour tous ses alliés dans une zone cercle de rayon 2. Se lance jusqu'à 12PO sans ligne de vue (relance de 2 tours).",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 79
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 9229,
+              "certitude": "sûr"
+            }
+          ]
+        },
+        {
+          "id": "CMV-M5",
+          "porteur": 5049,
+          "nom": "Nécroportation",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Nécroportation : Soigne un de ses alliés de 500PV et échange de place avec lui. Se lance jusqu'à 12PO sans ligne de vue (lançable 1 fois par cible).",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 80
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 9228,
+              "certitude": "sûr"
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 62
+        }
+      ],
+      "issue": "Le combat se termine automatiquement après élimination des autres monstres de toutes les vagues.",
+      "objectif_texte": "Vaincre x#2 #1 en un seul combat"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "dans 2 tours puis dans 3 tours et dans 3 tours",
+      "fiche": "Lecture relative à la vague précédente : 1, 3, 6, 9 ; à confirmer en jeu.",
+      "accord": true
+    },
+    {
+      "quoi": "Variante du monstre",
+      "catalogue": "Objectif 12872 : vaincre 5049",
+      "fiche": "5049 retenu plutôt que l'homonyme 5018.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Composition partielle",
+      "detail": "Seul l'Individu est nommé : les 6 autres de la vague 1 et les vagues 2–4 ne sont pas nommés. pool de la première vague limité à l'Individu, composition_partielle=true ; autres pools vides."
+    },
+    {
+      "quoi": "Avance des vagues",
+      "detail": "Aucune règle si une vague est vidée avant son échéance."
+    },
+    {
+      "quoi": "Sorts des chafers",
+      "detail": "Porteurs des lignes 82–106 uniquement en images ; aucune attribution inventée."
+    }
+  ]
+}

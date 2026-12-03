@@ -1,0 +1,5426 @@
+{
+"source": "client 3.6.10.11 : RidesDataRoot, RideSpeciesDataRoot, RideGaugesDataRoot, EvolutiveItemTypes 2, MountsDataRoot",
+"niveauMax": 200,
+"xpParNiveau": [
+0,
+1,
+2,
+3,
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+19,
+22,
+25,
+29,
+33,
+38,
+43,
+49,
+56,
+63,
+71,
+80,
+90,
+102,
+115,
+129,
+145,
+163,
+183,
+205,
+229,
+256,
+286,
+319,
+356,
+397,
+442,
+492,
+547,
+608,
+676,
+751,
+833,
+924,
+1024,
+1135,
+1257,
+1392,
+1540,
+1703,
+1883,
+2081,
+2299,
+2538,
+2801,
+3090,
+3408,
+3757,
+4141,
+4562,
+5024,
+5531,
+6088,
+6699,
+7369,
+8103,
+8908,
+9790,
+10756,
+11815,
+12975,
+14245,
+15635,
+17157,
+18823,
+20646,
+22641,
+24823,
+27209,
+29819,
+32673,
+35793,
+39203,
+42930,
+47003,
+51453,
+56315,
+61626,
+67427,
+73762,
+80679,
+88231,
+96476,
+105476,
+115299,
+126019,
+137716,
+150479,
+164403,
+179592,
+196160,
+214229,
+233934,
+255422,
+278851,
+304394,
+332239,
+362592,
+395675,
+431731,
+471024,
+513841,
+560495,
+611325,
+666701,
+727024,
+792732,
+864301,
+942247,
+1027133,
+1119570,
+1220223,
+1329815,
+1449132,
+1579029,
+1720434,
+1874358,
+2041898,
+2224248,
+2422705,
+2638679,
+2873703,
+3129442,
+3407706,
+3710462,
+4039848,
+4398187,
+4788003,
+5212039,
+5673275,
+6174949,
+6720578,
+7313985,
+7959322,
+8661099,
+9424216,
+10253996,
+11156220,
+12137169,
+13203663,
+14363111,
+15623560,
+16993749,
+18483168,
+20102124,
+21861810,
+23774381,
+25853035,
+28112104,
+30567150,
+33235070,
+36134210,
+39284489,
+42707534,
+46426823,
+50467846,
+54858275,
+59628150,
+64810082,
+70439470,
+76554740,
+83197602,
+90413330,
+98251065,
+106764143,
+116010455,
+126052829,
+136959454,
+148804334,
+161667783,
+175636958,
+190806443,
+207278878,
+225165643,
+244587599,
+265675893,
+288572829,
+313432815,
+340423388,
+369726326,
+401538856,
+436074959,
+473566793,
+514266227,
+558446512,
+606404090,
+658460554,
+714964776,
+776295212
+],
+"especes": {
+"1": {
+"nom": 1166800,
+"extraction": 33515,
+"typesObjet": [
+331
+]
+},
+"2": {
+"nom": 1166801,
+"extraction": 17864,
+"typesObjet": [
+332
+]
+},
+"3": {
+"nom": 1166802,
+"extraction": 19975,
+"typesObjet": [
+333
+]
+}
+},
+"jauges": [
+{
+"id": 1,
+"max": 20000,
+"humeurMin": 0,
+"humeurMax": 5001
+},
+{
+"id": 2,
+"max": 20000,
+"humeurMin": -2000,
+"humeurMax": 2000
+},
+{
+"id": 3,
+"max": 20000,
+"humeurMin": -5000,
+"humeurMax": -1
+}
+],
+"typesCertificat": {
+"1": 97,
+"2": 196,
+"3": 207
+},
+"rides": {
+"3": {
+"espece": 1,
+"generation": 3,
+"objet": 33020,
+"type": 331,
+"nom": 1166436,
+"couleur": 1173232,
+"poids": 90,
+"parents": [
+[
+33,
+46
+]
+]
+},
+"9": {
+"espece": 1,
+"generation": 8,
+"objet": 33023,
+"type": 331,
+"nom": 1166633,
+"couleur": 1173280,
+"poids": 20,
+"parents": [
+[
+3,
+16
+]
+]
+},
+"10": {
+"espece": 1,
+"generation": 1,
+"objet": 33063,
+"type": 331,
+"nom": 1166439,
+"couleur": 1173219,
+"poids": 90,
+"parents": []
+},
+"11": {
+"espece": 1,
+"generation": 8,
+"objet": 33045,
+"type": 331,
+"nom": 1166440,
+"couleur": 1173281,
+"poids": 20,
+"parents": [
+[
+10,
+16
+]
+]
+},
+"12": {
+"espece": 1,
+"generation": 4,
+"objet": 33026,
+"type": 331,
+"nom": 1166634,
+"couleur": 1173353,
+"poids": 20,
+"parents": [
+[
+3,
+10
+]
+]
+},
+"15": {
+"espece": 1,
+"generation": 7,
+"objet": 33065,
+"type": 331,
+"nom": 1166441,
+"couleur": 1173263,
+"poids": 90,
+"parents": [
+[
+53,
+76
+]
+]
+},
+"16": {
+"espece": 1,
+"generation": 7,
+"objet": 33042,
+"type": 331,
+"nom": 1166442,
+"couleur": 1173264,
+"poids": 90,
+"parents": [
+[
+65,
+76
+]
+]
+},
+"17": {
+"espece": 1,
+"generation": 3,
+"objet": 33036,
+"type": 331,
+"nom": 1166443,
+"couleur": 1173233,
+"poids": 90,
+"parents": [
+[
+33,
+38
+]
+]
+},
+"18": {
+"espece": 1,
+"generation": 1,
+"objet": 33011,
+"type": 331,
+"nom": 1166635,
+"couleur": 1173350,
+"poids": 20,
+"parents": []
+},
+"19": {
+"espece": 1,
+"generation": 5,
+"objet": 33050,
+"type": 331,
+"nom": 1166444,
+"couleur": 1173249,
+"poids": 90,
+"parents": [
+[
+38,
+51
+]
+]
+},
+"20": {
+"espece": 1,
+"generation": 1,
+"objet": 33001,
+"type": 331,
+"nom": 1166445,
+"couleur": 1173220,
+"poids": 90,
+"parents": []
+},
+"21": {
+"espece": 1,
+"generation": 9,
+"objet": 33028,
+"type": 331,
+"nom": 1166446,
+"couleur": 1173297,
+"poids": 90,
+"parents": [
+[
+66,
+68
+]
+]
+},
+"22": {
+"espece": 1,
+"generation": 5,
+"objet": 33047,
+"type": 331,
+"nom": 1166447,
+"couleur": 1173250,
+"poids": 90,
+"parents": [
+[
+46,
+51
+]
+]
+},
+"23": {
+"espece": 1,
+"generation": 9,
+"objet": 33052,
+"type": 331,
+"nom": 1166448,
+"couleur": 1173298,
+"poids": 90,
+"parents": [
+[
+66,
+72
+]
+]
+},
+"33": {
+"espece": 1,
+"generation": 2,
+"objet": 33002,
+"type": 331,
+"nom": 1166449,
+"couleur": 1173226,
+"poids": 20,
+"parents": [
+[
+18,
+20
+]
+]
+},
+"34": {
+"espece": 1,
+"generation": 4,
+"objet": 33003,
+"type": 331,
+"nom": 1166450,
+"couleur": 1173244,
+"poids": 20,
+"parents": [
+[
+3,
+20
+]
+]
+},
+"35": {
+"espece": 1,
+"generation": 10,
+"objet": 33004,
+"type": 331,
+"nom": 1166451,
+"couleur": 1173386,
+"poids": 20,
+"parents": [
+[
+20,
+21
+]
+]
+},
+"36": {
+"espece": 1,
+"generation": 4,
+"objet": 33005,
+"type": 331,
+"nom": 1166452,
+"couleur": 1173245,
+"poids": 20,
+"parents": [
+[
+17,
+20
+]
+]
+},
+"37": {
+"espece": 1,
+"generation": 8,
+"objet": 33006,
+"type": 331,
+"nom": 1166453,
+"couleur": 1173282,
+"poids": 20,
+"parents": [
+[
+16,
+20
+]
+]
+},
+"38": {
+"espece": 1,
+"generation": 2,
+"objet": 33009,
+"type": 331,
+"nom": 1166636,
+"couleur": 1173351,
+"poids": 20,
+"parents": [
+[
+10,
+20
+]
+]
+},
+"39": {
+"espece": 1,
+"generation": 8,
+"objet": 33010,
+"type": 331,
+"nom": 1166637,
+"couleur": 1173283,
+"poids": 20,
+"parents": [
+[
+15,
+20
+]
+]
+},
+"40": {
+"espece": 1,
+"generation": 6,
+"objet": 33007,
+"type": 331,
+"nom": 1166638,
+"couleur": 1173368,
+"poids": 20,
+"parents": [
+[
+20,
+22
+]
+]
+},
+"41": {
+"espece": 1,
+"generation": 6,
+"objet": 33008,
+"type": 331,
+"nom": 1166639,
+"couleur": 1173251,
+"poids": 20,
+"parents": [
+[
+19,
+20
+]
+]
+},
+"42": {
+"espece": 1,
+"generation": 4,
+"objet": 33012,
+"type": 331,
+"nom": 1166640,
+"couleur": 1173354,
+"poids": 20,
+"parents": [
+[
+3,
+18
+]
+]
+},
+"43": {
+"espece": 1,
+"generation": 10,
+"objet": 33013,
+"type": 331,
+"nom": 1166641,
+"couleur": 1173387,
+"poids": 20,
+"parents": [
+[
+18,
+21
+]
+]
+},
+"44": {
+"espece": 1,
+"generation": 4,
+"objet": 33014,
+"type": 331,
+"nom": 1166642,
+"couleur": 1173355,
+"poids": 20,
+"parents": [
+[
+17,
+18
+]
+]
+},
+"45": {
+"espece": 1,
+"generation": 8,
+"objet": 33015,
+"type": 331,
+"nom": 1166643,
+"couleur": 1173284,
+"poids": 20,
+"parents": [
+[
+16,
+18
+]
+]
+},
+"46": {
+"espece": 1,
+"generation": 2,
+"objet": 33018,
+"type": 331,
+"nom": 1166644,
+"couleur": 1173352,
+"poids": 20,
+"parents": [
+[
+10,
+18
+]
+]
+},
+"47": {
+"espece": 1,
+"generation": 8,
+"objet": 33019,
+"type": 331,
+"nom": 1166645,
+"couleur": 1173285,
+"poids": 20,
+"parents": [
+[
+15,
+18
+]
+]
+},
+"48": {
+"espece": 1,
+"generation": 6,
+"objet": 33016,
+"type": 331,
+"nom": 1166646,
+"couleur": 1173252,
+"poids": 20,
+"parents": [
+[
+18,
+22
+]
+]
+},
+"49": {
+"espece": 1,
+"generation": 6,
+"objet": 33017,
+"type": 331,
+"nom": 1166647,
+"couleur": 1173253,
+"poids": 20,
+"parents": [
+[
+18,
+19
+]
+]
+},
+"50": {
+"espece": 1,
+"generation": 10,
+"objet": 33021,
+"type": 331,
+"nom": 1166648,
+"couleur": 1173388,
+"poids": 20,
+"parents": [
+[
+3,
+21
+]
+]
+},
+"51": {
+"espece": 1,
+"generation": 4,
+"objet": 33022,
+"type": 331,
+"nom": 1166649,
+"couleur": 1173356,
+"poids": 20,
+"parents": [
+[
+3,
+17
+]
+]
+},
+"52": {
+"espece": 1,
+"generation": 8,
+"objet": 33027,
+"type": 331,
+"nom": 1166454,
+"couleur": 1173286,
+"poids": 20,
+"parents": [
+[
+3,
+15
+]
+]
+},
+"53": {
+"espece": 1,
+"generation": 6,
+"objet": 33024,
+"type": 331,
+"nom": 1166650,
+"couleur": 1173254,
+"poids": 20,
+"parents": [
+[
+3,
+22
+]
+]
+},
+"54": {
+"espece": 1,
+"generation": 6,
+"objet": 33025,
+"type": 331,
+"nom": 1166651,
+"couleur": 1173255,
+"poids": 20,
+"parents": [
+[
+3,
+19
+]
+]
+},
+"55": {
+"espece": 1,
+"generation": 10,
+"objet": 33029,
+"type": 331,
+"nom": 1166455,
+"couleur": 1173389,
+"poids": 20,
+"parents": [
+[
+17,
+21
+]
+]
+},
+"56": {
+"espece": 1,
+"generation": 10,
+"objet": 33030,
+"type": 331,
+"nom": 1166456,
+"couleur": 1173390,
+"poids": 20,
+"parents": [
+[
+16,
+21
+]
+]
+},
+"57": {
+"espece": 1,
+"generation": 10,
+"objet": 33033,
+"type": 331,
+"nom": 1166457,
+"couleur": 1173391,
+"poids": 20,
+"parents": [
+[
+10,
+21
+]
+]
+},
+"58": {
+"espece": 1,
+"generation": 10,
+"objet": 33034,
+"type": 331,
+"nom": 1166458,
+"couleur": 1173392,
+"poids": 20,
+"parents": [
+[
+15,
+21
+]
+]
+},
+"59": {
+"espece": 1,
+"generation": 10,
+"objet": 33031,
+"type": 331,
+"nom": 1166459,
+"couleur": 1173393,
+"poids": 20,
+"parents": [
+[
+21,
+22
+]
+]
+},
+"60": {
+"espece": 1,
+"generation": 10,
+"objet": 33032,
+"type": 331,
+"nom": 1166460,
+"couleur": 1173394,
+"poids": 20,
+"parents": [
+[
+19,
+21
+]
+]
+},
+"61": {
+"espece": 1,
+"generation": 8,
+"objet": 33037,
+"type": 331,
+"nom": 1166461,
+"couleur": 1173287,
+"poids": 20,
+"parents": [
+[
+16,
+17
+]
+]
+},
+"62": {
+"espece": 1,
+"generation": 4,
+"objet": 33040,
+"type": 331,
+"nom": 1166462,
+"couleur": 1173246,
+"poids": 20,
+"parents": [
+[
+10,
+17
+]
+]
+},
+"63": {
+"espece": 1,
+"generation": 8,
+"objet": 33041,
+"type": 331,
+"nom": 1166463,
+"couleur": 1173288,
+"poids": 20,
+"parents": [
+[
+15,
+17
+]
+]
+},
+"64": {
+"espece": 1,
+"generation": 6,
+"objet": 33038,
+"type": 331,
+"nom": 1166464,
+"couleur": 1173256,
+"poids": 20,
+"parents": [
+[
+17,
+22
+]
+]
+},
+"65": {
+"espece": 1,
+"generation": 6,
+"objet": 33039,
+"type": 331,
+"nom": 1166465,
+"couleur": 1173257,
+"poids": 20,
+"parents": [
+[
+17,
+19
+]
+]
+},
+"66": {
+"espece": 1,
+"generation": 8,
+"objet": 33046,
+"type": 331,
+"nom": 1166466,
+"couleur": 1173289,
+"poids": 20,
+"parents": [
+[
+15,
+16
+]
+]
+},
+"67": {
+"espece": 1,
+"generation": 8,
+"objet": 33043,
+"type": 331,
+"nom": 1166467,
+"couleur": 1173290,
+"poids": 20,
+"parents": [
+[
+16,
+22
+]
+]
+},
+"68": {
+"espece": 1,
+"generation": 8,
+"objet": 33044,
+"type": 331,
+"nom": 1166468,
+"couleur": 1173291,
+"poids": 20,
+"parents": [
+[
+16,
+19
+]
+]
+},
+"69": {
+"espece": 1,
+"generation": 8,
+"objet": 33068,
+"type": 331,
+"nom": 1166469,
+"couleur": 1173292,
+"poids": 20,
+"parents": [
+[
+10,
+15
+]
+]
+},
+"70": {
+"espece": 1,
+"generation": 6,
+"objet": 33049,
+"type": 331,
+"nom": 1166470,
+"couleur": 1173258,
+"poids": 20,
+"parents": [
+[
+10,
+22
+]
+]
+},
+"71": {
+"espece": 1,
+"generation": 6,
+"objet": 33051,
+"type": 331,
+"nom": 1166471,
+"couleur": 1173259,
+"poids": 20,
+"parents": [
+[
+10,
+19
+]
+]
+},
+"72": {
+"espece": 1,
+"generation": 8,
+"objet": 33066,
+"type": 331,
+"nom": 1166472,
+"couleur": 1173293,
+"poids": 20,
+"parents": [
+[
+15,
+22
+]
+]
+},
+"73": {
+"espece": 1,
+"generation": 8,
+"objet": 33067,
+"type": 331,
+"nom": 1166473,
+"couleur": 1173294,
+"poids": 20,
+"parents": [
+[
+15,
+19
+]
+]
+},
+"76": {
+"espece": 1,
+"generation": 6,
+"objet": 33048,
+"type": 331,
+"nom": 1166474,
+"couleur": 1173260,
+"poids": 20,
+"parents": [
+[
+19,
+22
+]
+]
+},
+"77": {
+"espece": 1,
+"generation": 10,
+"objet": 33053,
+"type": 331,
+"nom": 1166475,
+"couleur": 1173395,
+"poids": 20,
+"parents": [
+[
+20,
+23
+]
+]
+},
+"78": {
+"espece": 1,
+"generation": 10,
+"objet": 33054,
+"type": 331,
+"nom": 1166476,
+"couleur": 1173396,
+"poids": 20,
+"parents": [
+[
+18,
+23
+]
+]
+},
+"79": {
+"espece": 1,
+"generation": 10,
+"objet": 33055,
+"type": 331,
+"nom": 1166477,
+"couleur": 1173397,
+"poids": 20,
+"parents": [
+[
+3,
+23
+]
+]
+},
+"80": {
+"espece": 1,
+"generation": 10,
+"objet": 33056,
+"type": 331,
+"nom": 1166478,
+"couleur": 1173398,
+"poids": 20,
+"parents": [
+[
+21,
+23
+]
+]
+},
+"82": {
+"espece": 1,
+"generation": 10,
+"objet": 33057,
+"type": 331,
+"nom": 1166479,
+"couleur": 1173399,
+"poids": 20,
+"parents": [
+[
+17,
+23
+]
+]
+},
+"83": {
+"espece": 1,
+"generation": 10,
+"objet": 33058,
+"type": 331,
+"nom": 1166480,
+"couleur": 1173400,
+"poids": 20,
+"parents": [
+[
+16,
+23
+]
+]
+},
+"84": {
+"espece": 1,
+"generation": 10,
+"objet": 33061,
+"type": 331,
+"nom": 1166481,
+"couleur": 1173401,
+"poids": 20,
+"parents": [
+[
+10,
+23
+]
+]
+},
+"85": {
+"espece": 1,
+"generation": 10,
+"objet": 33062,
+"type": 331,
+"nom": 1166482,
+"couleur": 1173402,
+"poids": 20,
+"parents": [
+[
+15,
+23
+]
+]
+},
+"86": {
+"espece": 1,
+"generation": 10,
+"objet": 33059,
+"type": 331,
+"nom": 1166483,
+"couleur": 1173403,
+"poids": 20,
+"parents": [
+[
+22,
+23
+]
+]
+},
+"87": {
+"espece": 1,
+"generation": 10,
+"objet": 33060,
+"type": 331,
+"nom": 1166484,
+"couleur": 1173404,
+"poids": 20,
+"parents": [
+[
+19,
+23
+]
+]
+},
+"88": {
+"espece": 1,
+"generation": 0,
+"objet": 33035,
+"type": 331,
+"nom": 1166485,
+"couleur": 1173221,
+"poids": 20,
+"parents": []
+},
+"89": {
+"espece": 1,
+"generation": 0,
+"objet": 33000,
+"type": 331,
+"nom": 1166486,
+"couleur": 1173222,
+"poids": 20,
+"parents": []
+},
+"90": {
+"espece": 2,
+"generation": 1,
+"objet": 33096,
+"type": 332,
+"nom": 1166487,
+"couleur": 1173227,
+"poids": 90,
+"parents": []
+},
+"91": {
+"espece": 2,
+"generation": 1,
+"objet": 33080,
+"type": 332,
+"nom": 1166488,
+"couleur": 1173228,
+"poids": 90,
+"parents": []
+},
+"92": {
+"espece": 2,
+"generation": 1,
+"objet": 33088,
+"type": 332,
+"nom": 1166489,
+"couleur": 1173229,
+"poids": 90,
+"parents": []
+},
+"93": {
+"espece": 2,
+"generation": 1,
+"objet": 33101,
+"type": 332,
+"nom": 1166490,
+"couleur": 1173230,
+"poids": 90,
+"parents": []
+},
+"94": {
+"espece": 2,
+"generation": 1,
+"objet": 33072,
+"type": 332,
+"nom": 1166491,
+"couleur": 1173231,
+"poids": 90,
+"parents": []
+},
+"95": {
+"espece": 2,
+"generation": 3,
+"objet": 33116,
+"type": 332,
+"nom": 1166492,
+"couleur": 1173247,
+"poids": 90,
+"parents": [
+[
+101,
+105
+],
+[
+101,
+108
+],
+[
+101,
+110
+],
+[
+105,
+108
+],
+[
+105,
+110
+],
+[
+108,
+110
+]
+]
+},
+"96": {
+"espece": 2,
+"generation": 3,
+"objet": 33069,
+"type": 332,
+"nom": 1166493,
+"couleur": 1173248,
+"poids": 90,
+"parents": [
+[
+102,
+107
+],
+[
+103,
+106
+],
+[
+104,
+109
+]
+]
+},
+"97": {
+"espece": 2,
+"generation": 5,
+"objet": 33094,
+"type": 332,
+"nom": 1166494,
+"couleur": 1173261,
+"poids": 90,
+"parents": [
+[
+115,
+120
+],
+[
+115,
+119
+],
+[
+115,
+118
+],
+[
+115,
+117
+],
+[
+116,
+120
+],
+[
+116,
+117
+],
+[
+116,
+119
+],
+[
+116,
+118
+]
+]
+},
+"98": {
+"espece": 2,
+"generation": 5,
+"objet": 33125,
+"type": 332,
+"nom": 1166495,
+"couleur": 1173262,
+"poids": 90,
+"parents": [
+[
+114,
+121
+],
+[
+112,
+121
+],
+[
+111,
+121
+],
+[
+114,
+116
+],
+[
+113,
+121
+],
+[
+113,
+116
+],
+[
+112,
+116
+],
+[
+111,
+116
+]
+]
+},
+"99": {
+"espece": 2,
+"generation": 7,
+"objet": 33105,
+"type": 332,
+"nom": 1166496,
+"couleur": 1173295,
+"poids": 90,
+"parents": [
+[
+125,
+140
+],
+[
+124,
+165
+],
+[
+123,
+141
+],
+[
+122,
+142
+]
+]
+},
+"100": {
+"espece": 2,
+"generation": 7,
+"objet": 33087,
+"type": 332,
+"nom": 1166497,
+"couleur": 1173296,
+"poids": 90,
+"parents": [
+[
+139,
+145
+],
+[
+139,
+144
+],
+[
+139,
+143
+],
+[
+138,
+139
+],
+[
+127,
+144
+],
+[
+126,
+144
+],
+[
+126,
+143
+],
+[
+126,
+139
+]
+]
+},
+"101": {
+"espece": 2,
+"generation": 2,
+"objet": 33079,
+"type": 332,
+"nom": 1166498,
+"couleur": 1173234,
+"poids": 20,
+"parents": [
+[
+93,
+94
+]
+]
+},
+"102": {
+"espece": 2,
+"generation": 2,
+"objet": 33093,
+"type": 332,
+"nom": 1166499,
+"couleur": 1173235,
+"poids": 20,
+"parents": [
+[
+92,
+93
+]
+]
+},
+"103": {
+"espece": 2,
+"generation": 2,
+"objet": 33086,
+"type": 332,
+"nom": 1166500,
+"couleur": 1173236,
+"poids": 20,
+"parents": [
+[
+91,
+93
+]
+]
+},
+"104": {
+"espece": 2,
+"generation": 2,
+"objet": 33100,
+"type": 332,
+"nom": 1166501,
+"couleur": 1173237,
+"poids": 20,
+"parents": [
+[
+90,
+93
+]
+]
+},
+"105": {
+"espece": 2,
+"generation": 2,
+"objet": 33078,
+"type": 332,
+"nom": 1166502,
+"couleur": 1173238,
+"poids": 20,
+"parents": [
+[
+90,
+94
+]
+]
+},
+"106": {
+"espece": 2,
+"generation": 2,
+"objet": 33092,
+"type": 332,
+"nom": 1166503,
+"couleur": 1173239,
+"poids": 20,
+"parents": [
+[
+90,
+92
+]
+]
+},
+"107": {
+"espece": 2,
+"generation": 2,
+"objet": 33085,
+"type": 332,
+"nom": 1166504,
+"couleur": 1173240,
+"poids": 20,
+"parents": [
+[
+90,
+91
+]
+]
+},
+"108": {
+"espece": 2,
+"generation": 2,
+"objet": 33076,
+"type": 332,
+"nom": 1166505,
+"couleur": 1173241,
+"poids": 20,
+"parents": [
+[
+92,
+94
+]
+]
+},
+"109": {
+"espece": 2,
+"generation": 2,
+"objet": 33083,
+"type": 332,
+"nom": 1166506,
+"couleur": 1173242,
+"poids": 20,
+"parents": [
+[
+91,
+92
+]
+]
+},
+"110": {
+"espece": 2,
+"generation": 2,
+"objet": 33074,
+"type": 332,
+"nom": 1166507,
+"couleur": 1173243,
+"poids": 20,
+"parents": [
+[
+91,
+94
+]
+]
+},
+"111": {
+"espece": 2,
+"generation": 4,
+"objet": 33124,
+"type": 332,
+"nom": 1166508,
+"couleur": 1173357,
+"poids": 20,
+"parents": [
+[
+93,
+95
+]
+]
+},
+"112": {
+"espece": 2,
+"generation": 4,
+"objet": 33123,
+"type": 332,
+"nom": 1166509,
+"couleur": 1173358,
+"poids": 20,
+"parents": [
+[
+90,
+95
+]
+]
+},
+"113": {
+"espece": 2,
+"generation": 4,
+"objet": 33121,
+"type": 332,
+"nom": 1166510,
+"couleur": 1173359,
+"poids": 20,
+"parents": [
+[
+92,
+95
+]
+]
+},
+"114": {
+"espece": 2,
+"generation": 4,
+"objet": 33119,
+"type": 332,
+"nom": 1166511,
+"couleur": 1173360,
+"poids": 20,
+"parents": [
+[
+91,
+95
+]
+]
+},
+"115": {
+"espece": 2,
+"generation": 4,
+"objet": 33118,
+"type": 332,
+"nom": 1166512,
+"couleur": 1173361,
+"poids": 20,
+"parents": [
+[
+94,
+95
+]
+]
+},
+"116": {
+"espece": 2,
+"generation": 4,
+"objet": 33117,
+"type": 332,
+"nom": 1166513,
+"couleur": 1173362,
+"poids": 20,
+"parents": [
+[
+95,
+96
+]
+]
+},
+"117": {
+"espece": 2,
+"generation": 4,
+"objet": 33102,
+"type": 332,
+"nom": 1166514,
+"couleur": 1173363,
+"poids": 20,
+"parents": [
+[
+93,
+96
+]
+]
+},
+"118": {
+"espece": 2,
+"generation": 4,
+"objet": 33097,
+"type": 332,
+"nom": 1166515,
+"couleur": 1173364,
+"poids": 20,
+"parents": [
+[
+90,
+96
+]
+]
+},
+"119": {
+"espece": 2,
+"generation": 4,
+"objet": 33089,
+"type": 332,
+"nom": 1166516,
+"couleur": 1173365,
+"poids": 20,
+"parents": [
+[
+92,
+96
+]
+]
+},
+"120": {
+"espece": 2,
+"generation": 4,
+"objet": 33081,
+"type": 332,
+"nom": 1166517,
+"couleur": 1173366,
+"poids": 20,
+"parents": [
+[
+91,
+96
+]
+]
+},
+"121": {
+"espece": 2,
+"generation": 4,
+"objet": 33073,
+"type": 332,
+"nom": 1166518,
+"couleur": 1173367,
+"poids": 20,
+"parents": [
+[
+94,
+96
+]
+]
+},
+"122": {
+"espece": 2,
+"generation": 6,
+"objet": 33104,
+"type": 332,
+"nom": 1166519,
+"couleur": 1173265,
+"poids": 20,
+"parents": [
+[
+93,
+97
+]
+]
+},
+"123": {
+"espece": 2,
+"generation": 6,
+"objet": 33099,
+"type": 332,
+"nom": 1166520,
+"couleur": 1173266,
+"poids": 20,
+"parents": [
+[
+90,
+97
+]
+]
+},
+"124": {
+"espece": 2,
+"generation": 6,
+"objet": 33091,
+"type": 332,
+"nom": 1166521,
+"couleur": 1173267,
+"poids": 20,
+"parents": [
+[
+92,
+97
+]
+]
+},
+"125": {
+"espece": 2,
+"generation": 6,
+"objet": 33084,
+"type": 332,
+"nom": 1166522,
+"couleur": 1173268,
+"poids": 20,
+"parents": [
+[
+91,
+97
+]
+]
+},
+"126": {
+"espece": 2,
+"generation": 6,
+"objet": 33077,
+"type": 332,
+"nom": 1166523,
+"couleur": 1173269,
+"poids": 20,
+"parents": [
+[
+94,
+97
+]
+]
+},
+"127": {
+"espece": 2,
+"generation": 6,
+"objet": 33122,
+"type": 332,
+"nom": 1166524,
+"couleur": 1173270,
+"poids": 20,
+"parents": [
+[
+95,
+97
+]
+]
+},
+"138": {
+"espece": 2,
+"generation": 6,
+"objet": 33071,
+"type": 332,
+"nom": 1166525,
+"couleur": 1173271,
+"poids": 20,
+"parents": [
+[
+96,
+97
+]
+]
+},
+"139": {
+"espece": 2,
+"generation": 6,
+"objet": 33131,
+"type": 332,
+"nom": 1166526,
+"couleur": 1173272,
+"poids": 20,
+"parents": [
+[
+97,
+98
+]
+]
+},
+"140": {
+"espece": 2,
+"generation": 6,
+"objet": 33133,
+"type": 332,
+"nom": 1166527,
+"couleur": 1173273,
+"poids": 20,
+"parents": [
+[
+93,
+98
+]
+]
+},
+"141": {
+"espece": 2,
+"generation": 6,
+"objet": 33130,
+"type": 332,
+"nom": 1166528,
+"couleur": 1173274,
+"poids": 20,
+"parents": [
+[
+92,
+98
+]
+]
+},
+"142": {
+"espece": 2,
+"generation": 6,
+"objet": 33128,
+"type": 332,
+"nom": 1166529,
+"couleur": 1173275,
+"poids": 20,
+"parents": [
+[
+91,
+98
+]
+]
+},
+"143": {
+"espece": 2,
+"generation": 6,
+"objet": 33134,
+"type": 332,
+"nom": 1166530,
+"couleur": 1173276,
+"poids": 20,
+"parents": [
+[
+95,
+98
+]
+]
+},
+"144": {
+"espece": 2,
+"generation": 6,
+"objet": 33126,
+"type": 332,
+"nom": 1166531,
+"couleur": 1173277,
+"poids": 20,
+"parents": [
+[
+96,
+98
+]
+]
+},
+"145": {
+"espece": 2,
+"generation": 6,
+"objet": 33127,
+"type": 332,
+"nom": 1166532,
+"couleur": 1173278,
+"poids": 20,
+"parents": [
+[
+94,
+98
+]
+]
+},
+"146": {
+"espece": 2,
+"generation": 8,
+"objet": 33113,
+"type": 332,
+"nom": 1166533,
+"couleur": 1173299,
+"poids": 20,
+"parents": [
+[
+93,
+99
+]
+]
+},
+"147": {
+"espece": 2,
+"generation": 8,
+"objet": 33112,
+"type": 332,
+"nom": 1166534,
+"couleur": 1173300,
+"poids": 20,
+"parents": [
+[
+90,
+99
+]
+]
+},
+"148": {
+"espece": 2,
+"generation": 8,
+"objet": 33110,
+"type": 332,
+"nom": 1166535,
+"couleur": 1173369,
+"poids": 20,
+"parents": [
+[
+92,
+99
+]
+]
+},
+"149": {
+"espece": 2,
+"generation": 8,
+"objet": 33108,
+"type": 332,
+"nom": 1166536,
+"couleur": 1173370,
+"poids": 20,
+"parents": [
+[
+91,
+99
+]
+]
+},
+"150": {
+"espece": 2,
+"generation": 8,
+"objet": 33107,
+"type": 332,
+"nom": 1166537,
+"couleur": 1173371,
+"poids": 20,
+"parents": [
+[
+94,
+99
+]
+]
+},
+"151": {
+"espece": 2,
+"generation": 8,
+"objet": 33114,
+"type": 332,
+"nom": 1166538,
+"couleur": 1173372,
+"poids": 20,
+"parents": [
+[
+95,
+99
+]
+]
+},
+"152": {
+"espece": 2,
+"generation": 8,
+"objet": 33106,
+"type": 332,
+"nom": 1166539,
+"couleur": 1173373,
+"poids": 20,
+"parents": [
+[
+96,
+99
+]
+]
+},
+"153": {
+"espece": 2,
+"generation": 8,
+"objet": 33111,
+"type": 332,
+"nom": 1166540,
+"couleur": 1173374,
+"poids": 20,
+"parents": [
+[
+97,
+99
+]
+]
+},
+"154": {
+"espece": 2,
+"generation": 8,
+"objet": 33115,
+"type": 332,
+"nom": 1166541,
+"couleur": 1173375,
+"poids": 20,
+"parents": [
+[
+98,
+99
+]
+]
+},
+"155": {
+"espece": 2,
+"generation": 8,
+"objet": 33109,
+"type": 332,
+"nom": 1166542,
+"couleur": 1173376,
+"poids": 20,
+"parents": [
+[
+99,
+100
+]
+]
+},
+"156": {
+"espece": 2,
+"generation": 8,
+"objet": 33103,
+"type": 332,
+"nom": 1166543,
+"couleur": 1173377,
+"poids": 20,
+"parents": [
+[
+93,
+100
+]
+]
+},
+"157": {
+"espece": 2,
+"generation": 8,
+"objet": 33098,
+"type": 332,
+"nom": 1166544,
+"couleur": 1173378,
+"poids": 20,
+"parents": [
+[
+90,
+100
+]
+]
+},
+"158": {
+"espece": 2,
+"generation": 8,
+"objet": 33090,
+"type": 332,
+"nom": 1166545,
+"couleur": 1173379,
+"poids": 20,
+"parents": [
+[
+92,
+100
+]
+]
+},
+"159": {
+"espece": 2,
+"generation": 8,
+"objet": 33082,
+"type": 332,
+"nom": 1166546,
+"couleur": 1173380,
+"poids": 20,
+"parents": [
+[
+91,
+100
+]
+]
+},
+"160": {
+"espece": 2,
+"generation": 8,
+"objet": 33075,
+"type": 332,
+"nom": 1166547,
+"couleur": 1173381,
+"poids": 20,
+"parents": [
+[
+94,
+100
+]
+]
+},
+"161": {
+"espece": 2,
+"generation": 8,
+"objet": 33120,
+"type": 332,
+"nom": 1166548,
+"couleur": 1173382,
+"poids": 20,
+"parents": [
+[
+95,
+100
+]
+]
+},
+"162": {
+"espece": 2,
+"generation": 8,
+"objet": 33070,
+"type": 332,
+"nom": 1166549,
+"couleur": 1173383,
+"poids": 20,
+"parents": [
+[
+96,
+100
+]
+]
+},
+"163": {
+"espece": 2,
+"generation": 8,
+"objet": 33095,
+"type": 332,
+"nom": 1166550,
+"couleur": 1173384,
+"poids": 20,
+"parents": [
+[
+97,
+100
+]
+]
+},
+"164": {
+"espece": 2,
+"generation": 8,
+"objet": 33129,
+"type": 332,
+"nom": 1166551,
+"couleur": 1173385,
+"poids": 20,
+"parents": [
+[
+98,
+100
+]
+]
+},
+"165": {
+"espece": 2,
+"generation": 6,
+"objet": 33132,
+"type": 332,
+"nom": 1166552,
+"couleur": 1173279,
+"poids": 20,
+"parents": [
+[
+90,
+98
+]
+]
+},
+"176": {
+"espece": 3,
+"generation": 1,
+"objet": 33176,
+"type": 333,
+"nom": 1166553,
+"couleur": 1173140,
+"poids": 1,
+"parents": []
+},
+"177": {
+"espece": 3,
+"generation": 1,
+"objet": 33166,
+"type": 333,
+"nom": 1166554,
+"couleur": 1173141,
+"poids": 1,
+"parents": []
+},
+"178": {
+"espece": 3,
+"generation": 1,
+"objet": 33202,
+"type": 333,
+"nom": 1166652,
+"couleur": 1173410,
+"poids": 1,
+"parents": []
+},
+"179": {
+"espece": 3,
+"generation": 1,
+"objet": 33199,
+"type": 333,
+"nom": 1166555,
+"couleur": 1173142,
+"poids": 1,
+"parents": []
+},
+"180": {
+"espece": 3,
+"generation": 3,
+"objet": 33216,
+"type": 333,
+"nom": 1166653,
+"couleur": 1173411,
+"poids": 1,
+"parents": [
+[
+191,
+192
+],
+[
+191,
+193
+],
+[
+192,
+193
+]
+]
+},
+"181": {
+"espece": 3,
+"generation": 3,
+"objet": 33135,
+"type": 333,
+"nom": 1166556,
+"couleur": 1173143,
+"poids": 1,
+"parents": [
+[
+193,
+195
+],
+[
+193,
+196
+],
+[
+195,
+196
+]
+]
+},
+"182": {
+"espece": 3,
+"generation": 3,
+"objet": 33178,
+"type": 333,
+"nom": 1166557,
+"couleur": 1173144,
+"poids": 1,
+"parents": [
+[
+192,
+196
+],
+[
+192,
+194
+],
+[
+194,
+196
+]
+]
+},
+"183": {
+"espece": 3,
+"generation": 3,
+"objet": 33250,
+"type": 333,
+"nom": 1166437,
+"couleur": 1173223,
+"poids": 1,
+"parents": [
+[
+191,
+195
+],
+[
+194,
+195
+],
+[
+191,
+194
+]
+]
+},
+"184": {
+"espece": 3,
+"generation": 5,
+"objet": 33206,
+"type": 333,
+"nom": 1166654,
+"couleur": 1173412,
+"poids": 1,
+"parents": [
+[
+197,
+201
+],
+[
+198,
+201
+],
+[
+199,
+201
+],
+[
+200,
+201
+],
+[
+201,
+203
+],
+[
+201,
+202
+],
+[
+201,
+204
+],
+[
+201,
+205
+],
+[
+201,
+206
+],
+[
+201,
+207
+],
+[
+201,
+208
+],
+[
+201,
+209
+]
+]
+},
+"185": {
+"espece": 3,
+"generation": 5,
+"objet": 33167,
+"type": 333,
+"nom": 1166558,
+"couleur": 1173145,
+"poids": 1,
+"parents": [
+[
+211,
+214
+],
+[
+212,
+214
+],
+[
+213,
+214
+],
+[
+214,
+216
+],
+[
+210,
+214
+],
+[
+208,
+214
+],
+[
+209,
+214
+],
+[
+203,
+214
+],
+[
+202,
+214
+],
+[
+214,
+215
+],
+[
+214,
+217
+],
+[
+214,
+218
+]
+]
+},
+"186": {
+"espece": 3,
+"generation": 7,
+"objet": 33155,
+"type": 333,
+"nom": 1166559,
+"couleur": 1173146,
+"poids": 1,
+"parents": [
+[
+219,
+231
+],
+[
+220,
+234
+],
+[
+221,
+233
+],
+[
+222,
+230
+],
+[
+223,
+229
+],
+[
+224,
+227
+],
+[
+226,
+287
+],
+[
+228,
+288
+]
+]
+},
+"187": {
+"espece": 3,
+"generation": 9,
+"objet": 33184,
+"type": 333,
+"nom": 1166560,
+"couleur": 1173147,
+"poids": 1,
+"parents": [
+[
+225,
+235
+],
+[
+291,
+295
+]
+]
+},
+"188": {
+"espece": 3,
+"generation": 9,
+"objet": 33223,
+"type": 333,
+"nom": 1166655,
+"couleur": 1173413,
+"poids": 1,
+"parents": [
+[
+225,
+236
+],
+[
+292,
+295
+]
+]
+},
+"189": {
+"espece": 3,
+"generation": 9,
+"objet": 33237,
+"type": 333,
+"nom": 1166656,
+"couleur": 1173414,
+"poids": 1,
+"parents": [
+[
+225,
+237
+],
+[
+294,
+296
+]
+]
+},
+"190": {
+"espece": 3,
+"generation": 9,
+"objet": 33143,
+"type": 333,
+"nom": 1166561,
+"couleur": 1173148,
+"poids": 1,
+"parents": [
+[
+225,
+238
+],
+[
+293,
+296
+]
+]
+},
+"191": {
+"espece": 3,
+"generation": 2,
+"objet": 33205,
+"type": 333,
+"nom": 1166657,
+"couleur": 1173415,
+"poids": 1,
+"parents": [
+[
+178,
+179
+]
+]
+},
+"192": {
+"espece": 3,
+"generation": 2,
+"objet": 33204,
+"type": 333,
+"nom": 1166562,
+"couleur": 1173149,
+"poids": 1,
+"parents": [
+[
+176,
+178
+]
+]
+},
+"193": {
+"espece": 3,
+"generation": 2,
+"objet": 33203,
+"type": 333,
+"nom": 1166438,
+"couleur": 1173224,
+"poids": 1,
+"parents": [
+[
+177,
+178
+]
+]
+},
+"194": {
+"espece": 3,
+"generation": 2,
+"objet": 33201,
+"type": 333,
+"nom": 1166563,
+"couleur": 1173150,
+"poids": 1,
+"parents": [
+[
+176,
+179
+]
+]
+},
+"195": {
+"espece": 3,
+"generation": 2,
+"objet": 33200,
+"type": 333,
+"nom": 1166658,
+"couleur": 1173416,
+"poids": 1,
+"parents": [
+[
+177,
+179
+]
+]
+},
+"196": {
+"espece": 3,
+"generation": 2,
+"objet": 33177,
+"type": 333,
+"nom": 1166564,
+"couleur": 1173151,
+"poids": 1,
+"parents": [
+[
+176,
+177
+]
+]
+},
+"197": {
+"espece": 3,
+"generation": 4,
+"objet": 33140,
+"type": 333,
+"nom": 1166565,
+"couleur": 1173152,
+"poids": 1,
+"parents": [
+[
+178,
+181
+]
+]
+},
+"198": {
+"espece": 3,
+"generation": 4,
+"objet": 33139,
+"type": 333,
+"nom": 1166566,
+"couleur": 1173153,
+"poids": 1,
+"parents": [
+[
+179,
+181
+]
+]
+},
+"199": {
+"espece": 3,
+"generation": 4,
+"objet": 33137,
+"type": 333,
+"nom": 1166567,
+"couleur": 1173154,
+"poids": 1,
+"parents": [
+[
+176,
+181
+]
+]
+},
+"200": {
+"espece": 3,
+"generation": 4,
+"objet": 33136,
+"type": 333,
+"nom": 1166568,
+"couleur": 1173155,
+"poids": 1,
+"parents": [
+[
+177,
+181
+]
+]
+},
+"201": {
+"espece": 3,
+"generation": 4,
+"objet": 33141,
+"type": 333,
+"nom": 1166569,
+"couleur": 1173156,
+"poids": 1,
+"parents": [
+[
+180,
+181
+]
+]
+},
+"202": {
+"espece": 3,
+"generation": 4,
+"objet": 33138,
+"type": 333,
+"nom": 1166570,
+"couleur": 1173157,
+"poids": 1,
+"parents": [
+[
+181,
+182
+]
+]
+},
+"203": {
+"espece": 3,
+"generation": 4,
+"objet": 33142,
+"type": 333,
+"nom": 1166571,
+"couleur": 1173158,
+"poids": 1,
+"parents": [
+[
+181,
+183
+]
+]
+},
+"204": {
+"espece": 3,
+"generation": 4,
+"objet": 33221,
+"type": 333,
+"nom": 1166572,
+"couleur": 1173159,
+"poids": 1,
+"parents": [
+[
+178,
+180
+]
+]
+},
+"205": {
+"espece": 3,
+"generation": 4,
+"objet": 33220,
+"type": 333,
+"nom": 1166659,
+"couleur": 1173417,
+"poids": 1,
+"parents": [
+[
+179,
+180
+]
+]
+},
+"206": {
+"espece": 3,
+"generation": 4,
+"objet": 33218,
+"type": 333,
+"nom": 1166660,
+"couleur": 1173418,
+"poids": 1,
+"parents": [
+[
+176,
+180
+]
+]
+},
+"207": {
+"espece": 3,
+"generation": 4,
+"objet": 33217,
+"type": 333,
+"nom": 1166661,
+"couleur": 1173419,
+"poids": 1,
+"parents": [
+[
+177,
+180
+]
+]
+},
+"208": {
+"espece": 3,
+"generation": 4,
+"objet": 33219,
+"type": 333,
+"nom": 1166662,
+"couleur": 1173420,
+"poids": 1,
+"parents": [
+[
+180,
+182
+]
+]
+},
+"209": {
+"espece": 3,
+"generation": 4,
+"objet": 33222,
+"type": 333,
+"nom": 1166663,
+"couleur": 1173421,
+"poids": 1,
+"parents": [
+[
+180,
+183
+]
+]
+},
+"210": {
+"espece": 3,
+"generation": 4,
+"objet": 33182,
+"type": 333,
+"nom": 1166573,
+"couleur": 1173160,
+"poids": 1,
+"parents": [
+[
+178,
+182
+]
+]
+},
+"211": {
+"espece": 3,
+"generation": 4,
+"objet": 33181,
+"type": 333,
+"nom": 1166574,
+"couleur": 1173161,
+"poids": 1,
+"parents": [
+[
+179,
+182
+]
+]
+},
+"212": {
+"espece": 3,
+"generation": 4,
+"objet": 33180,
+"type": 333,
+"nom": 1166575,
+"couleur": 1173162,
+"poids": 1,
+"parents": [
+[
+176,
+182
+]
+]
+},
+"213": {
+"espece": 3,
+"generation": 4,
+"objet": 33179,
+"type": 333,
+"nom": 1166576,
+"couleur": 1173163,
+"poids": 1,
+"parents": [
+[
+177,
+182
+]
+]
+},
+"214": {
+"espece": 3,
+"generation": 4,
+"objet": 33183,
+"type": 333,
+"nom": 1166577,
+"couleur": 1173164,
+"poids": 1,
+"parents": [
+[
+182,
+183
+]
+]
+},
+"215": {
+"espece": 3,
+"generation": 4,
+"objet": 33254,
+"type": 333,
+"nom": 1166578,
+"couleur": 1173165,
+"poids": 1,
+"parents": [
+[
+178,
+183
+]
+]
+},
+"216": {
+"espece": 3,
+"generation": 4,
+"objet": 33253,
+"type": 333,
+"nom": 1166579,
+"couleur": 1173166,
+"poids": 1,
+"parents": [
+[
+179,
+183
+]
+]
+},
+"217": {
+"espece": 3,
+"generation": 4,
+"objet": 33252,
+"type": 333,
+"nom": 1166580,
+"couleur": 1173167,
+"poids": 1,
+"parents": [
+[
+176,
+183
+]
+]
+},
+"218": {
+"espece": 3,
+"generation": 4,
+"objet": 33251,
+"type": 333,
+"nom": 1166581,
+"couleur": 1173168,
+"poids": 1,
+"parents": [
+[
+177,
+183
+]
+]
+},
+"219": {
+"espece": 3,
+"generation": 6,
+"objet": 33213,
+"type": 333,
+"nom": 1166664,
+"couleur": 1173422,
+"poids": 1,
+"parents": [
+[
+178,
+184
+]
+]
+},
+"220": {
+"espece": 3,
+"generation": 6,
+"objet": 33212,
+"type": 333,
+"nom": 1166665,
+"couleur": 1173423,
+"poids": 1,
+"parents": [
+[
+179,
+184
+]
+]
+},
+"221": {
+"espece": 3,
+"generation": 6,
+"objet": 33210,
+"type": 333,
+"nom": 1166666,
+"couleur": 1173424,
+"poids": 1,
+"parents": [
+[
+176,
+184
+]
+]
+},
+"222": {
+"espece": 3,
+"generation": 6,
+"objet": 33208,
+"type": 333,
+"nom": 1166667,
+"couleur": 1173425,
+"poids": 1,
+"parents": [
+[
+177,
+184
+]
+]
+},
+"223": {
+"espece": 3,
+"generation": 6,
+"objet": 33207,
+"type": 333,
+"nom": 1166668,
+"couleur": 1173426,
+"poids": 1,
+"parents": [
+[
+181,
+184
+]
+]
+},
+"224": {
+"espece": 3,
+"generation": 6,
+"objet": 33215,
+"type": 333,
+"nom": 1166669,
+"couleur": 1173427,
+"poids": 1,
+"parents": [
+[
+183,
+184
+]
+]
+},
+"225": {
+"espece": 3,
+"generation": 6,
+"objet": 33209,
+"type": 333,
+"nom": 1166582,
+"couleur": 1173169,
+"poids": 1,
+"parents": [
+[
+184,
+185
+]
+]
+},
+"226": {
+"espece": 3,
+"generation": 6,
+"objet": 33173,
+"type": 333,
+"nom": 1166583,
+"couleur": 1173170,
+"poids": 1,
+"parents": [
+[
+178,
+185
+]
+]
+},
+"227": {
+"espece": 3,
+"generation": 6,
+"objet": 33172,
+"type": 333,
+"nom": 1166584,
+"couleur": 1173171,
+"poids": 1,
+"parents": [
+[
+179,
+185
+]
+]
+},
+"228": {
+"espece": 3,
+"generation": 6,
+"objet": 33170,
+"type": 333,
+"nom": 1166585,
+"couleur": 1173172,
+"poids": 1,
+"parents": [
+[
+176,
+185
+]
+]
+},
+"229": {
+"espece": 3,
+"generation": 6,
+"objet": 33169,
+"type": 333,
+"nom": 1166586,
+"couleur": 1173173,
+"poids": 1,
+"parents": [
+[
+177,
+185
+]
+]
+},
+"230": {
+"espece": 3,
+"generation": 6,
+"objet": 33168,
+"type": 333,
+"nom": 1166587,
+"couleur": 1173174,
+"poids": 1,
+"parents": [
+[
+181,
+185
+]
+]
+},
+"231": {
+"espece": 3,
+"generation": 6,
+"objet": 33174,
+"type": 333,
+"nom": 1166588,
+"couleur": 1173175,
+"poids": 1,
+"parents": [
+[
+180,
+185
+]
+]
+},
+"233": {
+"espece": 3,
+"generation": 6,
+"objet": 33171,
+"type": 333,
+"nom": 1166589,
+"couleur": 1173176,
+"poids": 1,
+"parents": [
+[
+182,
+185
+]
+]
+},
+"234": {
+"espece": 3,
+"generation": 6,
+"objet": 33175,
+"type": 333,
+"nom": 1166590,
+"couleur": 1173177,
+"poids": 1,
+"parents": [
+[
+183,
+185
+]
+]
+},
+"235": {
+"espece": 3,
+"generation": 8,
+"objet": 33162,
+"type": 333,
+"nom": 1166591,
+"couleur": 1173178,
+"poids": 1,
+"parents": [
+[
+178,
+186
+]
+]
+},
+"236": {
+"espece": 3,
+"generation": 8,
+"objet": 33161,
+"type": 333,
+"nom": 1166592,
+"couleur": 1173179,
+"poids": 1,
+"parents": [
+[
+179,
+186
+]
+]
+},
+"237": {
+"espece": 3,
+"generation": 8,
+"objet": 33159,
+"type": 333,
+"nom": 1166593,
+"couleur": 1173180,
+"poids": 1,
+"parents": [
+[
+176,
+186
+]
+]
+},
+"238": {
+"espece": 3,
+"generation": 8,
+"objet": 33157,
+"type": 333,
+"nom": 1166594,
+"couleur": 1173181,
+"poids": 1,
+"parents": [
+[
+177,
+186
+]
+]
+},
+"239": {
+"espece": 3,
+"generation": 10,
+"objet": 33193,
+"type": 333,
+"nom": 1166670,
+"couleur": 1173428,
+"poids": 1,
+"parents": [
+[
+178,
+187
+]
+]
+},
+"240": {
+"espece": 3,
+"generation": 10,
+"objet": 33192,
+"type": 333,
+"nom": 1166595,
+"couleur": 1173182,
+"poids": 1,
+"parents": [
+[
+179,
+187
+]
+]
+},
+"241": {
+"espece": 3,
+"generation": 10,
+"objet": 33190,
+"type": 333,
+"nom": 1166596,
+"couleur": 1173183,
+"poids": 1,
+"parents": [
+[
+176,
+187
+]
+]
+},
+"242": {
+"espece": 3,
+"generation": 10,
+"objet": 33188,
+"type": 333,
+"nom": 1166597,
+"couleur": 1173184,
+"poids": 1,
+"parents": [
+[
+177,
+187
+]
+]
+},
+"243": {
+"espece": 3,
+"generation": 10,
+"objet": 33185,
+"type": 333,
+"nom": 1166598,
+"couleur": 1173185,
+"poids": 1,
+"parents": [
+[
+181,
+187
+]
+]
+},
+"244": {
+"espece": 3,
+"generation": 10,
+"objet": 33195,
+"type": 333,
+"nom": 1166599,
+"couleur": 1173186,
+"poids": 1,
+"parents": [
+[
+180,
+187
+]
+]
+},
+"245": {
+"espece": 3,
+"generation": 10,
+"objet": 33191,
+"type": 333,
+"nom": 1166600,
+"couleur": 1173187,
+"poids": 1,
+"parents": [
+[
+182,
+187
+]
+]
+},
+"246": {
+"espece": 3,
+"generation": 10,
+"objet": 33198,
+"type": 333,
+"nom": 1166601,
+"couleur": 1173188,
+"poids": 1,
+"parents": [
+[
+183,
+187
+]
+]
+},
+"247": {
+"espece": 3,
+"generation": 10,
+"objet": 33194,
+"type": 333,
+"nom": 1166602,
+"couleur": 1173189,
+"poids": 1,
+"parents": [
+[
+184,
+187
+]
+]
+},
+"248": {
+"espece": 3,
+"generation": 10,
+"objet": 33189,
+"type": 333,
+"nom": 1166603,
+"couleur": 1173190,
+"poids": 1,
+"parents": [
+[
+185,
+187
+]
+]
+},
+"249": {
+"espece": 3,
+"generation": 10,
+"objet": 33187,
+"type": 333,
+"nom": 1166604,
+"couleur": 1173191,
+"poids": 1,
+"parents": [
+[
+186,
+187
+]
+]
+},
+"250": {
+"espece": 3,
+"generation": 10,
+"objet": 33196,
+"type": 333,
+"nom": 1166605,
+"couleur": 1173192,
+"poids": 1,
+"parents": [
+[
+187,
+188
+]
+]
+},
+"251": {
+"espece": 3,
+"generation": 10,
+"objet": 33197,
+"type": 333,
+"nom": 1166606,
+"couleur": 1173193,
+"poids": 1,
+"parents": [
+[
+187,
+189
+]
+]
+},
+"252": {
+"espece": 3,
+"generation": 10,
+"objet": 33186,
+"type": 333,
+"nom": 1166607,
+"couleur": 1173194,
+"poids": 1,
+"parents": [
+[
+187,
+190
+]
+]
+},
+"253": {
+"espece": 3,
+"generation": 10,
+"objet": 33232,
+"type": 333,
+"nom": 1166671,
+"couleur": 1173429,
+"poids": 1,
+"parents": [
+[
+178,
+188
+]
+]
+},
+"254": {
+"espece": 3,
+"generation": 10,
+"objet": 33231,
+"type": 333,
+"nom": 1166672,
+"couleur": 1173430,
+"poids": 1,
+"parents": [
+[
+179,
+188
+]
+]
+},
+"255": {
+"espece": 3,
+"generation": 10,
+"objet": 33229,
+"type": 333,
+"nom": 1166673,
+"couleur": 1173431,
+"poids": 1,
+"parents": [
+[
+176,
+188
+]
+]
+},
+"256": {
+"espece": 3,
+"generation": 10,
+"objet": 33227,
+"type": 333,
+"nom": 1166674,
+"couleur": 1173432,
+"poids": 1,
+"parents": [
+[
+177,
+188
+]
+]
+},
+"257": {
+"espece": 3,
+"generation": 10,
+"objet": 33224,
+"type": 333,
+"nom": 1166675,
+"couleur": 1173433,
+"poids": 1,
+"parents": [
+[
+181,
+188
+]
+]
+},
+"258": {
+"espece": 3,
+"generation": 10,
+"objet": 33234,
+"type": 333,
+"nom": 1166676,
+"couleur": 1173434,
+"poids": 1,
+"parents": [
+[
+180,
+188
+]
+]
+},
+"259": {
+"espece": 3,
+"generation": 10,
+"objet": 33230,
+"type": 333,
+"nom": 1166677,
+"couleur": 1173435,
+"poids": 1,
+"parents": [
+[
+182,
+188
+]
+]
+},
+"260": {
+"espece": 3,
+"generation": 10,
+"objet": 33236,
+"type": 333,
+"nom": 1166678,
+"couleur": 1173436,
+"poids": 1,
+"parents": [
+[
+183,
+188
+]
+]
+},
+"261": {
+"espece": 3,
+"generation": 10,
+"objet": 33233,
+"type": 333,
+"nom": 1166679,
+"couleur": 1173437,
+"poids": 1,
+"parents": [
+[
+184,
+188
+]
+]
+},
+"262": {
+"espece": 3,
+"generation": 10,
+"objet": 33228,
+"type": 333,
+"nom": 1166680,
+"couleur": 1173438,
+"poids": 1,
+"parents": [
+[
+185,
+188
+]
+]
+},
+"263": {
+"espece": 3,
+"generation": 10,
+"objet": 33226,
+"type": 333,
+"nom": 1166608,
+"couleur": 1173195,
+"poids": 1,
+"parents": [
+[
+186,
+188
+]
+]
+},
+"264": {
+"espece": 3,
+"generation": 10,
+"objet": 33246,
+"type": 333,
+"nom": 1166609,
+"couleur": 1173196,
+"poids": 1,
+"parents": [
+[
+178,
+189
+]
+]
+},
+"265": {
+"espece": 3,
+"generation": 10,
+"objet": 33245,
+"type": 333,
+"nom": 1166681,
+"couleur": 1173439,
+"poids": 1,
+"parents": [
+[
+179,
+189
+]
+]
+},
+"266": {
+"espece": 3,
+"generation": 10,
+"objet": 33243,
+"type": 333,
+"nom": 1166682,
+"couleur": 1173440,
+"poids": 1,
+"parents": [
+[
+176,
+189
+]
+]
+},
+"267": {
+"espece": 3,
+"generation": 10,
+"objet": 33241,
+"type": 333,
+"nom": 1166610,
+"couleur": 1173197,
+"poids": 1,
+"parents": [
+[
+177,
+189
+]
+]
+},
+"268": {
+"espece": 3,
+"generation": 10,
+"objet": 33238,
+"type": 333,
+"nom": 1166683,
+"couleur": 1173441,
+"poids": 1,
+"parents": [
+[
+181,
+189
+]
+]
+},
+"269": {
+"espece": 3,
+"generation": 10,
+"objet": 33248,
+"type": 333,
+"nom": 1166611,
+"couleur": 1173198,
+"poids": 1,
+"parents": [
+[
+180,
+189
+]
+]
+},
+"270": {
+"espece": 3,
+"generation": 10,
+"objet": 33244,
+"type": 333,
+"nom": 1166684,
+"couleur": 1173442,
+"poids": 1,
+"parents": [
+[
+182,
+189
+]
+]
+},
+"271": {
+"espece": 3,
+"generation": 10,
+"objet": 33249,
+"type": 333,
+"nom": 1166612,
+"couleur": 1173199,
+"poids": 1,
+"parents": [
+[
+183,
+189
+]
+]
+},
+"272": {
+"espece": 3,
+"generation": 10,
+"objet": 33247,
+"type": 333,
+"nom": 1166613,
+"couleur": 1173200,
+"poids": 1,
+"parents": [
+[
+184,
+189
+]
+]
+},
+"273": {
+"espece": 3,
+"generation": 10,
+"objet": 33242,
+"type": 333,
+"nom": 1166685,
+"couleur": 1173443,
+"poids": 1,
+"parents": [
+[
+185,
+189
+]
+]
+},
+"274": {
+"espece": 3,
+"generation": 10,
+"objet": 33240,
+"type": 333,
+"nom": 1166686,
+"couleur": 1173444,
+"poids": 1,
+"parents": [
+[
+186,
+189
+]
+]
+},
+"275": {
+"espece": 3,
+"generation": 10,
+"objet": 33239,
+"type": 333,
+"nom": 1166687,
+"couleur": 1173445,
+"poids": 1,
+"parents": [
+[
+189,
+190
+]
+]
+},
+"276": {
+"espece": 3,
+"generation": 10,
+"objet": 33151,
+"type": 333,
+"nom": 1166614,
+"couleur": 1173201,
+"poids": 1,
+"parents": [
+[
+178,
+190
+]
+]
+},
+"277": {
+"espece": 3,
+"generation": 10,
+"objet": 33150,
+"type": 333,
+"nom": 1166615,
+"couleur": 1173202,
+"poids": 1,
+"parents": [
+[
+179,
+190
+]
+]
+},
+"278": {
+"espece": 3,
+"generation": 10,
+"objet": 33148,
+"type": 333,
+"nom": 1166616,
+"couleur": 1173203,
+"poids": 1,
+"parents": [
+[
+176,
+190
+]
+]
+},
+"279": {
+"espece": 3,
+"generation": 10,
+"objet": 33146,
+"type": 333,
+"nom": 1166617,
+"couleur": 1173204,
+"poids": 1,
+"parents": [
+[
+177,
+190
+]
+]
+},
+"280": {
+"espece": 3,
+"generation": 10,
+"objet": 33144,
+"type": 333,
+"nom": 1166618,
+"couleur": 1173205,
+"poids": 1,
+"parents": [
+[
+181,
+190
+]
+]
+},
+"281": {
+"espece": 3,
+"generation": 10,
+"objet": 33153,
+"type": 333,
+"nom": 1166619,
+"couleur": 1173206,
+"poids": 1,
+"parents": [
+[
+180,
+190
+]
+]
+},
+"282": {
+"espece": 3,
+"generation": 10,
+"objet": 33149,
+"type": 333,
+"nom": 1166620,
+"couleur": 1173207,
+"poids": 1,
+"parents": [
+[
+182,
+190
+]
+]
+},
+"283": {
+"espece": 3,
+"generation": 10,
+"objet": 33154,
+"type": 333,
+"nom": 1166621,
+"couleur": 1173208,
+"poids": 1,
+"parents": [
+[
+183,
+190
+]
+]
+},
+"284": {
+"espece": 3,
+"generation": 10,
+"objet": 33152,
+"type": 333,
+"nom": 1166622,
+"couleur": 1173209,
+"poids": 1,
+"parents": [
+[
+184,
+190
+]
+]
+},
+"285": {
+"espece": 3,
+"generation": 10,
+"objet": 33147,
+"type": 333,
+"nom": 1166623,
+"couleur": 1173210,
+"poids": 1,
+"parents": [
+[
+185,
+190
+]
+]
+},
+"286": {
+"espece": 3,
+"generation": 10,
+"objet": 33145,
+"type": 333,
+"nom": 1166624,
+"couleur": 1173211,
+"poids": 1,
+"parents": [
+[
+186,
+190
+]
+]
+},
+"287": {
+"espece": 3,
+"generation": 6,
+"objet": 33214,
+"type": 333,
+"nom": 1166688,
+"couleur": 1173446,
+"poids": 1,
+"parents": [
+[
+180,
+184
+]
+]
+},
+"288": {
+"espece": 3,
+"generation": 6,
+"objet": 33211,
+"type": 333,
+"nom": 1166689,
+"couleur": 1173447,
+"poids": 1,
+"parents": [
+[
+182,
+184
+]
+]
+},
+"289": {
+"espece": 3,
+"generation": 10,
+"objet": 33235,
+"type": 333,
+"nom": 1166625,
+"couleur": 1173212,
+"poids": 1,
+"parents": [
+[
+188,
+189
+]
+]
+},
+"290": {
+"espece": 3,
+"generation": 10,
+"objet": 33225,
+"type": 333,
+"nom": 1166626,
+"couleur": 1173213,
+"poids": 1,
+"parents": [
+[
+188,
+190
+]
+]
+},
+"291": {
+"espece": 3,
+"generation": 8,
+"objet": 33164,
+"type": 333,
+"nom": 1166627,
+"couleur": 1173214,
+"poids": 1,
+"parents": [
+[
+180,
+186
+]
+]
+},
+"292": {
+"espece": 3,
+"generation": 8,
+"objet": 33156,
+"type": 333,
+"nom": 1166628,
+"couleur": 1173215,
+"poids": 1,
+"parents": [
+[
+181,
+186
+]
+]
+},
+"293": {
+"espece": 3,
+"generation": 8,
+"objet": 33160,
+"type": 333,
+"nom": 1166629,
+"couleur": 1173216,
+"poids": 1,
+"parents": [
+[
+182,
+186
+]
+]
+},
+"294": {
+"espece": 3,
+"generation": 8,
+"objet": 33165,
+"type": 333,
+"nom": 1166630,
+"couleur": 1173217,
+"poids": 1,
+"parents": [
+[
+183,
+186
+]
+]
+},
+"295": {
+"espece": 3,
+"generation": 8,
+"objet": 33163,
+"type": 333,
+"nom": 1166631,
+"couleur": 1173218,
+"poids": 1,
+"parents": [
+[
+184,
+186
+]
+]
+},
+"296": {
+"espece": 3,
+"generation": 8,
+"objet": 33158,
+"type": 333,
+"nom": 1166632,
+"couleur": 1173225,
+"poids": 1,
+"parents": [
+[
+185,
+186
+]
+]
+},
+"297": {
+"espece": 2,
+"generation": 9,
+"objet": 33255,
+"type": 332,
+"nom": 1166804,
+"couleur": 1173405,
+"poids": 20,
+"parents": [
+[
+156,
+161
+],
+[
+157,
+162
+],
+[
+158,
+163
+],
+[
+159,
+164
+],
+[
+160,
+155
+]
+]
+},
+"298": {
+"espece": 2,
+"generation": 9,
+"objet": 33256,
+"type": 332,
+"nom": 1166805,
+"couleur": 1173309,
+"poids": 20,
+"parents": [
+[
+146,
+151
+],
+[
+147,
+152
+],
+[
+148,
+153
+],
+[
+149,
+154
+],
+[
+150,
+155
+]
+]
+},
+"299": {
+"espece": 2,
+"generation": 9,
+"objet": 33257,
+"type": 332,
+"nom": 1166806,
+"couleur": 1173310,
+"poids": 20,
+"parents": [
+[
+156,
+151
+],
+[
+157,
+152
+],
+[
+158,
+153
+],
+[
+159,
+154
+],
+[
+160,
+153
+]
+]
+},
+"300": {
+"espece": 2,
+"generation": 9,
+"objet": 33258,
+"type": 332,
+"nom": 1166807,
+"couleur": 1173311,
+"poids": 20,
+"parents": [
+[
+146,
+161
+],
+[
+147,
+162
+],
+[
+148,
+163
+],
+[
+149,
+164
+],
+[
+150,
+164
+]
+]
+},
+"301": {
+"espece": 2,
+"generation": 10,
+"objet": 33259,
+"type": 332,
+"nom": 1166808,
+"couleur": 1173312,
+"poids": 20,
+"parents": [
+[
+297,
+94
+]
+]
+},
+"302": {
+"espece": 2,
+"generation": 10,
+"objet": 33260,
+"type": 332,
+"nom": 1166809,
+"couleur": 1173313,
+"poids": 20,
+"parents": [
+[
+297,
+91
+]
+]
+},
+"303": {
+"espece": 2,
+"generation": 10,
+"objet": 33261,
+"type": 332,
+"nom": 1166810,
+"couleur": 1173314,
+"poids": 20,
+"parents": [
+[
+297,
+92
+]
+]
+},
+"304": {
+"espece": 2,
+"generation": 10,
+"objet": 33262,
+"type": 332,
+"nom": 1166811,
+"couleur": 1173315,
+"poids": 20,
+"parents": [
+[
+297,
+93
+]
+]
+},
+"305": {
+"espece": 2,
+"generation": 10,
+"objet": 33263,
+"type": 332,
+"nom": 1166812,
+"couleur": 1173316,
+"poids": 20,
+"parents": [
+[
+297,
+90
+]
+]
+},
+"306": {
+"espece": 2,
+"generation": 10,
+"objet": 33264,
+"type": 332,
+"nom": 1166813,
+"couleur": 1173317,
+"poids": 20,
+"parents": [
+[
+297,
+96
+]
+]
+},
+"307": {
+"espece": 2,
+"generation": 10,
+"objet": 33265,
+"type": 332,
+"nom": 1166814,
+"couleur": 1173318,
+"poids": 20,
+"parents": [
+[
+297,
+95
+]
+]
+},
+"308": {
+"espece": 2,
+"generation": 10,
+"objet": 33266,
+"type": 332,
+"nom": 1166815,
+"couleur": 1173319,
+"poids": 20,
+"parents": [
+[
+297,
+97
+]
+]
+},
+"309": {
+"espece": 2,
+"generation": 10,
+"objet": 33267,
+"type": 332,
+"nom": 1166816,
+"couleur": 1173320,
+"poids": 20,
+"parents": [
+[
+297,
+98
+]
+]
+},
+"310": {
+"espece": 2,
+"generation": 10,
+"objet": 33268,
+"type": 332,
+"nom": 1166817,
+"couleur": 1173321,
+"poids": 20,
+"parents": [
+[
+297,
+100
+]
+]
+},
+"311": {
+"espece": 2,
+"generation": 10,
+"objet": 33269,
+"type": 332,
+"nom": 1166818,
+"couleur": 1173322,
+"poids": 20,
+"parents": [
+[
+297,
+99
+]
+]
+},
+"312": {
+"espece": 2,
+"generation": 10,
+"objet": 33270,
+"type": 332,
+"nom": 1166819,
+"couleur": 1173323,
+"poids": 20,
+"parents": [
+[
+297,
+298
+]
+]
+},
+"313": {
+"espece": 2,
+"generation": 10,
+"objet": 33271,
+"type": 332,
+"nom": 1166820,
+"couleur": 1173324,
+"poids": 20,
+"parents": [
+[
+297,
+299
+]
+]
+},
+"314": {
+"espece": 2,
+"generation": 10,
+"objet": 33272,
+"type": 332,
+"nom": 1166821,
+"couleur": 1173325,
+"poids": 20,
+"parents": [
+[
+297,
+300
+]
+]
+},
+"315": {
+"espece": 2,
+"generation": 10,
+"objet": 33273,
+"type": 332,
+"nom": 1166822,
+"couleur": 1173326,
+"poids": 20,
+"parents": [
+[
+298,
+94
+]
+]
+},
+"316": {
+"espece": 2,
+"generation": 10,
+"objet": 33274,
+"type": 332,
+"nom": 1166823,
+"couleur": 1173327,
+"poids": 20,
+"parents": [
+[
+298,
+91
+]
+]
+},
+"317": {
+"espece": 2,
+"generation": 10,
+"objet": 33275,
+"type": 332,
+"nom": 1166824,
+"couleur": 1173328,
+"poids": 20,
+"parents": [
+[
+298,
+92
+]
+]
+},
+"318": {
+"espece": 2,
+"generation": 10,
+"objet": 33276,
+"type": 332,
+"nom": 1166825,
+"couleur": 1173329,
+"poids": 20,
+"parents": [
+[
+298,
+93
+]
+]
+},
+"319": {
+"espece": 2,
+"generation": 10,
+"objet": 33277,
+"type": 332,
+"nom": 1166826,
+"couleur": 1173330,
+"poids": 20,
+"parents": [
+[
+298,
+90
+]
+]
+},
+"320": {
+"espece": 2,
+"generation": 10,
+"objet": 33278,
+"type": 332,
+"nom": 1166827,
+"couleur": 1173331,
+"poids": 20,
+"parents": [
+[
+298,
+96
+]
+]
+},
+"321": {
+"espece": 2,
+"generation": 10,
+"objet": 33279,
+"type": 332,
+"nom": 1166828,
+"couleur": 1173332,
+"poids": 20,
+"parents": [
+[
+298,
+95
+]
+]
+},
+"322": {
+"espece": 2,
+"generation": 10,
+"objet": 33280,
+"type": 332,
+"nom": 1166829,
+"couleur": 1173333,
+"poids": 20,
+"parents": [
+[
+298,
+97
+]
+]
+},
+"323": {
+"espece": 2,
+"generation": 10,
+"objet": 33281,
+"type": 332,
+"nom": 1166830,
+"couleur": 1173334,
+"poids": 20,
+"parents": [
+[
+298,
+98
+]
+]
+},
+"324": {
+"espece": 2,
+"generation": 10,
+"objet": 33282,
+"type": 332,
+"nom": 1166831,
+"couleur": 1173335,
+"poids": 20,
+"parents": [
+[
+298,
+100
+]
+]
+},
+"325": {
+"espece": 2,
+"generation": 10,
+"objet": 33283,
+"type": 332,
+"nom": 1166832,
+"couleur": 1173336,
+"poids": 20,
+"parents": [
+[
+298,
+99
+]
+]
+},
+"326": {
+"espece": 2,
+"generation": 10,
+"objet": 33284,
+"type": 332,
+"nom": 1166833,
+"couleur": 1173337,
+"poids": 20,
+"parents": [
+[
+298,
+299
+]
+]
+},
+"327": {
+"espece": 2,
+"generation": 10,
+"objet": 33285,
+"type": 332,
+"nom": 1166834,
+"couleur": 1173338,
+"poids": 20,
+"parents": [
+[
+298,
+300
+]
+]
+},
+"328": {
+"espece": 2,
+"generation": 10,
+"objet": 33286,
+"type": 332,
+"nom": 1166835,
+"couleur": 1173339,
+"poids": 20,
+"parents": [
+[
+299,
+94
+]
+]
+},
+"329": {
+"espece": 2,
+"generation": 10,
+"objet": 33287,
+"type": 332,
+"nom": 1166836,
+"couleur": 1173340,
+"poids": 20,
+"parents": [
+[
+299,
+91
+]
+]
+},
+"330": {
+"espece": 2,
+"generation": 10,
+"objet": 33288,
+"type": 332,
+"nom": 1166837,
+"couleur": 1173341,
+"poids": 20,
+"parents": [
+[
+299,
+92
+]
+]
+},
+"331": {
+"espece": 2,
+"generation": 10,
+"objet": 33289,
+"type": 332,
+"nom": 1166838,
+"couleur": 1173342,
+"poids": 20,
+"parents": [
+[
+299,
+93
+]
+]
+},
+"332": {
+"espece": 2,
+"generation": 10,
+"objet": 33290,
+"type": 332,
+"nom": 1166839,
+"couleur": 1173343,
+"poids": 20,
+"parents": [
+[
+299,
+90
+]
+]
+},
+"333": {
+"espece": 2,
+"generation": 10,
+"objet": 33291,
+"type": 332,
+"nom": 1166840,
+"couleur": 1173344,
+"poids": 20,
+"parents": [
+[
+299,
+96
+]
+]
+},
+"334": {
+"espece": 2,
+"generation": 10,
+"objet": 33292,
+"type": 332,
+"nom": 1166841,
+"couleur": 1173345,
+"poids": 20,
+"parents": [
+[
+299,
+95
+]
+]
+},
+"335": {
+"espece": 2,
+"generation": 10,
+"objet": 33293,
+"type": 332,
+"nom": 1166842,
+"couleur": 1173346,
+"poids": 20,
+"parents": [
+[
+299,
+97
+]
+]
+},
+"336": {
+"espece": 2,
+"generation": 10,
+"objet": 33294,
+"type": 332,
+"nom": 1166843,
+"couleur": 1173347,
+"poids": 20,
+"parents": [
+[
+299,
+98
+]
+]
+},
+"337": {
+"espece": 2,
+"generation": 10,
+"objet": 33295,
+"type": 332,
+"nom": 1166844,
+"couleur": 1173348,
+"poids": 20,
+"parents": [
+[
+299,
+100
+]
+]
+},
+"338": {
+"espece": 2,
+"generation": 10,
+"objet": 33296,
+"type": 332,
+"nom": 1166845,
+"couleur": 1173349,
+"poids": 20,
+"parents": [
+[
+299,
+99
+]
+]
+},
+"339": {
+"espece": 2,
+"generation": 10,
+"objet": 33297,
+"type": 332,
+"nom": 1166846,
+"couleur": 1173406,
+"poids": 20,
+"parents": [
+[
+299,
+300
+]
+]
+},
+"340": {
+"espece": 2,
+"generation": 10,
+"objet": 33298,
+"type": 332,
+"nom": 1166847,
+"couleur": 1173407,
+"poids": 20,
+"parents": [
+[
+300,
+94
+]
+]
+},
+"341": {
+"espece": 2,
+"generation": 10,
+"objet": 33299,
+"type": 332,
+"nom": 1166848,
+"couleur": 1173408,
+"poids": 20,
+"parents": [
+[
+300,
+91
+]
+]
+},
+"342": {
+"espece": 2,
+"generation": 10,
+"objet": 33300,
+"type": 332,
+"nom": 1166849,
+"couleur": 1173409,
+"poids": 20,
+"parents": [
+[
+300,
+92
+]
+]
+},
+"343": {
+"espece": 2,
+"generation": 10,
+"objet": 33301,
+"type": 332,
+"nom": 1166850,
+"couleur": 1173301,
+"poids": 20,
+"parents": [
+[
+300,
+93
+]
+]
+},
+"344": {
+"espece": 2,
+"generation": 10,
+"objet": 33302,
+"type": 332,
+"nom": 1166851,
+"couleur": 1173302,
+"poids": 20,
+"parents": [
+[
+300,
+90
+]
+]
+},
+"345": {
+"espece": 2,
+"generation": 10,
+"objet": 33303,
+"type": 332,
+"nom": 1166852,
+"couleur": 1173303,
+"poids": 20,
+"parents": [
+[
+300,
+96
+]
+]
+},
+"346": {
+"espece": 2,
+"generation": 10,
+"objet": 33304,
+"type": 332,
+"nom": 1166853,
+"couleur": 1173304,
+"poids": 20,
+"parents": [
+[
+300,
+95
+]
+]
+},
+"347": {
+"espece": 2,
+"generation": 10,
+"objet": 33305,
+"type": 332,
+"nom": 1166854,
+"couleur": 1173305,
+"poids": 20,
+"parents": [
+[
+300,
+97
+]
+]
+},
+"348": {
+"espece": 2,
+"generation": 10,
+"objet": 33306,
+"type": 332,
+"nom": 1166855,
+"couleur": 1173306,
+"poids": 20,
+"parents": [
+[
+300,
+98
+]
+]
+},
+"349": {
+"espece": 2,
+"generation": 10,
+"objet": 33307,
+"type": 332,
+"nom": 1166856,
+"couleur": 1173307,
+"poids": 20,
+"parents": [
+[
+300,
+100
+]
+]
+},
+"350": {
+"espece": 2,
+"generation": 10,
+"objet": 33308,
+"type": 332,
+"nom": 1166857,
+"couleur": 1173308,
+"poids": 20,
+"parents": [
+[
+300,
+99
+]
+]
+}
+},
+"certificats": {
+"7807": 20,
+"7808": 3,
+"7809": 10,
+"7810": 9,
+"7811": 10,
+"7812": 11,
+"7813": 12,
+"7814": 15,
+"7815": 16,
+"7816": 17,
+"7817": 18,
+"7818": 19,
+"7819": 20,
+"7820": 21,
+"7821": 22,
+"7822": 23,
+"7823": 33,
+"7824": 34,
+"7825": 35,
+"7826": 36,
+"7827": 37,
+"7828": 38,
+"7829": 39,
+"7830": 40,
+"7831": 41,
+"7832": 42,
+"7833": 43,
+"7834": 44,
+"7835": 45,
+"7836": 46,
+"7837": 47,
+"7838": 48,
+"7839": 49,
+"7840": 50,
+"7841": 51,
+"7842": 52,
+"7843": 53,
+"7844": 54,
+"7845": 55,
+"7846": 56,
+"7847": 57,
+"7848": 58,
+"7849": 59,
+"7850": 60,
+"7851": 61,
+"7852": 62,
+"7853": 63,
+"7854": 64,
+"7855": 65,
+"7856": 66,
+"7857": 67,
+"7858": 68,
+"7859": 69,
+"7860": 70,
+"7861": 71,
+"7862": 72,
+"7863": 73,
+"7864": 18,
+"7866": 76,
+"7867": 77,
+"7868": 78,
+"7869": 79,
+"7870": 80,
+"7871": 82,
+"7872": 83,
+"7873": 84,
+"7874": 85,
+"7875": 86,
+"7876": 87,
+"9582": 88,
+"13010": 89,
+"17875": 90,
+"17876": 91,
+"17877": 92,
+"17878": 93,
+"17879": 94,
+"17880": 95,
+"17881": 96,
+"17882": 97,
+"17883": 98,
+"17884": 99,
+"17885": 100,
+"17886": 101,
+"17887": 102,
+"17888": 103,
+"17889": 104,
+"17893": 105,
+"17891": 106,
+"17892": 107,
+"17939": 108,
+"17874": 109,
+"17890": 110,
+"17894": 111,
+"17895": 112,
+"17896": 113,
+"17897": 114,
+"17898": 115,
+"17899": 116,
+"17900": 117,
+"17901": 118,
+"17902": 119,
+"17903": 120,
+"17904": 121,
+"17905": 122,
+"17906": 123,
+"17907": 124,
+"17908": 125,
+"17909": 126,
+"17910": 127,
+"17911": 138,
+"17912": 139,
+"17913": 140,
+"17915": 141,
+"17916": 142,
+"17917": 143,
+"17918": 144,
+"17919": 145,
+"17920": 146,
+"17921": 147,
+"17922": 148,
+"17923": 149,
+"17924": 150,
+"17925": 151,
+"17926": 152,
+"17927": 153,
+"17928": 154,
+"17929": 155,
+"17930": 156,
+"17931": 157,
+"17932": 158,
+"17933": 159,
+"17934": 160,
+"17935": 161,
+"17936": 162,
+"17937": 163,
+"17938": 164,
+"17914": 165,
+"17960": 94,
+"17959": 93,
+"17957": 92,
+"17956": 91,
+"17958": 90,
+"19780": 178,
+"19784": 179,
+"19781": 176,
+"19783": 177,
+"19785": 176,
+"19786": 177,
+"19787": 178,
+"19788": 179,
+"19789": 180,
+"19790": 181,
+"19791": 182,
+"19792": 183,
+"19793": 184,
+"19794": 185,
+"19795": 186,
+"19796": 187,
+"19798": 188,
+"19797": 189,
+"19799": 190,
+"19800": 191,
+"19801": 192,
+"19802": 193,
+"19803": 194,
+"19804": 195,
+"19805": 196,
+"19806": 197,
+"19807": 198,
+"19808": 199,
+"19809": 200,
+"19810": 201,
+"19811": 202,
+"19812": 203,
+"19813": 204,
+"19814": 205,
+"19815": 206,
+"19816": 207,
+"19817": 208,
+"19818": 209,
+"19819": 210,
+"19820": 211,
+"19821": 212,
+"19822": 213,
+"19823": 214,
+"19824": 215,
+"19825": 216,
+"19826": 217,
+"19827": 218,
+"19836": 219,
+"19828": 220,
+"19829": 221,
+"19830": 222,
+"19831": 223,
+"19834": 224,
+"19835": 225,
+"19837": 226,
+"19838": 227,
+"19839": 228,
+"19840": 229,
+"19841": 230,
+"19842": 231,
+"19843": 233,
+"19844": 234,
+"19845": 235,
+"19846": 236,
+"19847": 237,
+"19848": 238,
+"19849": 239,
+"19850": 240,
+"19851": 241,
+"19852": 242,
+"19853": 243,
+"19854": 244,
+"19855": 245,
+"19856": 246,
+"19857": 247,
+"19858": 248,
+"19859": 249,
+"19860": 250,
+"19861": 251,
+"19862": 252,
+"19863": 253,
+"19864": 254,
+"19865": 255,
+"19866": 256,
+"19867": 257,
+"19868": 258,
+"19869": 259,
+"19870": 260,
+"19871": 261,
+"19872": 262,
+"19873": 263,
+"19876": 264,
+"19877": 265,
+"19878": 266,
+"19879": 267,
+"19880": 268,
+"19881": 269,
+"19882": 270,
+"19883": 271,
+"19884": 272,
+"19885": 273,
+"19886": 274,
+"19887": 275,
+"19888": 276,
+"19889": 277,
+"19890": 278,
+"19891": 279,
+"19892": 280,
+"19893": 281,
+"19894": 282,
+"19895": 283,
+"19896": 284,
+"19897": 285,
+"19898": 286,
+"19832": 287,
+"19833": 288,
+"19874": 289,
+"19875": 290,
+"19899": 291,
+"19900": 292,
+"19901": 293,
+"19902": 294,
+"19903": 295,
+"19904": 296
+}
+}

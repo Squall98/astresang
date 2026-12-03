@@ -1,0 +1,67 @@
+{
+  "_note": [
+    "Les événements du jeu (étape D1b-272) : ouverts ou fermés par leur calendrier, ou par le staff (.evenement ouvrir/fermer/auto).",
+    "Mesuré dans le client 3.6.10.11 : calendarevents (calendrier), worldevents (critère WE de 18 quêtes), Sc des quêtes (critère statique du serveur).",
+    "calendrier : vide = seulement le staff ; « toujours » ; « MM-JJ..MM-JJ » (plusieurs plages séparées par des virgules, une plage peut passer le nouvel an) ;",
+    "« rotation:<jours>:<rang>/<nombre> » = ouvert sur la case <rang> (0 = la première) d'un cycle de <nombre> cases de <jours> jours, compté depuis le lundi 5 janvier 2026.",
+    "Le réglage evenements.jeu.calendriers remplace le calendrier d'un événement sans toucher à ce fichier.",
+    "regions / sousZones : fermées aux joueurs quand l'événement est fermé (on n'y entre plus ; ceux qui y sont repartent vers carteRenvoi).",
+    "worldEvents / statiques : les critères WE et Sc jugés sur l'état de l'événement. Un WE ou un Sc absent d'ici reste laissé passer, comme avant.",
+    "Ce que le client ne dit pas est noté « supposé » dans _dates."
+  ],
+  "evenements": [
+    {
+      "cle": "vulkania",
+      "nom": { "fr": "Vulkania", "es": "Vulkania", "en": "Vulkania" },
+      "calendrierClient": 15,
+      "statiques": [979],
+      "worldEvents": [],
+      "regions": [50],
+      "sousZones": [],
+      "calendrier": "07-01..08-31",
+      "carteRenvoi": 68420098,
+      "celluleRenvoi": 299,
+      "_dates": "Le client dit « de joullier à fraouct » (message 8989 du capitaine Jeanne Heuway, PNJ 1452) : juillet et août. Jours exacts (1er juillet - 31 août) supposés.",
+      "_acces": "Le capitaine Jeanne Heuway (PNJ 1452) : port de Madrestam [8,-5] (carte 68420098, case supposée) vers le port de l'archipel (carte 76287498, Halcyon Harbour) et retour. Le retour officiel du port (élément 538599) mène à 68420098 case 299."
+    },
+    {
+      "cle": "osavora_naissance",
+      "nom": { "fr": "Saison de la Naissance (Osavora)", "es": "Temporada del Nacimiento (Osavora)", "en": "Birth Season (Osavora)" },
+      "calendrierClient": 0,
+      "statiques": [],
+      "worldEvents": [228, 252],
+      "regions": [],
+      "sousZones": [],
+      "calendrier": "rotation:7:0/3",
+      "carteRenvoi": 0,
+      "celluleRenvoi": 0,
+      "_dates": "worldevents 228 (Saison : Naissance) et 252 (perturbé), sous-zone 1040. Rotation d'une semaine entre les trois saisons : supposée (le client ne donne aucune durée)."
+    },
+    {
+      "cle": "osavora_chasse",
+      "nom": { "fr": "Saison de la Chasse (Osavora)", "es": "Temporada de la Caza (Osavora)", "en": "Hunting Season (Osavora)" },
+      "calendrierClient": 0,
+      "statiques": [],
+      "worldEvents": [229, 254],
+      "regions": [],
+      "sousZones": [],
+      "calendrier": "rotation:7:1/3",
+      "carteRenvoi": 0,
+      "celluleRenvoi": 0,
+      "_dates": "worldevents 229 (Saison : Chasse) et 254 (perturbé). Rotation supposée."
+    },
+    {
+      "cle": "osavora_repos",
+      "nom": { "fr": "Saison du Repos (Osavora)", "es": "Temporada del Descanso (Osavora)", "en": "Rest Season (Osavora)" },
+      "calendrierClient": 0,
+      "statiques": [],
+      "worldEvents": [230, 255],
+      "regions": [],
+      "sousZones": [],
+      "calendrier": "rotation:7:2/3",
+      "carteRenvoi": 0,
+      "celluleRenvoi": 0,
+      "_dates": "worldevents 230 (Saison : Repos) et 255 (perturbé). Rotation supposée."
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2486,
+    "nom": "Les derniers d'entre nous"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Les derniers d'entre nous (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/les-derniers-d-entre-nous.md",
+      "url": "https://www.dofuspourlesnoobs.com/les-derniers-d-entre-nous.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 7389,
+      "nom": "Colosse infecté",
+      "role": "boss",
+      "pv": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "sorts": [
+        28302,
+        28303,
+        28307
+      ]
+    },
+    {
+      "id": 7390,
+      "nom": "Élu infecté",
+      "role": "monstre",
+      "pv": [
+        6500,
+        6500,
+        6500,
+        6500,
+        6500
+      ],
+      "sorts": [
+        28314,
+        28311,
+        28312,
+        28313
+      ]
+    },
+    {
+      "id": 7384,
+      "nom": "Cornelia Granpa",
+      "role": "allie",
+      "pv": [
+        6900,
+        6900,
+        6900,
+        6900,
+        6900
+      ],
+      "sorts": [
+        27876,
+        27883,
+        27884,
+        27873
+      ]
+    },
+    {
+      "id": 7722,
+      "nom": "Sac mykotoxyk",
+      "role": "invocation",
+      "pv": [
+        920,
+        920,
+        920,
+        920,
+        920
+      ],
+      "sorts": []
+    }
+  ],
+  "combats": [
+    {
+      "id": "DEN-C1",
+      "nom": "Le colosse et les élus infectés",
+      "etape": 3143,
+      "objectifs": [
+        18923
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 7137,
+        "carte": 232260608,
+        "position": "[-82,-73]",
+        "detail": "Après l'entrée dans les ruines et la première salle, écouter la Disciple de la Fonge Noire puis se défendre.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 102
+          },
+          {
+            "source": "G1",
+            "ligne": 110
+          }
+        ]
+      },
+      "groupe": "seul_compagnon",
+      "allies": [
+        {
+          "monstre": 7384,
+          "nom": "Cornelia Granpa",
+          "controlable": true,
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 112
+            }
+          ]
+        }
+      ],
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          3,
+          10
+        ],
+        "taille": "2 puis 4 puis 2 ennemis",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              7390
+            ],
+            "avec_boss": false,
+            "composition": [
+              {
+                "monstre": 7390,
+                "nom": "Élu infecté",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 114
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 3,
+            "dans_tours": 2,
+            "pool": [
+              7390,
+              7389
+            ],
+            "avec_boss": true,
+            "composition": [
+              {
+                "monstre": 7390,
+                "nom": "Élu infecté",
+                "nombre": 3
+              },
+              {
+                "monstre": 7389,
+                "nom": "Colosse infecté",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 115
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 10,
+            "dans_tours": 7,
+            "pool": [
+              7390
+            ],
+            "avec_boss": false,
+            "composition": [
+              {
+                "monstre": 7390,
+                "nom": "Élu infecté",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 116
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "DEN-V1",
+            "porteur": null,
+            "nom": "Trois vagues et colosse dans la seconde",
+            "declencheur": {
+              "type": "tour_global",
+              "tours": [
+                1,
+                3,
+                10
+              ]
+            },
+            "effet": "Le colosse accompagne les trois élus de la deuxième vague.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                3,
+                10
+              ],
+              "boss_vague": 2,
+              "monstres_par_vague": [
+                2,
+                4,
+                2
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 114
+              },
+              {
+                "source": "G1",
+                "ligne": 115
+              },
+              {
+                "source": "G1",
+                "ligne": 116
+              },
+              {
+                "source": "G1",
+                "ligne": 119
+              }
+            ]
+          },
+          {
+            "id": "DEN-V2",
+            "porteur": 7390,
+            "nom": "PV réduits dans les renforts",
+            "declencheur": {
+              "type": "tour_global",
+              "detail": "Arrivée des vagues 2 et 3"
+            },
+            "effet": "Les élus ont 6500 PV en vague 1, 4875 en vagues 2 et 3 (75%).",
+            "parametres": {
+              "pv_pourcent_des_vague": {
+                "a_partir_de": 2,
+                "pv_pourcent": 75
+              }
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 123
+              },
+              {
+                "source": "G1",
+                "ligne": 124
+              },
+              {
+                "source": "G1",
+                "ligne": 125
+              }
+            ]
+          }
+        ]
+      },
+      "mecaniques": [
+        {
+          "id": "DEN-M1",
+          "porteur": 7390,
+          "nom": "Seuil et mort différée",
+          "declencheur": {
+            "type": "seuil_pv"
+          },
+          "effet": "Seuil de 975 PV en vague 1, 731 PV en vagues 2 et 3 ; invulnérable, -13 PA, +5 PM, mort automatique à la fin du prochain tour.",
+          "world_db": [
+            {
+              "sort": 28308,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 123
+            },
+            {
+              "source": "G1",
+              "ligne": 124
+            },
+            {
+              "source": "G1",
+              "ligne": 125
+            },
+            {
+              "source": "G1",
+              "ligne": 127
+            }
+          ]
+        },
+        {
+          "id": "DEN-M2",
+          "porteur": 7390,
+          "nom": "Offrande au trépas",
+          "declencheur": {
+            "type": "seuil_pv"
+          },
+          "effet": "Autre seuil approximatif à 50% de PV ; état Offrande au trépas permettant Crie du Clacœur : dégâts selon les PV de la cible, mêlée, -50% soins reçus pour un tour.",
+          "world_db": [
+            {
+              "sort": 28314,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 129
+            },
+            {
+              "source": "G1",
+              "ligne": 131
+            },
+            {
+              "source": "G1",
+              "ligne": 155
+            }
+          ]
+        },
+        {
+          "id": "DEN-M3",
+          "porteur": 7384,
+          "nom": "Volée de Plumes",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Uniquement sur un élu en Offrande au trépas : dégâts air environ 1500 à 2000, repousse et retire des PM ; donne aussi environ 2000 PB aux alliés pour un tour.",
+          "world_db": [
+            {
+              "sort": 27884,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 133
+            },
+            {
+              "source": "G1",
+              "ligne": 164
+            }
+          ]
+        },
+        {
+          "id": "DEN-M4",
+          "porteur": 7390,
+          "nom": "Acrospore",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Glyphe noir rayon 3 : un seul global, délai initial 1, durée 2 tours ; Intaclable dedans, soin de fin de tour proportionnel aux PV (environ 1200), renvoi de 100% des dégâts à distance.",
+          "world_db": [
+            {
+              "sort": 28313,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 135
+            },
+            {
+              "source": "G1",
+              "ligne": 137
+            },
+            {
+              "source": "G1",
+              "ligne": 139
+            },
+            {
+              "source": "G1",
+              "ligne": 152
+            }
+          ]
+        },
+        {
+          "id": "DEN-M5",
+          "porteur": 7390,
+          "nom": "Combustion par ligne feu",
+          "declencheur": {
+            "type": "lignes_de_degats"
+          },
+          "effet": "Chaque ligne feu reçue fait déclencher au prochain tour 8% des PV en dégâts neutres sur l'élu et 300 feu en carré de taille 1 autour de lui sur alliés et ennemis, répété par ligne.",
+          "world_db": [
+            {
+              "sort": 28308,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 141
+            },
+            {
+              "source": "G1",
+              "ligne": 150
+            }
+          ]
+        },
+        {
+          "id": "DEN-M6",
+          "porteur": 7389,
+          "nom": "Croûte fongique",
+          "declencheur": {
+            "type": "debut_tour_porteur"
+          },
+          "effet": "Deux boosts de 1000 PB par tour et état Indéplaçable infini à l'arrivée.",
+          "world_db": [
+            {
+              "sort": 28298,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 143
+            },
+            {
+              "source": "G1",
+              "ligne": 157
+            }
+          ]
+        },
+        {
+          "id": "DEN-M7",
+          "porteur": 7389,
+          "nom": "Croûte brûlée",
+          "declencheur": {
+            "type": "subit_degats"
+          },
+          "effet": "Recevoir des dégâts feu au tour précédent empêche les PB au prochain tour, retire Indéplaçable, augmente les dommages subis de 20% pour un tour et donne 4 PM pour un tour.",
+          "world_db": [
+            {
+              "sort": 28300,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 145
+            }
+          ]
+        },
+        {
+          "id": "DEN-M8",
+          "porteur": 7389,
+          "nom": "Sacs mykotoxyk",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "Invoque deux sacs de 920 PV par tour ; retire et remplace les précédents. Glyphe violet rayon 3 : -4 PM tant qu'on reste dedans ; un coup feu fait exploser le sac.",
+          "world_db": [
+            {
+              "sort": 28303,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 147
+            },
+            {
+              "source": "G1",
+              "ligne": 160
+            }
+          ]
+        },
+        {
+          "id": "DEN-M9",
+          "porteur": 7389,
+          "nom": "Mykologalisation",
+          "declencheur": {
+            "type": "sort_lance"
+          },
+          "effet": "600 eau aux personnages dans les glyphes violets et état Mykologalisation ; leur allié le plus proche reçoit 1 PM, 4 PO et 200 puissance pour un tour. Sur les cibles dans l'état, les élus attirent de 3 cases et Clacœur pose 200 terre en poison pendant deux tours.",
+          "world_db": [
+            {
+              "sort": 28307,
+              "certitude": "sûr"
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 159
+            }
+          ]
+        },
+        {
+          "id": "DEN-M10",
+          "porteur": 7389,
+          "nom": "Déferlement Mykotoxyk",
+          "declencheur": {
+            "type": "autre"
+          },
+          "effet": "Élimine les sacs et donne 450 PB pour deux tours aux élus ou au colosse dans le glyphe des sacs éliminés.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 161
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 112
+        }
+      ],
+      "objectif_texte": "Vaincre le colosse et les autres infectés"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier",
+      "guide": "Dans 2 tours puis dans 7 tours.",
+      "fiche": "Lecture relative : 1, 3, 10.",
+      "accord": true
+    },
+    {
+      "quoi": "PV",
+      "guide": "Élus : 6500 puis 4875 ; sacs : 920.",
+      "world_db": "7390 : 6500 à chaque grade ; 7722 : 920.",
+      "accord": false,
+      "note": "La réduction à 75% dépend de la vague ; non encodée dans les PV de grade."
+    },
+    {
+      "quoi": "Cornelia choisie",
+      "guide": "Volée de Plumes",
+      "world_db": "7384 porte 27884 ; homonyme 4033 porte seulement 5395, 5673, 5674.",
+      "accord": true
+    },
+    {
+      "quoi": "Deux réponses du même PNJ",
+      "guide": "Se défendre contre l'attaque avec l'aide de Cornelia.",
+      "world_db": "7137 : réponses 72374 et 72378 identiques.",
+      "accord": false,
+      "note": "Réponse non choisie sans connaître la branche de dialogue."
+    },
+    {
+      "quoi": "Moment de combustion",
+      "guide": "Au prochain tour.",
+      "world_db": "28308 → 28309 sur DF → 28520 sur TE.",
+      "accord": false,
+      "note": "Guide et déclenchement TE à départager avant implémentation."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Réponse numérique du lancement",
+      "detail": "Deux réponses homonymes sur 7137 ; choix laissé à Claude."
+    },
+    {
+      "quoi": "État Offrande au trépas et Mykologalisation",
+      "detail": "Pas de correspondance numérique affirmée ; seuil caché approximatif, pas une constante exacte."
+    },
+    {
+      "quoi": "Anticipation des vagues",
+      "detail": "Non indiquée."
+    },
+    {
+      "quoi": "Déferlement et effets numériques",
+      "detail": "Sort de Déferlement non attribué ; descriptions des mécaniques conservées, tous les nombres ne sont pas recoupés effet par effet."
+    }
+  ]
+}

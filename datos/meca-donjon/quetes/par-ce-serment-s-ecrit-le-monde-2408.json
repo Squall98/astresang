@@ -1,0 +1,287 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2408,
+    "nom": "Par ce serment s'écrit le monde"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Par ce serment s'écrit le monde (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/par-ce-serment-s-ecrit-le-monde.md",
+      "url": "https://www.dofuspourlesnoobs.com/par-ce-serment-s-ecrit-le-monde.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6662,
+      "nom": "Kwapa chagriné",
+      "role": "monstre",
+      "pv": [
+        6600,
+        6600,
+        6600,
+        6600,
+        6600
+      ],
+      "sorts": [
+        16721,
+        16914,
+        16724,
+        16725
+      ]
+    },
+    {
+      "id": 6663,
+      "nom": "Kwapa larmoyant",
+      "role": "monstre",
+      "pv": [
+        4900,
+        4900,
+        4900,
+        4900,
+        4900
+      ],
+      "sorts": [
+        16721,
+        16914,
+        16717,
+        16718
+      ]
+    },
+    {
+      "id": 6664,
+      "nom": "Kwapa maussade",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        16721,
+        16914,
+        16722,
+        16723
+      ]
+    },
+    {
+      "id": 6665,
+      "nom": "Kwapa assombri",
+      "role": "monstre",
+      "pv": [
+        7700,
+        7700,
+        7700,
+        7700,
+        7700
+      ],
+      "sorts": [
+        16721,
+        16914,
+        16728,
+        16729
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "SER-C1",
+      "nom": "Les vagues de Kwapa",
+      "etape": 3064,
+      "objectifs": [
+        18068
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 6266,
+        "reponse": 61407,
+        "reponse_texte": "Combattre les vagues de Kwapa.",
+        "carte": 204997889,
+        "position": "[19,-24]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 217
+          }
+        ]
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "nombre": 3,
+        "tours": [
+          1,
+          4,
+          9
+        ],
+        "taille": "4 Kwapas par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              6662,
+              6663
+            ],
+            "composition": [
+              {
+                "monstre": 6662,
+                "nom": "Kwapa chagriné",
+                "nombre": 2
+              },
+              {
+                "monstre": 6663,
+                "nom": "Kwapa larmoyant",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 221
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 4,
+            "dans_tours": 3,
+            "pool": [
+              6664,
+              6665
+            ],
+            "composition": [
+              {
+                "monstre": 6664,
+                "nom": "Kwapa maussade",
+                "nombre": 2
+              },
+              {
+                "monstre": 6665,
+                "nom": "Kwapa assombri",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 222
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 9,
+            "dans_tours": 5,
+            "pool": [
+              6662,
+              6663,
+              6664,
+              6665
+            ],
+            "composition": [
+              {
+                "monstre": 6662,
+                "nom": "Kwapa chagriné",
+                "nombre": 1
+              },
+              {
+                "monstre": 6663,
+                "nom": "Kwapa larmoyant",
+                "nombre": 1
+              },
+              {
+                "monstre": 6664,
+                "nom": "Kwapa maussade",
+                "nombre": 1
+              },
+              {
+                "monstre": 6665,
+                "nom": "Kwapa assombri",
+                "nombre": 1
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 223
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "SER-V1",
+            "porteur": null,
+            "nom": "Trois vagues de quatre Kwapas",
+            "declencheur": {
+              "type": "tour_global",
+              "tours": [
+                1,
+                4,
+                9
+              ]
+            },
+            "effet": "Renforts trois puis cinq tours après la vague précédente.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "tours": [
+                1,
+                4,
+                9
+              ],
+              "monstres_par_vague": 4
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 221
+              },
+              {
+                "source": "G1",
+                "ligne": 222
+              },
+              {
+                "source": "G1",
+                "ligne": 223
+              }
+            ]
+          }
+        ]
+      },
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 219
+        }
+      ],
+      "objectif_texte": "Puiser dans l'inspiration pour dessiner le pandagramme"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Objectif associé",
+      "guide": "Trouver l'inspiration pour le serment de l'Eau ; après le combat l'Inspiration téléporte devant l'Esprit.",
+      "catalogue": "18068 « Puiser dans l'inspiration pour dessiner le pandagramme » puis 18069 « Parler à Akwanokima ».",
+      "accord": true,
+      "note": "18068 choisi pour la phase de combat ; vérifier sa clôture effective avant téléportation."
+    },
+    {
+      "quoi": "Calendrier",
+      "guide": "Dans 3 tours puis dans 5 tours.",
+      "fiche": "Lecture relative : 1, 4, 9.",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Anticipation des vagues",
+      "detail": "Non indiquée."
+    },
+    {
+      "quoi": "Sorts",
+      "detail": "Renvoi vers une autre page ; pas de source supplémentaire exportée confiée ici."
+    }
+  ]
+}

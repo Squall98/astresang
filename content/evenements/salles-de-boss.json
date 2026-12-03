@@ -1,0 +1,15 @@
+{
+  "_commentaire": [
+    "Lieux de boss hors donjon (étape D1b-273) : un combat sur ces cartes, contre l'un de ces monstres, compte comme la salle du boss ; ses défis « Gm=d » s'imposent (journal « [Défis] La carte … compte comme salle de boss »).",
+    "Client 3.6.10.11 : Grozilla (3142), Grasmera (3143) et leurs formes Fatigué, Épuisé, Somnambule (3293-3298) n'existent que dans la sous-zone 771 « Cratère Minus » de Vulkania ; aucun des 187 donjons n'a ces cartes ; leurs 20 défis (272-287, 1100-1103) demandent « Gm=d ».",
+    "sous_zones et/ou cartes : où ; monstres : qui doit être dans le combat (vide = n'importe lequel). Fichier lu au premier combat ; un redémarrage le relit."
+  ],
+  "lieux": [
+    {
+      "nom": "Cratère Minus (Vulkania)",
+      "sous_zones": [771],
+      "cartes": [],
+      "monstres": [3142, 3143, 3293, 3294, 3295, 3296, 3297, 3298]
+    }
+  ]
+}

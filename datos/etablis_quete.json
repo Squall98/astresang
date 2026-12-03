@@ -1,0 +1,914 @@
+{
+ "_comentario": [
+  "Établis des compétences de recettes « de quête » (métier Base).",
+  "« etablis » : carte:élément -> type, compétences, source ; Workshops les pose comme les « elementos » de talleres (étape D1b-69).",
+  "  Preuve : la carte vient d'un objectif de quête du client (« Fabriquer … », « Utiliser l'atelier de … pour fabriquer … »)",
+  "  et l'élément est le seul de cette carte qu'aucune donnée n'explique (ressource, atelier, passage, porte, document).",
+  "  tipo -1 = sans type (ce que le serveur officiel envoie pour beaucoup d'éléments) quand aucun type du client ne porte ce nom.",
+  "« competences » : compétences sans établi connu ; Workshops signale au démarrage toute compétence sans établi absente d'ici.",
+  "« candidats » : carte connue, élément ambigu ; pour information, le serveur ne le lit pas.",
+  "Fabriqué par developpement/D1b-69-.../essais/chercher_etablis.py puis faire_etablis.py (D1b-65 : faire_catalogue.py).",
+  "Étape D1b-42 : 16 établis de plus, trouvés en recoupant les guides (position du donneur ou de l'établi) et les cartes du client (fabriqué par developpement/D1b-42-.../essais/scripts/poser_etablis.py).",
+  "Étape D1b-103 : établis posés « comme l'officiel » (indice du client, PNJ de la quête à côté, guides, recherche web) et compétences non fabricables sur l'officiel retirées (section non_fabricables, lue par RecipeManager) ; fabriqué par developpement/D1b-103-.../essais/scripts/poser_etablis.py.",
+  "Étape D1b-235 lot 16 (1/12) : compétences 333, 346, 381, 382, 390, 399, 413, 419, 432 posées sur leurs candidats (supposées), par developpement/D1b-235-quetes/essais/scripts/lot16_ateliers.py."
+ ],
+ "etablis": {
+  "111673344:480598": {
+   "tipo": -1,
+   "habilidades": [
+    234
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 330,
+   "dessin": 40715,
+   "preuves": [
+    "compétence 234 (Tisser un voile) : objectif 7303 de la quête 1326 (« Fabriquer un Voile de Tristesse et quitter la Caverne du Destin »), carte 111673344"
+   ]
+  },
+  "99356682:484125": {
+   "tipo": -1,
+   "habilidades": [
+    246
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 315,
+   "dessin": 16545,
+   "preuves": [
+    "compétence 246 (Fabriquer des semelles) : objectif 8125 de la quête 1464 (« Fabriquer des Semelles de Vent et les remettre à Bowisse »), carte 99356682"
+   ]
+  },
+  "214435844:521470": {
+   "tipo": -1,
+   "habilidades": [
+    332,
+    337
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 260,
+   "dessin": 29567,
+   "preuves": [
+    "compétence 332 (Assembler un grattoir avec Mulic Bere) : objectif 10266 de la quête 309 (« Fabriquer 1 × objet 9977 »), carte 214435844",
+    "compétence 337 (Assembler un knout avec Mulic Bere) : objectif 2896 de la quête 320 (« Fabriquer 1 × objet 10046 »), carte 214435844"
+   ]
+  },
+  "158336514:509207": {
+   "tipo": 298,
+   "habilidades": [
+    349
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 246,
+   "dessin": 3910,
+   "preuves": [
+    "compétence 349 (Atelier de Natacha Manka) : objectif 11379 de la quête 1774 (« Fabriquer 5 × objet 18203 »), carte 158336514"
+   ]
+  },
+  "155975694:509216": {
+   "tipo": 299,
+   "habilidades": [
+    350
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 183,
+   "dessin": 3157,
+   "preuves": [
+    "compétence 350 (Œufs frais) : objectif 11405 de la quête 1776 (« Fabriquer 1 × objet 18208 »), carte 155975694"
+   ]
+  },
+  "186385924:511904": {
+   "tipo": 311,
+   "habilidades": [
+    358
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 291,
+   "dessin": 52977,
+   "preuves": [
+    "compétence 358 (Atelier de fortune) : objectif 13493 de la quête 1942 (« Fabriquer 1 × objet 19415 »), carte 186385924"
+   ]
+  },
+  "197132288:538505": {
+   "tipo": -1,
+   "habilidades": [
+    373
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 509,
+   "dessin": 900534,
+   "preuves": [
+    "compétence 373 (Fabriquer une ration de docilité) : objectif 14974 de la quête 2077 (« Fabriquer 3 × objet 21106 »), carte 197132288"
+   ]
+  },
+  "95687169:517682": {
+   "tipo": -1,
+   "habilidades": [
+    377
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 352,
+   "dessin": 32736,
+   "preuves": [
+    "compétence 377 (Cuisiner) : objectif 15617 de la quête 2107 (« Fabriquer 5 × objet 21751 »), carte 95687169"
+   ]
+  },
+  "84541960:517687": {
+   "tipo": 311,
+   "habilidades": [
+    378
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 131,
+   "dessin": 22518,
+   "preuves": [
+    "compétence 378 (Atelier de fortune) : objectif 15653 de la quête 2108 (« Fabriquer 1 × objet 21756 »), carte 84541960"
+   ]
+  },
+  "126617600:517689": {
+   "tipo": 311,
+   "habilidades": [
+    378
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 435,
+   "dessin": 44513,
+   "preuves": [
+    "compétence 378 (Atelier de fortune) : objectif 15663 de la quête 2108 (« Fabriquer 1 × objet 21756 »), carte 126617600"
+   ]
+  },
+  "183109639:517688": {
+   "tipo": 311,
+   "habilidades": [
+    378
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 469,
+   "dessin": 56430,
+   "preuves": [
+    "compétence 378 (Atelier de fortune) : objectif 15658 de la quête 2108 (« Fabriquer 1 × objet 21756 »), carte 183109639"
+   ]
+  },
+  "192413704:517690": {
+   "tipo": 311,
+   "habilidades": [
+    378
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 441,
+   "dessin": 40615,
+   "preuves": [
+    "compétence 378 (Atelier de fortune) : objectif 15644 de la quête 2108 (« Fabriquer 1 × objet 21752 »), carte 192413704",
+    "compétence 378 (Atelier de fortune) : objectif 15649 de la quête 2108 (« Fabriquer 1 × objet 21753 »), carte 192413704",
+    "compétence 378 (Atelier de fortune) : objectif 15654 de la quête 2108 (« Fabriquer 1 × objet 21754 »), carte 192413704",
+    "compétence 378 (Atelier de fortune) : objectif 15659 de la quête 2108 (« Fabriquer 1 × objet 21755 »), carte 192413704"
+   ]
+  },
+  "207624196:519864": {
+   "tipo": -1,
+   "habilidades": [
+    388
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 330,
+   "dessin": 301101,
+   "preuves": [
+    "compétence 388 (Cuisiner des Wanchiaos) : objectif 16548 de la quête 2154 (« Fabriquer 10 × objet 23167 »), carte 207624196",
+    "compétence 388 (Cuisiner des Wanchiaos) : objectif 16549 de la quête 2154 (« Fabriquer 10 × objet 23175 »), carte 207624196"
+   ]
+  },
+  "211294210:520772": {
+   "tipo": -1,
+   "habilidades": [
+    394
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 299,
+   "dessin": 303559,
+   "preuves": [
+    "compétence 394 (Préparer du Rikipik) : objectif 17145 de la quête 2205 (« Fabriquer 1 × objet 24061 »), carte 211294210"
+   ]
+  },
+  "221249536:524200": {
+   "tipo": -1,
+   "habilidades": [
+    401
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 264,
+   "dessin": 70688,
+   "preuves": [
+    "compétence 401 (Créer de l'ambre enchanté) : objectif 18578 de la quête 2444 (« Fabriquer 1 × objet 26369 »), carte 221249536"
+   ]
+  },
+  "227279878:529578": {
+   "tipo": -1,
+   "habilidades": [
+    412
+   ],
+   "fuente": "client 3.6.10.11 (D1b-69) : carte de l'objectif de quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 271,
+   "dessin": 300190,
+   "preuves": [
+    "compétence 412 (Fabriquer une fleur de Cendrepierre) : objectif 18775 de la quête 2477 (« Fabriquer 1 × objet 27714 »), carte 227279878"
+   ]
+  },
+  "54531093:480501": {
+   "tipo": 209,
+   "habilidades": [
+    217
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 189,
+   "dessin": 3286,
+   "preuves": [
+    "guide « Une famille en or » : Isidor (Fèvre) en [-79,-43], « utilisez l'atelier » ; type 209 « Atelier d'Isidor Fèvre »"
+   ]
+  },
+  "54531101:480502": {
+   "tipo": 210,
+   "habilidades": [
+    218
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 283,
+   "dessin": 701303,
+   "preuves": [
+    "guide « Du plomb dans la cervelle » : Al Shab en [-79,-46] ; type 210 « Atelier d'Al Shab »"
+   ]
+  },
+  "54531091:480503": {
+   "tipo": 211,
+   "habilidades": [
+    219
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 273,
+   "dessin": 702107,
+   "preuves": [
+    "guide « C'est bon pour le moral » (quête 1272) : Frigostine en [-83,-44] ; type 211 « Atelier de Frigostine »"
+   ]
+  },
+  "54531097:480504": {
+   "tipo": 212,
+   "habilidades": [
+    220
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 272,
+   "dessin": 22682,
+   "preuves": [
+    "guide « Caisse qui dit » : Francky en [-75,-38] ; type 212 « Atelier de Francky »"
+   ]
+  },
+  "54531105:480505": {
+   "tipo": 213,
+   "habilidades": [
+    221
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 256,
+   "dessin": 22682,
+   "preuves": [
+    "guide « Marche ou tombe » : Dutch à l'atelier des cordonniers en [-74,-42] ; type 213 « Atelier de Dutch »"
+   ]
+  },
+  "54531087:480506": {
+   "tipo": 214,
+   "habilidades": [
+    222,
+    224,
+    225,
+    226,
+    227
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 342,
+   "dessin": 22681,
+   "preuves": [
+    "guides « Aux armes, citoyens ! », « Couic ! Quand tu nous tiens », « Scie sans soixante si », « Monsieur n'est pas une tapette », « Tourner ma neige » : Brokkeitri à l'atelier des forgerons en [-74,-33], « utiliser l'Atelier de Brokkeitri » ; type 214",
+    "les deux autres éléments libres de la carte (456510, 456511, dessin 9794) reviennent sur 16 cartes d'ateliers : décor, pas un établi de quête"
+   ]
+  },
+  "54532111:480507": {
+   "tipo": 215,
+   "habilidades": [
+    223
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 375,
+   "dessin": 4374,
+   "preuves": [
+    "guide « L'ultime rempart » : Laurent Part « à l'étage de l'atelier des forgerons » en [-74,-33] (carte 54532111 = l'étage) ; type 215 « Atelier de Laurent Part »"
+   ]
+  },
+  "54531103:480508": {
+   "tipo": 216,
+   "habilidades": [
+    228
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 330,
+   "dessin": 16545,
+   "preuves": [
+    "guide « Gastronomie en culotte courte » : Clarisse Tosha en [-82,-42] ; type 216 « Atelier de Clarisse Tosha »"
+   ]
+  },
+  "54531095:480509": {
+   "tipo": 217,
+   "habilidades": [
+    229,
+    230,
+    231
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 399,
+   "dessin": 702161,
+   "preuves": [
+    "guides « Tir au but », « Mener à la baguette », « Le jeu du Slibou » : Annette Daimpeau à l'atelier des sculpteurs en [-72,-40], « utiliser l'Atelier d'Annette Daimpeau » ; type 217"
+   ]
+  },
+  "54531099:480510": {
+   "tipo": 218,
+   "habilidades": [
+    232
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 242,
+   "dessin": 13505,
+   "preuves": [
+    "guide « Dessine-moi un bouton » : Carla Garfield en [-76,-40] ; type 218 « Atelier de Carla Garfield »"
+   ]
+  },
+  "54162750:480511": {
+   "tipo": -1,
+   "habilidades": [
+    233
+   ],
+   "fuente": "guides + client (D1b-42) : position du donneur dans le guide de la quête, série d'éléments 480501-480511 créée ensemble (un par bâtiment d'artisan de la Bourgade), type du client au nom de l'atelier (209-218)",
+   "case": 344,
+   "dessin": 701044,
+   "preuves": [
+    "guide « L'ombre et la glace » : « Glace translucide [-58,-62] : cliquez sur le bloc de glace, qui n'est rien d'autre qu'un atelier » ; élément suivant de la même série (480511), dessin unique ; l'autre élément de la carte (480491) est un sac de quête posé sur deux cartes"
+   ]
+  },
+  "99617026:482551": {
+   "tipo": -1,
+   "habilidades": [
+    236
+   ],
+   "fuente": "guides + client (D1b-42) : position donnée par le guide de la quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 292,
+   "dessin": 41763,
+   "preuves": [
+    "guide « Art gastronomique » : « récupérer une patte de Wabbit grillée en [28,-12] : faites-y griller une patte de Wabbit » ; seul élément libre de la carte, dessin unique"
+   ]
+  },
+  "217061380:522270": {
+   "tipo": -1,
+   "habilidades": [
+    295
+   ],
+   "fuente": "guides + client (D1b-42) : position donnée par le guide de la quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 291,
+   "dessin": 3286,
+   "preuves": [
+    "guide « Du repos mais pas trop » : atelier des mineurs de Bonta en [-28,-55], « montez à l'étage », « l'atelier à côté du livre recensant les ouvriers » (livre case 262) ; 217061380 = l'étage (escalier 521487) ; même dessin que l'atelier d'Isidor Fèvre (480501)"
+   ]
+  },
+  "204998402:518601": {
+   "tipo": -1,
+   "habilidades": [
+    385
+   ],
+   "fuente": "guides + client (D1b-42) : position donnée par le guide de la quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 205,
+   "dessin": 302828,
+   "preuves": [
+    "guide « La voix de la soif » : « la distillerie en [20,-25], cliquez sur le distillateur dans le coin haut de la map » ; seul élément non ressource de la carte, case 205 (haut) ; ce dessin sert de passage sur une autre carte, mais cet élément n'est un passage nulle part"
+   ]
+  },
+  "205520902:519863": {
+   "tipo": -1,
+   "habilidades": [
+    387
+   ],
+   "fuente": "guides + client (D1b-42) : position donnée par le guide de la quête + seul élément de la carte qu'aucune donnée n'explique",
+   "case": 328,
+   "dessin": 47555,
+   "preuves": [
+    "objectif de quête du client (D1b-69, carte 205520902) + guide « Gokwa, voie du bâton » : « allez en [24,-29] pour utiliser l'établi en bois » ; l'autre élément libre (519671, dessin 5912) déborde sur deux cartes et revient sur 14 : grand décor, pas un établi"
+   ]
+  },
+  "88088322:517686": {
+   "tipo": 311,
+   "habilidades": [
+    378
+   ],
+   "fuente": "client (D1b-42) : 5e atelier de fortune de la quête 2108, élément 517686 de la série 517686-517690 dont les 4 autres sont les ateliers de fortune posés par D1b-69",
+   "case": 330,
+   "dessin": 7400,
+   "preuves": [
+    "objectif 15648 de la quête 2108 (carte 88088322, D1b-69) ; les 4 autres ateliers de cette quête sont 517687, 517688, 517689, 517690"
+   ]
+  },
+  "14421249:455978": {
+   "tipo": 103,
+   "habilidades": [
+    151
+   ],
+   "fuente": "client + guides (D1b-103) : indice du client « Atelier des fées d'artifice » sur cette carte, seul élément de la carte qu'aucune donnée n'explique, type du client « Établi Pyrotechnique » (103)",
+   "case": 426,
+   "dessin": 9790,
+   "preuves": [
+    "indice 3788 du client (catégorie ateliers) : « Atelier des fées d'artifice », carte 14421249 [-13,-20], Village des Brigandins (sous-zone 76)",
+    "guides « Qui nous protège du protecteur ? » et « L'éternelle moisson » : « l'établi Pyrotechnique à côté de Fedar » (Fedar Tifis en [-13,-20]), village des Brigandins",
+    "recherche web : les fées d'artifice se font à l'établi pyrotechnique du village des Brigandins (compétence « Invoquer une fée », sans métier)",
+    "dessin 9790 unique dans tout le monde"
+   ]
+  },
+  "81789952:538399": {
+   "tipo": -1,
+   "habilidades": [
+    421
+   ],
+   "fuente": "guides + client (D1b-103) : établi de Peltifera « juste à côté d'elle » (Peltifera posée sur cette carte, quête 2514), seul élément de la carte qu'aucune donnée n'explique",
+   "case": 310,
+   "dessin": 48650,
+   "preuves": [
+    "guides « Gladiateur dans l'âme » et « Les âmes du Kolizéum » : Peltifera en [-13,-29] (Kolizéum), « fabriquer une Pierre d'âme spéciale grâce à son établi qui se trouve juste à côté d'elle (vous devez avoir la quête en cours) »",
+    "Peltifera (PNJ 3816) posée case 370 de la carte 81789952 (npc_spawns_derived : quête 2514) ; l'élément est case 310",
+    "même dessin (48650) que l'établi de l'avant-poste du Xélorium : un dessin d'établi"
+   ]
+  },
+  "128452097:485495": {
+   "tipo": 236,
+   "habilidades": [
+    275
+   ],
+   "fuente": "guides + client (D1b-103) : « Pupitre » de la salle centrale de la Malle aux Trésors [-25,-36] (indice du client « Malle aux Trésors » sur cette carte), la table de planification étant à sa gauche ; type du client « Pupitre » (236)",
+   "case": 398,
+   "dessin": 46684,
+   "preuves": [
+    "guides des avis de recherche (Ali Grothor, Dremoan…) : « assembler la carte du recherché dans la Malle aux Trésors en [-25,-36] à l'aide du Pupitre présent dans la pièce » ; « cliquer sur le Pupitre et craft la carte (aucun métier ni prérequis) »",
+    "recherche web : la Table de planification est juste à gauche du Pupitre ; les deux du côté gauche de la salle",
+    "carte 128452097 : 3 éléments libres ; 485497 (case 340, x≈4) et 485495 (case 398, x≈6) se suivent (dessins 46683/46684 créés ensemble) : la table à gauche (485497), le pupitre à droite (485495) ; 484993 est seul à droite de la salle"
+   ]
+  },
+  "196215816:517223": {
+   "tipo": 323,
+   "habilidades": [
+    372
+   ],
+   "fuente": "guides + client (D1b-103) : « Atelier de Nafd » au fond de sa maison [3,6] (Nafd posé sur cette carte, quête 2074), type du client « Atelier de Nafd » (323)",
+   "case": 306,
+   "dessin": 46440,
+   "preuves": [
+    "guides « Les familiers et montiliers », « Question d'évolution » : « l'atelier au fond de la pièce » de la maison de Nafd en [3,6] fabrique le Reflet de Bébémoth, le Cristal temporel, l'Œuf inerte… ; « le livre sur la gauche de la pièce »",
+    "Nafd (PNJ 4896) posé sur la carte 196215816 (quête 2074) ; 2 éléments libres : 517225 (case 269, à gauche, dessin 44143 qu'on retrouve dans 3 autres maisons : le livre) et 517223 (case 306, dessin unique : l'atelier)",
+    "recherche web : objets d'amélioration fabriqués à l'atelier de Nafd, compétence « Confectionner une amélioration »"
+   ]
+  },
+  "207618060:520109": {
+   "tipo": 346,
+   "habilidades": [
+    384
+   ],
+   "fuente": "guides + client (D1b-103) : « Forge de Katana » à l'étage de l'atelier des forgerons de Terrdala [24,-22], derrière Anatakwa (posé sur cette carte d'après les captures), type du client « Forge de Katana » (346)",
+   "case": 325,
+   "dessin": 302984,
+   "preuves": [
+    "guides « Yonkwa, voie du sabre » et voies des armes de Pandala : « l'atelier des forgerons de Terrdala en [24,-22] et utiliser la Forge de Katana qui se trouve à l'étage »",
+    "Anatakwa (PNJ 5607) case 345 de la carte 207618060 (npcs_reales, captures) ; seul élément libre non générique, case 325, dessin unique"
+   ]
+  },
+  "88083220:532236": {
+   "tipo": -1,
+   "habilidades": [
+    415
+   ],
+   "fuente": "guides + client (D1b-103) : atelier « Fabriquer une Idole » de la Huppermage des idoles en [6,3], à l'extérieur près de l'église ; seul élément libre de la carte extérieure",
+   "case": 238,
+   "dessin": 49573,
+   "preuves": [
+    "guides « Si loin, si proches », « La bénédiction de Viti »… : « utiliser l'atelier spécial prévu à cet effet en [6,3] « Fabriquer une Idole » »",
+    "recherche web : l'atelier est dehors, sur la carte de l'église, pas à l'intérieur",
+    "carte 88083220 [6,3] extérieure : 1 seul élément libre (532236) ; posé sur la carte [6,3] que donnent les guides (le même élément est aussi vu au bord de la carte voisine [5,3])"
+   ]
+  },
+  "145228299:486769": {
+   "tipo": 252,
+   "habilidades": [
+    278,
+    279,
+    280,
+    282,
+    283,
+    284
+   ],
+   "fuente": "guides + client + écran (D1b-103) : atelier « au fond de l'avant-poste » du Xélorium (Chemins d'hier [1,6]) où se font les montres, la savonnette géante et les explosifs temporels ; seul élément libre de la carte, établi vu à l'écran ; type du client « Atelier des Voyageurs » (252)",
+   "case": 312,
+   "dessin": 48650,
+   "preuves": [
+    "guides « Énergie renouvelable » (montres), « L'étendue gödelique » (savonnette : « Allez au fond de l'avant-poste pour fabriquer la savonnette », « cliquez sur l'atelier »), « Moments d'égarement » (« Au fond de l'avant-poste, un atelier vous permettra de crafter des explosifs »)",
+    "indice du client « Avant-poste des Voyageurs » carte 145098752 [1,6] (sous-zone 836) ; cartes de l'avant-poste à [1,6] : 145228295 (portail et dalles au sol, pas d'établi à l'écran) et 145228299 (grotte du fond, un établi à outils à l'écran : essais/carte-145228299-xelorium.png)",
+    "même dessin (48650) que l'établi de Peltifera au Kolizéum : un dessin d'établi",
+    "recherche web : savonnette et les 4 explosifs au même atelier du fond de l'avant-poste ; l'officiel ne propose qu'un explosif tiré au hasard à la fois (non reproduit : les 4 sont offerts)"
+   ]
+  },
+  "192940036:515663": {
+   "tipo": -1,
+   "habilidades": [
+    333
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 347,
+   "dessin": 32736,
+   "preuves": [
+    "compétence 333 (Utiliser l'atelier du Mage Ax) : quête 327"
+   ]
+  },
+  "192940036:515664": {
+   "tipo": -1,
+   "habilidades": [
+    333
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 340,
+   "dessin": 4717,
+   "preuves": [
+    "compétence 333 (Utiliser l'atelier du Mage Ax) : quête 327"
+   ]
+  },
+  "168559616:508323": {
+   "tipo": -1,
+   "habilidades": [
+    346
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 324,
+   "dessin": 53528,
+   "preuves": [
+    "compétence 346 (Atelier Indicible) : quête 1751"
+   ]
+  },
+  "99091969:474822": {
+   "tipo": -1,
+   "habilidades": [
+    381
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 399,
+   "dessin": 37690,
+   "preuves": [
+    "compétence 381 (Restaurer un livre) : quête 2115"
+   ]
+  },
+  "99091969:507900": {
+   "tipo": -1,
+   "habilidades": [
+    381
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 370,
+   "dessin": 32839,
+   "preuves": [
+    "compétence 381 (Restaurer un livre) : quête 2115"
+   ]
+  },
+  "201852417:517994": {
+   "tipo": -1,
+   "habilidades": [
+    382
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : l'objectif n'a pas de carte ; carte où le Tissu raccommodé se remet (objectif 15887, PNJ 5357), seul élément de la carte",
+   "case": 490,
+   "dessin": 57313,
+   "preuves": [
+    "compétence 382 (Remendar un tejido) : quête 2118"
+   ]
+  },
+  "211295234:520706": {
+   "tipo": -1,
+   "habilidades": [
+    390
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 339,
+   "dessin": 303539,
+   "preuves": [
+    "compétence 390 (Brasser de la bière forte) : quête 2200"
+   ]
+  },
+  "211295234:520707": {
+   "tipo": -1,
+   "habilidades": [
+    390
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 283,
+   "dessin": 303544,
+   "preuves": [
+    "compétence 390 (Brasser de la bière forte) : quête 2200"
+   ]
+  },
+  "163055618:502520": {
+   "tipo": -1,
+   "habilidades": [
+    399
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 286,
+   "dessin": 14609,
+   "preuves": [
+    "compétence 399 (Créer une rune d'harmonie) : quête 2423"
+   ]
+  },
+  "163055618:502521": {
+   "tipo": -1,
+   "habilidades": [
+    399
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 344,
+   "dessin": 14607,
+   "preuves": [
+    "compétence 399 (Créer une rune d'harmonie) : quête 2423"
+   ]
+  },
+  "163055618:502522": {
+   "tipo": -1,
+   "habilidades": [
+    399
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 394,
+   "dessin": 14608,
+   "preuves": [
+    "compétence 399 (Créer une rune d'harmonie) : quête 2423"
+   ]
+  },
+  "163055618:502523": {
+   "tipo": -1,
+   "habilidades": [
+    399
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 438,
+   "dessin": 14606,
+   "preuves": [
+    "compétence 399 (Créer une rune d'harmonie) : quête 2423"
+   ]
+  },
+  "163055618:502536": {
+   "tipo": -1,
+   "habilidades": [
+    399
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 326,
+   "dessin": 50987,
+   "preuves": [
+    "compétence 399 (Créer une rune d'harmonie) : quête 2423"
+   ]
+  },
+  "224790533:529540": {
+   "tipo": -1,
+   "habilidades": [
+    413
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 300,
+   "dessin": 71180,
+   "preuves": [
+    "compétence 413 (Tresser une corde) : quête 2482"
+   ]
+  },
+  "224790533:538608": {
+   "tipo": -1,
+   "habilidades": [
+    413
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 351,
+   "dessin": 809477,
+   "preuves": [
+    "compétence 413 (Tresser une corde) : quête 2482"
+   ]
+  },
+  "200803328:517491": {
+   "tipo": -1,
+   "habilidades": [
+    419
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 162,
+   "dessin": 301571,
+   "preuves": [
+    "compétence 419 (Assembler l'analyseur onirique) : quête 2498"
+   ]
+  },
+  "200803328:517494": {
+   "tipo": -1,
+   "habilidades": [
+    419
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 485,
+   "dessin": 301588,
+   "preuves": [
+    "compétence 419 (Assembler l'analyseur onirique) : quête 2498"
+   ]
+  },
+  "200803328:517497": {
+   "tipo": -1,
+   "habilidades": [
+    419
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 123,
+   "dessin": 301577,
+   "preuves": [
+    "compétence 419 (Assembler l'analyseur onirique) : quête 2498"
+   ]
+  },
+  "200803328:517681": {
+   "tipo": -1,
+   "habilidades": [
+    419
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 144,
+   "dessin": 301570,
+   "preuves": [
+    "compétence 419 (Assembler l'analyseur onirique) : quête 2498"
+   ]
+  },
+  "200803328:535726": {
+   "tipo": -1,
+   "habilidades": [
+    419
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 145,
+   "dessin": 403039,
+   "preuves": [
+    "compétence 419 (Assembler l'analyseur onirique) : quête 2498"
+   ]
+  },
+  "234619137:539169": {
+   "tipo": -1,
+   "habilidades": [
+    432
+   ],
+   "fuente": "supposée (D1b-235 lot 16) : carte de l'objectif de quête, élément sans autre usage connu ; plusieurs candidats, tous posés",
+   "case": 414,
+   "dessin": 84667,
+   "preuves": [
+    "compétence 432 (Cuisiner une recette du chasseur-mangeur) : quête 2528"
+   ]
+  }
+ },
+ "competences": {
+  "22": {
+   "nom": "Pelar",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "110": {
+   "nom": "Utilizar banco de trabajo",
+   "recettes": 2,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "206": {
+   "nom": "Preparar el aceite de hígado",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Carte connue par le client (objectif de quête, voir « candidats ») mais 4 éléments possibles : rien n'est posé sans preuve (D1b-69). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "207": {
+   "nom": "Fabricar un juguete",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "290": {
+   "nom": "Elabora una pócima de transparencia",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "329": {
+   "nom": "Forjar un rascador con Mulic Bere",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "330": {
+   "nom": "Esculpir un rascador con Mulic Bere",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "331": {
+   "nom": "Crear un rascador con Mulic Bere",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "334": {
+   "nom": "Forjar un knut con Mulic Bere",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "335": {
+   "nom": "Esculpir un knut con Mulic Bere",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "336": {
+   "nom": "Crear un knut con Mulic Bere",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "417": {
+   "nom": "Forjar el menologium",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Carte connue par le client (objectif de quête, voir « candidats ») mais 4 éléments possibles : rien n'est posé sans preuve (D1b-69). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "429": {
+   "nom": "Fabricar una placa aislante",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "430": {
+   "nom": "Preparar un adobo",
+   "recettes": 1,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Aucune donnée du client ne dit où il est (objectifs de quête, textes, cartes : D1b-69 ; ancienne base, base 3.7, guides : D1a-34, D1b-65). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  },
+  "431": {
+   "nom": "Fabricar un utensilio de caza rhoarim",
+   "recettes": 3,
+   "groupe": "quête (une ou deux recettes)",
+   "raison": "Carte connue par le client (objectif de quête, voir « candidats ») mais 2 éléments possibles : rien n'est posé sans preuve (D1b-69). Le placer = une ligne dans « etablis », puis le retirer d'ici."
+  }
+ },
+ "candidats": {
+  "206": {
+   "nom": "Préparer de l'huile de foie",
+   "cartes": {
+    "85986816": [
+     "élément 465414 (case 310, dessin 34673)",
+     "élément 465446 (case 498, dessin 34668)",
+     "élément 465744 (case 242, dessin 34674)",
+     "élément 465746 (case 396, dessin 34674)"
+    ]
+   },
+   "preuves": [
+    "objectif 5357 de la quête 879 : « Essayer les machines dans l'atelier de Nicolas Nowel avant de préparer de l'Huile de foie de poisson pané », carte 85986816"
+   ]
+  },
+  "417": {
+   "nom": "Forger le Ménologium",
+   "cartes": {
+    "183763982": [
+     "élément 511638 (case 173, dessin 32730)",
+     "élément 511865 (case 426, dessin 29641)",
+     "élément 517209 (case 242, dessin 31849)",
+     "élément 517376 (case 309, dessin 62036)"
+    ]
+   },
+   "preuves": [
+    "objectif 18967 de la quête 2488 : « Reforger le Ménologium dans l'Horloge de Xélor et parler à Maïmane », carte 183763982"
+   ]
+  },
+  "431": {
+   "nom": "Fabriquer un outil de chasse Rhoarim",
+   "cartes": {
+    "235537153": [
+     "élément 539095 (case 132, dessin 83694)",
+     "élément 539117 (case 254, dessin 83695)"
+    ]
+   },
+   "preuves": [
+    "objectif 19382 de la quête 2525 : « Fabriquer 1 × objet 31609 », carte 235537153",
+    "objectif 19383 de la quête 2525 : « Fabriquer 1 × objet 31610 », carte 235537153",
+    "objectif 19384 de la quête 2525 : « Fabriquer 1 × objet 31611 », carte 235537153"
+   ]
+  }
+ },
+ "non_fabricables": {
+  "348": {
+   "nom": "Rédiger une caution",
+   "recettes": 17,
+   "raison": "Cautions de dragodindes : recettes retirées par l'officiel en 3.5 (plus fabricables), objets supprimés en 3.7 ; absentes de la base de référence 3.7.4.4 (objets 18128-18144).",
+   "source": "recherche web (forum officiel « impossible craft caution sauvage », notes de la mise à jour 3.7) + base de référence locale 3.7 : aucun des 17 objets n'y figure"
+  }
+ }
+}

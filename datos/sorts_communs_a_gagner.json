@@ -1,0 +1,28 @@
+{
+  "_comment": [
+    "Les sorts communs qui se GAGNENT, comme à l'officiel (étape D1b-244, décision DV.190) : ni donnés d'office ni retirés.",
+    "base = le sort de base de la paire ; une fois gagné (clé « sort appris » de D1a-53, base ou variante), la paire entière",
+    "rejoint le personnage, la variante s'ouvrant à son niveau. Une paire absente de ce fichier et de sorts_communs_retires.json",
+    "reste donnée à tous (Libération, Maîtrise des Invocations). Une paire ne va ici que si son obtention est branchée.",
+    "Obtention : sorts_apprenables.json (PNJ), sorts_communs_elements.json (élément cliquable), parchemin (effet 604).",
+    "garder_aux_existants (étape D1b-261d, DV.201) : à mettre à true sur une paire jusque-là donnée à tous (Libération 368,",
+    "Maîtrise des Invocations 18646) le jour où elle passe ici : au démarrage suivant, chaque personnage déjà créé reçoit",
+    "une fois sa ligne « sort appris » (noté sorts-gardes-<base> dans AstresangMigrations) ; les nouveaux devront la gagner.",
+    "Pas encore ici : Libération (officiel : 2 000 pépites ou 500 roses des sables selon les sources, voir le bilan de",
+    "D1b-261d). Maîtrise des Invocations : ici depuis l'étape D1b-235 (DV.210), épreuve de Marissa (PNJ 7584, monstre 8021),",
+    "datos/epreuve_maitrise_invocations.json.",
+    "Redémarrer le serveur après un changement."
+  ],
+  "a_gagner": [
+    { "base": 364, "nom": "Boomerang Perfide", "obtention": "Diamantine, sortie du Repaire de Skeunk (donjon 46), contre 10 boomerangs de chacun des 4 Koalak (8064, 8075, 8076, 8077)" },
+    { "base": 366, "nom": "Marteau de Moon", "obtention": "Moon, sortie de l'Arbre de Moon (donjon 92)" },
+    { "base": 24011, "nom": "Mantiscroc", "obtention": "crâne de la sortie du Cimetière des Mastodontes (donjon 100) : parchemin 27415" },
+    { "base": 24015, "nom": "Kannibulle", "obtention": "urne de la sortie du Village Kanniboul (donjon 27) : parchemin 27416" },
+    { "base": 369, "nom": "Foudroiement de Grunob", "obtention": "table du laboratoire secret de l'Akadémie des Gobs (salle 1, armoire) : parchemin 720" },
+    { "base": 367, "nom": "Cawotte Savouweuse", "obtention": "Wob [22,-7] contre 100 cawottes (objet 361)" },
+    { "base": 370, "nom": "Invocation de l'Arakne", "obtention": "parchemin 721, butin de la Gardienne des égouts (monstre 450)" },
+    { "base": 373, "nom": "Invocation de Chaferfu", "obtention": "Chaferfu, sortie du Donjon des Squelettes (donjon 47)" },
+    { "base": 18646, "nom": "Maîtrise des Invocations", "garder_aux_existants": true,
+      "obtention": "étape D1b-235 (DV.210) : Abrazolargo Sixgarras [2,-15] -> Îlot sacré ; duel contre Marissa (PNJ 7584, monstre 8021) avec les deux sorts de l'épreuve (30851, 30852) ; le Pentacle de contrôle (24053) tombé, la stèle 520751 apprend le sort ; datos/epreuve_maitrise_invocations.json" }
+  ]
+}

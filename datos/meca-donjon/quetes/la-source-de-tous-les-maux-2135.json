@@ -1,0 +1,242 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2135,
+    "nom": "La source de tous les maux",
+    "niveau": 50
+  },
+  "sources": {
+    "G1": {
+      "titre": "La source de tous les maux (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/la-source-de-tous-les-maux.md",
+      "url": "https://www.dofuspourlesnoobs.com/la-source-de-tous-les-maux.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6127,
+      "nom": "Gargotier kanniboul",
+      "role": "monstre",
+      "pv": [
+        930,
+        1100,
+        1600,
+        2200,
+        2800,
+        3400,
+        4200,
+        4900
+      ],
+      "sorts": [
+        6093,
+        6094,
+        6095
+      ]
+    },
+    {
+      "id": 6126,
+      "nom": "Fricasseur kanniboul",
+      "role": "monstre",
+      "pv": [
+        930,
+        1100,
+        1600,
+        2200,
+        2800,
+        3400,
+        4200,
+        4900
+      ],
+      "sorts": [
+        6081,
+        6083
+      ]
+    },
+    {
+      "id": 6125,
+      "nom": "Marmiton kanniboul",
+      "role": "monstre",
+      "pv": [
+        930,
+        1400,
+        1800,
+        2400,
+        3100,
+        3800,
+        4600,
+        5500
+      ],
+      "sorts": [
+        6096,
+        6097,
+        6098
+      ]
+    },
+    {
+      "id": 6128,
+      "nom": "Gâte-sauce kanniboul",
+      "role": "monstre",
+      "pv": [
+        930,
+        1100,
+        1600,
+        2200,
+        2800,
+        3400,
+        4200,
+        4900
+      ],
+      "sorts": [
+        6101,
+        6102
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "MAU-C1",
+      "nom": "Libérer Joullier des Kannibouls",
+      "etape": 2790,
+      "objectifs": [
+        16125
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 35
+          }
+        ],
+        "pnj": 5428,
+        "reponse": 51948,
+        "position": "[30,9]",
+        "carte": 156500483,
+        "detail": "Réponse chez Joullier 5428 ; également chez Marmiton 5465/51952 et Fricasseur 5466/51953."
+      },
+      "groupe": "seul",
+      "vagues": {
+        "tours": [
+          1,
+          4
+        ],
+        "taille": "3, puis 2 monstres",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6127,
+              6126,
+              6125
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 39
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6127,
+                "nom": "Gargotier kanniboul",
+                "nombre": 1
+              },
+              {
+                "monstre": 6126,
+                "nom": "Fricasseur kanniboul",
+                "nombre": 1
+              },
+              {
+                "monstre": 6125,
+                "nom": "Marmiton kanniboul",
+                "nombre": 1
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6127,
+              6128
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 40
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6127,
+                "nom": "Gargotier kanniboul",
+                "nombre": 1
+              },
+              {
+                "monstre": 6128,
+                "nom": "Gâte-sauce kanniboul",
+                "nombre": 1
+              }
+            ],
+            "tour": 4,
+            "dans_tours": 3
+          }
+        ],
+        "regles": [
+          {
+            "id": "MAU-C1-V1",
+            "porteur": null,
+            "nom": "Deux vagues",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Deux vagues, la seconde trois tours après la première.",
+            "parametres": {
+              "nombre_vagues": 2,
+              "intervalle_tours": 3,
+              "tours": [
+                1,
+                4
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 39
+              },
+              {
+                "source": "G1",
+                "ligne": 40
+              }
+            ]
+          }
+        ],
+        "nombre": 2
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 37
+        }
+      ],
+      "objectif_texte": "Convaincre les Kannibouls que la viande de Veilleur n'est pas bonne pour la santé"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "Vague 2 dans 3 tours",
+      "fiche": "Tours 1 et 4, délai relatif à la vague initiale",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Avance si vague vidée, placements et attribution textuelle des blocs de sorts aux monstres non précisés."
+    },
+    {
+      "quoi": "Le PNJ 5428 porte la réponse ; le guide ne nomme pas explicitement celui auquel on parle pour lancer le combat."
+    }
+  ]
+}

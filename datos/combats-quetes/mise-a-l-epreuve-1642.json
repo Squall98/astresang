@@ -1,0 +1,47 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1642,
+    "nom": "Mise à l'épreuve"
+  },
+  "monstres": [
+    {
+      "id": 4098,
+      "role": "monstre"
+    }
+  ],
+  "combats": [
+    {
+      "id": "MYN",
+      "etape": 2262,
+      "objectifs": [
+        9829
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 2894,
+        "reponse": 25092,
+        "carte": 153356292,
+        "dans_l_arbre": true
+      },
+      "rejoindre": "quete",
+      "source": "Étape D1b-127. Guide de la quête (base de référence 3.7) : Mynerve : « le test sera réussi si vous la battez » ; monstre 4098 et carte de l'objectif 9829.",
+      "vagues": {
+        "nombre": 1,
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "avec_boss": false,
+            "composition": [
+              {
+                "monstre": 4098,
+                "nombre": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

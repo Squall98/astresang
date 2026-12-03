@@ -1,0 +1,9 @@
+{
+  "_lisez_moi": "Relecture D1b-184 (point 5). Un objet qui débute une quête (effet 34) ne l'ouvre que si toute la condition de la quête est lue par le moteur des quêtes. Les termes ci-dessous, que le moteur ne lit pas, sont acceptés quand même, chacun avec sa raison. Les Sc d'événement (Halouine 967, Pwâk 945…) n'y sont pas : ils se jugent sur datos/evenements_du_jeu.json. Lot 13 (D1b-235, 1/12) : Sc=701, 702 et 703 ne sont pas des événements (comme on le croyait) mais les trois parts de Frigost (702 : 63 quêtes 550-693, 1317-1318, 2010-2019 ; 703 : 64 quêtes 1268-1339 ; 701 : 710, 711, 1316) ; les quêtes de PNJ qui les portent se donnent déjà (Quests.cs, « donnée sans vérifier »).",
+  "termes_acceptes": {
+    "PZ=1": "abonné : tout personnage l'est sur Astresang (même lecture que le butin, Managers/TirageButin.cs) ; quête 555, peluche 11133",
+    "Sc=701": "Frigost (3e part, quêtes 710, 711, 1316) : ouvert sur Astresang, comme pour les quêtes données par un PNJ (lot 13 D1b-235, supposé)",
+    "Sc=702": "Frigost (île, quêtes 550-693, 2010-2019) : ouvert sur Astresang ; peluches 603-611 (lot 13 D1b-235, supposé)",
+    "Sc=703": "Frigost (2e part, quêtes 1268-1339) : ouvert sur Astresang ; peluches 1299-1303 (lot 13 D1b-235, supposé)"
+  }
+}

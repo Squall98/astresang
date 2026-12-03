@@ -1,0 +1,212 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1943,
+    "nom": "Au-delà de la Côte",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Au-delà de la Côte (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/au-dela-de-la-cote.md",
+      "url": "https://www.dofuspourlesnoobs.com/au-dela-de-la-cote.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 5150,
+      "nom": "Renfort Steamer",
+      "role": "allie",
+      "pv": [
+        1800,
+        1800,
+        1800,
+        1800,
+        1800
+      ],
+      "sorts": [
+        8242,
+        8341,
+        8361,
+        10130,
+        10131
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "COT-C1",
+      "nom": "Horde de Submergés",
+      "etape": 2583,
+      "objectifs": [
+        13512
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 45
+          }
+        ],
+        "pnj": 4222,
+        "reponse": 35605,
+        "position": "[-49,-81]",
+        "carte": 186515970,
+        "detail": "Le guide permet de parler à l'un des renforts : 4222/35605 retenu comme possibilité ; autres couples vérifiés 4224/35608, 4225/35611, 4226/35614."
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [],
+        "taille": "8 monstres par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ],
+            "taille": "8 monstres"
+          },
+          {
+            "numero": 2,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ],
+            "taille": "8 monstres"
+          },
+          {
+            "numero": 3,
+            "pool": [],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ],
+            "taille": "8 monstres"
+          }
+        ],
+        "regles": [
+          {
+            "id": "COT-C1-V1",
+            "porteur": null,
+            "nom": "Trois vagues de huit",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "3 vagues de 8 monstres.",
+            "parametres": {
+              "nombre_vagues": 3,
+              "monstres_par_vague": 8
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ]
+          },
+          {
+            "id": "COT-C1-V2",
+            "porteur": null,
+            "nom": "Intervalle de trois tours",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Nouvelle vague tous les 3 tours ; calendrier absolu non donné.",
+            "parametres": {
+              "intervalle_tours": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 48
+              }
+            ]
+          },
+          {
+            "id": "COT-C1-V3",
+            "porteur": null,
+            "nom": "Renforts alliés",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Deux Renforts Steamer arrivent à la troisième vague.",
+            "parametres": {
+              "allies_arrivent_vague": 3
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 46
+              }
+            ]
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [
+        {
+          "id": "COT-C1-M1",
+          "porteur": null,
+          "nom": "Résurrection des ennemis",
+          "declencheur": {
+            "type": "mort"
+          },
+          "effet": "Chaque monstre mort peut être ressuscité par un autre.",
+          "parametres": {},
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 47
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 46
+        }
+      ],
+      "allies": [
+        {
+          "monstre": 5150,
+          "nom": "Renfort Steamer",
+          "nombre": 2,
+          "arrivee": "vague 3",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 46
+            }
+          ]
+        }
+      ],
+      "objectif_texte": "Vaincre la horde de Submergés"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Lancement parmi plusieurs renforts",
+      "donnees": "Réponse présente chez 4222, 4224, 4225 et 4226 ; un couple retenu dans lancement",
+      "accord": true
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Compositions individuelles des vagues non données : pools vides."
+    },
+    {
+      "quoi": "Calendrier absolu, avance si vague vidée, contrôle des alliés et placements non précisés."
+    }
+  ]
+}

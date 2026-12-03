@@ -1,0 +1,99 @@
+{
+  "_comment": [
+    "The authored layer for NPC placements. Nothing regenerates this file: it is the only one",
+    "a person edits by hand, and it wins over datos/npcs_reales.json, which a tool rewrites.",
+    "",
+    "One row per placement: map, npc AND cell. The cell identifies it because the same NPC can",
+    "stand several times on one map - 18 of them do. Moving one is a remove plus a new row.",
+    "",
+    "  { \"map\": 241438721, \"npc\": 1088, \"cell\": 260, \"orientation\": 3 }   place or re-face",
+    "  { \"map\": 241438721, \"npc\": 1088, \"cell\": 260 }                     place, keep facing",
+    "  { \"map\": 241438721, \"npc\": 1088, \"cell\": 260, \"remove\": true }    take that one out",
+    "",
+    "The last one is the reason this file exists at all: an NPC Ankama places and we do not want",
+    "has to be removable without editing the generated file it came from, because that file is",
+    "rewritten by tools/extraer_npcs_reales.py and the edit would vanish.",
+    "",
+    "Empty on purpose. Nothing here yet means the world is exactly what the captures measured.",
+    "",
+    "Draconiros was briefly written here before it turned out datos/npcs_reales.json already",
+    "carried him - map 238553348, cell 206, orientation 3. He was invisible because his room had",
+    "no way in, not because he was unplaced, and restating a measurement in the authored layer",
+    "would have hidden that."
+  ],
+  "spawns": [
+    { "map": 190055682, "npc": 7584, "cell": 300, "orientation": 1, "why": "Étape D1b-235 (DV.210). Marissa Domaseau sur l'Îlot sacré (guide « Obtenir le sort Maîtrise des Invocations »). Carte du client : 190055682 « Sacred Isle », nom 1113456 « Islote sagrado ». Case supposée : la case marchable la plus proche du centre (méthode de tools/derive_npc_spawns.py), la stèle étant en 231." },
+    { "map": 95685125, "npc": 7658, "cell": 312, "orientation": 1, "why": "D1b-180. Milice du Château d'Amakna. Salle et case supposées." },
+    { "map": 95685127, "npc": 1041, "cell": 312, "orientation": 1, "why": "D1b-180. Modèle de Morrie proposant le camp minoritaire. Salle et case supposées." },
+    { "map": 217319426, "npc": 184, "cell": 300, "orientation": 1, "why": "D1b-180. Tarche, carte de l'objectif 1480 dans QuestData. Case supposée." },
+    { "map": 153357316, "npc": 2909, "cell": 300, "orientation": 1 },
+    { "map": 153879809, "npc": 2904, "cell": 300, "orientation": 1 },
+    { "map": 153879040, "npc": 2908, "cell": 286, "orientation": 1 },
+    {
+      "map": 72221696,
+      "npc": 784,
+      "cell": 300,
+      "orientation": 1
+    },
+    {
+      "map": 117965057,
+      "npc": 2175,
+      "cell": 300,
+      "orientation": 1
+    },
+    {
+      "map": 66192641,
+      "npc": 795,
+      "cell": 300,
+      "orientation": 1
+    },
+    {
+      "map": 66060545,
+      "npc": 795,
+      "cell": 300,
+      "orientation": 1
+    },
+    {
+      "map": 64754688,
+      "npc": 5817,
+      "cell": 246,
+      "orientation": 1
+    },
+    {
+      "map": 207618062,
+      "npc": 5716,
+      "cell": 441,
+      "orientation": 1
+    },
+    { "map": 205260802, "npc": 5733, "cell": 300, "orientation": 1 },
+    { "map": 221250562, "npc": 2217, "cell": 299, "orientation": 1 },
+    { "map": 225313792, "npc": 6848, "cell": 300, "orientation": 1 },
+    { "map": 140641537, "npc": 2636, "cell": 357, "orientation": 1 },
+    { "map": 175637504, "npc": 3686, "cell": 300, "orientation": 1 },
+    { "map": 179831808, "npc": 3962, "cell": 298, "orientation": 1 },
+    { "map": 183108098, "npc": 4188, "cell": 301, "orientation": 1 },
+    { "map": 197918722, "npc": 4976, "cell": 300, "orientation": 1 },
+    { "map": 201851392, "npc": 5363, "cell": 300, "orientation": 1 },
+    { "map": 201591809, "npc": 5325, "cell": 300, "orientation": 1 },
+    { "map": 214961664, "npc": 6214, "cell": 301, "orientation": 1 },
+    { "map": 219939328, "npc": 6381, "cell": 300, "orientation": 1 },
+    { "map": 224660233, "npc": 6929, "cell": 299, "orientation": 1 },
+    { "map": 153880835, "npc": 4398, "cell": 300, "orientation": 1, "why": "D1b-132 : le Portail vers Astrub, seule sortie à pied d'Incarnam. Case et sens de la base Giny 2.68 (npc_spawns 9975), source secondaire ; apparence 4892 du client." },
+    { "map": 188219392, "npc": 4209, "cell": 316, "orientation": 1, "why": "D1b-92 : Déesse Féca, objectif 13490 de « La colère des dieux » (1938), carte du catalogue ; le guide la fait apparaître près de la Prêtresse de Féca (4207, case 314). Case devinée, à côté." },
+    { "map": 99746819, "npc": 146, "cell": 303, "orientation": 1, "why": "D1b-244 : Wob, sort commun Cawotte Savouweuse contre 100 cawottes ; [22,-7], la carte sans issue au bout des salles à trous (106696200, 106695176, 116918282) d'après le graphe du client. Carte et case supposées (case marchable la plus proche du centre)." },
+    { "map": 107486208, "npc": 763, "cell": 302, "orientation": 1, "why": "D1b-244 : Diamantine, salle de sortie du Repaire de Skeunk (MapTemplates « Salida »), où l'officiel apprend le Boomerang Perfide ; Émeraude (762) y est déjà, case 300. Case supposée, à deux cases d'elle." },
+    { "map": 238683394, "npc": 8000, "cell": 312, "orientation": 1, "why": "D1b-284 : Gobribe, marchand du Marché onirique (carte à gauche du puits des Songes, 238683394) ; vend Reflets oniriques et Fragments de prysmaradite contre des Bribes de rêve (devblog du Puits des Songes infinis, partie 2). Case supposée (marchable, au milieu)." },
+    { "map": 68420098, "npc": 1452, "cell": 313, "orientation": 1, "why": "D1b-272 : capitaine Jeanne Heuway, départ pour Vulkania au port de Madrestam [8,-5] (la carte où le retour officiel du port de Vulkania, élément 538599, dépose le joueur, case 299). Case supposée, à côté de l'arrivée." },
+    { "map": 154010371, "npc": 5172, "cell": 301, "orientation": 1, "why": "D1b-235 (lot T) : Tiwaapi, donneur de repli de la quête 2103, en [-1,-3] Route des âmes ; carte prouvée par guide simulation-de-tiwaapi.md (voir datos/quetes_donneurs_repli.json). Case supposée : la case marchable la plus proche du centre, en sautant les cases prises (méthode de tools/derive_npc_spawns.py)." },
+    { "map": 191106048, "npc": 5178, "cell": 382, "orientation": 1, "why": "D1b-235 (lot T) : Tiwotokar, donneur de repli de la quête 2104, en [6,-19] Cité d'Astrub ; carte prouvée par guide simulation-de-tiwotokar.md (voir datos/quetes_donneurs_repli.json). Case supposée : la case marchable la plus proche du centre, en sautant les cases prises (méthode de tools/derive_npc_spawns.py)." },
+    { "map": 217449476, "npc": 2960, "cell": 372, "orientation": 1, "why": "D1b-235 (lot 10, décision 1 de p/176) : Marchand de la Milice de Bonta, objectif 14962 de la quête 2075 (variante bonta), en [-32,-57] ; carte prouvée par guide rencontres-d-un-soir.md (coordonnées = MapPositions de 217449476), PNJ posé nulle part avant. Case supposée : la case marchable la plus proche du centre (méthode de tools/derive_npc_spawns.py)." },
+    { "map": 216663298, "npc": 2961, "cell": 371, "orientation": 1, "why": "D1b-235 (lot 10, décision 1 de p/176) : Marchand de la Milice de Brâkmar (sous-sol), objectif 14962 de la quête 2075 (variante brakmar), en [-25,33] ; carte prouvée par guide rencontres-d-un-soir.md (coordonnées = MapPositions de 216663298), PNJ posé nulle part avant. Case supposée : la case marchable la plus proche du centre (méthode de tools/derive_npc_spawns.py)." },
+    { "map": 153090, "npc": 925, "cell": 286, "orientation": 1, "why": "D1b-235 (lot 13) : Kradoc, donneur de la quête 232 « L'île des naufragés » sur l'île des Naufragés [-43,2] ; son arbre écrit (content/npcs/dialogues.json, carte 153090) attendait qu'il y soit posé, il ne l'était que sur 153621 et 95420420. Carte : catalogue (givers) et guide de l'arbre. Case supposée : la case marchable la plus proche du centre (méthode de tools/derive_npc_spawns.py)." },
+    { "map": 88212247, "npc": 5181, "cell": 330, "orientation": 1, "why": "D1b-235 (lot T) : Tiwagrum, donneur de repli de la quête 2105, en [0,0] Village d'Amakna ; carte prouvée par guide simulation-de-tiwagrum.md (voir datos/quetes_donneurs_repli.json). Case supposée : la case marchable la plus proche du centre, en sautant les cases prises (méthode de tools/derive_npc_spawns.py)." },
+    { "map": 54165815, "npc": 1300, "cell": 344, "orientation": 1, "why": "D1b-235 (lot 14) : Waldos FieldChester Potcobble, donneur déclaré de la quête 1286 sur 54165815 [-64,-55] (Lac gelé) dans les données du client (givers), posé seulement pendant la quête 583 (pnj_d_objectif) : personne n'offrait 1286. Case supposée : la case marchable la plus proche du centre, en sautant celle de 1273 (méthode de tools/derive_npc_spawns.py). Voir datos/quetes_donneurs_repli.json." },
+    { "map": 164103171, "npc": 979, "cell": 299, "orientation": 1, "why": "D1b-235 (lot 14) : l'Espion blessé (979), posé nulle part, lance la quête 311 en [-27,-31] (guide les-ordres-sont-ils-les-ordres.md) ; 164103171 est la carte de l'objectif 1162 « Parler à l'espion ». La quête n'a pas de donneur déclaré. Case supposée : la case marchable la plus proche du centre (méthode de tools/derive_npc_spawns.py). Voir datos/quetes_donneurs_repli.json." },
+    { "map": 107485184, "npc": 760, "cell": 288, "orientation": 1, "why": "Étape D1b-310. Skeunk dans la dernière salle de son repaire (« Skeunk's Hideout - Fifth Room », DungeonRooms 46 position 4) : on lui parle après l'avoir vaincu (succès 9056 « Haleine fraîche »). Supposé (web) ; case : la marchable la plus proche du centre (tools/derive_npc_spawns.py)." },
+    { "map": 129236992, "npc": 2356, "cell": 384, "orientation": 1, "why": "Étape D1b-310. Héraut d'Enutrof en [-5,-5] (Enutrosor, devant le palais du roi Nidas) : il conduit au dieu Enutrof (succès 1077). Supposé (web) ; carte extérieure en [-5,-5] de la sous-zone 820, case la plus proche du centre." },
+    { "map": 161351684, "npc": 3098, "cell": 356, "orientation": 1, "why": "Étape D1b-310. Héraut d'Ecaflip en [-3,-6] (Pierres de l'élévation, Ecaflipus) : il conduit au dieu Ecaflip (succès 1427). Supposé (web) ; case la plus proche du centre." }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+ "_lisez_moi": "Offres explicites pour les quêtes auparavant accessibles uniquement par une réponse sur une phrase partagée. Elles suivent le réglage quetes.toute_reponse_donne.",
+ "donneurs": [
+  {
+   "pnj": 2202,
+   "carte": 121897984,
+   "quetes": [
+    1446,
+    1447,
+    1448,
+    1449,
+    1450,
+    1451,
+    1452,
+    1453,
+    1454,
+    1455
+   ]
+  },
+  {
+   "pnj": 7641,
+   "carte": 234750978,
+   "quetes": [
+    2530
+   ]
+  },
+  {
+   "pnj": 6401,
+   "carte": 216530944,
+   "quetes": [
+    272,
+    273,
+    274
+   ]
+  },
+  {
+   "pnj": 1462,
+   "carte": 76416012,
+   "quetes": [
+    761
+   ]
+  },
+  {
+   "pnj": 1232,
+   "carte": 88082199,
+   "quetes": [
+    890
+   ]
+  },
+  {
+   "pnj": 7467,
+   "carte": 200807426,
+   "quetes": [
+    2501
+   ]
+  },
+  {
+   "pnj": 1416,
+   "carte": 66061314,
+   "quetes": [
+    853,
+    854,
+    855,
+    856
+   ]
+  },
+  {
+   "pnj": 814,
+   "carte": 88082711,
+   "quetes": [
+    154
+   ]
+  },
+  {
+   "pnj": 4803,
+   "carte": 196870144,
+   "quetes": [
+    2057
+   ]
+  },
+  {
+   "pnj": 897,
+   "carte": 95685121,
+   "quetes": [
+    891
+   ]
+  },
+  {
+   "pnj": 815,
+   "carte": 142086659,
+   "quetes": [
+    155
+   ]
+  },
+  {
+   "pnj": 1458,
+   "carte": 76288008,
+   "quetes": [
+    737,
+    738,
+    739,
+    740
+   ]
+  },
+  {
+   "pnj": 6453,
+   "carte": 217317382,
+   "quetes": [
+    1467
+   ]
+  },
+  {
+   "pnj": 817,
+   "carte": 172752904,
+   "quetes": [
+    156
+   ]
+  },
+  {
+   "pnj": 813,
+   "carte": 160697344,
+   "quetes": [
+    157
+   ]
+  },
+  {
+   "pnj": 1285,
+   "carte": 54176049,
+   "quetes": [
+    686
+   ]
+  },
+  {
+   "pnj": 1273,
+   "carte": 54165815,
+   "quetes": [
+    628,
+    629
+   ]
+  },
+  {
+   "pnj": 1357,
+   "carte": 54163796,
+   "quetes": [
+    688
+   ]
+  },
+  {
+   "pnj": 1365,
+   "carte": 54791183,
+   "quetes": [
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671
+   ]
+  },
+  {
+   "pnj": 1338,
+   "carte": 54170452,
+   "quetes": [
+    676
+   ]
+  },
+  {
+   "pnj": 1358,
+   "carte": 56890883,
+   "quetes": [
+    689
+   ]
+  },
+  {
+   "pnj": 5598,
+   "carte": 207624192,
+   "quetes": [
+    2179
+   ]
+  },
+  {
+   "pnj": 1385,
+   "carte": 54174027,
+   "quetes": [
+    623,
+    690
+   ]
+  },
+  {
+   "pnj": 1281,
+   "carte": 54171466,
+   "quetes": [
+    680
+   ]
+  },
+  {
+   "pnj": 1363,
+   "carte": 54159661,
+   "quetes": [
+    648
+   ]
+  },
+  {
+   "pnj": 1391,
+   "carte": 60036612,
+   "quetes": [
+    691
+   ]
+  },
+  {
+   "pnj": 1393,
+   "carte": 54164293,
+   "quetes": [
+    692
+   ]
+  },
+  {
+   "pnj": 1394,
+   "carte": 62129672,
+   "quetes": [
+    693
+   ]
+  },
+  {
+   "pnj": 53,
+   "carte": 88082705,
+   "quetes": [
+    245
+   ]
+  },
+  {
+   "pnj": 1999,
+   "carte": 108922368,
+   "quetes": [
+    1331
+   ]
+  },
+  {
+   "pnj": 807,
+   "carte": 188746241,
+   "quetes": [
+    147
+   ]
+  },
+  {
+   "pnj": 1452,
+   "carte": 76287498,
+   "quetes": [
+    724
+   ]
+  },
+  {
+   "pnj": 2897,
+   "carte": 153880835,
+   "quetes": [
+    1630
+   ]
+  },
+  {
+   "pnj": 1461,
+   "carte": 74973185,
+   "quetes": [
+    2059,
+    2066
+   ]
+  },
+  {
+   "pnj": 3674,
+   "carte": 174853124,
+   "quetes": [
+    1831
+   ]
+  },
+  {
+   "pnj": 1580,
+   "carte": 154131,
+   "quetes": [
+    1432
+   ],
+   "why": "client : la phrase d'étape 16366 de la quête est dans le dialogue d'Anne Ullaire (1580), qui donne déjà 2508, 2509, 2510 puis 910 (condition Qf=1432) ; 1432 demande Qf=2510 et se finit chez elle. Anne Ullaire est posée sur 154131 [-45,19]. Pas de guide. (D1b-235 lot T)"
+  },
+  {
+   "pnj": 1300,
+   "carte": 55836672,
+   "quetes": [
+    687
+   ],
+   "why": "guide porte-mansot-royal-treacutesor.md : on parle à Waldos FieldChester Potcobble en [-64,-55] (Lac gelé) qui lance la quête ; condition Qf=620, et Waldos (1300) est déjà le donneur de 620 sur 55836672 dans les données du client. Waldos n'est posé nulle part : il faut le faire apparaître sur cette carte. Posé par D1b-235 (lot T) sur cette carte, case supposée 426 (content/npcs/spawns.json).",
+   "source": "guide porte-mansot-royal-treacutesor.md"
+  },
+  {
+   "pnj": 5172,
+   "carte": 154010371,
+   "quetes": [
+    2103
+   ],
+   "why": "guide simulation-de-tiwaapi.md : la quête se lance en [-1,-3] à Incarnam auprès de Tiwaapi, réponse « Demander au Tiwabbit comment corriger son anomalie » ; cette réponse (48936/48011) est dans le dialogue de Tiwaapi 5172 ; carte 154010371 = [-1,-3] Route des âmes (aussi la carte de l'indicateur de la quête). 3 Tiwaapi (5172, 5175, 5176, une couleur chacun), aucun posé : 5172 a l'arbre complet. Posé par D1b-235 (lot T) sur cette carte, case supposée 301 (content/npcs/spawns.json).",
+   "source": "guide simulation-de-tiwaapi.md"
+  },
+  {
+   "pnj": 5178,
+   "carte": 191106048,
+   "quetes": [
+    2104
+   ],
+   "why": "guide simulation-de-tiwotokar.md : la quête se lance en [6,-19] auprès de Tiwotokar, réponse « Demander au Tiwabbit comment corriger son anomalie » ; présente chez Tiwotokar 5178 et 5179 (pas chez 5177) ; carte 191106048 = [6,-19] Cité d'Astrub (aussi la carte de l'indicateur). Aucun Tiwotokar posé. Posé par D1b-235 (lot T) sur cette carte, case supposée 382 (content/npcs/spawns.json).",
+   "source": "guide simulation-de-tiwotokar.md"
+  },
+  {
+   "pnj": 5181,
+   "carte": 88212247,
+   "quetes": [
+    2105
+   ],
+   "why": "guide simulation-de-tiwagrum.md : la quête se lance en [0,0] auprès de Tiwagrum, réponse « Demander au Tiwabbit comment corriger son anomalie » ; présente chez Tiwagrum 5181 et 5182 (pas chez 5180) ; carte 88212247 = [0,0] Village d'Amakna (aussi la carte de l'indicateur). Aucun Tiwagrum posé. Posé par D1b-235 (lot T) sur cette carte, case supposée 330 (content/npcs/spawns.json).",
+   "source": "guide simulation-de-tiwagrum.md"
+  },
+  {
+   "pnj": 1300,
+   "carte": 54165815,
+   "quetes": [
+    1286
+   ],
+   "why": "client : Waldos FieldChester Potcobble (1300) est le donneur déclaré de 1286 sur 54165815 (givers) ; il n'y était posé que pendant la quête 583. Posé par D1b-235 (lot 14), case supposée 344 (content/npcs/spawns.json).",
+   "source": "client"
+  },
+  {
+   "pnj": 979,
+   "carte": 164103171,
+   "quetes": [
+    311
+   ],
+   "why": "guide les-ordres-sont-ils-les-ordres.md : la quête se lance en [-27,-31] auprès de l'Espion blessé (979) ; la quête n'a pas de donneur déclaré dans le client. Posé par D1b-235 (lot 14), case supposée 299 (content/npcs/spawns.json).",
+   "source": "guide les-ordres-sont-ils-les-ordres.md"
+  }
+ ]
+}

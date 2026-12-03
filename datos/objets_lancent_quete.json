@@ -1,0 +1,7 @@
+{
+  "_lisez_moi": "Étape D1b-235 (DV.214) : objets dont le double-clic lance une quête sur l'officiel, sans effet 34 dans les données du client. Le serveur leur ajoute l'effet 34 (débute la quête), comme le kit de départ. Lu par Astresang/Objets/ObjetsLancentQuete.cs.",
+  "objets": [
+    { "objet": 17727, "quete": 1713, "why": "Carte Rongée : le client la décrit « double-clic pour l'utiliser », avec la condition Qc=1713 et aucun effet ; la quête 1713 n'a aucun donneur (lot T). Décision du responsable DV.214." },
+    { "objet": 18843, "quete": 1863, "why": "D1b-235 lot 17, supposée (web, guide de fans) : Champallucination (1863, aucun donneur) commence en mangeant la Poêlée Fongique dans la caverne des Fungus [-14,31] ; le client la décrit « double-clic pour l'utiliser » avec la condition Pm=181141508 (cette carte), sans effet 34. Même mécanisme que DV.214 ; à confirmer par le responsable." }
+  ]
+}

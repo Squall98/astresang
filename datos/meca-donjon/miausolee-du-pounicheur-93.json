@@ -1,0 +1,1101 @@
+{
+ "format": "meca-donjon/0.1",
+ "donjon": {
+  "id_donjon": 93,
+  "id_world_db": 93,
+  "nom": "Miausolée du Pounicheur",
+  "nom_world_db": "Miausoleo de Piojoporojo (es)",
+  "niveau": 110,
+  "boss": [
+   4278
+  ],
+  "type": "dimension_vagues",
+  "salles_world_db": [
+   {
+    "position": 0,
+    "map": 161743872
+   }
+  ]
+ },
+ "sources": {
+  "G1": {
+   "titre": "Miausolée du Pounicheur (DofusPourLesNoobs)",
+   "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/miausoleacutee-du-pounicheur.md",
+   "remarque": "Guide exporté localement ; images non exportées. Guide 3.7, serveur 3.6.10.11.",
+   "url": "https://www.dofuspourlesnoobs.com/miausoleacutee-du-pounicheur.html"
+  }
+ },
+ "monstres": [
+  {
+   "id": 4278,
+   "nom": "Pounicheur",
+   "role": "boss",
+   "pv": [
+    4400,
+    4800,
+    5400,
+    5800,
+    6200
+   ],
+   "sorts": [
+    6314,
+    6464
+   ],
+   "passifs": [
+    {
+     "sort": 6466,
+     "nom": "Piojiprole (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 4291,
+   "nom": "Pupuce",
+   "role": "monstre",
+   "pv": [
+    1800,
+    1900,
+    2000,
+    2000,
+    2100
+   ],
+   "sorts": [
+    6338,
+    6343
+   ],
+   "passifs": [
+    {
+     "sort": 6336,
+     "nom": "Pupulsion",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 4292,
+   "nom": "Morcac",
+   "role": "monstre",
+   "pv": [
+    1800,
+    1900,
+    2000,
+    2000,
+    2100
+   ],
+   "sorts": [
+    6344,
+    6345
+   ],
+   "passifs": [
+    {
+     "sort": 6346,
+     "nom": "Maladisérker (es)",
+     "source": "grades[].startingSpellId -> SpellLevels.Id"
+    }
+   ]
+  },
+  {
+   "id": 4293,
+   "nom": "Pikbul",
+   "role": "monstre",
+   "pv": [
+    1800,
+    1900,
+    2000,
+    2000,
+    2100
+   ],
+   "sorts": [
+    6347,
+    6348,
+    6350
+   ]
+  },
+  {
+   "id": 4294,
+   "nom": "Gériatique",
+   "role": "monstre",
+   "pv": [
+    1800,
+    1900,
+    2000,
+    2000,
+    2100
+   ],
+   "sorts": [
+    6359,
+    6372,
+    6495
+   ],
+   "ia": {
+    "type": "fuyarde",
+    "detail": "Le guide conseille de le tacler pour empêcher les attaques.",
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": 4295,
+   "nom": "Grath",
+   "role": "monstre",
+   "pv": [
+    1800,
+    1900,
+    2000,
+    2000,
+    2100
+   ],
+   "sorts": [
+    6374,
+    6377,
+    6379
+   ]
+  },
+  {
+   "id": 4279,
+   "nom": "Tipoune",
+   "role": "invocation",
+   "pv": [
+    4000,
+    4000,
+    4000,
+    4000,
+    4000
+   ],
+   "sorts": []
+  },
+  {
+   "id": 4280,
+   "nom": "Tipoude",
+   "role": "invocation",
+   "pv": [
+    4000,
+    4000,
+    4000,
+    4000,
+    4000
+   ],
+   "sorts": []
+  },
+  {
+   "id": 4281,
+   "nom": "Tipoutre",
+   "role": "invocation",
+   "pv": [
+    4000,
+    4000,
+    4000,
+    4000,
+    4000
+   ],
+   "sorts": []
+  }
+ ],
+ "mecaniques": [
+  {
+   "id": "POU-01",
+   "porteur": 4294,
+   "nom": "Nuée de tiques ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Nuée de tiques : Dégâts eau d'environ 130 en zone de cercle de taille 2, vol de 2 portée",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 38
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6359,
+     "nom": "Nuée de Tiques",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4294"
+    }
+   ]
+  },
+  {
+   "id": "POU-02",
+   "porteur": 4294,
+   "nom": "Ponction revitalisante ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Ponction revitalisante : Vol de vie air en ligne d'environ 100, sans ligne de vue. Possède une portée minimale",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 39
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6372,
+     "nom": "Ponction Revitalisante",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4294"
+    }
+   ]
+  },
+  {
+   "id": "POU-03",
+   "porteur": 4294,
+   "nom": "Parasitage ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Parasitage : Inflige un malus de 10% de résistance sans ligne de vue à portée infinie pour un tour. Au fur et à mesure du combat, le malus augmente jusqu’à une limite de 100%",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 40
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6495,
+     "nom": "Parasitage",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4294"
+    },
+    {
+     "sort": 6509,
+     "nom": "Parasitación (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6495, grade 1, déclencheur I, condition A"
+    }
+   ]
+  },
+  {
+   "id": "POU-04",
+   "porteur": 4295,
+   "nom": "Secouage ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Secouage : Dommages feu d'environ 150 au corps à corps et poussée de 4 cases",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 51
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6379,
+     "nom": "Secouage",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4295"
+    }
+   ]
+  },
+  {
+   "id": "POU-05",
+   "porteur": 4295,
+   "nom": "Démangeaisons ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Démangeaisons : Dommages Terre d'environ 150 au corps à corps, provoque une baisse de 50% aux dommage finaux (1 tour) à sa cible",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 52
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6377,
+     "nom": "Démangeaisons",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4295"
+    }
+   ]
+  },
+  {
+   "id": "POU-06",
+   "porteur": 4295,
+   "nom": "Saut de puce ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Saut de puce : Se téléporte à une portée maximale de 4PO et retire 2 PM autour de la case d’arrivée.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 53
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6374,
+     "nom": "Saut de Puce",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4295"
+    },
+    {
+     "sort": 6507,
+     "nom": "Salto de Pulga (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6374, grade 1, déclencheur I, condition C"
+    }
+   ]
+  },
+  {
+   "id": "POU-07",
+   "porteur": 4292,
+   "nom": "Roupetkifouette ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Roupetkifouette :  Dégâts terre à portée courte, d’environ 100-150. Donne également 15% érosion à la cible pour 1 tour. Sort monocible frappant jusqu'à 3PO maximum.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 63
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6345,
+     "nom": "Roupetkifouette",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4292"
+    }
+   ]
+  },
+  {
+   "id": "POU-08",
+   "porteur": 4292,
+   "nom": "Invasion parasitaire ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Invasion parasitaire : Inflige environ 100 à 150 Dégâts neutre en ligne uniquement et échange de place avec la cible. Portée très grande au moins 15PO.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 64
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6344,
+     "nom": "Invasion Parasitaire",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4292"
+    },
+    {
+     "sort": 6508,
+     "nom": "Invasión Parasitaria (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6344, grade 1, déclencheur I, condition A"
+    }
+   ]
+  },
+  {
+   "id": "POU-09",
+   "porteur": 4293,
+   "nom": "Déjection empoisonnée ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Déjection empoisonnée : Provoque un poison qui fait perdre 10 PV (feu) par Pa utilisé pour 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 73
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6350,
+     "nom": "Déjection Empoisonnée",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4293"
+    }
+   ]
+  },
+  {
+   "id": "POU-10",
+   "porteur": 4293,
+   "nom": "Infestation ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Infestation : Dégâts terre d’environ 200, avec lancé en diagonale. Grande portée, le lanceur s’attire vers la cible avec ce sort",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 74
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6348,
+     "nom": "Infestation",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4293"
+    }
+   ]
+  },
+  {
+   "id": "POU-11",
+   "porteur": 4293,
+   "nom": "Ectoparasite ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Ectoparasite : Donne à la cible -200 fuite et les états Pesanteur et indéplaçable. Lancé uniquement au corps à corps. Si le pikbul est attaqué depuis une case au Corps à corps, les dommages sont infligés à la personne sous l’état Ectoparasite.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 75
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6347,
+     "nom": "Ectoparasitose",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4293"
+    },
+    {
+     "sort": 6510,
+     "nom": "Ectoparasitosis (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6347, grade 1, déclencheur I, condition A"
+    }
+   ]
+  },
+  {
+   "id": "POU-12",
+   "porteur": 4291,
+   "nom": "Pupussucion ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pupussucion : Sort de dégâts air, d’environ 100 en ligne, à environ 5 PO qui vole 2 PM à la cible pour 1 tour.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 85
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6343,
+     "nom": "Pupussuccion",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4291"
+    }
+   ]
+  },
+  {
+   "id": "POU-13",
+   "porteur": 4291,
+   "nom": "Pupunition ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Pupunition : Sort de dégâts neutre au contact, environ du 150.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 86
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6338,
+     "nom": "Pupunition",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4291"
+    }
+   ]
+  },
+  {
+   "id": "POU-14",
+   "porteur": 4278,
+   "nom": "Poulvérisation ",
+   "declencheur": {
+    "type": "sort_lance"
+   },
+   "effet": "Poulvérisation : Inflige des dommages neutres à une case autour du Pounicheur. Repousse de 4 cases.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 103
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6464,
+     "nom": "Poulvérisation",
+     "certitude": "sûr",
+     "role": "sort actif du monstre 4278"
+    }
+   ]
+  },
+  {
+   "id": "POU-15",
+   "porteur": 4292,
+   "nom": "Morzerk",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Morzerk : État infini qui donne au monstre 50 puissance (Infini) par coup reçu.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 62
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6346,
+     "nom": "Maladisérker (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    }
+   ]
+  },
+  {
+   "id": "POU-16",
+   "porteur": 4291,
+   "nom": "Pupulsion",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Pupulsion : État infini qui Donne +100% critique (1 tour) à celui qui lui inflige des dégâts par coups portés (peut-être un bug ?).",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 84
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6336,
+     "nom": "Pupulsion",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 8684,
+     "nom": "Impulso Pulguítico (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6336, grade 1, déclencheur D, condition C"
+    }
+   ]
+  },
+  {
+   "id": "POU-17",
+   "porteur": 4278,
+   "nom": "Invocation des trois puces",
+   "declencheur": {
+    "type": "debut_combat"
+   },
+   "effet": "Au début du combat, le Pounicheur invoque trois puces invulnérables, chacune dans un état I, II ou III.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 99
+    },
+    {
+     "source": "G1",
+     "ligne": 106
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6466,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "passif de départ (startingSpellId)"
+    },
+    {
+     "sort": 6278,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6466, grade 1, déclencheur I, condition C"
+    },
+    {
+     "sort": 6281,
+     "nom": "Mutación de la Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,A,F4279"
+    },
+    {
+     "sort": 6282,
+     "nom": "Mutación de la Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,A,F4280"
+    },
+    {
+     "sort": 6283,
+     "nom": "Mutación de la Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,A,F4281"
+    }
+   ],
+   "parametres": {
+    "invocations": [
+     4279,
+     4280,
+     4281
+    ]
+   },
+   "etats": [
+    {
+     "id": 56,
+     "nom": "Invulnérable"
+    }
+   ]
+  },
+  {
+   "id": "POU-18",
+   "porteur": 4278,
+   "nom": "Mutation au début du tour du boss",
+   "declencheur": {
+    "type": "debut_tour_porteur",
+    "code_world_db": "TB"
+   },
+   "effet": "Au début de chaque tour du Pounicheur, les numéros des trois puces changent aléatoirement ; le boss possède les états des puces.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 101
+    },
+    {
+     "source": "G1",
+     "ligne": 106
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6278,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6466, grade 1, déclencheur I, condition C"
+    },
+    {
+     "sort": 6328,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,F4279"
+    },
+    {
+     "sort": 6326,
+     "nom": "Mutación de las Piojiproles (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,A"
+    },
+    {
+     "sort": 6327,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6326, grade 1, déclencheur I, condition a,A"
+    }
+   ]
+  },
+  {
+   "id": "POU-19",
+   "porteur": 4278,
+   "nom": "Mutation provoquée en mêlée",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "DM"
+   },
+   "effet": "Frapper une puce depuis une case adjacente incrémente son état (I -> II -> III -> I), décrémente celui des deux autres (I -> III -> II -> I) et repousse l'attaquant de 2 cases selon le guide.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    },
+    {
+     "source": "G1",
+     "ligne": 110
+    },
+    {
+     "source": "G1",
+     "ligne": 111
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6281,
+     "nom": "Mutación de la Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,A,F4279"
+    },
+    {
+     "sort": 6282,
+     "nom": "Mutación de la Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,A,F4280"
+    },
+    {
+     "sort": 6283,
+     "nom": "Mutación de la Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur I, condition a,A,F4281"
+    },
+    {
+     "sort": 6316,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6281, grade 1, déclencheur I, condition a,A,F4278"
+    },
+    {
+     "sort": 6321,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6316, grade 1, déclencheur I, condition a,A"
+    }
+   ],
+   "etats": [
+    {
+     "id": 334,
+     "nom": "Mutation I"
+    },
+    {
+     "id": 335,
+     "nom": "Mutation II"
+    },
+    {
+     "id": 336,
+     "nom": "Mutation III"
+    }
+   ]
+  },
+  {
+   "id": "POU-20",
+   "porteur": 4278,
+   "nom": "Renvoi tant que les états diffèrent",
+   "declencheur": {
+    "type": "subit_degats",
+    "code_world_db": "D"
+   },
+   "effet": "Si les trois puces n'ont pas toutes le même numéro, renvoie 200 % des dommages subis sur tous les personnages ; aligner leurs états supprime ce renvoi. Poisons non renvoyés ; pas de renvoi si le boss meurt sur une seule ligne de dégâts.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 104
+    },
+    {
+     "source": "G1",
+     "ligne": 107
+    },
+    {
+     "source": "G1",
+     "ligne": 125
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6314,
+     "nom": "Kissifrotsipik",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur D, condition a,A"
+    },
+    {
+     "sort": 6321,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6316, grade 1, déclencheur I, condition a,A"
+    }
+   ],
+   "etats": [
+    {
+     "id": 340,
+     "nom": "Poutrage"
+    }
+   ]
+  },
+  {
+   "id": "POU-21",
+   "porteur": 4278,
+   "nom": "Pourrification",
+   "declencheur": {
+    "type": "debut_tour_porteur",
+    "code_world_db": "EON339"
+   },
+   "effet": "Si les trois puces ont le même état au début du tour du boss, retire un tour d'effets à tous les alliés.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 101
+    }
+   ],
+   "world_db": [
+    {
+     "sort": 6327,
+     "nom": "Piojiprole (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6326, grade 1, déclencheur I, condition a,A"
+    },
+    {
+     "sort": 6465,
+     "nom": "Zurcapurga (es)",
+     "certitude": "sûr",
+     "role": "sous-sort de 6278, grade 1, déclencheur EON339, condition C"
+    }
+   ],
+   "etats": [
+    {
+     "id": 339,
+     "nom": "Pourrification"
+    }
+   ]
+  }
+ ],
+ "succes": [
+  {
+   "nom": "Sac à pupuces (spécial)",
+   "condition": "Chaque pupuce invoquée ne doit pas changer d'état plus d'une fois par tour global.",
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 121
+    },
+    {
+     "source": "G1",
+     "ligne": 123
+    }
+   ]
+  }
+ ],
+ "controles": [
+  {
+   "quoi": "Recul après frappe d'une puce",
+   "guide": "2 cases",
+   "donnees": "6281, 6282 et 6283 grade 2 : effet 5 diceNum=3 (3 cases)",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 107
+    }
+   ]
+  },
+  {
+   "quoi": "Noms des invocations",
+   "guide": "« Tipoune, Tipoune et Tipoude »",
+   "donnees": "6278 invoque 4279 Tipoune, 4280 Tipoude, 4281 Tipoutre (world.db)",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 99
+    }
+   ]
+  },
+  {
+   "quoi": "Pupulsion",
+   "guide": "+100 % critique à l'attaquant, 1 tour ; doute du guide sur un bug",
+   "donnees": "6336 sur D -> 8684 : effet 115 diceNum=100 durée 1 ; aussi effet 1163 diceNum=200 sur D (non décrit par le guide).",
+   "accord": false,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 84
+    }
+   ]
+  },
+  {
+   "quoi": "Renvoi",
+   "guide": "200 % ; formulation antérieure « presque le double »",
+   "donnees": "6314 effet 1123 diceNum=200 cible A,*e340 ; 6321 pose Poutrage quand le boss ne possède qu'un numéro.",
+   "accord": true,
+   "preuves": [
+    {
+     "source": "G1",
+     "ligne": 104
+    },
+    {
+     "source": "G1",
+     "ligne": 125
+    }
+   ]
+  },
+  {
+   "quoi": "PV",
+   "guide": "Pas de chiffre de PV dans le texte",
+   "donnees": "PV par grade lus dans Monsters.Grades ; pas de comparaison numérique possible.",
+   "accord": null
+  }
+ ],
+ "non_dit": [
+  {
+   "quoi": "Composition exacte de chaque vague et multiplicité des espèces : tableau du guide non exporté (image).",
+   "consequence": "pool tiré de world.db, via DungeonRooms puis union des MapMobs de la salle, boss exclu. Même pool candidat aux cinq vagues ; présence par vague non prouvée. Ne pas prendre ces groupes pour la composition du combat."
+  },
+  {
+   "quoi": "Calendrier chiffré des vagues absent.",
+   "consequence": "tours=[] ; tour omis dans liste, sans supposer 6/11/16/21."
+  },
+  {
+   "quoi": "Réduction des PV, invulnérabilité d'arrivée, cases et ordre des nouvelles vagues absents.",
+   "consequence": "Aucune règle empruntée à Nidas."
+  },
+  {
+   "quoi": "Loi aléatoire des changements d'état non chiffrée ; « deux puces peuvent avoir le même état ».",
+   "consequence": "Ne pas inventer de probabilités."
+  },
+  {
+   "quoi": "Titres des monstres en image non exportée.",
+   "consequence": "Attribution des paragraphes par correspondance avec les sorts world.db ; Morzerk correspond au passif 6346 Maladisérker (es)."
+  },
+  {
+   "quoi": "Exemption des poisons et absence de renvoi sur coup fatal décrites par le guide, non prouvées par le seul effet 1123.",
+   "consequence": "À vérifier dans le moteur puis en jeu."
+  },
+  {
+   "quoi": "Invulnérabilité des vagues à l’arrivée non indiquée",
+   "consequence": "Le guide ne dit pas si les nouvelles vagues sont invulnérables ; les autres dimensions décrivent un tour de protection. Aucune protection ajoutée sans preuve propre à ce guide."
+  },
+  {
+   "quoi": "Réduction de PV des vagues non prouvée en version normale",
+   "consequence": "Le guide ne dit pas si les vagues suivantes ont moins de PV en version normale ; les autres dimensions décrivent parfois 25 % de moins. Aucune réduction transposée."
+  },
+  {
+   "quoi": "Calendrier non écrit dans le guide : image ou timeline",
+   "consequence": "Les autres dimensions : souvent tous les 5 tours ; ce calendrier ne vaut pas preuve ici. Tours conservés : []."
+  }
+ ],
+ "vagues": {
+  "nombre": 5,
+  "tours": [],
+  "taille": "Vague 1 : boss +3 à 4 personnages, +1 par personnage supplémentaire ; chaque vague : autant de monstres que de combattants.",
+  "liste": [
+   {
+    "numero": 1,
+    "avec_boss": true,
+    "pool": [
+     4291,
+     4292,
+     4293,
+     4294,
+     4295
+    ]
+   },
+   {
+    "numero": 2,
+    "avec_boss": false,
+    "pool": [
+     4291,
+     4292,
+     4293,
+     4294,
+     4295
+    ]
+   },
+   {
+    "numero": 3,
+    "avec_boss": false,
+    "pool": [
+     4291,
+     4292,
+     4293,
+     4294,
+     4295
+    ]
+   },
+   {
+    "numero": 4,
+    "avec_boss": false,
+    "pool": [
+     4291,
+     4292,
+     4293,
+     4294,
+     4295
+    ]
+   },
+   {
+    "numero": 5,
+    "avec_boss": false,
+    "pool": [
+     4291,
+     4292,
+     4293,
+     4294,
+     4295
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "id": "POU-V1",
+    "porteur": null,
+    "nom": "Calendrier des vagues",
+    "declencheur": {
+     "type": "tour_global",
+     "tours": [],
+     "detail": "Calendrier absent du texte ; image ou timeline."
+    },
+    "effet": "Le combat comporte cinq vagues ; leur calendrier n’est pas écrit dans le texte du guide.",
+    "parametres": {
+     "nombre_vagues": 5,
+     "tours": []
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 96
+     }
+    ]
+   },
+   {
+    "id": "POU-V2",
+    "porteur": null,
+    "nom": "Vague suivante en avance",
+    "declencheur": {
+     "type": "vague_videe"
+    },
+    "effet": "Si tous les monstres sont éliminés avant l’échéance, la vague suivante arrive immédiatement.",
+    "parametres": {
+     "avance_si_vague_videe": true
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 96
+     }
+    ]
+   },
+   {
+    "id": "POU-V3",
+    "porteur": null,
+    "nom": "Taille des vagues et place du boss",
+    "declencheur": {
+     "type": "debut_combat"
+    },
+    "effet": "La première vague contient le boss et trois monstres à quatre personnages, puis un monstre par personnage ajouté. Chaque vague compte autant de monstres que de combattants.",
+    "parametres": {
+     "monstres_par_vague": "nombre de combattants",
+     "boss_vague": 1
+    },
+    "preuves": [
+     {
+      "source": "G1",
+      "ligne": 96
+     },
+     {
+      "source": "G1",
+      "ligne": 96
+     }
+    ]
+   }
+  ]
+ }
+}

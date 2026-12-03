@@ -1,0 +1,7 @@
+// Zéro sortie (étape D1b-145) : hôtes Internet en plus de nos propres adresses que le launcher peut contacter.
+// Nos adresses passent d'elles-mêmes : cette machine, le serveur et le site choisis dans les préférences, le site et
+// les actualités de reglages-lanceur.json, les dépôts de distribution.json et de la liste signée. Vide par défaut.
+// Un fichier du même nom à côté de l'exe remplace cette liste.
+{
+  "autorises": []
+}

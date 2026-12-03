@@ -1,0 +1,200 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 1695,
+    "nom": "Matou vu",
+    "niveau": 100
+  },
+  "sources": {
+    "G1": {
+      "titre": "Matou vu (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/matou-vu.md",
+      "url": "https://www.dofuspourlesnoobs.com/matou-vu.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 4335,
+      "nom": "Valet du Grand Jeu",
+      "role": "monstre",
+      "pv": [
+        1200,
+        1800,
+        2400,
+        3100,
+        3800
+      ],
+      "sorts": [
+        6304,
+        6305
+      ]
+    },
+    {
+      "id": 4368,
+      "nom": "Soldat du Grand Jeu",
+      "role": "monstre",
+      "pv": [
+        1100,
+        1500,
+        2100,
+        2600,
+        3300
+      ],
+      "sorts": [
+        6302,
+        6303
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "MTV-C1",
+      "nom": "Battre les cartes du Grand Jeu",
+      "etape": 2331,
+      "objectifs": [
+        10596
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 3102,
+        "carte": 161483014,
+        "position": "[-12,-20]",
+        "detail": "Équiper la Loupe d'improbabilité puis tenter de caresser Chester.",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 58
+          },
+          {
+            "source": "G1",
+            "ligne": 60
+          }
+        ]
+      },
+      "vagues": {
+        "tours": [],
+        "taille": "Un adversaire nommé par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              4335
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 64
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 4335,
+                "nom": "Valet du Grand Jeu",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "pool": [
+              4368
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 65
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 4368,
+                "nom": "Soldat du Grand Jeu",
+                "nombre": 1
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "pool": [
+              4335
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 66
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 4335,
+                "nom": "Valet du Grand Jeu",
+                "nombre": 1
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "MTV-V1",
+            "porteur": null,
+            "nom": "Trois vagues",
+            "declencheur": {
+              "type": "debut_combat"
+            },
+            "effet": "Trois vagues dans l'ordre Valet, Soldat, Valet.",
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 62
+              },
+              {
+                "source": "G1",
+                "ligne": 64
+              },
+              {
+                "source": "G1",
+                "ligne": 65
+              },
+              {
+                "source": "G1",
+                "ligne": 66
+              }
+            ],
+            "parametres": {
+              "nombre_vagues": 3
+            }
+          }
+        ],
+        "nombre": 3
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 62
+        }
+      ],
+      "objectif_texte": "Battre les cartes du Grand Jeu"
+    }
+  ],
+  "mecaniques": [],
+  "controles": [],
+  "non_dit": [
+    {
+      "quoi": "Calendrier et avance des vagues",
+      "detail": "Aucun tour, intervalle ni condition d'avance dans le texte."
+    },
+    {
+      "quoi": "Taille du groupe",
+      "detail": "Le guide ne précise pas si le combat est solo, avec compagnon ou en groupe ; groupe omis."
+    },
+    {
+      "quoi": "Réponse de Chester",
+      "detail": "27515 et 27532 ont le même texte « Tendre une main pour caresser Chester. » ; variante non déterminée, réponse omise."
+    },
+    {
+      "quoi": "Attribution des sorts",
+      "detail": "Les lignes 68–82 décrivent Piquepocket, Épique, Routourne, En plein cœur et Jet de Pique ; les en-têtes de leurs porteurs sont en image, pas de rattachement inventé."
+    }
+  ]
+}

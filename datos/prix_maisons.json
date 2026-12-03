@@ -1,0 +1,598 @@
+{
+ "lisez-moi": [
+  "Prix des maisons selon leur taille (étape D1b-102). Fabriqué par le script taille_maisons.py du dossier de l'étape (developpement, D1b-102).",
+  "groupes : les sous-zones d'une même ville ou d'un même village ; paliers : du plus petit au plus grand, chacun avec son nombre de pièces, son prix (prix officiel des modèles du client, HousesDataRoot) et le modèle montré au joueur (nom de la maison).",
+  "Une porte sans modèle connu prend le palier « taille » que le script lui a donné dans casas_mundo ; les 37 portes connues gardent leur prix officiel.",
+  "Un prix se corrige ici à la main ; le serveur relit ce fichier au démarrage."
+ ],
+ "groupes": {
+  "astrub": {
+   "sous_zones": [
+    95
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 270
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 273
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2500000,
+     "modele": 277
+    },
+    {
+     "taille": 4,
+     "pieces": 3,
+     "prix": 3500000,
+     "modele": 279
+    }
+   ]
+  },
+  "tainela": {
+   "sous_zones": [
+    30
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 3,
+     "prix": 2500000,
+     "modele": 376
+    }
+   ]
+  },
+  "bonta-artisans": {
+   "sous_zones": [
+    973
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 446
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 36
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 445
+    },
+    {
+     "taille": 4,
+     "pieces": 3,
+     "prix": 2500000,
+     "modele": 56
+    },
+    {
+     "taille": 5,
+     "pieces": 3,
+     "prix": 3000000,
+     "modele": 58
+    },
+    {
+     "taille": 6,
+     "pieces": 4,
+     "prix": 5000000,
+     "modele": 8
+    }
+   ]
+  },
+  "bonta": {
+   "sous_zones": [
+    974,
+    975,
+    976,
+    1023
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 446
+    },
+    {
+     "taille": 2,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 445
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2500000,
+     "modele": 442
+    }
+   ]
+  },
+  "brakmar-artisans": {
+   "sous_zones": [
+    982
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 433
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 36
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 428
+    },
+    {
+     "taille": 4,
+     "pieces": 3,
+     "prix": 2500000,
+     "modele": 56
+    },
+    {
+     "taille": 5,
+     "pieces": 3,
+     "prix": 3000000,
+     "modele": 58
+    },
+    {
+     "taille": 6,
+     "pieces": 4,
+     "prix": 5000000,
+     "modele": 8
+    }
+   ]
+  },
+  "brakmar": {
+   "sous_zones": [
+    977,
+    978,
+    980
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 433
+    },
+    {
+     "taille": 2,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 428
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2500000,
+     "modele": 423
+    }
+   ]
+  },
+  "village-amakna": {
+   "sous_zones": [
+    10,
+    5,
+    3,
+    479,
+    485
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 281
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 284
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 288
+    },
+    {
+     "taille": 4,
+     "pieces": 4,
+     "prix": 4000000,
+     "modele": 316
+    }
+   ]
+  },
+  "chateau-amakna": {
+   "sous_zones": [
+    180
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 303
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 307
+    },
+    {
+     "taille": 3,
+     "pieces": 4,
+     "prix": 2500000,
+     "modele": 311
+    },
+    {
+     "taille": 4,
+     "pieces": 4,
+     "prix": 3000000,
+     "modele": 312
+    }
+   ]
+  },
+  "madrestam": {
+   "sous_zones": [
+    1
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 237
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 249
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 255
+    }
+   ]
+  },
+  "foret-amakna": {
+   "sous_zones": [
+    4,
+    482
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 296
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 297
+    },
+    {
+     "taille": 3,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 169
+    },
+    {
+     "taille": 4,
+     "pieces": 3,
+     "prix": 3000000,
+     "modele": 174
+    }
+   ]
+  },
+  "scarafeuilles": {
+   "sous_zones": [
+    170
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 301
+    }
+   ]
+  },
+  "brouce-boulgoure": {
+   "sous_zones": [
+    481
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 295
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 294
+    }
+   ]
+  },
+  "craqueleurs": {
+   "sous_zones": [
+    480
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 302
+    }
+   ]
+  },
+  "sufokia": {
+   "sous_zones": [
+    32
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 2,
+     "prix": 1000000,
+     "modele": 215
+    },
+    {
+     "taille": 2,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 213
+    },
+    {
+     "taille": 3,
+     "pieces": 5,
+     "prix": 5000000,
+     "modele": 231
+    }
+   ]
+  },
+  "frigost-bourgade": {
+   "sous_zones": [
+    601,
+    602
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 317
+    },
+    {
+     "taille": 2,
+     "pieces": 3,
+     "prix": 2500000,
+     "modele": 321
+    },
+    {
+     "taille": 3,
+     "pieces": 4,
+     "prix": 3000000,
+     "modele": 325
+    },
+    {
+     "taille": 4,
+     "pieces": 4,
+     "prix": 5000000,
+     "modele": 336
+    }
+   ]
+  },
+  "frigost-port": {
+   "sous_zones": [
+    600
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 341
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 345
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 3000000,
+     "modele": 349
+    }
+   ]
+  },
+  "village-cotier": {
+   "sous_zones": [
+    466,
+    453
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 263
+    },
+    {
+     "taille": 2,
+     "pieces": 1,
+     "prix": 1500000,
+     "modele": 262
+    },
+    {
+     "taille": 3,
+     "pieces": 1,
+     "prix": 2000000,
+     "modele": 261
+    }
+   ]
+  },
+  "plaines-herbeuses": {
+   "sous_zones": [
+    454
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 263
+    },
+    {
+     "taille": 2,
+     "pieces": 1,
+     "prix": 1500000,
+     "modele": 262
+    },
+    {
+     "taille": 3,
+     "pieces": 1,
+     "prix": 2000000,
+     "modele": 261
+    },
+    {
+     "taille": 4,
+     "pieces": 4,
+     "prix": 4500000,
+     "modele": 300
+    },
+    {
+     "taille": 5,
+     "pieces": 5,
+     "prix": 5500000,
+     "modele": 299
+    }
+   ]
+  },
+  "canopee": {
+   "sous_zones": [
+    469
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 258
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 259
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 3000000,
+     "modele": 260
+    }
+   ]
+  },
+  "eleveurs": {
+   "sous_zones": [
+    182,
+    235
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 232
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 2000000,
+     "modele": 235
+    },
+    {
+     "taille": 3,
+     "pieces": 2,
+     "prix": 2500000,
+     "modele": 236
+    }
+   ]
+  },
+  "lacs-enchantes": {
+   "sous_zones": [
+    231
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 15,
+     "prix": 60000000,
+     "modele": 314
+    }
+   ]
+  },
+  "kanigs": {
+   "sous_zones": [
+    519,
+    809
+   ],
+   "paliers": [
+    {
+     "taille": 1,
+     "pieces": 1,
+     "prix": 1000000,
+     "modele": 383
+    },
+    {
+     "taille": 2,
+     "pieces": 2,
+     "prix": 1500000,
+     "modele": 385
+    },
+    {
+     "taille": 3,
+     "pieces": 3,
+     "prix": 2000000,
+     "modele": 386
+    }
+   ]
+  }
+ }
+}

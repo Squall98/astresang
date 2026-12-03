@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.dll
+*.exe
+*.pdb
+*.db
+*.db-wal
+*.db-shm
+logs/
+TestResults/

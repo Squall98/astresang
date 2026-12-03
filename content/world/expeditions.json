@@ -1,0 +1,157 @@
+{
+  "_commentaires": [
+    "Client 3.6.10.11. Identifiants du PNJ, des répliques, des messages, des contrats, des cartes d’accueil et des références.",
+    "Poses et orientations supposées. Les cases évitent les éléments, les passages et les poses existantes.",
+    "Les arrivées reprennent les destinations des portes. Le hall pandalien utilise un repli près de sa porte.",
+    "Les arrivées des salles suivantes et les poses de sortie sont supposées. Toutes les cases sont marchables dans le client.",
+    "Chaque membre choisit un contrat parmi les offres autorisées. La liste contratsDesactives permet de retirer des offres.",
+    "La victoire finale consomme le contrat. L’option consommerEnQuittant règle la sortie demandée à Homer.",
+    "Les halls sont partagés et la reprise revient à la salle atteinte."
+  ],
+  "homer": 7860,
+  "carteCommune": 239611914,
+  "orientation": 1,
+  "messageAccueil": 59745,
+  "demanderOffres": 81985,
+  "messageOffres": 59796,
+  "demanderExplications": 82433,
+  "explications": [
+    {
+      "message": 60064,
+      "reponse": 82432
+    },
+    {
+      "message": 60065,
+      "reponse": 82431
+    },
+    {
+      "message": 60066,
+      "reponse": 82430
+    },
+    {
+      "message": 60067,
+      "reponse": 82428
+    }
+  ],
+  "quitter": 81777,
+  "homerDansLesSalles": true,
+  "consommerEnQuittant": false,
+  "contratsDesactives": [],
+  "texteHorsFile": "Les expéditions s’ouvrent auprès d’Homer Cenaire dans les halls de guilde.",
+  "texteNiveau": "Votre niveau est insuffisant pour cette expédition.",
+  "textesRefus": {
+    "sans_guilde": "Homer Cenaire ne propose ses expéditions qu’aux membres d’une guilde : rejoignez ou créez une guilde pour en choisir une.",
+    "hors_hall": "Homer Cenaire ne propose ses expéditions que dans les halls de guilde.",
+    "aucun_hall": "Aucun hall de guilde n’est disponible pour vous ramener : prévenez le staff.",
+    "sans_contrat": "Vous n’avez aucun contrat d’expédition en cours : choisissez d’abord une expédition.",
+    "indisponible": "Cette expédition n’est pas disponible pour le moment.",
+    "contrat": "Votre contrat d’expédition n’a pas pu être mis à jour : réessayez dans un instant.",
+    "reponse": "Homer Cenaire ne comprend pas cette réponse : rouvrez le dialogue."
+  },
+  "halls": [
+    {
+      "hall": 1,
+      "carte": 91889153,
+      "arrivee": 425,
+      "caseHomer": 410
+    },
+    {
+      "hall": 4,
+      "carte": 217055492,
+      "arrivee": 516,
+      "caseHomer": 501
+    },
+    {
+      "hall": 5,
+      "carte": 214696196,
+      "arrivee": 543,
+      "caseHomer": 528
+    },
+    {
+      "hall": 6,
+      "carte": 207627266,
+      "arrivee": 459,
+      "caseHomer": 444
+    },
+    {
+      "hall": 7,
+      "carte": 54526212,
+      "arrivee": 429,
+      "caseHomer": 414
+    },
+    {
+      "hall": 8,
+      "carte": 99093249,
+      "arrivee": 425,
+      "caseHomer": 410
+    },
+    {
+      "hall": 9,
+      "carte": 83889162,
+      "arrivee": 525,
+      "caseHomer": 511
+    }
+  ],
+  "expeditions": [
+    {"donjon": 143, "contrat": 195, "reference": 683, "selection": 81889, "confirmation": 59797, "commencer": 81887, "autre": 81888, "reprendre": 81886, "messageRetour": 59798, "retourner": 81885, "parametreRetour": "PD143", "salles": [{"carte": 239600129, "arrivee": 442, "caseHomer": 428}, {"carte": 239601153, "arrivee": 322, "caseHomer": 337}]},
+    {"donjon": 144, "contrat": 271, "reference": 684, "selection": 81894, "confirmation": 59799, "commencer": 81892, "autre": 81893, "reprendre": 81891, "messageRetour": 59800, "retourner": 81890, "parametreRetour": "PD144", "salles": [{"carte": 239602689, "arrivee": 424, "caseHomer": 409}, {"carte": 239603713, "arrivee": 226, "caseHomer": 211}]},
+    {"donjon": 145, "contrat": 279, "reference": 685, "selection": 81899, "confirmation": 59801, "commencer": 81897, "autre": 81898, "reprendre": 81896, "messageRetour": 59802, "retourner": 81895, "parametreRetour": "PD145", "salles": [{"carte": 239605249, "arrivee": 238, "caseHomer": 224}, {"carte": 239606273, "arrivee": 309, "caseHomer": 322}]},
+    {"donjon": 146, "contrat": 267, "reference": 686, "selection": 81904, "confirmation": 59803, "commencer": 81902, "autre": 81903, "reprendre": 81901, "messageRetour": 59804, "retourner": 81900, "parametreRetour": "PD146", "salles": [{"carte": 239607809, "arrivee": 479, "caseHomer": 464}, {"carte": 239608833, "arrivee": 309, "caseHomer": 295}]},
+    {"donjon": 147, "contrat": 280, "reference": 687, "selection": 81909, "confirmation": 59805, "commencer": 81907, "autre": 81908, "reprendre": 81906, "messageRetour": 59806, "retourner": 81905, "parametreRetour": "PD147", "salles": [{"carte": 239600132, "arrivee": 523, "caseHomer": 509}, {"carte": 239601156, "arrivee": 280, "caseHomer": 266}]},
+    {"donjon": 148, "contrat": 272, "reference": 688, "selection": 81914, "confirmation": 59807, "commencer": 81912, "autre": 81913, "reprendre": 81911, "messageRetour": 59808, "retourner": 81910, "parametreRetour": "PD148", "salles": [{"carte": 239603716, "arrivee": 464, "caseHomer": 450}]},
+    {"donjon": 149, "contrat": 268, "reference": 689, "selection": 81919, "confirmation": 59809, "commencer": 81917, "autre": 81918, "reprendre": 81916, "messageRetour": 59810, "retourner": 81915, "parametreRetour": "PD149", "salles": [{"carte": 239605252, "arrivee": 234, "caseHomer": 219}, {"carte": 239606276, "arrivee": 310, "caseHomer": 296}]},
+    {"donjon": 150, "contrat": 281, "reference": 690, "selection": 81924, "confirmation": 59811, "commencer": 81922, "autre": 81923, "reprendre": 81921, "messageRetour": 59812, "retourner": 81920, "parametreRetour": "PD150", "salles": [{"carte": 239607812, "arrivee": 549, "caseHomer": 535}, {"carte": 239608836, "arrivee": 252, "caseHomer": 238}]},
+    {"donjon": 151, "contrat": 273, "reference": 691, "selection": 81929, "confirmation": 59813, "commencer": 81927, "autre": 81928, "reprendre": 81926, "messageRetour": 59814, "retourner": 81925, "parametreRetour": "PD151", "salles": [{"carte": 239601159, "arrivee": 449, "caseHomer": 434}]},
+    {"donjon": 152, "contrat": 269, "reference": 692, "selection": 81934, "confirmation": 59815, "commencer": 81932, "autre": 81933, "reprendre": 81931, "messageRetour": 59816, "retourner": 81930, "parametreRetour": "PD152", "salles": [{"carte": 239603719, "arrivee": 477, "caseHomer": 462}]},
+    {"donjon": 153, "contrat": 282, "reference": 693, "selection": 81939, "confirmation": 59817, "commencer": 81937, "autre": 81938, "reprendre": 81936, "messageRetour": 59818, "retourner": 81935, "parametreRetour": "PD153", "salles": [{"carte": 239605255, "arrivee": 452, "caseHomer": 437}, {"carte": 239606279, "arrivee": 352, "caseHomer": 339}]},
+    {"donjon": 154, "contrat": 274, "reference": 694, "selection": 81944, "confirmation": 59819, "commencer": 81942, "autre": 81943, "reprendre": 81941, "messageRetour": 59820, "retourner": 81940, "parametreRetour": "PD154", "salles": [{"carte": 239607815, "arrivee": 350, "caseHomer": 336}, {"carte": 239608839, "arrivee": 281, "caseHomer": 267}]},
+    {"donjon": 155, "contrat": 270, "reference": 695, "selection": 81949, "confirmation": 59821, "commencer": 81947, "autre": 81948, "reprendre": 81946, "messageRetour": 59822, "retourner": 81945, "parametreRetour": "PD155", "salles": [{"carte": 239600138, "arrivee": 505, "caseHomer": 491}, {"carte": 239601162, "arrivee": 309, "caseHomer": 295}]},
+    {"donjon": 156, "contrat": 283, "reference": 696, "selection": 81954, "confirmation": 59823, "commencer": 81952, "autre": 81953, "reprendre": 81951, "messageRetour": 59824, "retourner": 81950, "parametreRetour": "PD156", "salles": [{"carte": 239603722, "arrivee": 492, "caseHomer": 478}]},
+    {"donjon": 157, "contrat": 275, "reference": 697, "selection": 81959, "confirmation": 59825, "commencer": 81957, "autre": 81958, "reprendre": 81956, "messageRetour": 59826, "retourner": 81955, "parametreRetour": "PD157", "salles": [{"carte": 239605258, "arrivee": 486, "caseHomer": 471}, {"carte": 239606282, "arrivee": 352, "caseHomer": 339}]},
+    {"donjon": 158, "contrat": 276, "reference": 698, "selection": 81964, "confirmation": 59827, "commencer": 81962, "autre": 81963, "reprendre": 81961, "messageRetour": 59828, "retourner": 81960, "parametreRetour": "PD158", "salles": [{"carte": 239608842, "arrivee": 450, "caseHomer": 435}]},
+    {"donjon": 159, "contrat": 284, "reference": 699, "selection": 81969, "confirmation": 59829, "commencer": 81967, "autre": 81968, "reprendre": 81966, "messageRetour": 59830, "retourner": 81965, "parametreRetour": "PD159", "salles": [{"carte": 239600141, "arrivee": 387, "caseHomer": 373}, {"carte": 239601165, "arrivee": 226, "caseHomer": 212}]},
+    {"donjon": 160, "contrat": 277, "reference": 700, "selection": 81974, "confirmation": 59831, "commencer": 81972, "autre": 81973, "reprendre": 81971, "messageRetour": 59832, "retourner": 81970, "parametreRetour": "PD160", "salles": [{"carte": 239602701, "arrivee": 462, "caseHomer": 448}, {"carte": 239603725, "arrivee": 352, "caseHomer": 339}]},
+    {"donjon": 161, "contrat": 278, "reference": 701, "selection": 81979, "confirmation": 59833, "commencer": 81977, "autre": 81978, "reprendre": 81976, "messageRetour": 59834, "retourner": 81975, "parametreRetour": "PD161", "salles": [{"carte": 239606285, "arrivee": 451, "caseHomer": 436}]},
+    {"donjon": 162, "contrat": 285, "reference": 702, "selection": 81984, "confirmation": 59835, "commencer": 81982, "autre": 81983, "reprendre": 81981, "messageRetour": 59836, "retourner": 81980, "parametreRetour": "PD162", "salles": [{"carte": 239608845, "arrivee": 487, "caseHomer": 472}]},
+    {"donjon": 166, "contrat": 194, "reference": 703, "selection": 81990, "confirmation": 59837, "commencer": 81988, "autre": 81989, "reprendre": 81987, "messageRetour": 59838, "retourner": 81986, "parametreRetour": "PD166", "salles": [{"carte": 239600145, "arrivee": 486, "caseHomer": 471}, {"carte": 239601169, "arrivee": 337, "caseHomer": 351}]},
+    {"donjon": 167, "contrat": 287, "reference": 705, "selection": 81995, "confirmation": 59839, "commencer": 81993, "autre": 81994, "reprendre": 81992, "messageRetour": 59840, "retourner": 81991, "parametreRetour": "PD167", "salles": [{"carte": 239603729, "arrivee": 423, "caseHomer": 408}]},
+    {"donjon": 168, "contrat": 289, "reference": 707, "selection": 82000, "confirmation": 59841, "commencer": 81998, "autre": 81999, "reprendre": 81997, "messageRetour": 59842, "retourner": 81996, "parametreRetour": "PD168", "salles": [{"carte": 239605265, "arrivee": 507, "caseHomer": 492}, {"carte": 239606289, "arrivee": 338, "caseHomer": 324}]},
+    {"donjon": 169, "contrat": 299, "reference": 709, "selection": 82005, "confirmation": 59843, "commencer": 82003, "autre": 82004, "reprendre": 82002, "messageRetour": 59844, "retourner": 82001, "parametreRetour": "PD169", "salles": [{"carte": 239607825, "arrivee": 393, "caseHomer": 378}, {"carte": 239608849, "arrivee": 325, "caseHomer": 340}]},
+    {"donjon": 170, "contrat": 290, "reference": 711, "selection": 82010, "confirmation": 59845, "commencer": 82008, "autre": 82009, "reprendre": 82007, "messageRetour": 59846, "retourner": 82006, "parametreRetour": "PD170", "salles": [{"carte": 239600148, "arrivee": 144, "caseHomer": 129}, {"carte": 239601172, "arrivee": 266, "caseHomer": 253}]},
+    {"donjon": 171, "contrat": 294, "reference": 713, "selection": 82015, "confirmation": 59847, "commencer": 82013, "autre": 82014, "reprendre": 82012, "messageRetour": 59848, "retourner": 82011, "parametreRetour": "PD171", "salles": [{"carte": 239602708, "arrivee": 466, "caseHomer": 452}, {"carte": 239603732, "arrivee": 280, "caseHomer": 266}]},
+    {"donjon": 172, "contrat": 297, "reference": 715, "selection": 82020, "confirmation": 59849, "commencer": 82018, "autre": 82019, "reprendre": 82017, "messageRetour": 59850, "retourner": 82016, "parametreRetour": "PD172", "salles": [{"carte": 239605268, "arrivee": 499, "caseHomer": 485}, {"carte": 239606292, "arrivee": 295, "caseHomer": 282}]},
+    {"donjon": 173, "contrat": 291, "reference": 741, "selection": 82025, "confirmation": 59851, "commencer": 82023, "autre": 82024, "reprendre": 82022, "messageRetour": 59852, "retourner": 82021, "parametreRetour": "PD173", "salles": [{"carte": 239607837, "arrivee": 367, "caseHomer": 352}, {"carte": 239608861, "arrivee": 280, "caseHomer": 266}]},
+    {"donjon": 174, "contrat": 288, "reference": 717, "selection": 82030, "confirmation": 59853, "commencer": 82028, "autre": 82029, "reprendre": 82027, "messageRetour": 59854, "retourner": 82026, "parametreRetour": "PD174", "salles": [{"carte": 239607828, "arrivee": 479, "caseHomer": 464}, {"carte": 239608852, "arrivee": 323, "caseHomer": 310}]},
+    {"donjon": 175, "contrat": 286, "reference": 719, "selection": 82035, "confirmation": 59855, "commencer": 82033, "autre": 82034, "reprendre": 82032, "messageRetour": 59856, "retourner": 82031, "parametreRetour": "PD175", "salles": [{"carte": 239601175, "arrivee": 296, "caseHomer": 282}]},
+    {"donjon": 176, "contrat": 295, "reference": 721, "selection": 82040, "confirmation": 59857, "commencer": 82038, "autre": 82039, "reprendre": 82037, "messageRetour": 59858, "retourner": 82036, "parametreRetour": "PD176", "salles": [{"carte": 239603735, "arrivee": 485, "caseHomer": 470}]},
+    {"donjon": 177, "contrat": 300, "reference": 723, "selection": 82045, "confirmation": 59859, "commencer": 82043, "autre": 82044, "reprendre": 82042, "messageRetour": 59860, "retourner": 82041, "parametreRetour": "PD177", "salles": [{"carte": 239605271, "arrivee": 471, "caseHomer": 457}, {"carte": 239606295, "arrivee": 294, "caseHomer": 281}]},
+    {"donjon": 178, "contrat": 293, "reference": 725, "selection": 82050, "confirmation": 59861, "commencer": 82048, "autre": 82049, "reprendre": 82047, "messageRetour": 59862, "retourner": 82046, "parametreRetour": "PD178", "salles": [{"carte": 239608855, "arrivee": 483, "caseHomer": 468}]},
+    {"donjon": 179, "contrat": 292, "reference": 727, "selection": 82055, "confirmation": 59863, "commencer": 82053, "autre": 82054, "reprendre": 82052, "messageRetour": 59864, "retourner": 82051, "parametreRetour": "PD179", "salles": [{"carte": 239600154, "arrivee": 437, "caseHomer": 423}, {"carte": 239601178, "arrivee": 240, "caseHomer": 227}]},
+    {"donjon": 180, "contrat": 302, "reference": 729, "selection": 82060, "confirmation": 59865, "commencer": 82058, "autre": 82059, "reprendre": 82057, "messageRetour": 59866, "retourner": 82056, "parametreRetour": "PD180", "salles": [{"carte": 239602714, "arrivee": 492, "caseHomer": 478}, {"carte": 239603738, "arrivee": 309, "caseHomer": 295}]},
+    {"donjon": 181, "contrat": 301, "reference": 731, "selection": 82065, "confirmation": 59867, "commencer": 82063, "autre": 82064, "reprendre": 82062, "messageRetour": 59868, "retourner": 82061, "parametreRetour": "PD181", "salles": [{"carte": 239605274, "arrivee": 479, "caseHomer": 464}, {"carte": 239606298, "arrivee": 253, "caseHomer": 239}]},
+    {"donjon": 182, "contrat": 304, "reference": 733, "selection": 82070, "confirmation": 59869, "commencer": 82068, "autre": 82069, "reprendre": 82067, "messageRetour": 59870, "retourner": 82066, "parametreRetour": "PD182", "salles": [{"carte": 239607834, "arrivee": 538, "caseHomer": 523}, {"carte": 239608858, "arrivee": 309, "caseHomer": 295}]},
+    {"donjon": 183, "contrat": 298, "reference": 735, "selection": 82075, "confirmation": 59871, "commencer": 82073, "autre": 82074, "reprendre": 82072, "messageRetour": 59872, "retourner": 82071, "parametreRetour": "PD183", "salles": [{"carte": 239600157, "arrivee": 446, "caseHomer": 432}, {"carte": 239601181, "arrivee": 266, "caseHomer": 253}]},
+    {"donjon": 184, "contrat": 303, "reference": 737, "selection": 82080, "confirmation": 59873, "commencer": 82078, "autre": 82079, "reprendre": 82077, "messageRetour": 59874, "retourner": 82076, "parametreRetour": "PD184", "salles": [{"carte": 239602717, "arrivee": 458, "caseHomer": 443}, {"carte": 239603741, "arrivee": 366, "caseHomer": 379}]},
+    {"donjon": 185, "contrat": 296, "reference": 739, "selection": 82085, "confirmation": 59875, "commencer": 82083, "autre": 82084, "reprendre": 82082, "messageRetour": 59876, "retourner": 82081, "parametreRetour": "PD185", "salles": [{"carte": 239605277, "arrivee": 480, "caseHomer": 465}, {"carte": 239606301, "arrivee": 280, "caseHomer": 266}]},
+    {"donjon": 186, "contrat": 305, "reference": 704, "selection": 82090, "confirmation": 59877, "commencer": 82088, "autre": 82089, "reprendre": 82087, "messageRetour": 59878, "retourner": 82086, "parametreRetour": "PD186", "salles": [{"carte": 239610897, "arrivee": 486, "caseHomer": 471}, {"carte": 239611921, "arrivee": 337, "caseHomer": 351}]},
+    {"donjon": 187, "contrat": 316, "reference": 740, "selection": 82185, "confirmation": 59915, "commencer": 82183, "autre": 82184, "reprendre": 82182, "messageRetour": 59916, "retourner": 82181, "parametreRetour": "PD187", "salles": [{"carte": 239616029, "arrivee": 480, "caseHomer": 465}, {"carte": 239617053, "arrivee": 280, "caseHomer": 266}]},
+    {"donjon": 188, "contrat": 323, "reference": 738, "selection": 82180, "confirmation": 59913, "commencer": 82178, "autre": 82179, "reprendre": 82177, "messageRetour": 59914, "retourner": 82176, "parametreRetour": "PD188", "salles": [{"carte": 239613469, "arrivee": 458, "caseHomer": 443}, {"carte": 239614493, "arrivee": 366, "caseHomer": 379}]},
+    {"donjon": 189, "contrat": 318, "reference": 736, "selection": 82175, "confirmation": 59911, "commencer": 82173, "autre": 82174, "reprendre": 82172, "messageRetour": 59912, "retourner": 82171, "parametreRetour": "PD189", "salles": [{"carte": 239610909, "arrivee": 446, "caseHomer": 432}, {"carte": 239611933, "arrivee": 266, "caseHomer": 253}]},
+    {"donjon": 190, "contrat": 324, "reference": 734, "selection": 82170, "confirmation": 59909, "commencer": 82168, "autre": 82169, "reprendre": 82167, "messageRetour": 59910, "retourner": 82166, "parametreRetour": "PD190", "salles": [{"carte": 239618586, "arrivee": 538, "caseHomer": 523}, {"carte": 239619610, "arrivee": 309, "caseHomer": 295}]},
+    {"donjon": 191, "contrat": 321, "reference": 732, "selection": 82165, "confirmation": 59907, "commencer": 82163, "autre": 82164, "reprendre": 82162, "messageRetour": 59908, "retourner": 82161, "parametreRetour": "PD191", "salles": [{"carte": 239616026, "arrivee": 479, "caseHomer": 464}, {"carte": 239617050, "arrivee": 253, "caseHomer": 239}]},
+    {"donjon": 192, "contrat": 322, "reference": 730, "selection": 82160, "confirmation": 59905, "commencer": 82158, "autre": 82159, "reprendre": 82157, "messageRetour": 59906, "retourner": 82156, "parametreRetour": "PD192", "salles": [{"carte": 239613466, "arrivee": 492, "caseHomer": 478}, {"carte": 239614490, "arrivee": 309, "caseHomer": 295}]},
+    {"donjon": 193, "contrat": 312, "reference": 728, "selection": 82155, "confirmation": 59903, "commencer": 82153, "autre": 82154, "reprendre": 82152, "messageRetour": 59904, "retourner": 82151, "parametreRetour": "PD193", "salles": [{"carte": 239610906, "arrivee": 437, "caseHomer": 423}, {"carte": 239611930, "arrivee": 240, "caseHomer": 227}]},
+    {"donjon": 194, "contrat": 313, "reference": 726, "selection": 82150, "confirmation": 59901, "commencer": 82148, "autre": 82149, "reprendre": 82147, "messageRetour": 59902, "retourner": 82146, "parametreRetour": "PD194", "salles": [{"carte": 239619607, "arrivee": 483, "caseHomer": 468}]},
+    {"donjon": 195, "contrat": 320, "reference": 724, "selection": 82145, "confirmation": 59899, "commencer": 82143, "autre": 82144, "reprendre": 82142, "messageRetour": 59900, "retourner": 82141, "parametreRetour": "PD195", "salles": [{"carte": 239616023, "arrivee": 471, "caseHomer": 457}, {"carte": 239617047, "arrivee": 294, "caseHomer": 281}]},
+    {"donjon": 196, "contrat": 315, "reference": 722, "selection": 82140, "confirmation": 59897, "commencer": 82138, "autre": 82139, "reprendre": 82137, "messageRetour": 59898, "retourner": 82136, "parametreRetour": "PD196", "salles": [{"carte": 239614487, "arrivee": 485, "caseHomer": 470}]},
+    {"donjon": 197, "contrat": 306, "reference": 720, "selection": 82135, "confirmation": 59895, "commencer": 82133, "autre": 82134, "reprendre": 82132, "messageRetour": 59896, "retourner": 82131, "parametreRetour": "PD197", "salles": [{"carte": 239611927, "arrivee": 296, "caseHomer": 282}]},
+    {"donjon": 198, "contrat": 308, "reference": 718, "selection": 82130, "confirmation": 59893, "commencer": 82128, "autre": 82129, "reprendre": 82127, "messageRetour": 59894, "retourner": 82126, "parametreRetour": "PD198", "salles": [{"carte": 239618580, "arrivee": 479, "caseHomer": 464}, {"carte": 239619604, "arrivee": 323, "caseHomer": 310}]},
+    {"donjon": 199, "contrat": 311, "reference": 742, "selection": 82125, "confirmation": 59891, "commencer": 82123, "autre": 82124, "reprendre": 82122, "messageRetour": 59892, "retourner": 82121, "parametreRetour": "PD199", "salles": [{"carte": 239618589, "arrivee": 367, "caseHomer": 352}, {"carte": 239619613, "arrivee": 280, "caseHomer": 266}]},
+    {"donjon": 200, "contrat": 317, "reference": 716, "selection": 82120, "confirmation": 59889, "commencer": 82118, "autre": 82119, "reprendre": 82117, "messageRetour": 59890, "retourner": 82116, "parametreRetour": "PD200", "salles": [{"carte": 239616020, "arrivee": 499, "caseHomer": 485}, {"carte": 239617044, "arrivee": 295, "caseHomer": 282}]},
+    {"donjon": 201, "contrat": 314, "reference": 714, "selection": 82115, "confirmation": 59887, "commencer": 82113, "autre": 82114, "reprendre": 82112, "messageRetour": 59888, "retourner": 82111, "parametreRetour": "PD201", "salles": [{"carte": 239613460, "arrivee": 466, "caseHomer": 452}, {"carte": 239614484, "arrivee": 280, "caseHomer": 266}]},
+    {"donjon": 202, "contrat": 310, "reference": 712, "selection": 82110, "confirmation": 59885, "commencer": 82108, "autre": 82109, "reprendre": 82107, "messageRetour": 59886, "retourner": 82106, "parametreRetour": "PD202", "salles": [{"carte": 239610900, "arrivee": 144, "caseHomer": 129}, {"carte": 239611924, "arrivee": 266, "caseHomer": 253}]},
+    {"donjon": 203, "contrat": 319, "reference": 710, "selection": 82105, "confirmation": 59883, "commencer": 82103, "autre": 82104, "reprendre": 82102, "messageRetour": 59884, "retourner": 82101, "parametreRetour": "PD203", "salles": [{"carte": 239618577, "arrivee": 393, "caseHomer": 378}, {"carte": 239619601, "arrivee": 325, "caseHomer": 340}]},
+    {"donjon": 204, "contrat": 309, "reference": 708, "selection": 82100, "confirmation": 59881, "commencer": 82098, "autre": 82099, "reprendre": 82097, "messageRetour": 59882, "retourner": 82096, "parametreRetour": "PD204", "salles": [{"carte": 239616017, "arrivee": 507, "caseHomer": 492}, {"carte": 239617041, "arrivee": 338, "caseHomer": 324}]},
+    {"donjon": 205, "contrat": 307, "reference": 706, "selection": 82095, "confirmation": 59879, "commencer": 82093, "autre": 82094, "reprendre": 82092, "messageRetour": 59880, "retourner": 82091, "parametreRetour": "PD205", "salles": [{"carte": 239614481, "arrivee": 423, "caseHomer": 408}]}
+  ]
+}

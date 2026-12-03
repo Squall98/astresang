@@ -1,0 +1,250 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2409,
+    "nom": "Au détour d'un rêve perdu",
+    "niveau": 200
+  },
+  "sources": {
+    "G1": {
+      "titre": "Au détour d'un rêve perdu (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/donjons/au-detour-d-un-reve-perdu.md",
+      "url": "https://www.dofuspourlesnoobs.com/au-detour-d-un-reve-perdu.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 6671,
+      "nom": "Mort brûlant",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        19999,
+        19996,
+        19994
+      ]
+    },
+    {
+      "id": 6670,
+      "nom": "Mort incendiaire",
+      "role": "monstre",
+      "pv": [
+        5500,
+        5500,
+        5500,
+        5500,
+        5500
+      ],
+      "sorts": [
+        19990,
+        19991,
+        19992
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "REV-C1",
+      "nom": "Chafers embrasés du Dark Vlad",
+      "etape": 3065,
+      "objectifs": [
+        18089
+      ],
+      "lancement": {
+        "type": "pnj",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 105
+          }
+        ],
+        "pnj": 6205,
+        "position": "[39,-46]",
+        "carte": 209453064
+      },
+      "groupe": "groupe",
+      "vagues": {
+        "tours": [
+          1,
+          3,
+          7,
+          11
+        ],
+        "taille": "3 monstres par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "pool": [
+              6671,
+              6670
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 109
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6671,
+                "nom": "Mort brûlant",
+                "nombre": 1
+              },
+              {
+                "monstre": 6670,
+                "nom": "Mort incendiaire",
+                "nombre": 2
+              }
+            ],
+            "tour": 1
+          },
+          {
+            "numero": 2,
+            "pool": [
+              6671,
+              6670
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 109
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6671,
+                "nom": "Mort brûlant",
+                "nombre": 2
+              },
+              {
+                "monstre": 6670,
+                "nom": "Mort incendiaire",
+                "nombre": 1
+              }
+            ],
+            "tour": 3,
+            "dans_tours": 2
+          },
+          {
+            "numero": 3,
+            "pool": [
+              6671,
+              6670
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 109
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6671,
+                "nom": "Mort brûlant",
+                "nombre": 1
+              },
+              {
+                "monstre": 6670,
+                "nom": "Mort incendiaire",
+                "nombre": 2
+              }
+            ],
+            "tour": 7,
+            "dans_tours": 4
+          },
+          {
+            "numero": 4,
+            "pool": [
+              6671,
+              6670
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 109
+              }
+            ],
+            "composition": [
+              {
+                "monstre": 6671,
+                "nom": "Mort brûlant",
+                "nombre": 2
+              },
+              {
+                "monstre": 6670,
+                "nom": "Mort incendiaire",
+                "nombre": 1
+              }
+            ],
+            "tour": 11,
+            "dans_tours": 4
+          }
+        ],
+        "regles": [
+          {
+            "id": "REV-C1-V1",
+            "porteur": null,
+            "nom": "Quatre vagues",
+            "declencheur": {
+              "type": "tour_global"
+            },
+            "effet": "Quatre vagues de 3 monstres ; délais successifs de 2, 4 et 4 tours.",
+            "parametres": {
+              "nombre_vagues": 4,
+              "monstres_par_vague": 3,
+              "tours": [
+                1,
+                3,
+                7,
+                11
+              ]
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 109
+              }
+            ]
+          }
+        ],
+        "nombre": 4
+      },
+      "mecaniques": [],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 107
+        }
+      ],
+      "objectif_texte": "Braver les flammes de la cime maudite"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier relatif",
+      "guide": "dans 2 tours, puis dans 4 tours, puis dans 4 tours",
+      "fiche": "1, 3, 7, 11 ; délai relatif à la vague précédente",
+      "accord": true
+    },
+    {
+      "quoi": "Objectif du combat",
+      "donnees": "18089 Braver les flammes de la cime maudite retenu ; 18090 Faire face au Dark Vlad correspond à la reprise du dialogue après le combat",
+      "accord": true,
+      "note": "Association sémantique à confirmer par Claude."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Réponse exacte non citée dans le guide ; 61699 chez Dark Vlad 6205 concorde mais non retenue sans citation."
+    },
+    {
+      "quoi": "Avance si vague vidée, placements et attribution des blocs de sorts aux monstres non précisés."
+    }
+  ]
+}

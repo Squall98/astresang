@@ -1,0 +1,302 @@
+{
+  "format": "meca-quete/0.1",
+  "quete": {
+    "id": 2044,
+    "nom": "Un nouvel héritier"
+  },
+  "sources": {
+    "G1": {
+      "titre": "Un nouvel héritier (DofusPourLesNoobs)",
+      "fichier": "D:/IA-et-outils/Sites-Dofus/base/guides/quetes/un-nouvel-heritier.md",
+      "url": "https://www.dofuspourlesnoobs.com/un-nouvel-heritier.html"
+    }
+  },
+  "monstres": [
+    {
+      "id": 5446,
+      "nom": "Gloot marécageux",
+      "role": "monstre",
+      "pv": [
+        5000,
+        5000,
+        5000,
+        5000,
+        5000
+      ],
+      "sorts": [
+        11774,
+        11777,
+        11778,
+        11779
+      ]
+    },
+    {
+      "id": 5646,
+      "nom": "Petit Gloot Marécageux",
+      "role": "invocation",
+      "pv": [
+        2500,
+        2500,
+        2500,
+        2500,
+        2500
+      ],
+      "sorts": [
+        11778,
+        11779
+      ]
+    }
+  ],
+  "combats": [
+    {
+      "id": "HER-C1",
+      "nom": "Protéger l'œuf de Crocoburio",
+      "etape": 2696,
+      "objectifs": [
+        14568
+      ],
+      "lancement": {
+        "type": "pnj",
+        "pnj": 4779,
+        "reponse": 40939,
+        "reponse_texte": "Attaquer les gloots.",
+        "carte": 154010112,
+        "position": "[-1,0]",
+        "preuves": [
+          {
+            "source": "G1",
+            "ligne": 63
+          },
+          {
+            "source": "G1",
+            "ligne": 65
+          }
+        ]
+      },
+      "groupe": "seul_compagnon",
+      "vagues": {
+        "nombre": 4,
+        "tours": [
+          1,
+          6,
+          11,
+          16
+        ],
+        "taille": "2 Gloots marécageux par vague",
+        "liste": [
+          {
+            "numero": 1,
+            "tour": 1,
+            "pool": [
+              5446
+            ],
+            "composition": [
+              {
+                "monstre": 5446,
+                "nom": "Gloot marécageux",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ]
+          },
+          {
+            "numero": 2,
+            "tour": 6,
+            "pool": [
+              5446
+            ],
+            "composition": [
+              {
+                "monstre": 5446,
+                "nom": "Gloot marécageux",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ]
+          },
+          {
+            "numero": 3,
+            "tour": 11,
+            "pool": [
+              5446
+            ],
+            "composition": [
+              {
+                "monstre": 5446,
+                "nom": "Gloot marécageux",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ]
+          },
+          {
+            "numero": 4,
+            "tour": 16,
+            "pool": [
+              5446
+            ],
+            "composition": [
+              {
+                "monstre": 5446,
+                "nom": "Gloot marécageux",
+                "nombre": 2
+              }
+            ],
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ]
+          }
+        ],
+        "regles": [
+          {
+            "id": "HER-V1",
+            "porteur": null,
+            "nom": "Quatre vagues espacées de cinq tours",
+            "declencheur": {
+              "type": "tour_global",
+              "tous_les": 5,
+              "a_partir_du_tour": 1
+            },
+            "effet": "Quatre vagues de deux Gloots, tous les cinq tours.",
+            "parametres": {
+              "nombre_vagues": 4,
+              "intervalle_tours": 5,
+              "tours": [
+                1,
+                6,
+                11,
+                16
+              ],
+              "monstres_par_vague": 2
+            },
+            "preuves": [
+              {
+                "source": "G1",
+                "ligne": 69
+              }
+            ]
+          }
+        ]
+      },
+      "mecaniques": [
+        {
+          "id": "HER-M1",
+          "porteur": 5446,
+          "nom": "Démultiplication du marécage",
+          "declencheur": {
+            "type": "sort_lance",
+            "sort": 11774,
+            "detail": "Possibilité de frapper une cible en ligne de vue à moins de 12 PO, relance de cinq tours selon le guide."
+          },
+          "effet": "Invoque un Petit Gloot Marécageux et devient invulnérable tant que son invocation vit.",
+          "invoque": 5646,
+          "etats": [
+            {
+              "id": 56,
+              "nom": "Invulnérable"
+            }
+          ],
+          "world_db": [
+            {
+              "sort": 11774,
+              "certitude": "sûr",
+              "role": "Invoque le monstre 5646."
+            },
+            {
+              "sort": 11775,
+              "nom": "Protección del Pantano (es)",
+              "certitude": "sûr",
+              "role": "Passif de départ portant l'état 56 sous condition C."
+            }
+          ],
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 70
+            },
+            {
+              "source": "G1",
+              "ligne": 76
+            }
+          ]
+        },
+        {
+          "id": "HER-M2",
+          "porteur": 5446,
+          "nom": "Retour à la vulnérabilité",
+          "declencheur": {
+            "type": "mort",
+            "detail": "Mort d'une invocation"
+          },
+          "effet": "Tuer au moins une de ses invocations rend le Gloot vulnérable.",
+          "preuves": [
+            {
+              "source": "G1",
+              "ligne": 71
+            }
+          ]
+        }
+      ],
+      "preuves": [
+        {
+          "source": "G1",
+          "ligne": 67
+        },
+        {
+          "source": "G1",
+          "ligne": 69
+        }
+      ],
+      "objectif_texte": "Protéger l'œuf jusqu'à l'éclosion de Crocoburio"
+    }
+  ],
+  "controles": [
+    {
+      "quoi": "Calendrier lu",
+      "guide": "Tous les cinq tours.",
+      "fiche": "1, 6, 11, 16 en prenant la première vague au tour 1.",
+      "accord": true
+    },
+    {
+      "quoi": "PV Gloot / Petit Gloot",
+      "guide": "5000 / 2500",
+      "world_db": "5446 : 5000 ; 5646 : 2500, chacun sur cinq grades.",
+      "accord": true
+    },
+    {
+      "quoi": "Invulnérabilité avec plusieurs invocations",
+      "guide": "Tant que son invocation vit ; tuer au moins une suffit.",
+      "world_db": "Passif 11775 : état 56 sous condition C ; la sémantique exacte de C n'a pas été reconstituée.",
+      "accord": false,
+      "note": "Faire vérifier par Claude la disparition de l'état s'il reste une autre invocation."
+    }
+  ],
+  "non_dit": [
+    {
+      "quoi": "Anticipation des vagues",
+      "detail": "Aucune règle de vague vidée donnée."
+    },
+    {
+      "quoi": "Portée et résistances",
+      "detail": "Le seuil « -12 PO » est conservé comme moins de 12 PO, à confirmer ; résistances du guide non recoupées avec les effets de world.db."
+    }
+  ]
+}

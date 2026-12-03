@@ -1,0 +1,1874 @@
+{
+ "_comment": [
+  "Ce que le catalogue des succès du client 3.6.10.11 ne porte pas et que le serveur doit savoir (étape D1b-135).",
+  "Fabriqué par developpement/D1b-135-…/essais/fabriquer_supplements.py : relancer le script plutôt que corriger ici.",
+  "objectifs : les objectifs cités mais absents, lus dans la phrase que le client affiche pour le succès.",
+  "categories : visibilityCriterion de chaque catégorie (SC=5 : Temporis) ; un succès caché ne se gagne pas.",
+  "PJ>a,n : critère du client (niveau d'un métier quelconque). METIERS, BRISE : noms du serveur, pas du client.",
+  "D1b-310 : remplaces BI -> PARLER (PNJ parlé), CARTE (carte vue), PO (sels). Ajouts écrits à la main, supposés (web). Les captures de montures (HD 33001…) restent inconnues : aucune capture de monture sauvage dans le serveur."
+ ],
+ "categories": {
+  "103": "SC=5",
+  "104": "SC=5",
+  "105": "SC=5",
+  "106": "SC=5",
+  "107": "SC=5",
+  "108": "SC=5",
+  "109": "SC=5",
+  "110": "SC=5",
+  "112": "SC=5",
+  "113": "SC=5",
+  "121": "SC=5",
+  "184": "Sc=711",
+  "191": "Sc=711",
+  "192": "Sc=711",
+  "193": "Sc=711",
+  "194": "Sc=711",
+  "195": "Sc=711",
+  "196": "Sc=711",
+  "205": "Sc=711"
+ },
+ "objectifs": {
+  "185": {
+   "succes": 3,
+   "critere": "PL>9",
+   "texte": "Atteindre le niveau 10."
+  },
+  "190": {
+   "succes": 4,
+   "critere": "PL>19",
+   "texte": "Atteindre le niveau 20."
+  },
+  "187": {
+   "succes": 5,
+   "critere": "PL>39",
+   "texte": "Atteindre le niveau 40."
+  },
+  "191": {
+   "succes": 6,
+   "critere": "PL>59",
+   "texte": "Atteindre le niveau 60."
+  },
+  "183": {
+   "succes": 7,
+   "critere": "PL>79",
+   "texte": "Atteindre le niveau 80."
+  },
+  "189": {
+   "succes": 8,
+   "critere": "PL>99",
+   "texte": "Atteindre le niveau 100."
+  },
+  "184": {
+   "succes": 9,
+   "critere": "PL>119",
+   "texte": "Atteindre le niveau 120."
+  },
+  "188": {
+   "succes": 10,
+   "critere": "PL>139",
+   "texte": "Atteindre le niveau 140."
+  },
+  "186": {
+   "succes": 11,
+   "critere": "PL>159",
+   "texte": "Atteindre le niveau 160."
+  },
+  "192": {
+   "succes": 12,
+   "critere": "PL>179",
+   "texte": "Atteindre le niveau 180."
+  },
+  "193": {
+   "succes": 13,
+   "critere": "PL>199",
+   "texte": "Atteindre le niveau 200."
+  },
+  "85": {
+   "succes": 14,
+   "critere": "PJ>a,9",
+   "texte": "Atteindre le niveau 10 dans un métier."
+  },
+  "87": {
+   "succes": 15,
+   "critere": "PJ>a,99",
+   "texte": "Atteindre le niveau 100 dans un métier."
+  },
+  "86": {
+   "succes": 16,
+   "critere": "PJ>a,199",
+   "texte": "Atteindre le niveau 200 dans un métier."
+  },
+  "338": {
+   "succes": 74,
+   "critere": "EM>168,0",
+   "texte": "Vaincre le Dopeul Crâ."
+  },
+  "339": {
+   "succes": 75,
+   "critere": "EM>165,0",
+   "texte": "Vaincre le Dopeul Ecaflip."
+  },
+  "340": {
+   "succes": 76,
+   "critere": "EM>166,0",
+   "texte": "Vaincre le Dopeul Eniripsa."
+  },
+  "341": {
+   "succes": 77,
+   "critere": "EM>162,0",
+   "texte": "Vaincre le Dopeul Enutrof."
+  },
+  "342": {
+   "succes": 78,
+   "critere": "EM>160,0",
+   "texte": "Vaincre le Dopeul Féca."
+  },
+  "343": {
+   "succes": 79,
+   "critere": "EM>167,0",
+   "texte": "Vaincre le Dopeul Iop."
+  },
+  "344": {
+   "succes": 80,
+   "critere": "EM>161,0",
+   "texte": "Vaincre le Dopeul Osamodas."
+  },
+  "345": {
+   "succes": 81,
+   "critere": "EM>2691,0",
+   "texte": "Vaincre le Dopeul Pandawa."
+  },
+  "346": {
+   "succes": 82,
+   "critere": "EM>3111,0",
+   "texte": "Vaincre le Dopeul Roublard."
+  },
+  "347": {
+   "succes": 83,
+   "critere": "EM>455,0",
+   "texte": "Vaincre le Dopeul Sacrieur."
+  },
+  "348": {
+   "succes": 84,
+   "critere": "EM>169,0",
+   "texte": "Vaincre le Dopeul Sadida"
+  },
+  "349": {
+   "succes": 85,
+   "critere": "EM>163,0",
+   "texte": "Vaincre le Dopeul Sram."
+  },
+  "350": {
+   "succes": 86,
+   "critere": "EM>3286,0",
+   "texte": "Vaincre le Dopeul Steamer."
+  },
+  "351": {
+   "succes": 87,
+   "critere": "EM>164,0",
+   "texte": "Vaincre le Dopeul Xélor."
+  },
+  "352": {
+   "succes": 88,
+   "critere": "EM>3132,0",
+   "texte": "Vaincre le Dopeul Zobal."
+  },
+  "79": {
+   "succes": 107,
+   "critere": "EB>0,0",
+   "texte": "Faire naître 1 monture."
+  },
+  "93": {
+   "succes": 118,
+   "critere": "EA>0",
+   "texte": "Réussir 1 Challenge contre un groupe de niveau supérieur au sien."
+  },
+  "122": {
+   "succes": 120,
+   "critere": "EC>0,0",
+   "texte": "Confectionner 1 objet."
+  },
+  "126": {
+   "succes": 124,
+   "critere": "BRISE>1728,0",
+   "texte": "Briser 1 familier Chacha dans un concasseur."
+  },
+  "890": {
+   "succes": 236,
+   "critere": "ES>22,0",
+   "texte": "Découvrir la zone \"Bord de la forêt maléfique\"."
+  },
+  "891": {
+   "succes": 237,
+   "critere": "ES>8,0",
+   "texte": "Découvrir la zone \"Campement des Bworks\"."
+  },
+  "892": {
+   "succes": 238,
+   "critere": "ES>276,0",
+   "texte": "Découvrir la zone \"Campement des Gobelins\"."
+  },
+  "893": {
+   "succes": 239,
+   "critere": "ES>481,0",
+   "texte": "Découvrir la zone \"Clairière de Brouce Boulgoure\"."
+  },
+  "894": {
+   "succes": 240,
+   "critere": "ES>27,0",
+   "texte": "Découvrir la zone \"Côte d'Asse\"."
+  },
+  "895": {
+   "succes": 241,
+   "critere": "ES>485,0",
+   "texte": "Découvrir la zone \"Campagne d'Amakna\"."
+  },
+  "896": {
+   "succes": 242,
+   "critere": "ES>4,0",
+   "texte": "Découvrir la zone \"Forêt d'Amakna\"."
+  },
+  "897": {
+   "succes": 243,
+   "critere": "ES>9,0",
+   "texte": "Découvrir la zone \"Dédale du Dark Vlad\"."
+  },
+  "898": {
+   "succes": 244,
+   "critere": "ES>482,0",
+   "texte": "Découvrir la zone \"Milifutaie\"."
+  },
+  "899": {
+   "succes": 245,
+   "critere": "ES>2,0",
+   "texte": "Découvrir la zone \"Montagne des Craqueleurs\"."
+  },
+  "900": {
+   "succes": 246,
+   "critere": "ES>23,0",
+   "texte": "Découvrir la zone \"Presqu'île des Dragoeufs\"."
+  },
+  "901": {
+   "succes": 247,
+   "critere": "ES>12,0",
+   "texte": "Découvrir la zone \"Péninsule des gelées\"."
+  },
+  "902": {
+   "succes": 248,
+   "critere": "ES>3,0",
+   "texte": "Découvrir la zone \"Champ des Ingalsse\"."
+  },
+  "903": {
+   "succes": 249,
+   "critere": "ES>102,0",
+   "texte": "Découvrir la zone \"Cimetière d'Astrub\"."
+  },
+  "904": {
+   "succes": 250,
+   "critere": "ES>180,0",
+   "texte": "Découvrir la zone \"Château d'Amakna\"."
+  },
+  "905": {
+   "succes": 251,
+   "critere": "ES>6,0",
+   "texte": "Découvrir la zone \"Cimetière\"."
+  },
+  "906": {
+   "succes": 252,
+   "critere": "ES>179,0",
+   "texte": "Découvrir la zone \"Coin des Boos\"."
+  },
+  "907": {
+   "succes": 253,
+   "critere": "ES>5,0",
+   "texte": "Découvrir la zone \"Coin des Bouftous\"."
+  },
+  "908": {
+   "succes": 254,
+   "critere": "ES>31,0",
+   "texte": "Découvrir la zone \"Marécages d'Amakna\"."
+  },
+  "909": {
+   "succes": 255,
+   "critere": "ES>10,0",
+   "texte": "Découvrir la zone \"Village d'Amakna\"."
+  },
+  "911": {
+   "succes": 257,
+   "critere": "ES>480,0",
+   "texte": "Découvrir la zone \"Montagne basse des Craqueleurs\"."
+  },
+  "912": {
+   "succes": 258,
+   "critere": "ES>492,0",
+   "texte": "Découvrir la zone \"Passage vers Brâkmar\"."
+  },
+  "913": {
+   "succes": 259,
+   "critere": "ES>170,0",
+   "texte": "Découvrir la zone \"Plaine des Scarafeuilles\"."
+  },
+  "914": {
+   "succes": 260,
+   "critere": "ES>1,0",
+   "texte": "Découvrir la zone \"Port de Madrestam\"."
+  },
+  "915": {
+   "succes": 261,
+   "critere": "ES>490,0",
+   "texte": "Découvrir la zone \"Rivage sufokien\"."
+  },
+  "916": {
+   "succes": 262,
+   "critere": "ES>479,0",
+   "texte": "Découvrir la zone \"Rivière Kawaii\"."
+  },
+  "917": {
+   "succes": 263,
+   "critere": "ES>314,0",
+   "texte": "Découvrir la zone \"Sanctuaire des Dragoeufs\"."
+  },
+  "918": {
+   "succes": 264,
+   "critere": "ES>29,0",
+   "texte": "Découvrir la zone \"Souterrains\"."
+  },
+  "919": {
+   "succes": 265,
+   "critere": "ES>316,0",
+   "texte": "Découvrir la zone \"Souterrains des Dragoeufs\"."
+  },
+  "920": {
+   "succes": 266,
+   "critere": "ES>181,0",
+   "texte": "Découvrir la zone \"Cloaque d'Amakna\"."
+  },
+  "921": {
+   "succes": 267,
+   "critere": "ES>103,0",
+   "texte": "Découvrir la zone \"Territoire des Bandits\"."
+  },
+  "922": {
+   "succes": 268,
+   "critere": "ES>11,0",
+   "texte": "Découvrir la zone \"Territoire des Porcos\"."
+  },
+  "923": {
+   "succes": 269,
+   "critere": "ES>277,0",
+   "texte": "Découvrir la zone \"Village des Bworks\"."
+  },
+  "924": {
+   "succes": 270,
+   "critere": "ES>315,0",
+   "texte": "Découvrir la zone \"Village des Dragoeufs\"."
+  },
+  "925": {
+   "succes": 271,
+   "critere": "ES>25,0",
+   "texte": "Découvrir la zone \"Souterrains des Wabbits\"."
+  },
+  "926": {
+   "succes": 272,
+   "critere": "ES>161,0",
+   "texte": "Découvrir la zone \"Île de la Cawotte\"."
+  },
+  "927": {
+   "succes": 273,
+   "critere": "ES>163,0",
+   "texte": "Découvrir la zone \"Îlot des Tombeaux\"."
+  },
+  "928": {
+   "succes": 274,
+   "critere": "ES>164,0",
+   "texte": "Découvrir la zone \"Îlot de la Couronne\"."
+  },
+  "929": {
+   "succes": 275,
+   "critere": "ES>162,0",
+   "texte": "Découvrir la zone \"Îlot de Waldo\"."
+  },
+  "930": {
+   "succes": 276,
+   "critere": "ES>165,0",
+   "texte": "Découvrir la zone \"Jungle Interdite\"."
+  },
+  "931": {
+   "succes": 277,
+   "critere": "ES>93,0",
+   "texte": "Découvrir la zone \"Plage de la Tortue\"."
+  },
+  "932": {
+   "succes": 278,
+   "critere": "ES>167,0",
+   "texte": "Découvrir la zone \"Chemin du Crâne\"."
+  },
+  "933": {
+   "succes": 279,
+   "critere": "ES>166,0",
+   "texte": "Découvrir la zone \"Forêt des Masques\"."
+  },
+  "934": {
+   "succes": 280,
+   "critere": "ES>34,0",
+   "texte": "Découvrir la zone \"Prison de Madrestam\"."
+  },
+  "935": {
+   "succes": 281,
+   "critere": "ES>30,0",
+   "texte": "Découvrir la zone \"Tainéla\"."
+  },
+  "936": {
+   "succes": 282,
+   "critere": "ES>32,0",
+   "texte": "Découvrir la zone \"Sufokia\"."
+  },
+  "937": {
+   "succes": 283,
+   "critere": "ES>169,0",
+   "texte": "Découvrir la zone \"Orée de la forêt des Abraknydes\"."
+  },
+  "938": {
+   "succes": 284,
+   "critere": "ES>33,0",
+   "texte": "Découvrir la zone \"Bois des Arak-haï\"."
+  },
+  "939": {
+   "succes": 285,
+   "critere": "ES>168,0",
+   "texte": "Découvrir la zone \"Forêt Sombre\"."
+  },
+  "941": {
+   "succes": 287,
+   "critere": "ES>43,0",
+   "texte": "Découvrir la zone \"Rives iridescentes\"."
+  },
+  "954": {
+   "succes": 300,
+   "critere": "ES>334,0",
+   "texte": "Découvrir la zone \"Baie de Cania\"."
+  },
+  "955": {
+   "succes": 301,
+   "critere": "ES>69,0",
+   "texte": "Découvrir la zone \"Bois de Litneg\"."
+  },
+  "956": {
+   "succes": 302,
+   "critere": "ES>59,0",
+   "texte": "Découvrir la zone \"Cimetière des Héros\"."
+  },
+  "957": {
+   "succes": 303,
+   "critere": "ES>523,0",
+   "texte": "Découvrir la zone \"Cirque de Cania\"."
+  },
+  "958": {
+   "succes": 304,
+   "critere": "ES>519,0",
+   "texte": "Découvrir la zone \"Dents de Pierre\"."
+  },
+  "959": {
+   "succes": 305,
+   "critere": "ES>56,0",
+   "texte": "Découvrir la zone \"Lac de Cania\"."
+  },
+  "961": {
+   "succes": 307,
+   "critere": "ES>518,0",
+   "texte": "Découvrir la zone \"Landes de Cania\"."
+  },
+  "962": {
+   "succes": 308,
+   "critere": "ES>68,0",
+   "texte": "Découvrir la zone \"Champs de Cania\"."
+  },
+  "963": {
+   "succes": 309,
+   "critere": "ES>54,0",
+   "texte": "Découvrir la zone \"Massif de Cania\"."
+  },
+  "964": {
+   "succes": 310,
+   "critere": "ES>521,0",
+   "texte": "Découvrir la zone \"Pics de Cania\"."
+  },
+  "966": {
+   "succes": 312,
+   "critere": "ES>178,0",
+   "texte": "Découvrir la zone \"Plaine des Porkass\"."
+  },
+  "967": {
+   "succes": 313,
+   "critere": "ES>70,0",
+   "texte": "Découvrir la zone \"Plaines Rocheuses\"."
+  },
+  "968": {
+   "succes": 314,
+   "critere": "ES>55,0",
+   "texte": "Découvrir la zone \"Pénates du Corbac\"."
+  },
+  "970": {
+   "succes": 316,
+   "critere": "ES>522,0",
+   "texte": "Découvrir la zone \"Hauts des Hurlements\"."
+  },
+  "971": {
+   "succes": 317,
+   "critere": "ES>525,0",
+   "texte": "Découvrir la zone \"Routes Rocailleuses\"."
+  },
+  "973": {
+   "succes": 319,
+   "critere": "ES>280,0",
+   "texte": "Découvrir la zone \"Bordure de Brâkmar\"."
+  },
+  "987": {
+   "succes": 333,
+   "critere": "ES>495,0",
+   "texte": "Découvrir la zone \"Caverne des Fungus\"."
+  },
+  "988": {
+   "succes": 334,
+   "critere": "ES>61,0",
+   "texte": "Découvrir la zone \"Cimetière des Torturés\"."
+  },
+  "989": {
+   "succes": 335,
+   "critere": "ES>71,0",
+   "texte": "Découvrir la zone \"Gisgoul\"."
+  },
+  "990": {
+   "succes": 336,
+   "critere": "ES>57,0",
+   "texte": "Découvrir la zone \"Désolation de Sidimote\"."
+  },
+  "991": {
+   "succes": 337,
+   "critere": "ES>526,0",
+   "texte": "Découvrir la zone \"Route des Roulottes\"."
+  },
+  "992": {
+   "succes": 338,
+   "critere": "ES>517,0",
+   "texte": "Découvrir la zone \"Terres Désacrées\"."
+  },
+  "993": {
+   "succes": 339,
+   "critere": "ES>335,0",
+   "texte": "Découvrir la zone \"Calanques d'Astrub\"."
+  },
+  "994": {
+   "succes": 340,
+   "critere": "ES>98,0",
+   "texte": "Découvrir la zone \"Champs d'Astrub\"."
+  },
+  "995": {
+   "succes": 341,
+   "critere": "ES>95,0",
+   "texte": "Découvrir la zone \"Cité d'Astrub\"."
+  },
+  "998": {
+   "succes": 344,
+   "critere": "ES>96,0",
+   "texte": "Découvrir la zone \"Carrière d'Astrub\"."
+  },
+  "999": {
+   "succes": 345,
+   "critere": "ES>97,0",
+   "texte": "Découvrir la zone \"Forêt d'Astrub\"."
+  },
+  "1012": {
+   "succes": 358,
+   "critere": "ES>173,0",
+   "texte": "Découvrir la zone \"Prairies d'Astrub\"."
+  },
+  "1013": {
+   "succes": 359,
+   "critere": "ES>99,0",
+   "texte": "Découvrir la zone \"Souterrains d'Astrub\"."
+  },
+  "1014": {
+   "succes": 360,
+   "critere": "ES>100,0",
+   "texte": "Découvrir la zone \"Égouts d'Astrub\"."
+  },
+  "1027": {
+   "succes": 373,
+   "critere": "ES>253,0",
+   "texte": "Découvrir la zone \"Canyon sauvage\"."
+  },
+  "1028": {
+   "succes": 374,
+   "critere": "ES>230,0",
+   "texte": "Découvrir la zone \"Cimetière primitif\"."
+  },
+  "1029": {
+   "succes": 375,
+   "critere": "ES>234,0",
+   "texte": "Découvrir la zone \"Forêt de Kaliptus\"."
+  },
+  "1030": {
+   "succes": 376,
+   "critere": "ES>231,0",
+   "texte": "Découvrir la zone \"Lacs enchantés\"."
+  },
+  "1031": {
+   "succes": 377,
+   "critere": "ES>232,0",
+   "texte": "Découvrir la zone \"Marécages nauséabonds\"."
+  },
+  "1032": {
+   "succes": 378,
+   "critere": "ES>233,0",
+   "texte": "Découvrir la zone \"Marécages sans fond\"."
+  },
+  "1033": {
+   "succes": 379,
+   "critere": "ES>235,0",
+   "texte": "Découvrir la zone \"Territoire des Dragodindes Sauvages\"."
+  },
+  "1034": {
+   "succes": 380,
+   "critere": "ES>275,0",
+   "texte": "Découvrir la zone \"Vallée de la Morh'Kitu\"."
+  },
+  "1035": {
+   "succes": 381,
+   "critere": "ES>182,0",
+   "texte": "Découvrir la zone \"Village des Eleveurs\"."
+  },
+  "1036": {
+   "succes": 382,
+   "critere": "ES>209,0",
+   "texte": "Découvrir la zone \"Île du Minotoror\"."
+  },
+  "1037": {
+   "succes": 383,
+   "critere": "ES>319,0",
+   "texte": "Découvrir la zone \"Labyrinthe du Minotoror\"."
+  },
+  "1038": {
+   "succes": 384,
+   "critere": "ES>472,0",
+   "texte": "Découvrir la zone \"Feuillage de l'arbre Hakam\"."
+  },
+  "1039": {
+   "succes": 385,
+   "critere": "ES>451,0",
+   "texte": "Découvrir la zone \"Île des naufragés\"."
+  },
+  "1040": {
+   "succes": 386,
+   "critere": "ES>455,0",
+   "texte": "Découvrir la zone \"Jungle obscure\"."
+  },
+  "1041": {
+   "succes": 387,
+   "critere": "ES>461,0",
+   "texte": "Découvrir la zone \"Arche d'Otomaï\"."
+  },
+  "1042": {
+   "succes": 388,
+   "critere": "ES>466,0",
+   "texte": "Découvrir la zone \"Village côtier\"."
+  },
+  "1043": {
+   "succes": 389,
+   "critere": "ES>465,0",
+   "texte": "Découvrir la zone \"Village des Plaines herbeuses\"."
+  },
+  "1044": {
+   "succes": 390,
+   "critere": "ES>453,0",
+   "texte": "Découvrir la zone \"Plage de Corail\"."
+  },
+  "1045": {
+   "succes": 391,
+   "critere": "ES>454,0",
+   "texte": "Découvrir la zone \"Plaines herbeuses\"."
+  },
+  "1046": {
+   "succes": 392,
+   "critere": "ES>471,0",
+   "texte": "Découvrir la zone \"Tourbière nauséabonde\"."
+  },
+  "1047": {
+   "succes": 393,
+   "critere": "ES>457,0",
+   "texte": "Découvrir la zone \"Tourbière sans fond\"."
+  },
+  "1048": {
+   "succes": 394,
+   "critere": "ES>464,0",
+   "texte": "Découvrir la zone \"Tronc de l'arbre Hakam\"."
+  },
+  "1049": {
+   "succes": 395,
+   "critere": "ES>469,0",
+   "texte": "Découvrir la zone \"Village de la Canopée\"."
+  },
+  "1050": {
+   "succes": 396,
+   "critere": "ES>601,0",
+   "texte": "Découvrir la zone \"La Bourgade\"."
+  },
+  "1051": {
+   "succes": 397,
+   "critere": "ES>606,0",
+   "texte": "Découvrir la zone \"Crevasse Perge\"."
+  },
+  "1052": {
+   "succes": 398,
+   "critere": "ES>604,0",
+   "texte": "Découvrir la zone \"Forêt des pins perdus\"."
+  },
+  "1053": {
+   "succes": 399,
+   "critere": "ES>605,0",
+   "texte": "Découvrir la zone \"Forêt pétrifiée\"."
+  },
+  "1054": {
+   "succes": 400,
+   "critere": "ES>625,0",
+   "texte": "Découvrir la zone \"Mer Kantil\"."
+  },
+  "1055": {
+   "succes": 401,
+   "critere": "ES>609,0",
+   "texte": "Découvrir la zone \"Berceau d'Alma\"."
+  },
+  "1056": {
+   "succes": 402,
+   "critere": "ES>615,0",
+   "texte": "Découvrir la zone \"Lac gelé\"."
+  },
+  "1057": {
+   "succes": 403,
+   "critere": "ES>611,0",
+   "texte": "Découvrir la zone \"Mont Torrideau\"."
+  },
+  "1058": {
+   "succes": 404,
+   "critere": "ES>600,0",
+   "texte": "Découvrir la zone \"Port de givre\"."
+  },
+  "1059": {
+   "succes": 405,
+   "critere": "ES>603,0",
+   "texte": "Découvrir la zone \"Village enseveli\"."
+  },
+  "1060": {
+   "succes": 406,
+   "critere": "ES>602,0",
+   "texte": "Découvrir la zone \"Champs de glace\"."
+  },
+  "1061": {
+   "succes": 407,
+   "critere": "ES>608,0",
+   "texte": "Découvrir la zone \"Crocs de verre\"."
+  },
+  "1062": {
+   "succes": 408,
+   "critere": "ES>626,0",
+   "texte": "Découvrir la zone \"Grottes gelées\"."
+  },
+  "1063": {
+   "succes": 409,
+   "critere": "ES>610,0",
+   "texte": "Découvrir la zone \"Larmes d'Ouronigride\"."
+  },
+  "1064": {
+   "succes": 410,
+   "critere": "ES>753,0",
+   "texte": "Découvrir la zone \"Ruche des Gloursons\"."
+  },
+  "1065": {
+   "succes": 411,
+   "critere": "ES>652,0",
+   "texte": "Découvrir la zone \"Forêt enneigée\"."
+  },
+  "1066": {
+   "succes": 412,
+   "critere": "ES>651,0",
+   "texte": "Découvrir la zone \"Plaine de Sakaï\"."
+  },
+  "1067": {
+   "succes": 413,
+   "critere": "ES>650,0",
+   "texte": "Découvrir la zone \"Port de Sakaï\"."
+  },
+  "1068": {
+   "succes": 414,
+   "critere": "ES>442,0",
+   "texte": "Découvrir la zone \"Lac\"."
+  },
+  "1069": {
+   "succes": 415,
+   "critere": "ES>444,0",
+   "texte": "Découvrir la zone \"Champs\"."
+  },
+  "1070": {
+   "succes": 416,
+   "critere": "ES>449,0",
+   "texte": "Découvrir la zone \"Cimetière\"."
+  },
+  "1071": {
+   "succes": 417,
+   "critere": "ES>443,0",
+   "texte": "Découvrir la zone \"Forêt\"."
+  },
+  "1073": {
+   "succes": 419,
+   "critere": "ES>778,0",
+   "texte": "Découvrir la zone \"Mine\"."
+  },
+  "1074": {
+   "succes": 420,
+   "critere": "ES>445,0",
+   "texte": "Découvrir la zone \"Pâturages\"."
+  },
+  "1076": {
+   "succes": 422,
+   "critere": "ES>450,0",
+   "texte": "Découvrir la zone \"Route des âmes\"."
+  },
+  "1077": {
+   "succes": 423,
+   "critere": "ES>448,0",
+   "texte": "Découvrir la zone \"Taverne\"."
+  },
+  "1078": {
+   "succes": 424,
+   "critere": "ES>446,0",
+   "texte": "Découvrir la zone \"Temple Céleste\"."
+  },
+  "1132": {
+   "succes": 454,
+   "critere": "QF>849,0",
+   "texte": "Terminer 1 fois la quête : Glugubrr est un vilain grincheux."
+  },
+  "1131": {
+   "succes": 455,
+   "critere": "QF>850,0",
+   "texte": "Terminer 1 fois la quête : Redolphe est un vilain grincheux."
+  },
+  "1130": {
+   "succes": 456,
+   "critere": "QF>851,0",
+   "texte": "Terminer 1 fois la quête : Le Cafard Fadet est un vilain grincheux."
+  },
+  "1129": {
+   "succes": 457,
+   "critere": "QF>852,0",
+   "texte": "Terminer 1 fois la quête : Oogie Betty est une vilaine grincheuse."
+  },
+  "1103": {
+   "succes": 466,
+   "critere": "EC>13007,0",
+   "texte": "Fabriquer 1 Cadeau de Nowel Écarlate."
+  },
+  "1095": {
+   "succes": 474,
+   "critere": "EI>12184,0",
+   "texte": "Ouvrir 1 Cadeau des Was Mages."
+  },
+  "1375": {
+   "succes": 556,
+   "critere": "Qf=26",
+   "texte": "Terminer la quête : Manuscrit de Terra Cogita."
+  },
+  "1416": {
+   "succes": 565,
+   "critere": "Qf=439",
+   "texte": "Terminer la quête : L'éternelle moisson."
+  },
+  "1421": {
+   "succes": 569,
+   "critere": "PO>13345,0",
+   "texte": "Posséder 1 Page de Calendrier."
+  },
+  "1613": {
+   "succes": 615,
+   "critere": "QF>656,0",
+   "texte": "Terminer 1 fois la quête : Fight club."
+  },
+  "1655": {
+   "succes": 633,
+   "critere": "Qf=685",
+   "texte": "Terminer la quête : Pas de vaccin pour les vilains."
+  },
+  "1657": {
+   "succes": 635,
+   "critere": "QF>616,0",
+   "texte": "Terminer 1 fois la quête : Faire le tas de pins."
+  },
+  "1658": {
+   "succes": 636,
+   "critere": "QF>580,0",
+   "texte": "Terminer 1 fois la quête : Vacances sur glace."
+  },
+  "1659": {
+   "succes": 637,
+   "critere": "QF>584,0",
+   "texte": "Terminer 1 fois la quête : Adoption éphémère."
+  },
+  "1660": {
+   "succes": 638,
+   "critere": "QF>680,0",
+   "texte": "Terminer 1 fois la quête : Collecte sanglante."
+  },
+  "1671": {
+   "succes": 641,
+   "critere": "Qf=676",
+   "texte": "Terminer la quête : Et l'emmental ?"
+  },
+  "2048": {
+   "succes": 766,
+   "critere": "METIERS>199,1",
+   "texte": "Atteindre le niveau 200 dans 2 métiers."
+  },
+  "2049": {
+   "succes": 767,
+   "critere": "METIERS>199,2",
+   "texte": "Atteindre le niveau 200 dans 3 métiers."
+  },
+  "2680": {
+   "succes": 904,
+   "critere": "ES>795,0",
+   "texte": "Découvrir la zone \"Pied de la Tour de la Clepsydre\"."
+  },
+  "2681": {
+   "succes": 905,
+   "critere": "ES>789,0",
+   "texte": "Découvrir la zone \"Tour de la Clepsydre\"."
+  },
+  "2682": {
+   "succes": 906,
+   "critere": "ES>788,0",
+   "texte": "Découvrir la zone \"Bastion des froides légions\"."
+  },
+  "2683": {
+   "succes": 907,
+   "critere": "ES>787,0",
+   "texte": "Découvrir la zone \"Tannerie Écarlate\"."
+  },
+  "2684": {
+   "succes": 908,
+   "critere": "ES>786,0",
+   "texte": "Découvrir la zone \"Remparts à vent\"."
+  },
+  "2685": {
+   "succes": 909,
+   "critere": "ES>785,0",
+   "texte": "Découvrir la zone \"Jardins d'Hiver\"."
+  },
+  "3120": {
+   "succes": 1027,
+   "critere": "ES>804,0",
+   "texte": "Découvrir la zone \"Salles des Embruns\"."
+  },
+  "3121": {
+   "succes": 1028,
+   "critere": "ES>805,0",
+   "texte": "Découvrir la zone \"Salles des Courants\"."
+  },
+  "3122": {
+   "succes": 1029,
+   "critere": "ES>806,0",
+   "texte": "Découvrir la zone \"Salles des Abîmes\"."
+  },
+  "3171": {
+   "succes": 1037,
+   "critere": "ES>801,0",
+   "texte": "Découvrir la zone \"Tunnel de Kartonpath\"."
+  },
+  "3172": {
+   "succes": 1038,
+   "critere": "ES>799,0",
+   "texte": "Découvrir la zone \"Île de Kartonpath\"."
+  },
+  "3173": {
+   "succes": 1039,
+   "critere": "ES>812,0",
+   "texte": "Découvrir la zone \"Base des Justiciers\"."
+  },
+  "3191": {
+   "succes": 1046,
+   "critere": "ES>813,0",
+   "texte": "Découvrir la zone \"Dimension Obscure\"."
+  },
+  "3381": {
+   "succes": 1097,
+   "critere": "ES>820,0",
+   "texte": "Découvrir la zone \"Creuset des fortunés\"."
+  },
+  "3382": {
+   "succes": 1098,
+   "critere": "ES>821,0",
+   "texte": "Découvrir la zone \"Carrière aurifère\"."
+  },
+  "3383": {
+   "succes": 1099,
+   "critere": "ES>822,0",
+   "texte": "Découvrir la zone \"Retraite des éternels\"."
+  },
+  "3441": {
+   "succes": 1110,
+   "critere": "ES>827,0",
+   "texte": "Découvrir la zone \"Ruelles des Eaux-Suaires\"."
+  },
+  "3442": {
+   "succes": 1111,
+   "critere": "ES>828,0",
+   "texte": "Découvrir la zone \"Catacombres\"."
+  },
+  "3443": {
+   "succes": 1112,
+   "critere": "ES>829,0",
+   "texte": "Découvrir la zone \"Hauts Ténébreux\"."
+  },
+  "3509": {
+   "succes": 1135,
+   "critere": "ES>834,0",
+   "texte": "Découvrir la zone \"Roc des Salbatroces\"."
+  },
+  "3650": {
+   "succes": 1176,
+   "critere": "ES>836,0",
+   "texte": "Découvrir la zone \"Chemins d'hier\"."
+  },
+  "3651": {
+   "succes": 1177,
+   "critere": "ES>837,0",
+   "texte": "Découvrir la zone \"Jour présent\"."
+  },
+  "3652": {
+   "succes": 1178,
+   "critere": "ES>838,0",
+   "texte": "Découvrir la zone \"Lendemains incertains\"."
+  },
+  "3690": {
+   "succes": 1190,
+   "critere": "EM>3976,0",
+   "texte": "Vaincre le Dopeul Eliotrope."
+  },
+  "4387": {
+   "succes": 1407,
+   "critere": "EM>4290,0",
+   "texte": "Vaincre le Dopeul Huppermage."
+  },
+  "4450": {
+   "succes": 1428,
+   "critere": "ES>855,0",
+   "texte": "Découvrir la zone \"Pierres de l'élévation\"."
+  },
+  "4451": {
+   "succes": 1429,
+   "critere": "ES>856,0",
+   "texte": "Découvrir la zone \"Lande Poilue\"."
+  },
+  "4452": {
+   "succes": 1430,
+   "critere": "ES>857,0",
+   "texte": "Découvrir la zone \"Temple de Kerubim\"."
+  },
+  "4696": {
+   "succes": 1501,
+   "critere": "ES>860,0",
+   "texte": "Découvrir la zone \"Ville Submergée\"."
+  },
+  "4697": {
+   "succes": 1502,
+   "critere": "ES>861,0",
+   "texte": "Découvrir la zone \"Ancienne Sufokia\"."
+  },
+  "4698": {
+   "succes": 1503,
+   "critere": "ES>862,0",
+   "texte": "Découvrir la zone \"Vestiges Engloutis\"."
+  },
+  "4699": {
+   "succes": 1504,
+   "critere": "ES>863,0",
+   "texte": "Découvrir la zone \"Domaine des Trithons\"."
+  },
+  "4700": {
+   "succes": 1505,
+   "critere": "ES>864,0",
+   "texte": "Découvrir la zone \"Faille des Trithons\"."
+  },
+  "4701": {
+   "succes": 1506,
+   "critere": "ES>865,0",
+   "texte": "Découvrir la zone \"Tréfonds des Trithons\"."
+  },
+  "4702": {
+   "succes": 1507,
+   "critere": "ES>866,0",
+   "texte": "Découvrir la zone \"Plateau de R'lyugluglu\"."
+  },
+  "4703": {
+   "succes": 1508,
+   "critere": "ES>867,0",
+   "texte": "Découvrir la zone \"Fosse de R'lyugluglu\"."
+  },
+  "4704": {
+   "succes": 1509,
+   "critere": "ES>868,0",
+   "texte": "Découvrir la zone \"Abîme de R'lyugluglu\"."
+  },
+  "4807": {
+   "succes": 1524,
+   "critere": "ES>874,0",
+   "texte": "Découvrir la zone \"Port de Sarakech\"."
+  },
+  "4808": {
+   "succes": 1525,
+   "critere": "ES>872,0",
+   "texte": "Découvrir la zone \"Dunes des ossements\"."
+  },
+  "4809": {
+   "succes": 1526,
+   "critere": "ES>873,0",
+   "texte": "Découvrir la zone \"Territoire Cacterre\"."
+  },
+  "4903": {
+   "succes": 1549,
+   "critere": "ES>878,0",
+   "texte": "Découvrir la zone \"Gorge des Vents Hurlants\"."
+  },
+  "4904": {
+   "succes": 1550,
+   "critere": "ES>879,0",
+   "texte": "Découvrir la zone \"Cité Oubliée\"."
+  },
+  "4905": {
+   "succes": 1551,
+   "critere": "ES>881,0",
+   "texte": "Découvrir la zone \"Pyramide Maudite\"."
+  },
+  "4984": {
+   "succes": 1578,
+   "critere": "EM>4777,0",
+   "texte": "Vaincre le Dopeul Ouginak."
+  },
+  "4989": {
+   "succes": 1581,
+   "critere": "ES>883,0",
+   "texte": "Découvrir la zone \"Nimotopia\"."
+  },
+  "5074": {
+   "succes": 1603,
+   "critere": "ES>889,0",
+   "texte": "Découvrir la zone \"Domaine des Fungus\"."
+  },
+  "5077": {
+   "succes": 1604,
+   "critere": "ES>886,0",
+   "texte": "Découvrir la zone \"Haras de Brâkmar\"."
+  },
+  "5173": {
+   "succes": 1631,
+   "critere": "ES>892,0",
+   "texte": "Découvrir la zone \"Caserne du Jour sans fin\"."
+  },
+  "5176": {
+   "succes": 1632,
+   "critere": "ES>896,0",
+   "texte": "Découvrir la zone \"Marches Magmatiques\"."
+  },
+  "5178": {
+   "succes": 1633,
+   "critere": "ES>897,0",
+   "texte": "Découvrir la zone \"Épaves Silencieuses\"."
+  },
+  "5381": {
+   "succes": 1680,
+   "critere": "ES>902,0",
+   "texte": "Découvrir la zone \"Royaume des Martegel\"."
+  },
+  "6522": {
+   "succes": 2113,
+   "critere": "ES>917,0",
+   "texte": "Découvrir la zone \"Crocuzko\"."
+  },
+  "7161": {
+   "succes": 2428,
+   "critere": "PL>49",
+   "texte": "Atteindre le niveau 50."
+  },
+  "7162": {
+   "succes": 2429,
+   "critere": "PL>59",
+   "texte": "Atteindre le niveau 60."
+  },
+  "7163": {
+   "succes": 2430,
+   "critere": "PL>69",
+   "texte": "Atteindre le niveau 70."
+  },
+  "7164": {
+   "succes": 2431,
+   "critere": "PL>79",
+   "texte": "Atteindre le niveau 80."
+  },
+  "7165": {
+   "succes": 2432,
+   "critere": "PL>89",
+   "texte": "Atteindre le niveau 90."
+  },
+  "7166": {
+   "succes": 2433,
+   "critere": "PL>99",
+   "texte": "Atteindre le niveau 100."
+  },
+  "7167": {
+   "succes": 2434,
+   "critere": "PL>109",
+   "texte": "Atteindre le niveau 110."
+  },
+  "7168": {
+   "succes": 2435,
+   "critere": "PL>119",
+   "texte": "Atteindre le niveau 120."
+  },
+  "7169": {
+   "succes": 2436,
+   "critere": "PL>129",
+   "texte": "Atteindre le niveau 130."
+  },
+  "7170": {
+   "succes": 2437,
+   "critere": "PL>139",
+   "texte": "Atteindre le niveau 140."
+  },
+  "7171": {
+   "succes": 2438,
+   "critere": "PL>149",
+   "texte": "Atteindre le niveau 150."
+  },
+  "7172": {
+   "succes": 2439,
+   "critere": "PL>159",
+   "texte": "Atteindre le niveau 160."
+  },
+  "7173": {
+   "succes": 2440,
+   "critere": "PL>169",
+   "texte": "Atteindre le niveau 170."
+  },
+  "7174": {
+   "succes": 2441,
+   "critere": "PL>179",
+   "texte": "Atteindre le niveau 180."
+  },
+  "7175": {
+   "succes": 2442,
+   "critere": "PL>189",
+   "texte": "Atteindre le niveau 190."
+  },
+  "7186": {
+   "succes": 2453,
+   "critere": "PL>199",
+   "texte": "Atteindre le niveau 200."
+  },
+  "8779": {
+   "succes": 3036,
+   "critere": "PL>9",
+   "texte": "Atteindre le niveau 10."
+  },
+  "8811": {
+   "succes": 3047,
+   "critere": "ES>951,0",
+   "texte": "Découvrir la zone \"Village de Pandala\"."
+  },
+  "8812": {
+   "succes": 3048,
+   "critere": "ES>942,0",
+   "texte": "Découvrir la zone \"Plantala\"."
+  },
+  "8813": {
+   "succes": 3049,
+   "critere": "ES>944,0",
+   "texte": "Découvrir la zone \"Terrdala\"."
+  },
+  "8814": {
+   "succes": 3050,
+   "critere": "ES>941,0",
+   "texte": "Découvrir la zone \"Akwadala\"."
+  },
+  "8815": {
+   "succes": 3051,
+   "critere": "ES>943,0",
+   "texte": "Découvrir la zone \"Feudala\"."
+  },
+  "8816": {
+   "succes": 3052,
+   "critere": "ES>945,0",
+   "texte": "Découvrir la zone \"Aerdala\"."
+  },
+  "8817": {
+   "succes": 3053,
+   "critere": "ES>952,0",
+   "texte": "Découvrir la zone \"Cimetière de Grobe\"."
+  },
+  "8934": {
+   "succes": 3081,
+   "critere": "ES>955,0",
+   "texte": "Découvrir la zone \"Mont des Tombeaux\"."
+  },
+  "8953": {
+   "succes": 3102,
+   "critere": "ES>956,0",
+   "texte": "Découvrir la zone \"Royaume d'encre\"."
+  },
+  "8954": {
+   "succes": 3103,
+   "critere": "ES>957,0",
+   "texte": "Découvrir la zone \"Royaume de papier\"."
+  },
+  "9045": {
+   "succes": 3114,
+   "critere": "PL>19",
+   "texte": "Atteindre le niveau 20."
+  },
+  "9046": {
+   "succes": 3115,
+   "critere": "PL>29",
+   "texte": "Atteindre le niveau 30."
+  },
+  "9047": {
+   "succes": 3116,
+   "critere": "PL>39",
+   "texte": "Atteindre le niveau 40."
+  },
+  "10959": {
+   "succes": 5079,
+   "critere": "ES>969,0",
+   "texte": "Découvrir la zone \"Pandamonium\"."
+  },
+  "10960": {
+   "succes": 5080,
+   "critere": "ES>967,0",
+   "texte": "Découvrir la zone \"Port des Ravageurs\"."
+  },
+  "11144": {
+   "succes": 5176,
+   "critere": "ES>1011,0",
+   "texte": "Découvrir la zone \"Canaux méphitiques\"."
+  },
+  "11145": {
+   "succes": 5177,
+   "critere": "ES>975,0",
+   "texte": "Découvrir la zone \"Cœur immaculé\"."
+  },
+  "11146": {
+   "succes": 5178,
+   "critere": "ES>973,0",
+   "texte": "Découvrir la zone \"Faubourgs des artisans\"."
+  },
+  "11147": {
+   "succes": 5179,
+   "critere": "ES>974,0",
+   "texte": "Découvrir la zone \"Havres d'ivoire\"."
+  },
+  "11148": {
+   "succes": 5180,
+   "critere": "ES>976,0",
+   "texte": "Découvrir la zone \"Promontoire des cieux\"."
+  },
+  "11157": {
+   "succes": 5182,
+   "critere": "ES>985,0",
+   "texte": "Découvrir la zone \"Entrailles de Brâkmar\"."
+  },
+  "11158": {
+   "succes": 5183,
+   "critere": "ES>978,0",
+   "texte": "Découvrir la zone \"L'Ancre\"."
+  },
+  "11159": {
+   "succes": 5184,
+   "critere": "ES>982,0",
+   "texte": "Découvrir la zone \"L'Enclume\"."
+  },
+  "11160": {
+   "succes": 5185,
+   "critere": "ES>977,0",
+   "texte": "Découvrir la zone \"La Cuirasse\"."
+  },
+  "11161": {
+   "succes": 5186,
+   "critere": "ES>980,0",
+   "texte": "Découvrir la zone \"La Marmite\"."
+  },
+  "11200": {
+   "succes": 5202,
+   "critere": "ES>971,0",
+   "texte": "Découvrir la zone \"Cauchemar des Ravageurs\"."
+  },
+  "13082": {
+   "succes": 5918,
+   "critere": "ES>1023,0",
+   "texte": "Découvrir la zone \"Ancienne Albuera\"."
+  },
+  "13083": {
+   "succes": 5919,
+   "critere": "ES>1024,0",
+   "texte": "Découvrir la zone \"Nouvelle Albuera\"."
+  },
+  "13084": {
+   "succes": 5920,
+   "critere": "ES>1026,0",
+   "texte": "Découvrir la zone \"Futaie enneigée\"."
+  },
+  "13085": {
+   "succes": 5921,
+   "critere": "ES>1025,0",
+   "texte": "Découvrir la zone \"Souterrains d'Albuera\"."
+  },
+  "13086": {
+   "succes": 5922,
+   "critere": "ES>1031,0",
+   "texte": "Découvrir la zone \"Ereboria\"."
+  },
+  "13087": {
+   "succes": 5923,
+   "critere": "ES>1027,0",
+   "texte": "Découvrir la zone \"Galeries d'Ereboria\"."
+  },
+  "13088": {
+   "succes": 5924,
+   "critere": "ES>1029,0",
+   "texte": "Découvrir la zone \"Ephedrya\"."
+  },
+  "13098": {
+   "succes": 5927,
+   "critere": "EM>7226,0",
+   "texte": "Vaincre le Dopeul Forgelance."
+  },
+  "17708": {
+   "succes": 8832,
+   "critere": "ES>1038,0",
+   "texte": "Découvrir la zone \"Bibliothèque du Maître Corbac\"."
+  },
+  "17783": {
+   "succes": 8862,
+   "critere": "ES>1047,0",
+   "texte": "Découvrir la zone \"Queue de Gargandyas\"."
+  },
+  "17784": {
+   "succes": 8863,
+   "critere": "ES>1041,0",
+   "texte": "Découvrir la zone \"Toorbz Boorzzbz\"."
+  },
+  "17785": {
+   "succes": 8864,
+   "critere": "ES>1040,0",
+   "texte": "Découvrir la zone \"Osavane\"."
+  },
+  "17786": {
+   "succes": 8865,
+   "critere": "ES>1042,0",
+   "texte": "Découvrir la zone \"Réserve Touffue\"."
+  },
+  "17787": {
+   "succes": 8866,
+   "critere": "ES>1043,0",
+   "texte": "Découvrir la zone \"Village Rhoarim\"."
+  },
+  "17788": {
+   "succes": 8867,
+   "critere": "ES>1039,0",
+   "texte": "Découvrir la zone \"Temple de Gargandyas\"."
+  },
+  "18054": {
+   "succes": 8990,
+   "critere": "ES>1112,0",
+   "texte": "Visiter le Hall de guilde bontarien."
+  },
+  "18055": {
+   "succes": 8991,
+   "critere": "ES>1113,0",
+   "texte": "Visiter le Hall de guilde brâkmarien."
+  },
+  "18056": {
+   "succes": 8992,
+   "critere": "ES>1114,0",
+   "texte": "Visiter le Hall de guilde pandalien."
+  },
+  "18057": {
+   "succes": 8993,
+   "critere": "ES>1115,0",
+   "texte": "Visiter le Hall de guilde frigostien."
+  },
+  "18058": {
+   "succes": 8994,
+   "critere": "ES>1116,0",
+   "texte": "Visiter le Hall de guilde amaknéen."
+  },
+  "18059": {
+   "succes": 8995,
+   "critere": "ES>1117,0",
+   "texte": "Visiter le Hall de guilde sufokien."
+  },
+  "18060": {
+   "succes": 8996,
+   "critere": "ES>1118,0",
+   "texte": "Visiter le Hall de guilde astrubien."
+  },
+  "18177": {
+   "succes": 9024,
+   "critere": "ES>1119,0",
+   "texte": "Découvrir la zone \"Bassin des Muldos\"."
+  },
+  "910": {
+   "succes": 256,
+   "critere": "ES>7,0",
+   "texte": "Découvrir la zone \"Cryptes\".",
+   "preuve": "supposée (D1b-310) : catégorie 17 = zones d'Amakna (aire 0) ; « Cryptes du cimetière » (sous-zone 7) est la seule sous-zone d'Amakna dont le nom contient « Cryptes »."
+  },
+  "2783": {
+   "succes": 927,
+   "critere": "(Qf=1294|Qf=1295|Qf=1296|Qf=1297)",
+   "texte": "Terminer 1 quête de chasse de Darwin Chester.",
+   "preuve": "supposée (web, D1b-310) : les quatre quêtes de chasse de Darwin Chester (Le cinquième élément 1294, Pousse mousse 1295, Blouson noir 1296, Boîte de conserve 1297) ; une seule finie suffit."
+  }
+ },
+ "remplaces": {
+  "3123": {
+   "succes": 1030,
+   "avant": "(BI=1)",
+   "critere": "(RECRUE>3593,0)",
+   "preuve": "supposée (D1b-313) : « Recrue explosive » = le monstre 3593 du client ; une quête « Formation des … année » (1446 à 1455) finie entraîne la recrue suivante pas encore entraînée (datos/recrues_justiciers.json)."
+  },
+  "3124": {
+   "succes": 1030,
+   "avant": "(BI=1)",
+   "critere": "(RECRUE>3594,0)",
+   "preuve": "supposée (D1b-313) : « Recrue brigandine » = le monstre 3594 du client ; une quête « Formation des … année » (1446 à 1455) finie entraîne la recrue suivante pas encore entraînée (datos/recrues_justiciers.json)."
+  },
+  "3125": {
+   "succes": 1030,
+   "avant": "(BI=1)",
+   "critere": "(RECRUE>3595,0)",
+   "preuve": "supposée (D1b-313) : « Recrue assoiffée » = le monstre 3595 du client ; une quête « Formation des … année » (1446 à 1455) finie entraîne la recrue suivante pas encore entraînée (datos/recrues_justiciers.json)."
+  },
+  "3126": {
+   "succes": 1030,
+   "avant": "(BI=1)",
+   "critere": "(RECRUE>3596,0)",
+   "preuve": "supposée (D1b-313) : « Recrue lugubre » = le monstre 3596 du client ; une quête « Formation des … année » (1446 à 1455) finie entraîne la recrue suivante pas encore entraînée (datos/recrues_justiciers.json)."
+  },
+  "3127": {
+   "succes": 1030,
+   "avant": "(BI=1)",
+   "critere": "(RECRUE>3597,0)",
+   "preuve": "supposée (D1b-313) : « Recrue emballée » = le monstre 3597 du client ; une quête « Formation des … année » (1446 à 1455) finie entraîne la recrue suivante pas encore entraînée (datos/recrues_justiciers.json)."
+  },
+  "3128": {
+   "succes": 1030,
+   "avant": "(BI=1)",
+   "critere": "(RECRUE>3598,0)",
+   "preuve": "supposée (D1b-313) : « Recrue princière » = le monstre 3598 du client ; une quête « Formation des … année » (1446 à 1455) finie entraîne la recrue suivante pas encore entraînée (datos/recrues_justiciers.json)."
+  },
+  "17380": {
+   "succes": 8518,
+   "avant": "(BI=1)",
+   "critere": "(Qf=2545&Qf=2511)",
+   "preuve": "BI est « serveur seulement » dans le client (UnusableCriterion). La capture officielle du tutoriel (docs/achievements.md) montre 8518 gagné juste après la fin de la quête 2511 ; 2545 est l'autre objectif du même succès. Seul cas remplacé : les autres BI restent refusés."
+  },
+  "5379": {
+   "succes": 1679,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>4357,0|PARLER>4418,0|PARLER>4443,0|PARLER>4639,0|PARLER>4693,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler à Rathrosk » : tous les modèles du PNJ Rathrosk."
+  },
+  "18304": {
+   "succes": 9056,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>760,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler à Skeunk après l'avoir vaincu dans son donjon » (il remet le Dofus Kaliptus contre les 4 broches)."
+  },
+  "3380": {
+   "succes": 1077,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>2365,0|PARLER>2356,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au dieu Enutrof ». Le dieu n'est posé nulle part : on y est conduit par le Héraut d'Enutrof (2356, posé par D1b-310 en [-5,-5]), qui compte aussi."
+  },
+  "3432": {
+   "succes": 1107,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>2448,0|PARLER>4296,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au dieu Sram »."
+  },
+  "3547": {
+   "succes": 1147,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>2657,0|PARLER>2701,0|PARLER>5482,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au dieu Xélor »."
+  },
+  "4449": {
+   "succes": 1427,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>3110,0|PARLER>3098,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au dieu Ecaflip ». Le dieu n'est posé nulle part : on y est conduit par le Héraut d'Ecaflip (3098, posé par D1b-310 en [-3,-6]), qui compte aussi."
+  },
+  "5246": {
+   "succes": 1656,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>3922,0|PARLER>3923,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler à Volkaragnar »."
+  },
+  "15863": {
+   "succes": 7761,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>2854,0|PARLER>4132,0|PARLER>7225,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler à Silvosse »."
+  },
+  "17796": {
+   "succes": 8855,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>7672,0|PARLER>7673,0|PARLER>7669,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler aux reines des Kabombz » : Rzznzbz Tzzzmabz et Alzktabz, après « Destructeur de mondes ». Les reines ne sont posées nulle part : Gros Balebz (7669, Toorbz Boorzzbz), qui y conduit, compte aussi."
+  },
+  "17779": {
+   "succes": 8860,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>4958,0|PARLER>5009,0|PARLER>7454,0|PARLER>7815,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au dieu Osamodas »."
+  },
+  "18300": {
+   "succes": 9054,
+   "avant": "BI=1",
+   "critere": "PO>32464,99",
+   "preuve": "supposée (web, D1b-310) : « Obtenir collectivement 100 sels des profondeurs » : 100 sels (objet 32464) détenus en même temps, sans en dépenser."
+  },
+  "4338": {
+   "succes": 1392,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>6309,0|PARLER>6401,0|PARLER>2933,0|PARLER>7019,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au chef de la cité » après le rang d'Ordre : Amayiro ou le roi Beldarion (Bonta), Oto Mustam (Brâkmar)."
+  },
+  "4341": {
+   "succes": 1393,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>6309,0|PARLER>6401,0|PARLER>2933,0|PARLER>7019,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au chef de la cité » après le rang d'Ordre : Amayiro ou le roi Beldarion (Bonta), Oto Mustam (Brâkmar)."
+  },
+  "4344": {
+   "succes": 1394,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>6309,0|PARLER>6401,0|PARLER>2933,0|PARLER>7019,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au chef de la cité » après le rang d'Ordre : Amayiro ou le roi Beldarion (Bonta), Oto Mustam (Brâkmar)."
+  },
+  "4347": {
+   "succes": 1395,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>6309,0|PARLER>6401,0|PARLER>2933,0|PARLER>7019,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au chef de la cité » après le rang d'Ordre : Amayiro ou le roi Beldarion (Bonta), Oto Mustam (Brâkmar)."
+  },
+  "4350": {
+   "succes": 1396,
+   "avant": "(BI=1)",
+   "critere": "(PARLER>6309,0|PARLER>6401,0|PARLER>2933,0|PARLER>7019,0)",
+   "preuve": "supposée (web, D1b-310) : « Parler au chef de la cité » après le rang d'Ordre : Amayiro ou le roi Beldarion (Bonta), Oto Mustam (Brâkmar)."
+  },
+  "1115": {
+   "succes": 464,
+   "avant": "(BI=85983744)",
+   "critere": "CARTE>85983744,0",
+   "preuve": "supposée (web, D1b-310) : objectif de visite de l'île de Nowel : la carte 85983744 (BI=carte) vue une fois."
+  },
+  "1116": {
+   "succes": 464,
+   "avant": "(BI=85985792)",
+   "critere": "CARTE>85985792,0",
+   "preuve": "supposée (web, D1b-310) : objectif de visite de l'île de Nowel : la carte 85985792 (BI=carte) vue une fois."
+  },
+  "1117": {
+   "succes": 464,
+   "avant": "(BI=85984770)",
+   "critere": "CARTE>85984770,0",
+   "preuve": "supposée (web, D1b-310) : objectif de visite de l'île de Nowel : la carte 85984770 (BI=carte) vue une fois."
+  },
+  "1118": {
+   "succes": 464,
+   "avant": "(BI=85983746)",
+   "critere": "CARTE>85983746,0",
+   "preuve": "supposée (web, D1b-310) : objectif de visite de l'île de Nowel : la carte 85983746 (BI=carte) vue une fois."
+  },
+  "1119": {
+   "succes": 464,
+   "avant": "(BI=85985794)",
+   "critere": "CARTE>85985794,0",
+   "preuve": "supposée (web, D1b-310) : objectif de visite de l'île de Nowel : la carte 85985794 (BI=carte) vue une fois."
+  },
+  "18214": {
+   "succes": 9043,
+   "avant": "BI=1",
+   "critere": "CARTE>238294016,0",
+   "preuve": "supposée (web, D1b-310) : la page du manuscrit se ramasse sur la carte Ouvrage Monochrome [22,9] du raid (aucun objet interactif dans le client 3.6) : la carte vue une fois compte."
+  },
+  "18215": {
+   "succes": 9043,
+   "avant": "BI=1",
+   "critere": "CARTE>238297857,0",
+   "preuve": "supposée (web, D1b-310) : la page du manuscrit se ramasse sur la carte Clos des Protecteurs [12,20] du raid (aucun objet interactif dans le client 3.6) : la carte vue une fois compte."
+  },
+  "18216": {
+   "succes": 9043,
+   "avant": "BI=1",
+   "critere": "CARTE>238299394,0",
+   "preuve": "supposée (web, D1b-310) : la page du manuscrit se ramasse sur la carte Réserve de Belladone [19,15] du raid (aucun objet interactif dans le client 3.6) : la carte vue une fois compte."
+  },
+  "18217": {
+   "succes": 9043,
+   "avant": "BI=1",
+   "critere": "CARTE>238301953,0",
+   "preuve": "supposée (web, D1b-310) : la page du manuscrit se ramasse sur la carte Cour d'Éphèdre [9,14] du raid (aucun objet interactif dans le client 3.6) : la carte vue une fois compte."
+  },
+  "18218": {
+   "succes": 9043,
+   "avant": "BI=1",
+   "critere": "CARTE>238296331,0",
+   "preuve": "supposée (web, D1b-310) : la page du manuscrit se ramasse sur la carte Corridor du Château [16,12] du raid (aucun objet interactif dans le client 3.6) : la carte vue une fois compte."
+  }
+ },
+ "objets_a_obtenir": [
+  13376,
+  14201,
+  14306,
+  15117,
+  17800,
+  17802,
+  18093,
+  18095,
+  18221,
+  18791,
+  18792,
+  18793,
+  18794,
+  19718,
+  19719,
+  20030,
+  20070,
+  20256,
+  21315,
+  21316,
+  22294,
+  24956,
+  25328,
+  26249,
+  26363
+ ],
+ "sans_objectif": {
+  "88": {
+   "succes": 113,
+   "pourquoi": "le serveur n'a pas d'artisanat coopératif (commande de forgemagie seulement)",
+   "texte": "Confectionner un objet en mode coopératif."
+  },
+  "7176": {
+   "succes": 2443,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 10."
+  },
+  "7177": {
+   "succes": 2444,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 20."
+  },
+  "7178": {
+   "succes": 2445,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 30."
+  },
+  "7179": {
+   "succes": 2446,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 40."
+  },
+  "7180": {
+   "succes": 2447,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 50."
+  },
+  "7181": {
+   "succes": 2448,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 60."
+  },
+  "7182": {
+   "succes": 2449,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 70."
+  },
+  "7183": {
+   "succes": 2450,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 80."
+  },
+  "7184": {
+   "succes": 2451,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 90."
+  },
+  "7185": {
+   "succes": 2452,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 100."
+  },
+  "7187": {
+   "succes": 2454,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 110."
+  },
+  "7188": {
+   "succes": 2455,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 120."
+  },
+  "7189": {
+   "succes": 2456,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 130."
+  },
+  "7190": {
+   "succes": 2457,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 140."
+  },
+  "7191": {
+   "succes": 2458,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 150."
+  },
+  "7192": {
+   "succes": 2459,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 160."
+  },
+  "7193": {
+   "succes": 2460,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 170."
+  },
+  "7194": {
+   "succes": 2461,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 180."
+  },
+  "7195": {
+   "succes": 2462,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 190."
+  },
+  "7196": {
+   "succes": 2463,
+   "pourquoi": "niveau Omega : catégorie des serveurs Temporis",
+   "texte": "Atteindre le niveau Omega 200."
+  }
+ }
+}

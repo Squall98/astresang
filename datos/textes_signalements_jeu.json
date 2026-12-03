@@ -1,0 +1,33 @@
+{
+  "_note": "Phrases de la route des boutons « Signaler » du jeu (Astresang, étape DL-05, Network/LauncherApi/Signalements.cs). {0} : le nombre d'envois par heure. Les phrases d'un signalement accepté ou refusé (limite, déjà signalé, raison trop courte…) sont dans textes_signalements.json. Une langue manquante prend le français ; une clé manquante prend le texte de repli du code.",
+  "fr": {
+    "signaler_jeu.route": "Cette route n'existe pas.",
+    "signaler_jeu.methode": "Cette route se demande en POST.",
+    "signaler_jeu.json": "Signalement illisible.",
+    "signaler_jeu.coupe": "Les signalements depuis le jeu sont fermés pour le moment : utilisez .signaler ou le site.",
+    "signaler_jeu.session": "Le serveur ne reconnaît pas ce jeu : relancez-le depuis le launcher.",
+    "signaler_jeu.personnage": "Entrez en jeu avec un personnage pour signaler un joueur.",
+    "signaler_jeu.essais": "Trop d'envois cette heure-ci ({0}) : réessayez plus tard.",
+    "signaler_jeu.erreur": "Le signalement n'a pas pu être enregistré : réessayez dans un moment."
+  },
+  "es": {
+    "signaler_jeu.route": "Esta ruta no existe.",
+    "signaler_jeu.methode": "Esta ruta se pide por POST.",
+    "signaler_jeu.json": "Denuncia ilegible.",
+    "signaler_jeu.coupe": "Las denuncias desde el juego están cerradas por ahora: usa .signaler o la web.",
+    "signaler_jeu.session": "El servidor no reconoce este juego: vuelve a abrirlo desde el launcher.",
+    "signaler_jeu.personnage": "Entra en el juego con un personaje para denunciar a un jugador.",
+    "signaler_jeu.essais": "Demasiados envíos en esta hora ({0}): vuelve a intentarlo más tarde.",
+    "signaler_jeu.erreur": "No se ha podido registrar la denuncia: inténtalo dentro de un rato."
+  },
+  "en": {
+    "signaler_jeu.route": "This route does not exist.",
+    "signaler_jeu.methode": "This route only accepts POST.",
+    "signaler_jeu.json": "Unreadable report.",
+    "signaler_jeu.coupe": "In-game reports are closed for now: use .signaler or the website.",
+    "signaler_jeu.session": "The server does not recognise this game: restart it from the launcher.",
+    "signaler_jeu.personnage": "Enter the game with a character to report a player.",
+    "signaler_jeu.essais": "Too many attempts this hour ({0}): please try again later.",
+    "signaler_jeu.erreur": "The report could not be saved: please try again shortly."
+  }
+}
