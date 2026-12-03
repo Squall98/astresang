@@ -1,0 +1,11 @@
+{
+  "lisez-moi": "Réglages de extraire.py (étape DP-25). Chemins relatifs = depuis ce dossier. Le contenu extrait vient du client d'Ankama : il ne part jamais dans git ni sur Internet.",
+  "client": "Cliente 3.6.10.11\\Dofus_Data\\StreamingAssets\\Content",
+  "python_unitypy": "python",
+  "version_unity_repli": "6000.3.16f1",
+  "sortie": "sortie",
+  "langue": "fr",
+  "echelles": [],
+  "taille_tuile": 1024,
+  "qualite_jpeg": 85
+}

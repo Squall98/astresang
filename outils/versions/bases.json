@@ -1,0 +1,20 @@
+{
+  "lisez-moi": "Les bases copiées à chaque version (chemin depuis la racine du projet, avec des /). Chaque étape qui crée une base l'ajoute ici, avec son nom en mots simples et l'étape. Une base absente d'une version (créée après elle) est mise de côté lors d'un retour à cette version, puis remise au retour suivant.",
+  "bases": [
+    {"chemin": "bases/auth.db", "nom": "comptes", "ajoutee_par": "Astresang d'origine"},
+    {"chemin": "bases/world.db", "nom": "monde et personnages", "ajoutee_par": "Astresang d'origine"},
+    {"chemin": "bases/paquetes.db", "nom": "paquets inconnus (diagnostic)", "ajoutee_par": "Astresang d'origine"},
+    {"chemin": "bases/reglages.db", "nom": "réglages du serveur et leur historique", "ajoutee_par": "D1a-11"},
+    {"chemin": "bases/combats.db", "nom": "journaux de combat (chaque combat, de quoi le relire)", "ajoutee_par": "D1a-14"},
+    {"chemin": "bases/journal-staff.db", "nom": "journal du staff (chaque geste, chaîné)", "ajoutee_par": "DP-06"},
+    {"chemin": "bases/journaux.db", "nom": "journal d'activité du panel et registre des archives", "ajoutee_par": "DP-09"},
+    {"chemin": "bases/chat.db", "nom": "journal du chat (canaux et messages privés)", "ajoutee_par": "DP-19"},
+     {"chemin": "bases/moderation_ia.db", "nom": "MJ-IA : messages donnés à l'IA, ses décisions, gestes Discord", "ajoutee_par": "D4-24"},
+    {"chemin": "bases/monde-test/world.db", "nom": "monde de test : monde et personnages", "ajoutee_par": "D1b-04"},
+    {"chemin": "bases/monde-test/reglages.db", "nom": "monde de test : réglages", "ajoutee_par": "D1b-04"},
+    {"chemin": "bases/monde-test/combats.db", "nom": "monde de test : journaux de combat", "ajoutee_par": "D1b-04"},
+    {"chemin": "bases/monde-test/journal-staff.db", "nom": "monde de test : journal du staff", "ajoutee_par": "D1b-04"},
+    {"chemin": "bases/monde-test/journaux.db", "nom": "monde de test : journal d'activité", "ajoutee_par": "D1b-04"},
+    {"chemin": "bases/monde-test/chat.db", "nom": "monde de test : journal du chat", "ajoutee_par": "D1b-04"}
+  ]
+}

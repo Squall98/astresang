@@ -1,0 +1,20 @@
+{
+  "lisez-moi": "Ce qu'une version garde en plus des bases (bases.json). Chemins depuis la racine du dépôt (le client à côté du dépôt), avec des /. Un dépôt reçoit l'étiquette Vn ; un fichier ou un dossier est copié (compressé) dans versions\\objets.",
+  "dossier_versions": "versions",
+  "niveau_zstd": 9,
+  "depots": [
+    {"chemin": ".", "branche": "main", "nom": "code du serveur, du mod et du launcher"}
+  ],
+  "fichiers": [
+    {"chemin": "datos/world.zip", "nom": "monde de départ (world.zip)"},
+    {"chemin": "Astresang Server.exe", "nom": "serveur compilé"},
+    {"chemin": "Astresang Launcher.exe", "nom": "launcher compilé"},
+    {"chemin": "Astresang Studio.exe", "nom": "Studio compilé"}
+  ],
+  "dossiers": [
+    {"chemin": "../Cliente 3.6.10.11/Mods", "nom": "mod du client (Astresang)"}
+  ],
+  "a_trier": [
+    {"chemin": "bases/backups", "nom": "copies faites par le serveur lui-même avant chaque migration"}
+  ]
+}
